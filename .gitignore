@@ -1,0 +1,36 @@
+# Secrets and local credentials
+.env
+.env.*
+!.env.example
+*.pem
+*.key
+*.p12
+*.pfx
+credentials.json
+secrets.json
+
+# OS and editor noise
+.DS_Store
+Thumbs.db
+desktop.ini
+*.swp
+*.tmp
+.vscode/*.local.json
+
+# Local dependencies and test outputs
+node_modules/
+.venv/
+__pycache__/
+*.py[cod]
+.pytest_cache/
+coverage/
+playwright-report/
+test-results/
+
+# Local agent configuration (keep shared rules and skills trackable)
+.claude/settings.local.json
+*.local.md
+
+# Generated archives and logs
+*.log
+/dist/
