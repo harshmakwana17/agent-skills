@@ -1,0 +1,11 @@
+# Data and API design
+## Data model
+List entities, relationships, cardinality, unique/foreign keys, invariants, lifecycle, tenant boundary and data owner. Model access patterns before choosing storage. Relational storage fits transactions and relationships; document/key-value/search systems fit particular access patterns; justify each additional store. Use constraints and tested migrations, indexes based on actual query shape, pagination and query plans. Protect sensitive fields, retention/deletion and backups.
+## Consistency and transactions
+Identify operations that need atomicity, isolation and uniqueness (e.g. payment records). Define acceptable stale reads per operation. CAP concerns consistency versus availability when a network partition occurs; it is not a generic choose-two checklist. Replication lag and cache invalidation must be explicit. Use optimistic concurrency or locking based on invariant and contention. Define conflict resolution and idempotency keys with scope and retention.
+## APIs
+Describe endpoint or RPC/event, method, schema, auth/authz, validation, status/errors, timeout, pagination, filtering, rate limits, versioning, ownership and observability. Enforce authorization server-side per resource/tenant; authentication alone is insufficient. Use bounded payloads and safe defaults. Never rely on user-supplied tenant ID as authorization. Provide backward-compatible contracts or an approved migration.
+## Caching
+Choose cache key, TTL, invalidation, ownership, stale policy and privacy boundaries. Cache-aside may produce stale reads; account for stampedes with request coalescing or jitter. Never use an untrusted cache to bypass authorization. Measure hit rate, memory and latency; handle cache outage gracefully.
+## Async workflows
+Specify producer, consumer, schema evolution, ordering scope, delivery semantics, visibility timeout, retry/backoff, dead-letter handling and replay controls. At-least-once delivery implies duplicate handling. Exactly-once business effects require explicit guarantees and idempotency, not merely a queue setting. Use correlation IDs and outbox/inbox patterns when necessary. For webhooks verify signatures and timestamps, deduplicate events, handle out-of-order delivery.
