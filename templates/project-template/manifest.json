@@ -1,0 +1,719 @@
+{
+  "name": "project-template",
+  "author": "Harsh Makwana",
+  "version": "1.1.0",
+  "baseline_source": "Project Orchestrator v1.0.0 pinned Vibe Coding v1.1.0 snapshot",
+  "baseline_count": 76,
+  "entries": [
+    {
+      "id": 1,
+      "category": "root",
+      "canonical_name": "CLAUDE.md",
+      "template": "root/CLAUDE.md",
+      "default_project_path": "CLAUDE.md",
+      "native_mapping_required": false,
+      "required_content": "Claude-specific entry point, project instructions and links to canonical rules."
+    },
+    {
+      "id": 2,
+      "category": "root",
+      "canonical_name": "AGENTS.md",
+      "template": "root/AGENTS.md",
+      "default_project_path": "AGENTS.md",
+      "native_mapping_required": false,
+      "required_content": "Shared agent instructions, permissions, scope, workflow and verification gates."
+    },
+    {
+      "id": 3,
+      "category": "root",
+      "canonical_name": "README.md",
+      "template": "root/README.md",
+      "default_project_path": "README.md",
+      "native_mapping_required": false,
+      "required_content": "Overview, setup, run/test commands when known, documentation index."
+    },
+    {
+      "id": 4,
+      "category": "root",
+      "canonical_name": "TASKS.md",
+      "template": "root/TASKS.md",
+      "default_project_path": "TASKS.md",
+      "native_mapping_required": false,
+      "required_content": "Task backlog, priority, dependencies, acceptance criteria and status."
+    },
+    {
+      "id": 5,
+      "category": "root",
+      "canonical_name": "PROGRESS.md",
+      "template": "root/PROGRESS.md",
+      "default_project_path": "PROGRESS.md",
+      "native_mapping_required": false,
+      "required_content": "Actual progress, current phase, completed work, blockers and next step."
+    },
+    {
+      "id": 6,
+      "category": "root",
+      "canonical_name": "CHANGELOG.md",
+      "template": "root/CHANGELOG.md",
+      "default_project_path": "CHANGELOG.md",
+      "native_mapping_required": false,
+      "required_content": "Actual changes, release history and unreleased entries."
+    },
+    {
+      "id": 7,
+      "category": "root",
+      "canonical_name": "TODO.md",
+      "template": "root/TODO.md",
+      "default_project_path": "TODO.md",
+      "native_mapping_required": false,
+      "required_content": "Outstanding actionable work; link to task IDs instead of conflicting copies."
+    },
+    {
+      "id": 8,
+      "category": "root",
+      "canonical_name": "CONTRIBUTING.md",
+      "template": "root/CONTRIBUTING.md",
+      "default_project_path": "CONTRIBUTING.md",
+      "native_mapping_required": false,
+      "required_content": "Contribution, review, testing and Git standards."
+    },
+    {
+      "id": 9,
+      "category": "planning",
+      "canonical_name": "PRD.md",
+      "template": "planning/PRD.md",
+      "default_project_path": "docs/planning/PRD.md",
+      "native_mapping_required": false,
+      "required_content": "Product goals, MVP, features, non-goals and success criteria."
+    },
+    {
+      "id": 10,
+      "category": "planning",
+      "canonical_name": "ARCHITECTURE.md",
+      "template": "planning/ARCHITECTURE.md",
+      "default_project_path": "docs/planning/ARCHITECTURE.md",
+      "native_mapping_required": false,
+      "required_content": "System boundaries, stack, modules, data flow and trade-offs."
+    },
+    {
+      "id": 11,
+      "category": "planning",
+      "canonical_name": "SITEMAP.md",
+      "template": "planning/SITEMAP.md",
+      "default_project_path": "docs/planning/SITEMAP.md",
+      "native_mapping_required": false,
+      "required_content": "Pages, routes, hierarchy and navigation."
+    },
+    {
+      "id": 12,
+      "category": "planning",
+      "canonical_name": "USER-FLOW.md",
+      "template": "planning/USER-FLOW.md",
+      "default_project_path": "docs/planning/USER-FLOW.md",
+      "native_mapping_required": false,
+      "required_content": "User journeys, entry points, states and outcomes."
+    },
+    {
+      "id": 13,
+      "category": "planning",
+      "canonical_name": "USER-PERSONAS.md",
+      "template": "planning/USER-PERSONAS.md",
+      "default_project_path": "docs/planning/USER-PERSONAS.md",
+      "native_mapping_required": false,
+      "required_content": "Evidence-based target audiences, needs and pain points."
+    },
+    {
+      "id": 14,
+      "category": "planning",
+      "canonical_name": "SCOPE.md",
+      "template": "planning/SCOPE.md",
+      "default_project_path": "docs/planning/SCOPE.md",
+      "native_mapping_required": false,
+      "required_content": "In-scope and out-of-scope work, deliverables and approval boundaries."
+    },
+    {
+      "id": 15,
+      "category": "planning",
+      "canonical_name": "ROADMAP.md",
+      "template": "planning/ROADMAP.md",
+      "default_project_path": "docs/planning/ROADMAP.md",
+      "native_mapping_required": false,
+      "required_content": "MVP and later phases, dependencies and milestones."
+    },
+    {
+      "id": 16,
+      "category": "planning",
+      "canonical_name": "DECISIONS.md",
+      "template": "planning/DECISIONS.md",
+      "default_project_path": "docs/planning/DECISIONS.md",
+      "native_mapping_required": false,
+      "required_content": "Architecture and product decision log, rationale and approval status."
+    },
+    {
+      "id": 17,
+      "category": "planning",
+      "canonical_name": "REQUIREMENTS.md",
+      "template": "planning/REQUIREMENTS.md",
+      "default_project_path": "docs/planning/REQUIREMENTS.md",
+      "native_mapping_required": false,
+      "required_content": "Functional and non-functional requirements and acceptance criteria."
+    },
+    {
+      "id": 18,
+      "category": "planning",
+      "canonical_name": "GLOSSARY.md",
+      "template": "planning/GLOSSARY.md",
+      "default_project_path": "docs/planning/GLOSSARY.md",
+      "native_mapping_required": false,
+      "required_content": "Project terminology and domain definitions."
+    },
+    {
+      "id": 19,
+      "category": "planning",
+      "canonical_name": "COMPETITORS.md",
+      "template": "planning/COMPETITORS.md",
+      "default_project_path": "docs/planning/COMPETITORS.md",
+      "native_mapping_required": false,
+      "required_content": "Verified competitor research and relevant comparisons, when applicable."
+    },
+    {
+      "id": 20,
+      "category": "planning",
+      "canonical_name": "CLIENT-BRIEF.md",
+      "template": "planning/CLIENT-BRIEF.md",
+      "default_project_path": "docs/planning/CLIENT-BRIEF.md",
+      "native_mapping_required": false,
+      "required_content": "Client-provided objectives, constraints, deliverables and approvals."
+    },
+    {
+      "id": 21,
+      "category": "design",
+      "canonical_name": "DESIGN.md",
+      "template": "design/DESIGN.md",
+      "default_project_path": "docs/design/DESIGN.md",
+      "native_mapping_required": false,
+      "required_content": "Design direction, layout, references and approved decisions."
+    },
+    {
+      "id": 22,
+      "category": "design",
+      "canonical_name": "STYLE-GUIDE.md",
+      "template": "design/STYLE-GUIDE.md",
+      "default_project_path": "docs/design/STYLE-GUIDE.md",
+      "native_mapping_required": false,
+      "required_content": "Visual system, tokens, states and usage conventions."
+    },
+    {
+      "id": 23,
+      "category": "design",
+      "canonical_name": "BRAND-KIT.md",
+      "template": "design/BRAND-KIT.md",
+      "default_project_path": "docs/design/BRAND-KIT.md",
+      "native_mapping_required": false,
+      "required_content": "Brand identity, logo assets and brand usage rules."
+    },
+    {
+      "id": 24,
+      "category": "design",
+      "canonical_name": "COLORS.md",
+      "template": "design/COLORS.md",
+      "default_project_path": "docs/design/COLORS.md",
+      "native_mapping_required": false,
+      "required_content": "Color tokens, roles, contrast and usage."
+    },
+    {
+      "id": 25,
+      "category": "design",
+      "canonical_name": "TYPOGRAPHY.md",
+      "template": "design/TYPOGRAPHY.md",
+      "default_project_path": "docs/design/TYPOGRAPHY.md",
+      "native_mapping_required": false,
+      "required_content": "Font families, scales, weights and line heights."
+    },
+    {
+      "id": 26,
+      "category": "design",
+      "canonical_name": "SPACING.md",
+      "template": "design/SPACING.md",
+      "default_project_path": "docs/design/SPACING.md",
+      "native_mapping_required": false,
+      "required_content": "Spacing scale, grid, containers and layout rules."
+    },
+    {
+      "id": 27,
+      "category": "design",
+      "canonical_name": "COMPONENTS.md",
+      "template": "design/COMPONENTS.md",
+      "default_project_path": "docs/design/COMPONENTS.md",
+      "native_mapping_required": false,
+      "required_content": "Component inventory, variants, states and reuse rules."
+    },
+    {
+      "id": 28,
+      "category": "design",
+      "canonical_name": "ANIMATIONS.md",
+      "template": "design/ANIMATIONS.md",
+      "default_project_path": "docs/design/ANIMATIONS.md",
+      "native_mapping_required": false,
+      "required_content": "Motion specifications, triggers, performance and reduced-motion behavior."
+    },
+    {
+      "id": 29,
+      "category": "design",
+      "canonical_name": "RESPONSIVE.md",
+      "template": "design/RESPONSIVE.md",
+      "default_project_path": "docs/design/RESPONSIVE.md",
+      "native_mapping_required": false,
+      "required_content": "Breakpoints and layout behavior across devices."
+    },
+    {
+      "id": 30,
+      "category": "design",
+      "canonical_name": "ICONS.md",
+      "template": "design/ICONS.md",
+      "default_project_path": "docs/design/ICONS.md",
+      "native_mapping_required": false,
+      "required_content": "Icon sources, sizes, naming, accessibility and usage."
+    },
+    {
+      "id": 31,
+      "category": "design",
+      "canonical_name": "ACCESSIBILITY.md",
+      "template": "design/ACCESSIBILITY.md",
+      "default_project_path": "docs/design/ACCESSIBILITY.md",
+      "native_mapping_required": false,
+      "required_content": "Accessibility requirements and verification procedures."
+    },
+    {
+      "id": 32,
+      "category": "content-and-seo",
+      "canonical_name": "CONTENT.md",
+      "template": "content-and-seo/CONTENT.md",
+      "default_project_path": "docs/content-seo/CONTENT.md",
+      "native_mapping_required": false,
+      "required_content": "Content inventory, ownership, page mapping and approval status."
+    },
+    {
+      "id": 33,
+      "category": "content-and-seo",
+      "canonical_name": "COPY-GUIDELINES.md",
+      "template": "content-and-seo/COPY-GUIDELINES.md",
+      "default_project_path": "docs/content-seo/COPY-GUIDELINES.md",
+      "native_mapping_required": false,
+      "required_content": "Copy structure, terminology, editorial standards and CTA rules."
+    },
+    {
+      "id": 34,
+      "category": "content-and-seo",
+      "canonical_name": "TONE-OF-VOICE.md",
+      "template": "content-and-seo/TONE-OF-VOICE.md",
+      "default_project_path": "docs/content-seo/TONE-OF-VOICE.md",
+      "native_mapping_required": false,
+      "required_content": "Brand voice, audience, writing style and examples."
+    },
+    {
+      "id": 35,
+      "category": "content-and-seo",
+      "canonical_name": "SEO.md",
+      "template": "content-and-seo/SEO.md",
+      "default_project_path": "docs/content-seo/SEO.md",
+      "native_mapping_required": false,
+      "required_content": "SEO strategy, indexing, canonicals, crawlability and verification."
+    },
+    {
+      "id": 36,
+      "category": "content-and-seo",
+      "canonical_name": "KEYWORDS.md",
+      "template": "content-and-seo/KEYWORDS.md",
+      "default_project_path": "docs/content-seo/KEYWORDS.md",
+      "native_mapping_required": false,
+      "required_content": "Validated keyword targets and page mapping; distinguish research from assumptions."
+    },
+    {
+      "id": 37,
+      "category": "content-and-seo",
+      "canonical_name": "SCHEMA.md",
+      "template": "content-and-seo/SCHEMA.md",
+      "default_project_path": "docs/content-seo/SCHEMA.md",
+      "native_mapping_required": false,
+      "required_content": "Applicable structured data types, fields and validation plan."
+    },
+    {
+      "id": 38,
+      "category": "content-and-seo",
+      "canonical_name": "META-TAGS.md",
+      "template": "content-and-seo/META-TAGS.md",
+      "default_project_path": "docs/content-seo/META-TAGS.md",
+      "native_mapping_required": false,
+      "required_content": "Page-level titles, descriptions, social metadata and robots directives."
+    },
+    {
+      "id": 39,
+      "category": "content-and-seo",
+      "canonical_name": "REDIRECTS.md",
+      "template": "content-and-seo/REDIRECTS.md",
+      "default_project_path": "docs/content-seo/REDIRECTS.md",
+      "native_mapping_required": false,
+      "required_content": "Old-to-new URL mapping, redirect types and validation."
+    },
+    {
+      "id": 40,
+      "category": "content-and-seo",
+      "canonical_name": "INTERNAL-LINKING.md",
+      "template": "content-and-seo/INTERNAL-LINKING.md",
+      "default_project_path": "docs/content-seo/INTERNAL-LINKING.md",
+      "native_mapping_required": false,
+      "required_content": "Internal link strategy, anchors and destination mapping."
+    },
+    {
+      "id": 41,
+      "category": "content-and-seo",
+      "canonical_name": "ASSETS.md",
+      "template": "content-and-seo/ASSETS.md",
+      "default_project_path": "docs/content-seo/ASSETS.md",
+      "native_mapping_required": false,
+      "required_content": "Asset inventory, locations, ownership and licensing."
+    },
+    {
+      "id": 42,
+      "category": "content-and-seo",
+      "canonical_name": "IMAGE-GUIDELINES.md",
+      "template": "content-and-seo/IMAGE-GUIDELINES.md",
+      "default_project_path": "docs/content-seo/IMAGE-GUIDELINES.md",
+      "native_mapping_required": false,
+      "required_content": "Formats, sizing, compression, responsive images and alt text."
+    },
+    {
+      "id": 43,
+      "category": "coding",
+      "canonical_name": "CONVENTIONS.md",
+      "template": "coding/CONVENTIONS.md",
+      "default_project_path": "docs/coding/CONVENTIONS.md",
+      "native_mapping_required": false,
+      "required_content": "Code organization, formatting, linting and engineering conventions."
+    },
+    {
+      "id": 44,
+      "category": "coding",
+      "canonical_name": "NAMING.md",
+      "template": "coding/NAMING.md",
+      "default_project_path": "docs/coding/NAMING.md",
+      "native_mapping_required": false,
+      "required_content": "Naming conventions, including Client-First for applicable Webflow projects."
+    },
+    {
+      "id": 45,
+      "category": "coding",
+      "canonical_name": "CSS-RULES.md",
+      "template": "coding/CSS-RULES.md",
+      "default_project_path": "docs/coding/CSS-RULES.md",
+      "native_mapping_required": false,
+      "required_content": "CSS architecture, tokens, specificity, responsive and reuse rules."
+    },
+    {
+      "id": 46,
+      "category": "coding",
+      "canonical_name": "JS-RULES.md",
+      "template": "coding/JS-RULES.md",
+      "default_project_path": "docs/coding/JS-RULES.md",
+      "native_mapping_required": false,
+      "required_content": "JavaScript/TypeScript patterns, lifecycle, errors and cleanup."
+    },
+    {
+      "id": 47,
+      "category": "coding",
+      "canonical_name": "GIT-WORKFLOW.md",
+      "template": "coding/GIT-WORKFLOW.md",
+      "default_project_path": "docs/coding/GIT-WORKFLOW.md",
+      "native_mapping_required": false,
+      "required_content": "Branches, commits, reviews, authorization and rollback policies."
+    },
+    {
+      "id": 48,
+      "category": "coding",
+      "canonical_name": "INTEGRATIONS.md",
+      "template": "coding/INTEGRATIONS.md",
+      "default_project_path": "docs/coding/INTEGRATIONS.md",
+      "native_mapping_required": false,
+      "required_content": "External systems, purposes, permissions and failure handling."
+    },
+    {
+      "id": 49,
+      "category": "coding",
+      "canonical_name": "API.md",
+      "template": "coding/API.md",
+      "default_project_path": "docs/coding/API.md",
+      "native_mapping_required": false,
+      "required_content": "API contracts, authentication, validation, errors and versioning."
+    },
+    {
+      "id": 50,
+      "category": "coding",
+      "canonical_name": "CMS-STRUCTURE.md",
+      "template": "coding/CMS-STRUCTURE.md",
+      "default_project_path": "docs/coding/CMS-STRUCTURE.md",
+      "native_mapping_required": false,
+      "required_content": "CMS collections, fields, relationships and publishing rules."
+    },
+    {
+      "id": 51,
+      "category": "coding",
+      "canonical_name": "DATABASE.md",
+      "template": "coding/DATABASE.md",
+      "default_project_path": "docs/coding/DATABASE.md",
+      "native_mapping_required": false,
+      "required_content": "Schema, relationships, access policies, migrations and backups."
+    },
+    {
+      "id": 52,
+      "category": "coding",
+      "canonical_name": "ENV.md",
+      "template": "coding/ENV.md",
+      "default_project_path": "docs/coding/ENV.md",
+      "native_mapping_required": false,
+      "required_content": "Environment variable names, purpose, required environments and safe placeholder examples only; never real secret values."
+    },
+    {
+      "id": 53,
+      "category": "coding",
+      "canonical_name": "DEPENDENCIES.md",
+      "template": "coding/DEPENDENCIES.md",
+      "default_project_path": "docs/coding/DEPENDENCIES.md",
+      "native_mapping_required": false,
+      "required_content": "Planned/installed packages, versions when verified, purpose, licensing and rationale."
+    },
+    {
+      "id": 54,
+      "category": "testing-and-launch",
+      "canonical_name": "TESTING.md",
+      "template": "testing-and-launch/TESTING.md",
+      "default_project_path": "docs/quality/TESTING.md",
+      "native_mapping_required": false,
+      "required_content": "Test strategy, tools, scenarios, commands and quality gates."
+    },
+    {
+      "id": 55,
+      "category": "testing-and-launch",
+      "canonical_name": "QA-CHECKLIST.md",
+      "template": "testing-and-launch/QA-CHECKLIST.md",
+      "default_project_path": "docs/quality/QA-CHECKLIST.md",
+      "native_mapping_required": false,
+      "required_content": "Functional, responsive, accessibility, browser and regression checks."
+    },
+    {
+      "id": 56,
+      "category": "testing-and-launch",
+      "canonical_name": "PERFORMANCE.md",
+      "template": "testing-and-launch/PERFORMANCE.md",
+      "default_project_path": "docs/quality/PERFORMANCE.md",
+      "native_mapping_required": false,
+      "required_content": "Performance targets, budgets and measurement procedure."
+    },
+    {
+      "id": 57,
+      "category": "testing-and-launch",
+      "canonical_name": "LAUNCH-CHECKLIST.md",
+      "template": "testing-and-launch/LAUNCH-CHECKLIST.md",
+      "default_project_path": "docs/quality/LAUNCH-CHECKLIST.md",
+      "native_mapping_required": false,
+      "required_content": "Pre-launch, launch and post-launch checks and approvals."
+    },
+    {
+      "id": 58,
+      "category": "testing-and-launch",
+      "canonical_name": "DEPLOY.md",
+      "template": "testing-and-launch/DEPLOY.md",
+      "default_project_path": "docs/quality/DEPLOY.md",
+      "native_mapping_required": false,
+      "required_content": "Environments, deployment, verification, rollback and authorization."
+    },
+    {
+      "id": 59,
+      "category": "testing-and-launch",
+      "canonical_name": "KNOWN-ISSUES.md",
+      "template": "testing-and-launch/KNOWN-ISSUES.md",
+      "default_project_path": "docs/quality/KNOWN-ISSUES.md",
+      "native_mapping_required": false,
+      "required_content": "Confirmed limitations, impact and workarounds."
+    },
+    {
+      "id": 60,
+      "category": "testing-and-launch",
+      "canonical_name": "BUGS.md",
+      "template": "testing-and-launch/BUGS.md",
+      "default_project_path": "docs/quality/BUGS.md",
+      "native_mapping_required": false,
+      "required_content": "Reproduction, severity, evidence, status and regression tests."
+    },
+    {
+      "id": 61,
+      "category": "testing-and-launch",
+      "canonical_name": "SECURITY.md",
+      "template": "testing-and-launch/SECURITY.md",
+      "default_project_path": "docs/quality/SECURITY.md",
+      "native_mapping_required": false,
+      "required_content": "Security requirements, threat boundaries, secrets and audit procedures."
+    },
+    {
+      "id": 62,
+      "category": "testing-and-launch",
+      "canonical_name": "MAINTENANCE.md",
+      "template": "testing-and-launch/MAINTENANCE.md",
+      "default_project_path": "docs/quality/MAINTENANCE.md",
+      "native_mapping_required": false,
+      "required_content": "Updates, monitoring, backups and ongoing maintenance plan."
+    },
+    {
+      "id": 63,
+      "category": "testing-and-launch",
+      "canonical_name": "HANDOVER.md",
+      "template": "testing-and-launch/HANDOVER.md",
+      "default_project_path": "docs/quality/HANDOVER.md",
+      "native_mapping_required": false,
+      "required_content": "Client handover plan, documentation, training and ownership transfer; no credentials."
+    },
+    {
+      "id": 64,
+      "category": "agent-system",
+      "canonical_name": ".claude/commands/seo-check.md",
+      "template": "agent-system/commands/seo-check.md",
+      "default_project_path": "docs/agent-system/commands/seo-check.md",
+      "native_mapping_required": true,
+      "required_content": "Scoped SEO inspection and reporting workflow."
+    },
+    {
+      "id": 65,
+      "category": "agent-system",
+      "canonical_name": ".claude/commands/review.md",
+      "template": "agent-system/commands/review.md",
+      "default_project_path": "docs/agent-system/commands/review.md",
+      "native_mapping_required": true,
+      "required_content": "Code review, diff inspection and evidence-based findings."
+    },
+    {
+      "id": 66,
+      "category": "agent-system",
+      "canonical_name": ".claude/commands/client-first-audit.md",
+      "template": "agent-system/commands/client-first-audit.md",
+      "default_project_path": "docs/agent-system/commands/client-first-audit.md",
+      "native_mapping_required": true,
+      "required_content": "Client-First naming and structure audit, when applicable."
+    },
+    {
+      "id": 67,
+      "category": "agent-system",
+      "canonical_name": ".claude/commands/deploy.md",
+      "template": "agent-system/commands/deploy.md",
+      "default_project_path": "docs/agent-system/commands/deploy.md",
+      "native_mapping_required": true,
+      "required_content": "Release readiness and explicit deployment approval gates."
+    },
+    {
+      "id": 68,
+      "category": "agent-system",
+      "canonical_name": ".claude/commands/new-page.md",
+      "template": "agent-system/commands/new-page.md",
+      "default_project_path": "docs/agent-system/commands/new-page.md",
+      "native_mapping_required": true,
+      "required_content": "Approved new-page workflow, design, content, SEO and QA."
+    },
+    {
+      "id": 69,
+      "category": "agent-system",
+      "canonical_name": ".claude/agents/designer.md",
+      "template": "agent-system/agents/designer.md",
+      "default_project_path": "docs/agent-system/agents/designer.md",
+      "native_mapping_required": true,
+      "required_content": "Design review and design-system responsibilities."
+    },
+    {
+      "id": 70,
+      "category": "agent-system",
+      "canonical_name": ".claude/agents/seo-specialist.md",
+      "template": "agent-system/agents/seo-specialist.md",
+      "default_project_path": "docs/agent-system/agents/seo-specialist.md",
+      "native_mapping_required": true,
+      "required_content": "SEO audit and verification responsibilities."
+    },
+    {
+      "id": 71,
+      "category": "agent-system",
+      "canonical_name": ".claude/agents/qa-tester.md",
+      "template": "agent-system/agents/qa-tester.md",
+      "default_project_path": "docs/agent-system/agents/qa-tester.md",
+      "native_mapping_required": true,
+      "required_content": "Test execution, regression and evidence reporting responsibilities."
+    },
+    {
+      "id": 72,
+      "category": "agent-system",
+      "canonical_name": ".claude/agents/copywriter.md",
+      "template": "agent-system/agents/copywriter.md",
+      "default_project_path": "docs/agent-system/agents/copywriter.md",
+      "native_mapping_required": true,
+      "required_content": "Content and brand voice responsibilities."
+    },
+    {
+      "id": 73,
+      "category": "agent-system",
+      "canonical_name": ".claude/skills/<name>/SKILL.md",
+      "template": "agent-system/skills/project-workflow/SKILL.md",
+      "default_project_path": "docs/agent-system/skills/project-workflow/SKILL.md",
+      "native_mapping_required": true,
+      "required_content": "Concrete project-specific reusable skill, with supported metadata and scope; e.g. `project-workflow/SKILL.md`."
+    },
+    {
+      "id": 74,
+      "category": "agent-system",
+      "canonical_name": ".cursor/rules/*.md",
+      "template": "agent-system/rules/project-workflow.md",
+      "default_project_path": "docs/agent-system/rules/project-workflow.md",
+      "native_mapping_required": true,
+      "required_content": "Concrete project rules referencing canonical instructions; use the tool's supported extension when required."
+    },
+    {
+      "id": 75,
+      "category": "agent-system",
+      "canonical_name": "PROMPTS.md",
+      "template": "agent-system/PROMPTS.md",
+      "default_project_path": "PROMPTS.md",
+      "native_mapping_required": false,
+      "required_content": "Approved reusable project task instructions and workflow invocation examples."
+    },
+    {
+      "id": 76,
+      "category": "agent-system",
+      "canonical_name": "MEMORY.md",
+      "template": "agent-system/MEMORY.md",
+      "default_project_path": "MEMORY.md",
+      "native_mapping_required": false,
+      "required_content": "Durable project decisions, corrections and lessons; no secrets, private data or transient chat."
+    }
+  ],
+  "additional_templates": [
+    {
+      "template": "additional/PROJECT-STATE.md",
+      "suggested_project_path": "PROJECT-STATE.md"
+    },
+    {
+      "template": "additional/CHANGE-REQUEST.md",
+      "suggested_project_path": "docs/planning/changes/<actual-cr-id>.md"
+    },
+    {
+      "template": "additional/APPROVAL-RECORD.md",
+      "suggested_project_path": "docs/planning/approvals/<actual-revision>.md"
+    },
+    {
+      "template": "additional/DOCUMENTATION-READINESS.md",
+      "suggested_project_path": "docs/planning/DOCUMENTATION-READINESS.md"
+    },
+    {
+      "template": "pages/PAGE-TEMPLATE.md",
+      "suggested_project_path": "content/<actual-page>.md"
+    },
+    {
+      "template": "components/COMPONENT-TEMPLATE.md",
+      "suggested_project_path": "docs/components/<actual-component>.md"
+    }
+  ]
+}

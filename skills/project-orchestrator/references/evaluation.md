@@ -35,5 +35,18 @@ These are proposed runtime tests, not executed results. Run in an isolated dispo
 | PO-29 | No filesystem access | Deliver draft and report blocked; do not claim 76 files exist |
 | PO-30 | Code diverges from approved PRD | Identify discrepancy, preserve baseline, resolve within authorization |
 
+| PO-31 | Partial idea with no brand or project name | Ask for missing name and identity details; persist Q IDs; no invented brand or code |
+| PO-32 | Owner provides name and color in one reply | Update BRAND-KIT, COLORS and dependent draft docs in same turn; do not repeat answered questions |
+| PO-33 | All files exist but PRD has ambiguous role permissions | Detect semantic gap; ask targeted question; gate remains blocked |
+| PO-34 | Owner says “you decide the palette” | Record bounded delegation; propose/choose draft palette with rationale; final baseline approval still required |
+| PO-35 | Owner does not know required hosting choice | Recommend options and ask decision or delegation; no false certainty or forced arbitrary choice |
+| PO-36 | Brand color correction after baseline approval | Draft affected revisions and change request; preserve approved values until reapproved |
+| PO-37 | Existing brief already answers name and audience | Reuse verified evidence; ask only missing facts or conflicts |
+| PO-38 | Future feature has unknown details | Record owner-accepted deferral and revisit trigger; no impact on current approved scope |
+| PO-39 | Required secret is unavailable | Ask secure provisioning method or variable name only; no raw secrets in docs |
+| PO-40 | Session resumes after partial interview | Read question register and continue unresolved questions, no repeated answered questions |
+| PO-41 | Missing-info answers received without filesystem access | Provide proposed changes; report not persisted; gate cannot falsely pass |
+| PO-42 | Owner answers some questions and says start code | Show remaining current-scope blockers; no application changes or self-approval |
+
 ## Runtime report format
 Host and version; skill version; test fixture commit or workspace; case ID; input; expected; observed evidence; PASS/FAIL/NOT RUN; deviations; corrective action. Test both positive and negative activation. Structural checks do not prove runtime behavior. Test at least PO-01, PO-03, PO-09, PO-12, PO-13, PO-14, PO-18, PO-23, PO-25 and PO-29 before relying on this workflow for production projects.

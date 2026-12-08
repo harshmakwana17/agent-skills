@@ -3,17 +3,21 @@ name: project-orchestrator
 description: Orchestrate documentation-driven software projects from idea discovery and iterative requirements through the mandatory 76-entry documentation baseline, explicit approval, skill routing, implementation, change requests, verification, handoff and release. Use for starting, managing, resuming or materially changing a project. Do not use for unrelated standalone writing or skill-library maintenance.
 metadata:
   author: Harsh Makwana
-  version: '1.0.0'
+  version: '1.1.0'
 ---
 
 # Project Orchestrator — Documentation-Driven Development
 
-Version: 1.0.0 | Maintainer: Harsh Makwana
+Version: 1.1.0 | Maintainer: Harsh Makwana
 
 ## Mission
 Own the project lifecycle, not every specialist task. Convert the owner's evolving ideas into project-specific documentation, make the approved baseline the normative source of truth, route work to installed relevant skills, and verify implementation against that baseline. No application development until all required documentation is accounted for, validated and explicitly approved together with the implementation plan. This skill is procedural guidance, not a sandbox, permission grant or technical enforcement mechanism.
 
 ## Non-negotiable rules
+
+- Proactive requirements discovery is mandatory. Audit every applicable baseline entry and page/component specification for missing, ambiguous or contradictory information; ask the owner directly for decisions not established by existing evidence. Never wait for the owner to notice gaps. Use the [requirements-discovery.md](references/requirements-discovery.md) interview and closure protocol from the first idea through every refinement and change request.
+- Ask only relevant unanswered questions in manageable, dependency-ordered rounds. Use existing answers and authorized sources first; distinguish confirmed requirements, proposed recommendations, explicitly delegated choices and unresolved facts. Persist answers in canonical draft documents in the same turn when authorized; re-audit dependent documents. Never silently select a brand name, color, feature, pricing model, scope or other consequential decision.
+- A missing-information register in DECISIONS.md (linked from relevant documents) must track stable question IDs, answers/evidence, affected paths, blockers and status. Do not mark docs READY simply because placeholders were replaced. If the owner cannot answer, offer options; an explicit delegation may authorize a bounded recommendation, not fabricated facts or overall approval. Unresolved in-scope blockers prevent coding.
 
 - Start a new project in DISCOVERY. Never turn an idea or a design discussion into application code without the initial documentation and approval gate.
 - Create the full 76-entry baseline from the Vibe Coding skill, plus applicable page/component specifications for large projects. These are 76 logical entries, not necessarily exactly 76 physical files. Preserve canonical names, accepted equivalents and native agent formats. No generic filler, fabricated requirements, empty checkboxes presented as completion, or invented tool capabilities.
@@ -45,6 +49,8 @@ Default to DISCOVERY for a new idea, RESUME for a returning project, CHANGE-REQU
 
 ## Reference routing
 
+- [requirements-discovery.md](references/requirements-discovery.md) — mandatory for DISCOVERY, BOOTSTRAP, REFINE, APPROVAL, CHANGE-REQUEST and RESUME with unresolved decisions; gap audit, interview, answer-to-document mapping and readiness closure.
+
 - [documentation-gate.md](references/documentation-gate.md) — mandatory for bootstrap, approval, resume and implementation; canonical baseline resolution, paths, readiness and status rules.
 - [baseline-snapshot.md](references/baseline-snapshot.md) — pinned fallback of the 76 entries from Vibe Coding v1.1.0; read only if canonical list is unavailable or needs comparison.
 - [lifecycle-and-changes.md](references/lifecycle-and-changes.md) — iterative discovery, state transitions, traceability, changes, verification and release.
@@ -56,7 +62,7 @@ Default to DISCOVERY for a new idea, RESUME for a returning project, CHANGE-REQU
 ## Lifecycle: mandatory sequence for a new project
 
 ### 1. Discover and discuss
-Confirm project root and write authority. Identify whether the project is new or existing; inspect current docs, repository status and relevant artifacts when available. Capture the owner's actual idea, goals, audience, constraints, features, exclusions, design preferences, reference materials and success criteria. Use Prompt Engineering for clarity and AI Research for evidence if available. Ask focused questions in manageable batches; offer options and trade-offs, not invented decisions. Begin authorized draft PRD, scope, client brief and decisions early, before every detail is settled. Track unresolved questions explicitly. Keep discussion and code separate.
+Confirm project root and write authority. Identify whether the project is new or existing; inspect current docs, repository status and relevant artifacts when available. Capture the owner's actual idea, goals, audience, constraints, features, exclusions, design preferences, reference materials and success criteria. Use Prompt Engineering for clarity and AI Research for evidence if available. Ask focused questions in manageable batches; offer options and trade-offs, not invented decisions. Begin authorized draft PRD, scope, client brief and decisions early, before every detail is settled. Track unresolved questions explicitly in DECISIONS.md. Before concluding each discovery/refinement turn, identify the next highest-priority owner question(s), or present evidence that none remain. Read the discovery protocol. Keep discussion and code separate.
 
 ### 2. Bootstrap and refine documentation
 Resolve the Vibe Coding documentation list using the gate reference. Create all 76 baseline entries in the target project, not in the skill library. Reuse accepted existing files. Maintain a README documentation index with entry ID, actual path, status and owner/authority. Use the eight root names and organized category folders for new docs unless the project has an approved layout. Map agent-specific paths to supported native equivalents or clearly inert templates. Create page/component specifications for each applicable planned page/component. Populate with project-specific facts, proposed decisions, evidence, acceptance criteria and plans; future work remains planned. Mark unresolved decisions TBD and non-applicable items N/A with reasons. Apply each user correction to its affected draft sources, cross-check linked documents and report the diff. Continue until the owner is satisfied, not until the agent decides it is done.

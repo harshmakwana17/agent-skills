@@ -4,6 +4,7 @@
 DISCOVERY → BOOTSTRAP ↔ REFINE → APPROVAL → IMPLEMENT → VERIFY → SYNC → RELEASE (if requested) → maintenance. RESUME is an entry point from any checkpoint; discover state, then return to the correct authorized stage. CHANGE-REQUEST interrupts affected approved work and returns it to refinement and approval. If blocked, record the reason, preserve the work and stop the affected writes. Never jump from discussion to implementation.
 
 ## Discussion loop
+The [requirements-discovery.md](requirements-discovery.md) protocol is mandatory: inspect known context, audit missing fields and decisions across required docs, ask targeted questions, persist answers and cross-check dependencies after each reply. Do not proceed merely because the owner stopped providing new details.
 For every new project, capture the initial idea and create authorized drafts immediately rather than waiting until every question is answered. Ask about audience, outcomes, core features, exclusions, user roles, flows, design direction, constraints, integrations and delivery expectations in small batches. Present alternatives with trade-offs only when consequential. Separate owner decisions, proposed choices and research facts. When the owner says “not this, do that,” record the correction in the relevant draft, update dependent sources, and summarize exactly what changed and what is still open. Do not interpret tentative feedback as final approval. No app scaffolding or dependency installation in this loop.
 
 ## Requirement traceability

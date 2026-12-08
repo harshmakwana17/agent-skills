@@ -14,3 +14,6 @@ Checked 2026-12-08 for open skill format and Antigravity discovery paths. Antigr
 
 ## Design additions
 PROJECT-STATE.md (additional to the 76 baseline), revision-specific approvals, traceability IDs, change-request workflow, task routing, status reporting and acceptance scenarios are orchestration design choices based on the owner's requested workflow. The skill is instructions only. Full 76-file reusable templates, project initializer, executable documentation validator, Git/CI enforcement and host runtime tests are separate future work. No external repository was modified by creating this bundle.
+
+## v1.1.0 requirements discovery update
+Based on the owner’s explicit request for proactive missing-information questions and immediate documentation updates after each answer. Adds an interview and semantic gap audit protocol and 12 planned runtime cases; retains the original baseline snapshot and all earlier approval and permission constraints. No runtime test is claimed.
