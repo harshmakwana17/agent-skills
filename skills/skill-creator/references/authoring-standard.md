@@ -1,0 +1,9 @@
+# Agent Skill authoring standard
+## Format
+Use the Agent Skills specification: a named directory with SKILL.md, YAML frontmatter then Markdown instructions. `name` and `description` are required. Optional `metadata` maps strings to strings. Check current spec before adding optional fields; allowed-tools is experimental and cannot substitute for host authorization. License only when approved. Use canonical folder names, UTF-8, readable Markdown, portable relative paths.
+## Activation design
+Description should name action, object and triggers (e.g. audit accessibility of web UI) and include exclusions when ambiguous. Avoid generic “helps with projects” and overly broad triggers. Test explicit requests, implicit paraphrases, near-neighbor tasks and negative examples. Do not require ritual activation for ordinary tasks if native discovery supports intent.
+## Progressive disclosure
+Main file: mission, scope, guardrails, mode selection, reference routes, workflow, completion and failure behavior. Supporting files: focused procedures, examples, checklists and source notes. Avoid unnecessary nesting and huge files. Reference required dependencies explicitly; no references outside the bundle except deliberately documented external sources. Respect host read limits; verify actual byte count rather than word count. For this library use <500 lines and <=24,000 body bytes; reference ceiling <=800 lines and <=46,080 bytes.
+## Executable helpers
+Prefer instructions for tasks that do not need automation. If script is valuable, use explicit arguments, input validation, bounded side effects, clear error handling, safe defaults and tests. Document supported OS/runtime, dependencies, dry-run where applicable and expected outputs. No shell interpolation of untrusted input, hidden network calls or token collection. Never auto-run on installation.
