@@ -1,0 +1,16 @@
+# Naming and original logo development
+
+## Naming protocol
+Only initiate naming when the owner requests a new name or explicitly authorizes reconsideration. Define naming constraints, languages, markets, category, pronunciation, length and tone. Generate meaningfully different candidates; score memorability, readability, semantic fit, distinctiveness, spelling, pronunciation, unintended meanings, search confusion and suitability across channels. Label proposed names and taglines as draft. Check actual sources when available; record dates, queries, jurisdictions and scope. Domain/social handle availability is not trademark clearance. Never register or buy anything without separate authorization.
+
+A preliminary trademark search can use WIPO Global Brand Database and relevant national/regional registers, with exact and similar spellings, visual similarity, goods/services and markets. A no-result search does not establish availability or non-infringement. If meaningful legal exposure exists, seek qualified review. Do not assert ownership, copyright protection or registrability. Record only actual checks, limitations and blockers.
+
+## Logo concept development
+Start with approved strategy and naming direction. Translate brand traits into 2–3 distinct visual concepts when options help: wordmark, lettermark, pictorial mark, abstract mark, combination mark or other appropriate form. Explain why each fits audience, business and channels. Do not force symbols, gradients or minimalism. Build original geometry rather than tracing a competitor; reference mood, proportions or principles without replicating distinctive composition. An altered color or small shape change does not establish originality.
+
+For each concept specify construction idea, silhouette, relationship between mark and wordmark, intended positive/reversed treatment, small-size behavior, and risks. Distinguish concept description from generated raster preview and real editable vector source. If no visual creation tool exists, supply a brief or prompt instead of claiming finished artwork. When vector output is requested, verify actual editable vector geometry; embedded bitmap inside SVG is not sufficient. Preserve approved symbol when changing only background or layout.
+
+## Selection and production
+Obtain explicit owner selection before final polishing. Preserve approved spelling, lockup, orientation and colors. Define primary, secondary/stacked, horizontal, symbol-only, wordmark-only, one-color, reverse and tiny-size variants only as needed. Document construction grid where meaningful, optical alignment, clear space measured from a named feature and minimum sizes for specific applications. Use real legibility tests rather than universal sizes. Test silhouette at small sizes, light/dark backgrounds, monochrome, actual reproduction and cropping. Record sizes tested and actual results; no fabricated inspection.
+
+Document permitted and prohibited treatments: stretching, rotation, unapproved colors, contrast-poor backgrounds, filters, crowding, unapproved shadows and edits to geometry. Exceptions such as branded gradients must be specifically approved. Mark preliminary sizing and rights checks pending until verified. A logo approval is not brand kit approval or software implementation approval.
