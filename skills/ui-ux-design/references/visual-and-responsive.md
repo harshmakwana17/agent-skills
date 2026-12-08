@@ -1,0 +1,15 @@
+# Visual design and responsive behavior
+
+## Visual direction
+Start from confirmed identity, audience and product purpose. Establish a design concept with rationale, layout rhythm, type scale, color roles, icon treatment, art direction, imagery and motion intent. If no identity exists, ask or route to Brand Identity; do not impose Orevia Studio colors on unrelated projects. Offer meaningful alternatives based on different priorities (editorial clarity, product density, visual storytelling), not arbitrary superficial variants. Record selected direction and rejected alternatives with reason.
+
+Avoid generic AI design defaults: gratuitous gradient blobs, excessive glassmorphism, identical card grids, oversized empty headings, random rounded rectangles, decorative labels, fake metrics, unnecessary icons, needless animation and repetitive sections. These techniques are not prohibited when a clear brand or usability purpose exists. Use distinctive composition, purposeful whitespace, consistent alignment, strong typographic hierarchy, real content and original art direction. Use licensed or owner-authorized assets. Do not imitate a competitor's identity exactly.
+
+## Layout and tokens
+Use consistent typography, spacing, color roles, alignment and component hierarchy. Reuse approved semantic tokens and existing components. If no token system exists, propose documented roles and hand off global system design to Design System; avoid hard-coded values scattered across specs. Specify contrast on actual backgrounds, including image overlays and gradients. Cover light/dark themes only when in scope, including all states and both themes.
+
+## Responsive matrix
+Define behavior at narrow/mobile portrait, mobile landscape, tablet and wide desktop as appropriate; choose breakpoints from content constraints and actual project/platform requirements. Example test widths 320, 375, 768, 1024 and 1440 CSS px are illustrative, not compulsory implementation breakpoints. Check intermediate widths, zoom, text enlargement, overflow, long labels, translated text, dynamic content, input keyboard and landscape. Preserve reading order, avoid horizontal overflow except justified content such as data tables, make touch controls usable and do not depend on hover alone. Specify max content width, grid columns, gutters, stacking and visibility rules per relevant screen. Native Webflow breakpoints and CMS constraints must be verified when relevant; do not invent platform capabilities.
+
+## Motion and 3D intent
+Specify trigger, purpose, start/end state, duration/easing proposal, interruptibility, keyboard/touch equivalent, reduced-motion path and static fallback. Motion must not hide essential content or navigation. Avoid scroll hijacking, autoplay distractions and expensive visuals that prevent primary tasks. Route implementation to GSAP/Motion or Three.js skills if installed and approved; coordinate with performance targets. Design documentation is not permission to install libraries or implement prototypes.
