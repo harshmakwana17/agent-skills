@@ -1,0 +1,11 @@
+# API and middleware contracts
+
+Use approved API style and documented clients. Specify route/operation, version, authentication, authorization, input schema and limits, response shape, errors, idempotency, pagination, concurrency semantics and test cases. REST, GraphQL, RPC and streaming have different transport/error conventions; verify current framework guidance and preserve existing contracts. OpenAPI or equivalent contract artifacts only when approved.
+
+Typical lifecycle: request bounds and correlation; parse/validate transport; authenticate; authorize action and resource (including tenant); service use case; data adapter; response/error mapping. Order may vary: e.g. signature verification may require raw body before parsing, and some auth occurs at middleware; enforce resource authorization before returning/altering protected data. Never trust headers claiming roles or tenant from an untrusted client. Verify proxy trust configuration.
+
+Use appropriate HTTP status semantics: invalid input 400 or documented 422, unauthenticated 401, forbidden 403 (or approved 404 concealment), missing 404, conflict 409, rate-limit 429, unexpected 5xx. Do not leak internals or inconsistent account existence. Error schema carries safe code/message and correlation ID. Match established contract rather than silently change status conventions. Bound input sizes, pagination and query complexity; validate nested properties and reject or ignore unknown fields per policy without mass assignment.
+
+Protect state-changing requests with appropriate auth/CSRF mechanisms. CORS is a browser policy, not authorization. Restrict allowed origins and credentials correctly. For idempotency key reuse, bind actor/tenant, operation and request fingerprint; replay the recorded outcome or reject mismatched payload. Use durable unique constraints, not process-local sets. Document retention, in-progress and uncertain-write behavior.
+
+Version or coordinate breaking contracts, communicate with Frontend/API skills, preserve loading/empty/error states and compatibility. Test allowed/denied access, invalid inputs, pagination boundaries, duplicate calls, timeout and malformed downstream responses. Use contract tests with real handler behavior, not merely matching mock responses.
