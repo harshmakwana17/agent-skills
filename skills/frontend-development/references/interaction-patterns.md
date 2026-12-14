@@ -1,0 +1,29 @@
+# Smooth and accessible UI interactions
+
+## Common motion state contract
+Treat interaction as a state machine: closed -> opening -> open -> closing -> closed. A user can reverse direction at any intermediate time. Store intended target independently from rendered animation progress; cancel or retarget the active animation using the current visual position, not a stale start value. Guard callbacks with a generation ID or equivalent cancellation mechanism. Handle completion, cancellation, reduced motion, zero-duration and unmount. Final closed state must not retain invisible tab stops. Opening must not trap focus in a non-modal UI.
+
+Suggested timings (adapt and approve through design): FAQ 240–360ms, menu 180–300ms, drawer 260–400ms. Use controlled ease-out on entry and appropriately faster exit, without artificial waits or overshoot. Native CSS transitions are usually sufficient; use JS/WAAPI or an installed animation library when intrinsic sizes, complex sequencing or lifecycle require it. No unconditional display:none at the start of exit. It is valid after exit or immediately for reduced motion/no-JS. Use explicit properties; no arbitrary max-height values that clip content or create uneven duration.
+
+## FAQ / accordion
+- Ask single vs multi-open, default expanded panel, deep linking and whether all may close. Respect approved heading hierarchy and content.
+- Prefer native details/summary if adequate with target-browser progressive enhancement, or heading containing a button with aria-expanded, aria-controls and unique panel ID. Maintain semantics and keyboard operation. Optional region landmark only when useful. Don't use clickable divs as controls.
+- For custom measured-height motion, make panel available before measuring on opening; measure inner content, animate from current height to measured height (and optional restrained opacity). After opening, release height to auto so dynamic content and resize work. On closing, move focus out if inside, make descendants noninteractive, animate current height to zero, then hide/unmount. Retarget if content size changes during active animation. Cancel stale callbacks; use a resize observer only as needed and clean it up. Avoid scroll jumps or clipping focus rings.
+- aria-expanded reflects intended state; update and manage focus consistently. A closed visual panel must not expose hidden links to keyboard/screen readers. For native details, avoid toggling open off before exit is finished unless using a verified native transition approach. Do not rely solely on transitionend: ensure zero-duration, cancellation and teardown settle correctly.
+- CSS grid 0fr/1fr or intrinsic-size interpolation can work if target support and semantic hiding are verified. A measured-height or simple accessible fallback may be needed. CSS alone does not manage focus/hidden semantics. Don't ship an unsupported experimental feature as the only behavior.
+
+## Navbar and disclosure dropdown
+- Ask desktop/mobile pattern, trigger type, outside click/escape behavior, active link and menu nesting. Use nav landmark, links and buttons for disclosure. Ordinary site navigation is not an application menu/menubar.
+- Animate both entry and exit (opacity plus approved size or restrained translation). Keep hover/focus and touch behavior reliable; no hover-only essential paths. Preserve pointer movement between trigger and popup where appropriate. On closing, hide from tab order, restore focus when necessary and only unmount after exit. Escape, outside click, link navigation, route change and breakpoint changes must not leave stale overlays or scroll lock. If mobile menu is modal, apply dialog behavior below.
+
+## Sidebar and drawer
+- Ask side (left/right or logical start/end with RTL), overlay vs push/reflow, desktop persistent/collapsible, width, breakpoint, backdrop, close interactions. No default left/right assumption when unspecified. A normal persistent sidebar is not a dialog.
+- Overlay drawer uses transform translateX from its own off-screen edge toward zero; reverse smoothly on exit, coordinated with backdrop opacity. A push sidebar uses intentional grid/width/layout transition with measured performance, not a transform-only drawer that incorrectly overlays content. Do not scale the whole page or trigger button hover scaling. Maintain accessible content, responsive layout and no horizontal overflow.
+- Modal drawer: labeled dialog, actual modal behavior, focus inside on open, Tab containment, Escape/close, background inert, scroll lock as appropriate and focus restoration after close. Keep modal semantics coherent through exit, then release locks; never claim modal while background remains interactive. Non-modal: no background inert or focus trap; move focus logically if closing while focus is inside. Remove hidden content from keyboard navigation after exit and prevent stray interactions during closing.
+- Handle rapid toggling, route changes, viewport resize, nested overlays, restoration of original scroll state and unmount cleanup. Avoid double locking or restoring focus to an element removed by navigation.
+
+## Button and micro-interactions
+Read original-ui-and-design-tokens.md rules. No hover scale, translate, bounce or border appearance. Background or existing border-color transition with intact dimensions and focus-visible. Ensure library variants do not inject scale on hover.
+
+## Reduced motion and testing
+Respect prefers-reduced-motion and any project control; reduce/disable sliding, masking and nonessential effects while preserving clear state change. Verify actual open/close both directions, short and long FAQ content, fast toggles mid-flight, keyboard and touch, hidden focus, Escape, breakpoint and route changes, canceled animations, no JS fallback where applicable and reduced-motion preference. Do not claim smoothness from duration values alone.

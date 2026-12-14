@@ -1,0 +1,10 @@
+# Data, forms and frontend security
+
+## API integration
+Read approved API.md, INTEGRATIONS.md, SECURITY.md and environment naming. Use actual contracts and typed validation at trust boundaries if appropriate. Never invent endpoints, response fields or success states. If backend is pending, use clearly labeled fixtures only with authorization; no fake live integration claims. Model loading, empty, error, retry, permission denied, offline where relevant, and success. Cancel or ignore stale requests, handle pagination and cache invalidation. Avoid duplicate submissions; only retry safe/idempotent operations under agreed policy. Do not expose internal server error details to users.
+
+## Forms and feedback
+Use labels, correct native input types, autocomplete where appropriate, meaningful validation, inline errors and focus/error summary for multi-field failures. Preserve user input on recoverable errors. Client validation is UX only, server validates again. Support keyboard submit, pending state, status announcement and accessible confirmation. Avoid accidental destructive actions; require confirmation and backend authorization when appropriate. Never present invented form submission success.
+
+## Security boundaries
+Do not put private API keys, tokens or secrets into client bundle, source maps, browser storage or Markdown. Public environment variables are public by design; check tool/framework exposure conventions. Follow approved auth/session architecture, server-side enforcement and CSRF protection as appropriate; hiding a route/button is not authorization. Do not use raw innerHTML or framework unsafe HTML with untrusted strings; prefer escaped text, approved sanitizers for necessary rich content, safe URL validation and server policy. Avoid logging sensitive payloads. Review third-party packages, license and version before approval. Avoid unapproved remote scripts, trackers, payment endpoints or account connections. Ask before sending private project content externally.
