@@ -1,0 +1,11 @@
+# React and Next.js accessibility
+
+Inspect installed framework versions and existing route architecture. Prefer semantic native elements and stable component APIs. Use stable IDs (e.g. React useId where appropriate) for label/description relationships; ensure server and client trees agree. Do not rely on random IDs or browser-only rendering to hide hydration problems. Verify multiple component instances, lists, conditional rendering, portals and SSR/SSG/CSR behavior. Preserve existing approved rendering and metadata architecture.
+
+- Route changes: descriptive document title, meaningful heading and sensible announcements/focus strategy. Inspect the framework's actual route announcer before adding duplicate announcements. Back/forward navigation and hash links retain intended scroll/focus behavior.
+- State changes: maintain logical focus when filtering lists, updating dashboards or removing items; don't key entire interactive regions by changing state if this remounts focused controls. Keep loading indicators and error messages meaningful without flooding live regions.
+- Forms: label IDs remain stable through hydration, preserve inputs, use correct button types and test async submit states, validation and retry. Client-side validation does not replace backend validation.
+- Portals: modal focus, background inertness, accessible names and restoration must work through DOM placement and nested overlays. Hidden routes and content should not retain keyboard stops.
+- Components: test actual reusable Button, Input, Select, Dialog, Tabs and FAQ variants. Use existing style guide; no unrelated redesign or dependency installation. Avoid replacing semantic elements with generic wrappers for animation.
+
+Example: a route change may need an announcement of page title and deliberate focus on the new main heading, depending on navigation type and existing framework behavior; do not force focus on every query-string update. Test initial server load, hydration, internal navigation, browser history, pending states, errors and responsive layouts. Record actual DOM/AT and browser results. Consult installed-version docs via [sources](sources.md). See [components](accessible-interactive-components.md) and [focus](focus-management.md).

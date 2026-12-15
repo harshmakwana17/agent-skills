@@ -1,0 +1,9 @@
+# Screen reader and assistive technology testing
+
+Select actual supported combinations with the user. Typical candidates: NVDA + Firefox/Chrome on Windows, JAWS + Chrome/Edge on Windows, VoiceOver + Safari on macOS/iOS, TalkBack + Chrome on Android. These are example pairs, not a universal required matrix or evidence of availability. Record versions, platform, browser, AT settings and actual device/emulation. Use installed tools only unless approved; browser accessibility tree is not a real AT session.
+
+Run complete tasks using both reading/browse navigation and interactive/focus modes as appropriate. Inspect headings, landmarks, links, lists, table headers, button names, selected/expanded states, descriptions, form instructions, errors and status updates. Test dynamic announcements, modal entry/exit, SPA route navigation, editor escape, loading and recovery. On mobile verify swipe navigation, touch exploration and activation. Do not assume all screen readers announce identical wording; judge useful equivalent information and action.
+
+Record test ID, journey, exact command or interaction, expected semantic information, actual observed speech/braille (redacted), task outcome and criterion. A transcript is evidence only if truly observed. For private accounts use synthetic values; do not capture sensitive speech or session tokens. If AT is unavailable, mark BLOCKED/NOT RUN and provide manual steps for an authorized tester. Do not impersonate a disabled user or claim lived-experience usability from an emulated test.
+
+Automated checks, accessibility tree and manual AT are complementary. Consider consent-based usability sessions with disabled participants where appropriate; do not claim these happened unless they did. See [automated/manual testing](automated-and-manual-testing.md) and [templates](templates.md).

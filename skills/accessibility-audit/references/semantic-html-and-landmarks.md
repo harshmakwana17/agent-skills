@@ -1,0 +1,9 @@
+# Semantic HTML and landmarks
+
+Inspect rendered DOM and accessibility tree, not only JSX or visual hierarchy. Verify document title, language, meaningful heading structure, logical reading order, lists and landmarks. Use main for primary content; label multiple navigation regions with distinguishing names; avoid making every wrapper a landmark. Provide skip navigation or an equivalent bypass mechanism where repeated content exists. Do not turn a heading count preference into a WCAG rule. Preserve meaningful inline links, emphasis and language changes.
+
+Use anchors with actual href for navigation and buttons for actions. Match semantics to purpose, including disabled and expanded state. Avoid clickable divs where native controls work. For icon-only actions provide a concise accessible name and visible or discoverable meaning. Decorative SVGs should not duplicate names; informative SVGs need appropriate alternatives. Avoid nested interactive elements and content hidden from AT but reachable by keyboard.
+
+For data tables, use table, caption or associated heading, th and appropriate scope/headers relationships. Verify complex header associations, sorting buttons and aria-sort on the active header as appropriate. Do not use table semantics for layout or grid roles for simple noninteractive tables. Test horizontal-scroll regions when table reflow is genuinely impractical; essential data must remain available.
+
+Evidence: document outline, accessibility tree snapshots, actual DOM, keyboard traversal and AT announcements. Verify labels and meaningful order in mobile variants and dynamically rendered states. Common mappings: 1.3.1, 1.3.2, 2.4.1, 2.4.2, 2.4.4, 2.4.6, 3.1.1, 3.1.2, 4.1.2. A heading hierarchy alone is not full accessibility. For client-side changes see [React and Next.js](react-and-nextjs-accessibility.md).

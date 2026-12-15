@@ -1,0 +1,9 @@
+# Typography, zoom and reflow
+
+Verify user-controlled enlargement up to 200% without loss of content or functionality for applicable text (1.4.4). Verify reflow at 320 CSS px equivalent width for vertically scrolling content or 256 CSS px equivalent height for horizontally scrolling content (1.4.10), without unnecessary two-dimensional scrolling; exceptions for content requiring two dimensions must be justified. A desktop 1280-wide viewport at 400% zoom is a useful equivalent test, not the same as 320px emulation in every respect. Use actual browser zoom and narrow layout tests. Check sticky controls, modal heights, tables, labels, clipped text, long translated strings and error states.
+
+Text spacing overrides (1.4.12): test line height at least 1.5 times font size, paragraph spacing at least 2 times, letter spacing at least 0.12em, word spacing at least 0.16em, all together without loss where applicable. Test zoom and spacing separately and combinations for usability. Avoid fixed-height text wrappers, overflow hiding and disabling zoom; preserve approved typeface and design intent where possible. Verify supported orientation unless essential (1.3.4).
+
+Pointer targets: under 2.5.8 AA check actual target geometry (24x24 CSS px or qualifying exception), including spacing based on centered 24px circles where applicable, equivalent controls, inline, user agent and essential exceptions. 44px target is an inclusive recommendation/AAA criterion with exceptions, not blanket AA. Verify touch hit area rather than icon drawing size. Include pointer cancellation (2.5.2), drag alternatives (2.5.7) and path gesture alternatives (2.5.1).
+
+Record browser zoom, CSS viewport, actual device, text overrides, affected controls and outcomes. Use [contrast](color-contrast-and-design-tokens.md) and [keyboard](keyboard-navigation.md) in tandem.

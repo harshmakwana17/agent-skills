@@ -1,0 +1,9 @@
+# Forms and validation
+
+Use native input types and visible programmatically associated labels. Group related radio/checkbox inputs with fieldset/legend where appropriate. Mark required fields consistently; explain format, constraints and required indicators before submission. Use autocomplete tokens for supported personal data purposes, preserving password manager support. Placeholder is a hint, not a label. Accessible name should include visible text. Avoid exposing private values in logs or evidence.
+
+Validation: allow user to finish input, provide understandable inline errors and clear correction guidance, associate descriptions and invalid state appropriately, preserve entered data, and announce changes where needed. Error summary with links can help longer forms; test actual focus/reading behavior. Do not rely on red borders alone. Native validation may be sufficient for simple forms but verify browser/AT combinations and localization. For financial/legal commitments or user-controllable stored data modifications, apply relevant error prevention/review/reversal mechanism under 3.3.4.
+
+Test empty, malformed, boundary, valid, duplicate, network failure, slow response, retry, disabled/loading, success, correction and repeated submission. Ensure focus remains logical; status messages communicate progress without excessive announcements. Avoid re-requesting previously entered information in the same process under 3.3.7 unless exception applies. Do not weaken server-side validation, rate limits, CSRF or authorization for accessibility.
+
+Example: failed contact form retains values, names each invalid field, gives specific guidance and keyboard access to correction. Only submit authorized synthetic requests; never send real customer messages without approval. Map to 1.3.1, 1.3.5, 3.3.1–4, 3.3.7, 4.1.2 and 4.1.3 as applicable. See [auth](accessible-authentication-and-saas.md).
