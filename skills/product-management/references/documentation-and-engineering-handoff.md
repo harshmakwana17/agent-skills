@@ -1,0 +1,9 @@
+# Documentation and engineering handoff
+
+Reuse existing 76 logical project documentation entries through Project Orchestrator and Vibe Coding. Inspect actual project paths; do not generate parallel or empty docs. Typical planning entries: CLIENT-BRIEF.md, PRD.md, REQUIREMENTS.md, SCOPE.md, ROADMAP.md, USER-PERSONAS.md, USER-FLOW.md, COMPETITORS.md, DECISIONS.md, ARCHITECTURE.md. Link applicable TASKS.md, TESTING.md, SECURITY.md, ACCESSIBILITY.md, LAUNCH-CHECKLIST.md and APPROVAL-RECORD.md. If a required entry is unknown use blocking TBD with owner and reasoned N/A for inapplicable items; no generic filler.
+
+Handoff package: exact approved revision, goals/non-goals, stable requirement and test IDs, approved user flows/design constraints, business-rule table, data/permissions, NFRs, dependencies, risk, test evidence, implementation plan, owners and approval scope. Resolve critical ambiguity before code/scaffold/dependencies. Do not treat product approval as engineering plan approval. Major changes require affected docs update, impact analysis and reapproval.
+
+Engineering selects implementation architecture and estimates with System Design/Frontend/Backend/Database/Auth skills. UI/UX and Design System own experience; preserve approved style, components, typography, motion and functionality. Technical SEO owns discoverability, QA verifies criteria, DevOps controls releases. Product Management does not override their safety gates or prescribe stack without evidence.
+
+Example trace: GOAL-001 → FR-003 → US-005 → AC-007 → TEST-012 → release ID → outcome metric. Record verification state separately from scope approval and shipping. At handoff report unresolved questions, decisions needed, next authorized action and actual document changes. No Git actions, new master rules or automation by default.
