@@ -1,0 +1,8 @@
+# CI/CD pipelines
+
+Design pipeline for existing stack: frozen lockfile install -> lint/typecheck -> unit/integration tests -> authorized security checks -> production build -> artifact/metadata verification -> preview/staging -> approval -> production -> smoke tests. Select actual project scripts; missing script is NOT RUN, not a fabricated pass. Keep build/test separate from release credentials; use minimal job permissions and isolated environments. Pin external actions to verified immutable revisions where practical, review dependencies and lifecycle scripts, never trust code from fork PRs with secrets. Avoid privileged pull_request_target execution of untrusted head code.
+
+For GitHub Actions, use scoped permissions (contents: read by default, id-token: write only where needed), short-lived OIDC with exact audience/subject and cloud IAM restrictions, and environment gates where supported by plan. Restrict deployable branches/tags, concurrency and cancellation behavior; never cancel a running noninterruptible migration. Cache only trusted build inputs keyed by lockfile/runtime; no secrets in caches/artifacts. Limit artifact retention and access. Ensure retries do not duplicate side effects. Confirm whether workflow changes themselves trigger release.
+
+## Review gate
+Check trigger matrix, permissions, dependency sources, build reproducibility, test coverage, environment-specific config, artifact provenance, approval mechanism, cost limits and rollback. Propose YAML diff without activating until approved. For production, verify actual approval semantics and prevent unapproved paths; if plan lacks protection, use a documented manual release workflow instead of claiming enforced gates. No installation or workflow creation as part of default audit.

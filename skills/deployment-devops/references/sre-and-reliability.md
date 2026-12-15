@@ -1,0 +1,7 @@
+# SRE and reliability
+
+Define service-level indicator (SLI) as measurable user outcome, e.g. proportion of valid requests served correctly within agreed latency. SLO is target over defined window; SLA is contractual commitment, not assumed equal to SLO. Define denominator, exclusions, measurement source and missing-data handling. Error budget is allowed failure under SLO (e.g. 99.9% availability permits 0.1% of eligible events failing over agreed window). Do not equate request-based budget with downtime unless measurement basis supports it.
+
+Use error-budget burn, availability, tail latency, saturation and dependency health to decide release readiness. Plan capacity, graceful degradation, retry/backoff with jitter, idempotency, timeout budgets, queue recovery and failover where justified. Avoid retry storms, unbounded autoscaling or false redundancy across shared dependencies. Test recovery in approved isolated environment and document manual fallback.
+
+Use current DORA guidance as improvement signals: change lead time, deployment frequency, failed deployment recovery time, change fail rate and deployment rework rate (verify definitions against official source). Track comparable service/team windows and underlying evidence, not individual employee rankings or universal targets. Document SLO owner, escalation, error-budget policy, RPO/RTO and operational tradeoffs. If baseline/telemetry insufficient, report unknown. See [sources](sources.md).

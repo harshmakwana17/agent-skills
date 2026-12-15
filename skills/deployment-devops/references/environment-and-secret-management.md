@@ -1,0 +1,9 @@
+# Environment and secret management
+
+Create environment inventory with variable name, classification (public/server-only/credential), consumer (build/runtime), provider scope, owner, rotation policy, required/optional, validation and source reference. Never include values in docs, screenshots, git or command output. `.env.example` contains names and safe placeholders only. Use provider secret stores or approved vaults, least-privilege access and separate credentials per environment. Local files must be ignored; historical leaks need separate incident response, not only deletion.
+
+Build-time variables may be embedded permanently in HTML/JS or image layers; runtime changes do not necessarily affect previous builds. VITE_ and NEXT_PUBLIC_ are public-exposure conventions, not encryption. Verify framework behavior/version and scan generated bundles for unexpected secret names or redacted patterns. Public client keys may be intentionally public but still need backend authorization. Never put service role keys, private payment keys or database URLs in public bundles.
+
+Preview/staging use isolated database, storage, auth callback and sandbox payment/email; validate environment identifier before migration or tests. If sanitized production-like data is needed, require permission, masking and retention limits. For secrets use short-lived workload identities where possible; do not pass tokens to untrusted PRs. Avoid logging environment dumps. For rotation plan old/new overlap, all consumers, deployment order, rollback and revocation evidence; rotation requires separate authorization.
+
+Failure handling: missing variable -> stop and report name/scope only; incorrect preview target -> block writes and isolate; suspected leaked key -> redact, notify, propose containment/rotation. Verify from actual build/runtime context without echoing credentials.

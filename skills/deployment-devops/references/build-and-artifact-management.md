@@ -1,0 +1,7 @@
+# Build and artifact management
+
+Inventory runtime, package manager, lockfile, build command, root/output directory, target architecture, environment injection, compiler version and system dependencies. Prefer existing reproducible install (e.g. npm ci for compatible npm lockfile; equivalent pinned tool for other stacks). Inspect lifecycle scripts first. Use isolated workspace and authorized dependencies; no implicit upgrades or generated lockfile changes. Keep build logs redacted and preserve original working tree.
+
+Check artifacts: expected entry points, public HTML, route files, static assets and MIME types; no `.env`, source secrets, private data, debug dumps or unapproved source maps. Validate integrity/digest, provenance, SBOM where available, size and deployment compatibility. Record commit and exact artifact ID, build time, configuration fingerprint without secret values, and evidence path. Prefer immutable release artifact; avoid mutable latest tags. Retain known-good previous artifacts according to approved retention, not unbounded storage.
+
+Build succeeds does not establish functional compatibility. Run actual artifact in approved preview/production-like runtime, not dev server only. Compare direct paths, SSR/SSG and API/runtime behavior; verify CSS/assets, auth and environment differences. If promotion rebuilds or environment changes, revalidate candidate rather than asserting byte identity. If build fails, capture first causal error, identify platform/runtime differences and propose minimal fix; no unrelated dependency upgrades.

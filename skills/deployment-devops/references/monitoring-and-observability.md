@@ -1,0 +1,7 @@
+# Monitoring and observability
+
+Inventory existing uptime, application logs, traces, metrics and alerting tools (e.g. Sentry, Prometheus, Grafana, OpenTelemetry, provider logs). Map service, environment, deployment revision and correlation identifiers. Collect baseline availability, request/error rate, latency percentiles, saturation (CPU/RAM/disk/connections), job queue lag, frontend field metrics, payment/webhook delivery and certificate expiry where relevant. Use existing telemetry with authorized read access; absence of logs is not proof of no errors.
+
+Define dashboards and alerts for user-impacting symptoms, explicit thresholds, sample window, owner, runbook and escalation. Separate production and sandbox; redact PII, credentials, request bodies, auth headers and payment data. Use appropriate sampling and bounded cardinality/retention; assess ingestion cost and privacy. Avoid adding third-party SDKs or tracking without approval. Do not start scheduled checks or monitoring subscriptions by default.
+
+After release compare matching windows and traffic profiles, deployed version, health checks, errors, p95/p99, saturation and critical flow success. Report sample count and baseline limitations; no misleading averages or false precision. Verify alert destination with authorized non-production test. Distinguish a green health endpoint from full service readiness. If signal unavailable, mark NOT RUN/BLOCKED and communicate decision risk; no silent pass. For ongoing monitoring document responsibility rather than promise background agent work.

@@ -1,0 +1,7 @@
+# Webflow deployment
+
+Identify Workspace, site ID, hosting plan, staging subdomain, custom domain, default domain, CMS state, localization, ecommerce, form settings, integrations and custom code. Review publishing targets and whether edits include unrelated designer changes or CMS drafts. Prefer native Webflow functionality; no duplicate custom SEO or forced external deployment architecture. Client-First only where selected. Never publish all domains merely to test a single change.
+
+Prepare staging verification: desktop/tablet/mobile landscape/portrait, navigation, CMS template and filtered lists, forms (authorized test destination), animations/interactions, accessibility, SEO titles/descriptions, canonical, sitemap, robots, redirects and large OG assets. Review staging indexing controls and access protection; noindex is not confidentiality. Confirm consent/tracking and ecommerce sandbox where applicable; avoid real orders.
+
+Before production publishing confirm exact selected domains, changeset, CMS items, approval and recovery option. Check domain records using current Webflow instructions and preserve MX/TXT/email records. Verify SSL and default-domain redirect after cutover. Use actual backups/version options supported by plan; restore may affect content or settings, so inspect scope and obtain approval. Verify published site and record timestamp/URL, not just Designer preview. Never overwrite client edits or migrate DNS/name servers without explicit permission.
