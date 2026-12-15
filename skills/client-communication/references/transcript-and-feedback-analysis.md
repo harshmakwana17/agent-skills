@@ -1,0 +1,5 @@
+# Transcript and feedback analysis
+
+Use the supplied transcript, screenshot or video evidence. Record timestamp/range or screenshot location where available. Never claim to have watched inaccessible video or read unavailable attachments; request the exact source or explain the limitation. Preserve verbatim requested copy, target pages, URL paths, heading levels, anchors, placements and negative instructions. Do not infer unseen visual details.
+Create a matrix: ID | source/time | page/component | requested action | exact text/URL | preserve/do not change | uncertainty | acceptance evidence. Distinguish 'move', 'replace', 'add', 'unlink', 'hide' and 'delete'. If client says add without removal, preserve unrelated existing content. If a duplicate/shared component may affect other pages, flag impact before implementation.
+Example: 'Add a CBD button linking to the Contact section' means add the button and verify its destination, not remove the existing location button. Where instructions conflict or a name is unclear, draft a focused confirmation. Provide an internal checklist plus a separate ready-to-copy English reply.

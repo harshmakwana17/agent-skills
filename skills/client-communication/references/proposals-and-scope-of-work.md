@@ -1,0 +1,5 @@
+# Proposals and scope of work
+
+Prepare a draft with client context, objective, outcomes, scope, deliverables, acceptance criteria, dependencies, exclusions, timeline estimate, pricing currency/taxes, payment milestones, included revisions, ownership/license assumptions, support boundaries and approval steps. Link requirements and deliverables by IDs. Avoid vague promises like unlimited changes or guaranteed rankings.
+Use actual service capabilities and approved portfolio references. If discovery is incomplete, identify provisional assumptions and price ranges; do not disguise them as fixed offers. List third-party subscriptions and who pays them. Include change-control procedure and clarify what happens when content/access/approval is delayed.
+Separate commercial proposal from legal contract. Route contract, IP, warranty, tax and liability terms to authorized qualified review where needed. No sending, binding offer, signature or acceptance on behalf of the business without explicit authority.

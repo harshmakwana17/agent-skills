@@ -1,0 +1,5 @@
+# Secure access and confidentiality
+
+Use named accounts, least-privilege role invitations, MFA and an approved credential-sharing vault only when necessary. Never ask for passwords, API secrets, private keys, recovery codes or OTPs in plaintext. Do not include credentials in tickets, screenshots, GitHub, meeting transcripts or shared reports. Redact before sharing; restrict access to authorized project participants.
+Record requested permission, purpose, scope, recipient, expiry and revocation owner without secret values. Distinguish production and staging access; do not bypass restrictions or impersonate the client. Confirm account/organization identity before changes. For suspected exposure, stop disclosure, report through approved incident channel and propose authorized credential rotation.
+Separate confidential records from public case studies and training examples; use fictional/redacted examples. No cross-client data reuse. Follow approved retention/deletion and incident response rules; never claim compliance certification.

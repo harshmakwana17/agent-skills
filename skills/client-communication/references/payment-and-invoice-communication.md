@@ -1,0 +1,5 @@
+# Payment and invoice communication
+
+Use the actual invoice number, amount, currency, approved due date, payment status and contract terms. Verify accounting/provider records through authorized sources; a screenshot or client assertion alone may not establish settlement. Separate pending, paid, overdue, disputed, failed and refunded. Do not request card data, OTPs or bank credentials.
+Draft polite reminders with invoice details, outstanding balance and approved secure payment method. For overdue payments, state factual dates and contractual next steps only after owner review. For disputes, preserve transaction references and ask for reconciliation; never threaten or shame.
+No issuing/canceling invoices, refunding, changing banking details, accepting payment terms or suspending service without specific authorization. Verify any changed payment instructions through a trusted independent channel to reduce fraud. Do not invent penalties or tax treatment; qualified accounting/legal review where required.

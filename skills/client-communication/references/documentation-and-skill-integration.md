@@ -1,0 +1,5 @@
+# Documentation and skill integration
+
+For project-wide work, read existing Project Orchestrator/Vibe Coding documentation inventory and reuse the 76 logical baseline entries. Do not create another baseline or duplicate canonical records. Use the actual requirement, scope, decision, task, risk, approval and handover documents when present. For standalone message rewrites, do not bootstrap a project documentation system.
+Coordinate Product Management for requirements, Project Management for estimates/status, Technical Documentation for canonical records, Content & Copywriting for brand voice, UI/UX/Client-First for design changes, Technical SEO for SEO, Software Testing for evidence, Security Audit for access, Git & GitHub and DevOps for separately approved release actions. Missing skills do not grant authority.
+Map communication IDs to requirement/task/change/approval IDs and evidence. Synchronize authorized records only after decisions and implementation are verified. Material baseline changes require impact analysis and reapproval. Preserve prior decisions and unresolved conflicts.
