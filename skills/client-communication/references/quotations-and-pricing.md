@@ -1,0 +1,5 @@
+# Quotations and pricing
+
+Use the approved pricing model: fixed scope, hourly, milestone, retainer or maintenance. Record each quantity, rate, currency, tax inclusion, discount, pass-through cost, validity period and assumptions. Compute subtotal as sum(quantity × rate), subtract approved discounts, then apply applicable verified tax treatment; specify rounding and payment milestone reconciliation. Never assume a tax rate or exchange rate.
+Separate indicative estimates, approved quotations and issued invoices. A currency label change is not conversion. Reject negative quantities/rates or invalid discount percentages unless an authorized credit is explicitly modeled. Confirm milestone amounts sum to the payable total; clarify recurring versus one-time costs.
+No unauthorized discount, refund, billing change or payment collection. Provide draft totals and unresolved items for owner review. Example: USD 2,000 net with approved 50/30/20 split yields 1,000/600/400 before tax, if tax is excluded.

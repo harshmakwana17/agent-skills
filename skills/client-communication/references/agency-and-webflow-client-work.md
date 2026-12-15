@@ -1,0 +1,5 @@
+# Agency and Webflow client work
+
+For agency projects, map client requests to pages, components, CMS fields, headings, interactions, forms, metadata, redirects and responsive breakpoints. Preserve approved design and functionality. Clarify staging versus live and whether a shared element change impacts other pages. Record exact paths and anchor IDs. Coordinate with Client-First, Technical SEO and testing skills.
+Request least-privilege Webflow access via supported roles or guest access when available. Check workspace/site plan, custom domain, CMS, integrations, billing and client ownership before proposing a transfer. Publishing, site transfer, domain change and client billing are separate authorized operations. Recheck official Webflow guidance for current plan-specific conditions.
+Client-facing review links must be actual authorized URLs; distinguish staging preview from published site. For WordPress/Duda or other platforms, verify their own access and reusable-component behavior rather than assuming Webflow behavior.
