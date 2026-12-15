@@ -1,0 +1,7 @@
+# Networking, CDN and caching
+
+Map client -> DNS -> edge/CDN -> reverse proxy/load balancer -> app -> database and external services. Check host/path/method routing, health endpoints, TLS boundaries, trusted proxy headers, origin protection, timeouts, CORS, WebSockets, rate limits and egress. Use actual provider logs and read-only requests; avoid broad probing or load tests. Preserve security restrictions and canonical URLs. Diagnose by layer instead of disabling WAF or TLS.
+
+Cache immutable fingerprinted assets with appropriate long lifetime; HTML and APIs use route-specific policies and revalidation. Respect authorization, cookies, tenant and locale variation, private/no-store directives and cache keys. Never cache private user responses publicly or serve one user's data to another. Verify dynamic/public route headers, age/cache status and invalidation. Ensure old hashed assets remain available during compatible release window; HTML/JS skew can break hydration or chunk loading. Coordinate service worker versions and offline caches if present.
+
+For approved cache changes plan exact paths/tags, expected impact, origin load and rollback. Prefer targeted invalidation over global purge; avoid unapproved paid usage. Test cold/warm response, 404/API content types, authenticated requests using sandbox identities, and stale data behavior. CDN rollback may not invalidate cached content immediately; verify actual edge and origin responses and report geographic coverage limitations.

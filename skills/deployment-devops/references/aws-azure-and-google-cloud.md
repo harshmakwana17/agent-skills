@@ -1,0 +1,7 @@
+# AWS, Azure and Google Cloud
+
+Map existing account/subscription/project, region, IAM, network, workloads, data stores, secrets manager, registry, DNS, logging and cost allocation. Use current official service docs and actual quotas. Select simplest appropriate managed/static/container/serverless service; avoid introducing multi-cloud or Kubernetes without requirements. Example services: AWS S3/CloudFront, ECS/Lambda; Azure Static Web Apps/App Service/Container Apps; Google Cloud Cloud Run/Cloud Storage. Match capability and runtime, not marketing labels.
+
+Identity: prefer scoped workload identity/OIDC, exact resource policies and short-lived credentials. Separate production accounts/projects or equivalent boundaries when justified. Avoid wildcard IAM, public storage, open databases and long-lived CI keys. Inspect region/data residency, encryption, backup, network egress, private endpoints, ingress and service dependencies. Do not assume default encryption/retention meets requirements; verify actual configuration.
+
+Before provisioning prepare plan showing resource diff, expected cost including egress/logs, quota, IAM changes, migration/rollback, deletion protection and approvals. Deploy immutable artifact with version/region, health gates and rollback target. Check routes, certificates, telemetry and service-to-service access. Existing resources must not be deleted or replaced silently. Stop on unknown account, unexpected plan diff or costly/destructive change. Record billing and operational ownership.

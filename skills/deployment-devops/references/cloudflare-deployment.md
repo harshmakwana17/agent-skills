@@ -1,0 +1,7 @@
+# Cloudflare deployment
+
+Distinguish DNS/CDN/proxy from hosting. Identify account, zone, Pages project or Workers service, repository/branch, build output, compatibility date/flags, bindings, routes/custom domains, environment and existing deployment triggers. Verify provider supports selected deployment mechanism for that project; do not migrate Pages to Workers without approval. Inspect Workers runtime APIs and limits rather than assume full Node compatibility.
+
+Check production/preview variables and secrets, KV/D1/R2/queues/service bindings and external database isolation. Verify asset routing and 404 semantics (including framework adapter and SPA behavior), HTTP cache headers, authenticated paths and deployment protection. For Workers revisions/versions/traffic splits, confirm actual provider capabilities and data compatibility. Record version and route bindings; avoid broad wildcard route changes.
+
+For DNS, distinguish proxied web records from DNS-only mail-related records; verify origin TLS, certificates and host routing. Prefer strict origin validation when supported; do not disable TLS verification to fix errors. Protect existing email routing and verification records. Cache purge or global rule changes require separate approval and blast-radius analysis. For rollback confirm retained version and external state compatibility; never assume rollback reverses durable state or DNS.

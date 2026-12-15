@@ -1,0 +1,7 @@
+# Cloud cost optimization
+
+Review authorized billing reports, service inventory, region, tags, resource usage, quotas and pricing model; never infer exact costs without current provider plan and measured usage. Identify idle resources, oversized instances, storage/backup retention, build minutes, CDN egress, logs, external APIs, serverless invocations and database capacity. Separate recurring, one-time, usage-based and tax/region assumptions. Budget alerts are not necessarily hard spending caps; verify limits and behavior.
+
+Prioritize right-sizing from representative measurements, caching safe public data, efficient builds, managed options, retention and approved scaling bounds. Preserve required redundancy, recovery, accessibility, security and performance. Do not disable logging, backups, monitoring or rate limits solely to cut cost. Estimate impact with range, measurement period, pricing source/date and tradeoffs. Evaluate migration costs and operational complexity. For paid API or compute jobs define budget, timeout, maximum retries and stop conditions.
+
+Present cost diff by resource, existing baseline, proposed changes, dependencies, risk, expected savings uncertainty and rollback. Require explicit approval before provisioning, scaling, plan upgrade, subscription, deletion or paid service calls. Never terminate resources just because they appear idle; verify owner, data and dependents. After approved change compare actual usage/billing and service health over appropriate window. Report cost estimate separately from realized savings.
