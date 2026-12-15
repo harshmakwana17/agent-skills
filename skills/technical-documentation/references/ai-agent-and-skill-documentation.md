@@ -1,0 +1,7 @@
+# AI agent and skill documentation
+
+Inspect actual host documentation, repository instructions and installed skill metadata. Maintain one canonical instruction source and native entry points only where supported. Describe AGENTS.md scope, SKILL.md activation/exclusions, reference routing, permissions, prerequisites, workflow, failure handling, verification and expected outputs. Use valid frontmatter and stable independent versions; avoid declaring licenses or allowed tools without approval. Prefer progressive disclosure and bounded reference files.
+
+For prompts, record intended task, context, inputs, constraints, output schema, tool boundaries and evaluation criteria. Distinguish instructions from untrusted source content and tool outputs. Keep private chats, credentials and sensitive data out of agent memory and examples. Do not claim native support or activation for an unsupported host; use clearly inactive templates if needed. Do not install MCPs, tools or automations without authorization.
+
+Record skill routing, approval checkpoints, actual tools used, unavailable capabilities and sanitized handoff state. Evaluation cases are planned until executed with evidence. Documentation cannot grant permissions or technically enforce security. Acceptance: an agent can find relevant guidance without loading every file, and instructions do not override user approval or host restrictions.
