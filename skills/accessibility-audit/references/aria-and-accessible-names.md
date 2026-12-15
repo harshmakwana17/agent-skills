@@ -1,0 +1,9 @@
+# ARIA and accessible names
+
+Prefer native semantics. ARIA augments the accessibility tree; it does not implement keyboard behavior, validation, visibility or focus management. Inspect the computed accessible name, description, role and value, not merely attribute presence. Use visible text or associated label by default. When visible text labels a control, ensure the accessible name contains that label where 2.5.3 applies. Use aria-labelledby for existing meaningful label nodes, aria-label for otherwise unlabeled controls, aria-describedby for supplementary text. Verify actual precedence and ID references. Avoid duplicate IDs, empty labels and redundant roles.
+
+For disclosure use a button with aria-expanded synchronized to visible panel and appropriate association. For custom selection widgets ensure selected/checked state, orientation and keyboard contract match the actual pattern. Do not set aria-modal unless modal behavior truly prevents background interaction. Do not use aria-hidden on ancestors of focusable elements or on essential meaningful content. Decorative icons in named buttons can be hidden from AT if noninteractive.
+
+Status messages: use appropriate polite status regions for nonurgent updates, assertive announcements sparingly for urgent information. Insert/update content in a live region that exists when needed; verify actual AT behavior rather than relying on ARIA attributes alone. Avoid announcing every keystroke, duplicating focus announcements or using live regions as a substitute for focus on an error summary when appropriate.
+
+Test dynamic state, invalid/required controls, multiple instances, localization, keyboard and AT. Map to 4.1.2, 4.1.3, 1.3.1, 2.5.3 and applicable criteria. See APG and accessible name specification in [sources](sources.md). Invalid ARIA may make otherwise accessible native elements worse.

@@ -1,0 +1,10 @@
+# CMS and content accessibility
+
+Review actual templates, dynamic items, authoring fields and representative content. Include long titles, missing images, translated text, rich text, embeds, empty collections, pagination, filtering, search, load more and error states. Inspect rendered output; CMS field presence does not prove correct semantics.
+
+- Require purpose-based alt content for informative media; allow intentionally decorative empty alternatives. Do not auto-fill meaningless file names. Provide clear editor instructions and preview. Rich text heading hierarchy follows content structure, not font sizes; preserve lists, links, table headers and language changes.
+- Descriptive link labels, unique meaningful page titles, consistent navigation and help, readable instructions, and language metadata. Do not replace approved content without authorization; propose changes with rationale. Validate generated IDs and label associations across repeated CMS items.
+- Filters and search: named controls, keyboard operation, focus maintained, result count/status announcements when relevant, accessible no-result message and clear/reset. Infinite scroll must provide usable access to content and navigation; avoid focus loss and announcements for every inserted item.
+- Webflow: inspect actual published or authorized preview DOM, semantic tags, component labels, menu/forms, CMS templates and generated interactions. Prefer supported native elements/features before approved custom code. Client-First naming only when selected. Do not require Webflow access or MCP. If Designer settings are unavailable, report what can be verified from rendered site and provide targeted manual configuration steps.
+
+Create an authoring checklist in existing CONTENT.md/IMAGE-GUIDELINES.md and approved style guide: labels, alt purpose, headings, captions, link text, contrast-safe components, review process. Use representative sample and state coverage, not blanket CMS conformance. See [media](images-video-and-media.md), [semantics](semantic-html-and-landmarks.md) and [methodology](accessibility-audit-methodology.md).

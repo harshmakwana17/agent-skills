@@ -1,0 +1,9 @@
+# Images, video and media
+
+Choose alternatives by purpose: decorative images use empty alt or appropriate presentation; meaningful images need concise context-specific alternatives; functional images describe action/destination; complex charts/maps need equivalent text/data, not merely a file name. An image with linked purpose needs an accessible link name. Do not duplicate surrounding text unnecessarily or invent details from filenames. CSS backgrounds with essential meaning require an alternative. Verify SVG semantics and icons in buttons.
+
+For time-based media, distinguish prerecorded/live and audio-only/video-only/audiovisual requirements. Provide appropriate captions for prerecorded synchronized media and live captions where applicable (1.2.2/1.2.4), descriptive alternatives and audio description under relevant 1.2 criteria (including 1.2.5 AA). A transcript is useful but not a universal replacement for captions or audio description. Verify synchronization, meaningful sound information, speaker identity and accuracy; do not claim unreviewed automatic captions are sufficient. Player controls need names, keyboard operation and visible focus.
+
+Check autoplay audio controls (1.4.2), pause/stop/hide for qualifying moving or auto-updating content (2.2.2) and flashing threshold (2.3.1). Avoid exposing testers to suspected unsafe flashes; inspect source/recording safely and request specialist verification when needed. Preserve user choice and control. Background decorative video can have reduced-motion still alternative; meaningful video needs equivalent access, not only a poster.
+
+Audit CMS alt fields, caption tracks, language, responsive media, overlays and player states. Log source/state, alternative, actual accessibility outcome and criterion. Coordinate [motion](gsap-and-lenis-accessibility.md) and [CMS](cms-and-content-accessibility.md).
