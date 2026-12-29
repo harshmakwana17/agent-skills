@@ -4,6 +4,11 @@ Record meaningful changes to the library and each skill. Skill versions are inde
 
 ## Unreleased
 
+### Webflow Development — 1.0.0
+
+- Add a Client-First workflow for native Webflow builds and HTML/CSS/JS conversions, including asset handoff, reusable components, slots, rem and clamp() sizing, sliders, motion and visual verification.
+- Include seven working templates and 36 behavioral scenarios for evaluation.
+
 ### Repository foundation
 
 - Add library introduction, maintenance rules, contribution guidelines, roadmap, and security guidance.

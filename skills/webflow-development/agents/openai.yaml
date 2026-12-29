@@ -1,0 +1,14 @@
+interface:
+  display_name: Webflow Development · Client-First
+  short_description: Build native Webflow sites and match HTML references
+  default_prompt: Use $webflow-development to inspect my source, ask for missing requirements
+    and plan a native Client-First Webflow build.
+  icon_small: assets/icon.svg
+  icon_large: assets/icon.svg
+policy:
+  products:
+  - chatgpt
+  - codex
+  - api
+  - atlas
+  allow_implicit_invocation: true
