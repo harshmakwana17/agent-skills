@@ -1,0 +1,112 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 356" width="1200" height="356" role="img" aria-labelledby="cat-title cat-desc">
+  <title id="cat-title">39 Agent Skills Across 5 Core Domains</title>
+  <desc id="cat-desc">Visual breakdown of all 39 skills across five categories: AI and Orchestration (7), Product and Engineering (10), Design and Creative (8), Quality, Security and Release (9), and Search, Content and Delivery (5).</desc>
+
+  <defs>
+    <linearGradient id="cBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="100%" stop-color="#0D1628"/>
+    </linearGradient>
+    <style>
+      .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }
+      @media (prefers-reduced-motion: reduce) {
+        animate { display: none; }
+      }
+    </style>
+  </defs>
+
+  <rect width="1200" height="356" rx="18" fill="url(#cBg)" stroke="#1E293B" stroke-width="1.2"/>
+
+  <text x="40" y="40" class="mono" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="#818CF8">DOMAIN ARCHITECTURE</text>
+  <text x="40" y="66" class="sans" font-size="22" font-weight="700" fill="#F8FAFC">39 Specialist Skills Organized Across 5 Engineering Domains</text>
+
+  <!-- Row 1: 3 Cards (width 360 each, gap 20, margin 40 => 40 + 360 + 20 + 360 + 20 + 360 + 40 = 1200) -->
+
+  <!-- 1. AI & Orchestration (7) -->
+  <g transform="translate(40, 88)">
+    <rect width="360" height="118" rx="14" fill="#111C33" stroke="#38BDF8" stroke-opacity="0.38" stroke-width="1.2"/>
+    <circle cx="24" cy="28" r="5" fill="#38BDF8">
+      <animate attributeName="opacity" values="0.45;1;0.45" dur="2.6s" repeatCount="indefinite"/>
+    </circle>
+    <text x="38" y="33" class="sans" font-size="15.5" font-weight="700" fill="#F8FAFC">AI &amp; Orchestration</text>
+    <rect x="284" y="16" width="58" height="22" rx="11" fill="#0C2A44"/>
+    <text x="313" y="31" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#38BDF8">7 skills</text>
+    <text x="20" y="60" class="sans" font-size="12" fill="#CBD5E1">Project Orchestrator · Vibe Coding · Skill Creator</text>
+    <text x="20" y="79" class="sans" font-size="12" fill="#94A3B8">Prompt · Context · Agent Engineering · AI Research</text>
+    <rect x="20" y="96" width="320" height="6" rx="3" fill="#1E293B"/>
+    <rect x="20" y="96" width="57" height="6" rx="3" fill="#38BDF8">
+      <animate attributeName="width" values="0;57;57" dur="2.2s" fill="freeze"/>
+    </rect>
+  </g>
+
+  <!-- 2. Product & Engineering (10) -->
+  <g transform="translate(420, 88)">
+    <rect width="360" height="118" rx="14" fill="#111C33" stroke="#818CF8" stroke-opacity="0.38" stroke-width="1.2"/>
+    <circle cx="24" cy="28" r="5" fill="#818CF8">
+      <animate attributeName="opacity" values="0.45;1;0.45" dur="3.0s" repeatCount="indefinite"/>
+    </circle>
+    <text x="38" y="33" class="sans" font-size="15.5" font-weight="700" fill="#F8FAFC">Product &amp; Engineering</text>
+    <rect x="278" y="16" width="64" height="22" rx="11" fill="#1F2250"/>
+    <text x="310" y="31" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#A5B4FC">10 skills</text>
+    <text x="20" y="60" class="sans" font-size="12" fill="#CBD5E1">Product Mgmt · System Design · SaaS · Full-Stack</text>
+    <text x="20" y="79" class="sans" font-size="12" fill="#94A3B8">Frontend · Backend · API · DB · Auth · Integrations</text>
+    <rect x="20" y="96" width="320" height="6" rx="3" fill="#1E293B"/>
+    <rect x="20" y="96" width="82" height="6" rx="3" fill="#818CF8">
+      <animate attributeName="width" values="0;82;82" dur="2.4s" fill="freeze"/>
+    </rect>
+  </g>
+
+  <!-- 3. Design & Creative (8) -->
+  <g transform="translate(800, 88)">
+    <rect width="360" height="118" rx="14" fill="#111C33" stroke="#A78BFA" stroke-opacity="0.38" stroke-width="1.2"/>
+    <circle cx="24" cy="28" r="5" fill="#A78BFA">
+      <animate attributeName="opacity" values="0.45;1;0.45" dur="2.8s" repeatCount="indefinite"/>
+    </circle>
+    <text x="38" y="33" class="sans" font-size="15.5" font-weight="700" fill="#F8FAFC">Design &amp; Creative</text>
+    <rect x="284" y="16" width="58" height="22" rx="11" fill="#2B1F4F"/>
+    <text x="313" y="31" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#C4B5FD">8 skills</text>
+    <text x="20" y="60" class="sans" font-size="12" fill="#CBD5E1">UI/UX · Brand Identity · Design System · Responsive</text>
+    <text x="20" y="79" class="sans" font-size="12" fill="#94A3B8">Client-First · Webflow v1.2 · GSAP · Three.js 3D</text>
+    <rect x="20" y="96" width="320" height="6" rx="3" fill="#1E293B"/>
+    <rect x="20" y="96" width="66" height="6" rx="3" fill="#A78BFA">
+      <animate attributeName="width" values="0;66;66" dur="2.6s" fill="freeze"/>
+    </rect>
+  </g>
+
+  <!-- Row 2: 2 Wider Cards (width 550 each, gap 20, margin 40 => 40 + 550 + 20 + 550 + 40 = 1200) -->
+
+  <!-- 4. Quality, Security & Release (9) -->
+  <g transform="translate(40, 222)">
+    <rect width="550" height="114" rx="14" fill="#111C33" stroke="#34D399" stroke-opacity="0.38" stroke-width="1.2"/>
+    <circle cx="24" cy="28" r="5" fill="#34D399">
+      <animate attributeName="opacity" values="0.45;1;0.45" dur="3.1s" repeatCount="indefinite"/>
+    </circle>
+    <text x="38" y="33" class="sans" font-size="15.5" font-weight="700" fill="#F8FAFC">Quality, Security &amp; Release Engineering</text>
+    <rect x="472" y="16" width="58" height="22" rx="11" fill="#0B332A"/>
+    <text x="501" y="31" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#34D399">9 skills</text>
+    <text x="20" y="60" class="sans" font-size="12" fill="#CBD5E1">Code Review · Debugging · Refactoring · Software Testing · Security Audit</text>
+    <text x="20" y="79" class="sans" font-size="11.5" fill="#94A3B8">Accessibility (WCAG) · Performance (CWV) · Git &amp; GitHub · Deployment &amp; DevOps</text>
+    <rect x="20" y="95" width="510" height="6" rx="3" fill="#1E293B"/>
+    <rect x="20" y="95" width="118" height="6" rx="3" fill="#34D399">
+      <animate attributeName="width" values="0;118;118" dur="2.8s" fill="freeze"/>
+    </rect>
+  </g>
+
+  <!-- 5. Search, Content & Agency Delivery (5) -->
+  <g transform="translate(610, 222)">
+    <rect width="550" height="114" rx="14" fill="#111C33" stroke="#FBBF24" stroke-opacity="0.38" stroke-width="1.2"/>
+    <circle cx="24" cy="28" r="5" fill="#FBBF24">
+      <animate attributeName="opacity" values="0.45;1;0.45" dur="2.7s" repeatCount="indefinite"/>
+    </circle>
+    <text x="38" y="33" class="sans" font-size="15.5" font-weight="700" fill="#F8FAFC">Search, Content &amp; Agency Delivery</text>
+    <rect x="472" y="16" width="58" height="22" rx="11" fill="#3B2B0B"/>
+    <text x="501" y="31" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#FBBF24">5 skills</text>
+    <text x="20" y="60" class="sans" font-size="12" fill="#CBD5E1">Technical SEO, AEO &amp; GEO (37 refs) · Content &amp; Copywriting · Technical Docs</text>
+    <text x="20" y="79" class="sans" font-size="11.5" fill="#94A3B8">Project Management · Client Communication · Proposals, Scope &amp; Handovers</text>
+    <rect x="20" y="95" width="510" height="6" rx="3" fill="#1E293B"/>
+    <rect x="20" y="95" width="65" height="6" rx="3" fill="#FBBF24">
+      <animate attributeName="width" values="0;65;65" dur="3.0s" fill="freeze"/>
+    </rect>
+  </g>
+</svg>

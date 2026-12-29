@@ -1,0 +1,197 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 360" width="1200" height="360" role="img" aria-labelledby="hero-title hero-desc">
+  <title id="hero-title">Agent Skills — Reusable AI Agent Skills Library by Harsh Makwana</title>
+  <desc id="hero-desc">Animated banner showcasing 39 reusable AI agent skills, 680 reference guides, and 82 project documentation templates compatible with Google Antigravity, Claude Code, Cursor, and OpenAI Codex.</desc>
+
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="50%" stop-color="#0B1120"/>
+      <stop offset="100%" stop-color="#0E172A"/>
+    </linearGradient>
+
+    <radialGradient id="orbCyan" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0.28"/>
+      <stop offset="60%" stop-color="#38BDF8" stop-opacity="0.06"/>
+      <stop offset="100%" stop-color="#38BDF8" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="orbIndigo" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#818CF8" stop-opacity="0.26"/>
+      <stop offset="60%" stop-color="#818CF8" stop-opacity="0.05"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0"/>
+    </radialGradient>
+
+    <radialGradient id="orbEmerald" cx="50%" cy="50%" r="50%">
+      <stop offset="0%" stop-color="#34D399" stop-opacity="0.18"/>
+      <stop offset="100%" stop-color="#34D399" stop-opacity="0"/>
+    </radialGradient>
+
+    <linearGradient id="titleGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#F8FAFC">
+        <animate attributeName="stop-color" values="#F8FAFC;#BAE6FD;#C7D2FE;#F8FAFC" dur="8s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="50%" stop-color="#38BDF8">
+        <animate attributeName="stop-color" values="#38BDF8;#818CF8;#34D399;#38BDF8" dur="8s" repeatCount="indefinite"/>
+      </stop>
+      <stop offset="100%" stop-color="#A5B4FC">
+        <animate attributeName="stop-color" values="#A5B4FC;#34D399;#38BDF8;#A5B4FC" dur="8s" repeatCount="indefinite"/>
+      </stop>
+    </linearGradient>
+
+    <linearGradient id="borderGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#1E293B"/>
+      <stop offset="35%" stop-color="#38BDF8" stop-opacity="0.7"/>
+      <stop offset="65%" stop-color="#818CF8" stop-opacity="0.7"/>
+      <stop offset="100%" stop-color="#1E293B"/>
+    </linearGradient>
+
+    <linearGradient id="scanGrad" x1="0%" y1="0%" x2="100%" y2="0%">
+      <stop offset="0%" stop-color="#38BDF8" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#38BDF8" stop-opacity="0.95"/>
+      <stop offset="100%" stop-color="#818CF8" stop-opacity="0"/>
+    </linearGradient>
+
+    <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+      <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#1E293B" stroke-width="0.7" stroke-opacity="0.55"/>
+    </pattern>
+
+    <clipPath id="cardClip">
+      <rect x="0" y="0" width="1200" height="360" rx="20"/>
+    </clipPath>
+
+    <style>
+      .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }
+      .pulse-dot { animation: pulse 2.2s ease-in-out infinite; transform-origin: center; }
+      .float-slow { animation: floatY 7s ease-in-out infinite; }
+      .float-rev { animation: floatYRev 8.5s ease-in-out infinite; }
+      .pill-in { transition: opacity 0.3s ease; }
+      .dash-flow { stroke-dasharray: 6 10; animation: dash 14s linear infinite; }
+      @keyframes pulse {
+        0%, 100% { opacity: 1; }
+        50% { opacity: 0.38; }
+      }
+      @keyframes floatY {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(-10px); }
+      }
+      @keyframes floatYRev {
+        0%, 100% { transform: translateY(0px); }
+        50% { transform: translateY(10px); }
+      }
+      @keyframes dash {
+        to { stroke-dashoffset: -160; }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .pulse-dot, .float-slow, .float-rev, .dash-flow { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <g clip-path="url(#cardClip)">
+    <!-- Base gradient + grid -->
+    <rect width="1200" height="360" fill="url(#bg)"/>
+    <rect width="1200" height="360" fill="url(#grid)" opacity="0.65"/>
+
+    <!-- Animated ambient orbs -->
+    <g class="float-slow">
+      <circle cx="190" cy="80" r="260" fill="url(#orbCyan)"/>
+    </g>
+    <g class="float-rev">
+      <circle cx="1010" cy="110" r="280" fill="url(#orbIndigo)"/>
+    </g>
+    <circle cx="600" cy="360" r="240" fill="url(#orbEmerald)"/>
+
+    <!-- Decorative constellation lines -->
+    <g stroke="#334155" stroke-width="1" opacity="0.5">
+      <path class="dash-flow" d="M 60 280 Q 170 210 260 250 T 450 220" fill="none"/>
+      <path class="dash-flow" d="M 750 220 Q 880 180 980 230 T 1140 160" fill="none"/>
+    </g>
+
+    <!-- Drifting nodes -->
+    <g>
+      <circle cx="115" cy="95" r="3" fill="#38BDF8" opacity="0.8">
+        <animate attributeName="opacity" values="0.3;1;0.3" dur="3.4s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="240" cy="145" r="2.2" fill="#818CF8" opacity="0.7">
+        <animate attributeName="opacity" values="0.2;0.9;0.2" dur="4.1s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="960" cy="82" r="2.8" fill="#34D399" opacity="0.75">
+        <animate attributeName="opacity" values="0.25;0.95;0.25" dur="3.8s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="1085" cy="175" r="2.5" fill="#38BDF8" opacity="0.7">
+        <animate attributeName="opacity" values="0.3;1;0.3" dur="2.9s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="160" cy="245" r="2.2" fill="#34D399" opacity="0.65">
+        <animate attributeName="opacity" values="0.2;0.85;0.2" dur="4.5s" repeatCount="indefinite"/>
+      </circle>
+      <circle cx="1040" cy="255" r="2.4" fill="#818CF8" opacity="0.7">
+        <animate attributeName="opacity" values="0.2;0.9;0.2" dur="3.6s" repeatCount="indefinite"/>
+      </circle>
+    </g>
+
+    <!-- Top status badge -->
+    <g transform="translate(600, 56)">
+      <rect x="-285" y="-16" width="570" height="32" rx="16" fill="#0F172A" stroke="#253352" stroke-width="1"/>
+      <circle cx="-262" cy="0" r="4.2" fill="#34D399" class="pulse-dot"/>
+      <text x="10" y="4.5" text-anchor="middle" class="mono" font-size="11.5" font-weight="600" letter-spacing="1.0" fill="#CBD5E1">
+        CANONICAL LIBRARY  ·  39 SKILLS  ·  680 REFERENCES  ·  82 TEMPLATES
+      </text>
+    </g>
+
+    <!-- Main heading -->
+    <text x="600" y="156" text-anchor="middle" class="sans" font-size="72" font-weight="800" letter-spacing="-1.8" fill="url(#titleGrad)">
+      Agent Skills
+    </text>
+
+    <!-- Subtitle -->
+    <text x="600" y="200" text-anchor="middle" class="sans" font-size="20.5" font-weight="500" fill="#E2E8F0">
+      Documentation-first AI agent skills for planning, building, testing &amp; shipping software
+    </text>
+    <text x="600" y="229" text-anchor="middle" class="sans" font-size="14.5" fill="#94A3B8">
+      Portable SKILL.md packages  ·  Approval-gated workflows  ·  Technical SEO, AEO &amp; GEO ready  ·  By Harsh Makwana
+    </text>
+
+    <!-- Compatibility pills row -->
+    <g transform="translate(600, 286)">
+      <!-- Antigravity -->
+      <g transform="translate(-396, 0)">
+        <rect x="0" y="-17" width="166" height="34" rx="17" fill="#111C33" stroke="#38BDF8" stroke-opacity="0.45" stroke-width="1"/>
+        <circle cx="19" cy="0" r="4" fill="#38BDF8"/>
+        <text x="90" y="4.5" text-anchor="middle" class="sans" font-size="12.5" font-weight="600" fill="#E2E8F0">Google Antigravity</text>
+      </g>
+      <!-- Claude Code -->
+      <g transform="translate(-214, 0)">
+        <rect x="0" y="-17" width="128" height="34" rx="17" fill="#111C33" stroke="#818CF8" stroke-opacity="0.45" stroke-width="1"/>
+        <circle cx="19" cy="0" r="4" fill="#818CF8"/>
+        <text x="72" y="4.5" text-anchor="middle" class="sans" font-size="12.5" font-weight="600" fill="#E2E8F0">Claude Code</text>
+      </g>
+      <!-- Cursor -->
+      <g transform="translate(-70, 0)">
+        <rect x="0" y="-17" width="96" height="34" rx="17" fill="#111C33" stroke="#34D399" stroke-opacity="0.45" stroke-width="1"/>
+        <circle cx="19" cy="0" r="4" fill="#34D399"/>
+        <text x="55" y="4.5" text-anchor="middle" class="sans" font-size="12.5" font-weight="600" fill="#E2E8F0">Cursor</text>
+      </g>
+      <!-- OpenAI Codex -->
+      <g transform="translate(42, 0)">
+        <rect x="0" y="-17" width="142" height="34" rx="17" fill="#111C33" stroke="#A78BFA" stroke-opacity="0.45" stroke-width="1"/>
+        <circle cx="19" cy="0" r="4" fill="#A78BFA"/>
+        <text x="79" y="4.5" text-anchor="middle" class="sans" font-size="12.5" font-weight="600" fill="#E2E8F0">OpenAI Codex</text>
+      </g>
+      <!-- Spec -->
+      <g transform="translate(200, 0)">
+        <rect x="0" y="-17" width="196" height="34" rx="17" fill="#111C33" stroke="#FBBF24" stroke-opacity="0.45" stroke-width="1"/>
+        <circle cx="19" cy="0" r="4" fill="#FBBF24"/>
+        <text x="106" y="4.5" text-anchor="middle" class="sans" font-size="12.5" font-weight="600" fill="#E2E8F0">Agent Skills Spec v1</text>
+      </g>
+    </g>
+
+    <!-- Bottom animated scanner line -->
+    <rect x="-260" y="356" width="260" height="4" fill="url(#scanGrad)">
+      <animate attributeName="x" values="-260;1200;-260" dur="6.5s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+
+  <!-- Crisp outer border -->
+  <rect x="0.75" y="0.75" width="1198.5" height="358.5" rx="19.5" fill="none" stroke="url(#borderGrad)" stroke-width="1.5"/>
+</svg>
