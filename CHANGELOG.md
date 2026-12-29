@@ -10,6 +10,7 @@ Record meaningful changes to the library and each skill. Skill versions are inde
 - Restructure `README.md` with clear **What It Does**, **How It Works**, comparison table, quick start, verified reference counts (**680** reference guides across **39** skills and **82** templates), accessible Mermaid workflow fallback, and direct-answer FAQ for SEO, AEO, and GEO clarity.
 - Add an optional, experimental `llms.txt` index mirroring public canonical content (explicitly labeled as not a verified Google ranking requirement).
 - Update GitHub repository description and topics (20 accurate topics aligned with library contents).
+- Upgrade the lower README into a full animated, webpage-style layout with 11 additional SVG panels (`comparison-matrix.svg`, `inventory-grid.svg`, `quickstart-panel.svg`, 5 domain header banners, `templates-showcase.svg`, `repo-layout.svg`, `seo-aeo-geo-pillars.svg`), 2-column card grids, and collapsible `<details>` accordions (17 SVGs total, 0 raw Markdown tables remaining).
 
 ### Webflow Development — 1.2.0
 

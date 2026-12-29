@@ -1,0 +1,92 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 296" width="1200" height="296" role="img" aria-labelledby="qs-title qs-desc">
+  <title id="qs-title">Quick Start and AI Tool Compatibility Paths</title>
+  <desc id="qs-desc">Animated guide showing project-level and user-wide skill installation directories for Google Antigravity, Claude Code, Cursor, and OpenAI Codex, alongside a sample project folder structure.</desc>
+
+  <defs>
+    <linearGradient id="qsBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="100%" stop-color="#0D1628"/>
+    </linearGradient>
+    <style>
+      .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }
+      @media (prefers-reduced-motion: reduce) {
+        animate { display: none; }
+      }
+    </style>
+  </defs>
+
+  <rect width="1200" height="296" rx="18" fill="url(#qsBg)" stroke="#1E293B" stroke-width="1.2"/>
+
+  <text x="40" y="40" class="mono" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="#38BDF8">QUICK START · COMPATIBILITY</text>
+  <text x="40" y="66" class="sans" font-size="22" font-weight="700" fill="#F8FAFC">Install only the skills you need in under 60 seconds</text>
+
+  <!-- Left 2x2 tool cards (x=40..760, card w=346, gap=20) -->
+  <!-- Antigravity -->
+  <g transform="translate(40, 88)">
+    <rect width="348" height="84" rx="12" fill="#111C33" stroke="#38BDF8" stroke-opacity="0.45">
+      <animate attributeName="stroke-opacity" values="0.35;0.9;0.35" dur="4.4s" begin="0s" repeatCount="indefinite"/>
+    </rect>
+    <circle cx="22" cy="24" r="5" fill="#38BDF8"/>
+    <text x="36" y="29" class="sans" font-size="14.5" font-weight="700" fill="#F8FAFC">Google Antigravity</text>
+    <text x="18" y="51" class="mono" font-size="11" fill="#94A3B8">Project: <tspan fill="#7DD3FC">.agents/skills/</tspan></text>
+    <text x="18" y="69" class="mono" font-size="11" fill="#94A3B8">Global:  <tspan fill="#CBD5E1">~/.gemini/config/skills/</tspan></text>
+  </g>
+
+  <!-- Claude Code -->
+  <g transform="translate(408, 88)">
+    <rect width="348" height="84" rx="12" fill="#111C33" stroke="#818CF8" stroke-opacity="0.45">
+      <animate attributeName="stroke-opacity" values="0.35;0.9;0.35" dur="4.4s" begin="1.1s" repeatCount="indefinite"/>
+    </rect>
+    <circle cx="22" cy="24" r="5" fill="#818CF8"/>
+    <text x="36" y="29" class="sans" font-size="14.5" font-weight="700" fill="#F8FAFC">Claude Code</text>
+    <text x="18" y="51" class="mono" font-size="11" fill="#94A3B8">Project: <tspan fill="#A5B4FC">.claude/skills/</tspan></text>
+    <text x="18" y="69" class="mono" font-size="11" fill="#94A3B8">Global:  <tspan fill="#CBD5E1">~/.claude/skills/</tspan></text>
+  </g>
+
+  <!-- Cursor -->
+  <g transform="translate(40, 188)">
+    <rect width="348" height="84" rx="12" fill="#111C33" stroke="#34D399" stroke-opacity="0.45">
+      <animate attributeName="stroke-opacity" values="0.35;0.9;0.35" dur="4.4s" begin="2.2s" repeatCount="indefinite"/>
+    </rect>
+    <circle cx="22" cy="24" r="5" fill="#34D399"/>
+    <text x="36" y="29" class="sans" font-size="14.5" font-weight="700" fill="#F8FAFC">Cursor</text>
+    <text x="18" y="51" class="mono" font-size="11" fill="#94A3B8">Project: <tspan fill="#6EE7B7">.cursor/skills/</tspan></text>
+    <text x="18" y="69" class="mono" font-size="11" fill="#94A3B8">Global:  <tspan fill="#CBD5E1">~/.cursor/skills/</tspan></text>
+  </g>
+
+  <!-- OpenAI Codex -->
+  <g transform="translate(408, 188)">
+    <rect width="348" height="84" rx="12" fill="#111C33" stroke="#A78BFA" stroke-opacity="0.45">
+      <animate attributeName="stroke-opacity" values="0.35;0.9;0.35" dur="4.4s" begin="3.3s" repeatCount="indefinite"/>
+    </rect>
+    <circle cx="22" cy="24" r="5" fill="#A78BFA"/>
+    <text x="36" y="29" class="sans" font-size="14.5" font-weight="700" fill="#F8FAFC">OpenAI Codex</text>
+    <text x="18" y="51" class="mono" font-size="11" fill="#94A3B8">Project: <tspan fill="#DDD6FE">.agents/skills/</tspan></text>
+    <text x="18" y="69" class="mono" font-size="11" fill="#94A3B8">Global:  <tspan fill="#CBD5E1">~/.agents/skills/</tspan></text>
+  </g>
+
+  <!-- Right Panel: Animated Target Project Tree (x=780..1160) -->
+  <g transform="translate(780, 88)">
+    <rect width="380" height="184" rx="14" fill="#050811" stroke="#253352" stroke-width="1.2"/>
+    <rect width="380" height="30" rx="14" fill="#0F172A"/>
+    <rect y="18" width="380" height="12" fill="#0F172A"/>
+    <circle cx="18" cy="15" r="4" fill="#F43F5E"/>
+    <circle cx="32" cy="15" r="4" fill="#FBBF24"/>
+    <circle cx="46" cy="15" r="4" fill="#34D399"/>
+    <text x="64" y="19" class="mono" font-size="10.5" fill="#94A3B8">target-project structure</text>
+
+    <g class="mono" font-size="11.5">
+      <text x="20" y="54" fill="#F8FAFC">my-project/</text>
+      <text x="20" y="75" fill="#64748B">└── <tspan fill="#38BDF8">.agents/skills/</tspan></text>
+      <text x="20" y="96" fill="#64748B">    ├── <tspan fill="#A5B4FC">project-orchestrator/</tspan></text>
+      <text x="20" y="117" fill="#64748B">    │   ├── <tspan fill="#E2E8F0">SKILL.md</tspan></text>
+      <text x="20" y="138" fill="#64748B">    │   └── <tspan fill="#94A3B8">references/</tspan></text>
+      <text x="20" y="159" fill="#64748B">    └── <tspan fill="#34D399">vibe-coding/</tspan><tspan fill="#64748B"> → </tspan><tspan fill="#E2E8F0">SKILL.md</tspan></text>
+    </g>
+
+    <rect x="348" y="147" width="7" height="14" rx="1" fill="#34D399">
+      <animate attributeName="opacity" values="1;0;1" dur="1.1s" repeatCount="indefinite"/>
+    </rect>
+  </g>
+</svg>

@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 264" width="1200" height="264" role="img" aria-labelledby="rl-title rl-desc">
+  <title id="rl-title">Repository Architecture Map</title>
+  <desc id="rl-desc">Visual directory map of agent-skills showing root governance files connected to assets, skills (39 canonical packages), templates (82 worksheets plus scaffold), and docs.</desc>
+
+  <defs>
+    <linearGradient id="rlBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="100%" stop-color="#0D1628"/>
+    </linearGradient>
+    <style>
+      .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }
+      .tree { stroke-dasharray: 4 5; animation: tr 2s linear infinite; }
+      @keyframes tr { to { stroke-dashoffset: -18; } }
+      @media (prefers-reduced-motion: reduce) {
+        .tree { animation: none; }
+      }
+    </style>
+  </defs>
+
+  <rect width="1200" height="264" rx="18" fill="url(#rlBg)" stroke="#1E293B" stroke-width="1.2"/>
+
+  <text x="40" y="38" class="mono" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="#A78BFA">REPOSITORY ARCHITECTURE</text>
+  <text x="40" y="64" class="sans" font-size="21" font-weight="700" fill="#F8FAFC">Clean modular layout — one canonical folder per skill</text>
+
+  <!-- Root node -->
+  <g transform="translate(460, 84)">
+    <rect width="280" height="44" rx="12" fill="#172544" stroke="#38BDF8" stroke-width="1.5">
+      <animate attributeName="stroke-opacity" values="0.6;1;0.6" dur="2.8s" repeatCount="indefinite"/>
+    </rect>
+    <text x="140" y="27" text-anchor="middle" class="mono" font-size="13.5" font-weight="700" fill="#F8FAFC">agent-skills/</text>
+  </g>
+
+  <!-- Animated tree connectors -->
+  <g stroke="#475569" stroke-width="1.8" fill="none">
+    <path class="tree" d="M 600 128 L 600 148 L 160 148 L 160 166"/>
+    <path class="tree" d="M 600 128 L 600 148 L 453 148 L 453 166"/>
+    <path class="tree" d="M 600 128 L 600 148 L 747 148 L 747 166"/>
+    <path class="tree" d="M 600 128 L 600 148 L 1040 148 L 1040 166"/>
+  </g>
+
+  <!-- 4 folder cards (w=258, centered at 160, 453, 747, 1040) -->
+  <g transform="translate(31, 166)">
+    <rect width="258" height="74" rx="12" fill="#111C33" stroke="#38BDF8" stroke-opacity="0.45"/>
+    <text x="16" y="27" class="mono" font-size="13" font-weight="700" fill="#7DD3FC">skills/</text>
+    <text x="16" y="47" class="sans" font-size="11.5" fill="#CBD5E1">39 canonical skill folders</text>
+    <text x="16" y="63" class="mono" font-size="10" fill="#94A3B8">SKILL.md + 680 references/</text>
+  </g>
+
+  <g transform="translate(324, 166)">
+    <rect width="258" height="74" rx="12" fill="#111C33" stroke="#34D399" stroke-opacity="0.45"/>
+    <text x="16" y="27" class="mono" font-size="13" font-weight="700" fill="#6EE7B7">templates/</text>
+    <text x="16" y="47" class="sans" font-size="11.5" fill="#CBD5E1">76 baseline + 6 extra docs</text>
+    <text x="16" y="63" class="mono" font-size="10" fill="#94A3B8">manifest.json + skill-template/</text>
+  </g>
+
+  <g transform="translate(618, 166)">
+    <rect width="258" height="74" rx="12" fill="#111C33" stroke="#A78BFA" stroke-opacity="0.45"/>
+    <text x="16" y="27" class="mono" font-size="13" font-weight="700" fill="#DDD6FE">assets/</text>
+    <text x="16" y="47" class="sans" font-size="11.5" fill="#CBD5E1">Pure animated SVG visuals</text>
+    <text x="16" y="63" class="mono" font-size="10" fill="#94A3B8">zero external tracking / deps</text>
+  </g>
+
+  <g transform="translate(911, 166)">
+    <rect width="258" height="74" rx="12" fill="#111C33" stroke="#FBBF24" stroke-opacity="0.45"/>
+    <text x="16" y="27" class="mono" font-size="13" font-weight="700" fill="#FDE68A">docs/ &amp; root</text>
+    <text x="16" y="47" class="sans" font-size="11.5" fill="#CBD5E1">Guides, policies &amp; llms.txt</text>
+    <text x="16" y="63" class="mono" font-size="10" fill="#94A3B8">AGENTS · SECURITY · CHANGELOG</text>
+  </g>
+</svg>
