@@ -470,29 +470,34 @@
       }
     }
     for (const t of DATA.templates.entries) {
+      const tTitle = String(t.default_project_path || t.canonical_name || t.template || "");
+      const tPath = String(t.template || "");
+      const tDesc = String(t.required_content || "");
       SEARCH_INDEX.push({
         kind: "TMPL",
         scopeGroup: "TMPL",
         tagClass: "tmpl",
-        title: t.recommended_path,
-        sub: `templates/project-template/${t.template_path}`,
-        titleLow: t.recommended_path.toLowerCase(),
-        slugLow: t.template_path.toLowerCase(),
-        haystack: `${t.recommended_path} ${t.template_path} ${t.id || ""}`.toLowerCase(),
-        view: { type: "templates", highlight: t.recommended_path }
+        title: tTitle,
+        sub: `templates/project-template/${tPath}`,
+        titleLow: tTitle.toLowerCase(),
+        slugLow: tPath.toLowerCase(),
+        haystack: `${tTitle} ${tPath} ${t.category || ""} ${t.canonical_name || ""} ${tDesc}`.toLowerCase(),
+        view: { type: "templates", highlight: tTitle }
       });
     }
     for (const t of DATA.templates.additional) {
+      const tTitle = String(t.suggested_project_path || t.template || "");
+      const tPath = String(t.template || "");
       SEARCH_INDEX.push({
         kind: "TMPL",
         scopeGroup: "TMPL",
         tagClass: "tmpl",
-        title: t.id,
-        sub: `templates/project-template/${t.template_path}`,
-        titleLow: t.id.toLowerCase(),
-        slugLow: t.template_path.toLowerCase(),
-        haystack: `${t.id} ${t.template_path}`.toLowerCase(),
-        view: { type: "templates", highlight: t.id }
+        title: tTitle,
+        sub: `templates/project-template/${tPath}`,
+        titleLow: tTitle.toLowerCase(),
+        slugLow: tPath.toLowerCase(),
+        haystack: `${tTitle} ${tPath}`.toLowerCase(),
+        view: { type: "templates", highlight: tTitle }
       });
     }
     for (const d of DATA.docs) {
@@ -1539,7 +1544,8 @@
 
     const groups = new Map();
     for (const entry of DATA.templates.entries) {
-      const cat = entry.template_path.split("/")[0];
+      const tPath = String(entry.template || "");
+      const cat = entry.category || tPath.split("/")[0] || "other";
       if (!groups.has(cat)) groups.set(cat, []);
       groups.get(cat).push(entry);
     }
@@ -1557,20 +1563,21 @@
     const accGroup = el("div", { className: "accordion-group" });
     let first = true;
     for (const [cat, items] of groups.entries()) {
-      const hasHighlight = state.highlightTemplate && items.some(it => it.recommended_path === state.highlightTemplate);
+      const hasHighlight = state.highlightTemplate && items.some(it => (it.default_project_path || it.canonical_name || it.template) === state.highlightTemplate);
       const det = el("details", { className: "smooth-acc", open: hasHighlight || (first && !state.highlightTemplate) ? "" : null }, [
         el("summary", { text: `[ ${String(items.length).padStart(2, "0")} ] ${catLabels[cat] || cat}` }),
         el("div", { className: "acc-body" }, [
           el("ul", { style: "margin:6px 0 0;padding-left:18px" }, items.map(it => {
-            const isHl = it.recommended_path === state.highlightTemplate;
+            const label = it.default_project_path || it.canonical_name || it.template;
+            const isHl = label === state.highlightTemplate;
             return el("li", { style: isHl ? "background:rgba(250,204,21,0.14);padding:4px 6px;border-left:2px solid var(--yellow)" : null }, [
               el("a", {
-                href: `${REPO_URL}/blob/main/templates/project-template/${it.template_path}`,
+                href: `${REPO_URL}/blob/main/templates/project-template/${it.template}`,
                 target: "_blank",
                 rel: "noopener noreferrer",
-                text: it.recommended_path
+                text: label
               }),
-              el("span", { style: "font-family:var(--font-mono);font-size:12.5px;color:var(--text-muted)", text: ` — ${it.template_path}` })
+              el("span", { style: "font-family:var(--font-mono);font-size:12.5px;color:var(--text-muted)", text: ` — ${it.template}` })
             ]);
           }))
         ])
@@ -1579,20 +1586,21 @@
       first = false;
     }
 
-    const hasAddHl = state.highlightTemplate && DATA.templates.additional.some(it => it.id === state.highlightTemplate);
+    const hasAddHl = state.highlightTemplate && DATA.templates.additional.some(it => (it.suggested_project_path || it.template) === state.highlightTemplate);
     accGroup.appendChild(el("details", { className: "smooth-acc", open: hasAddHl ? "" : null }, [
       el("summary", { text: `[ +${DATA.templates.additional.length} ] Supplementary Worksheets` }),
       el("div", { className: "acc-body" }, [
         el("ul", { style: "margin:6px 0 0;padding-left:18px" }, DATA.templates.additional.map(it => {
-          const isHl = it.id === state.highlightTemplate;
+          const label = it.suggested_project_path || it.template;
+          const isHl = label === state.highlightTemplate;
           return el("li", { style: isHl ? "background:rgba(250,204,21,0.14);padding:4px 6px;border-left:2px solid var(--yellow)" : null }, [
             el("a", {
-              href: `${REPO_URL}/blob/main/templates/project-template/${it.template_path}`,
+              href: `${REPO_URL}/blob/main/templates/project-template/${it.template}`,
               target: "_blank",
               rel: "noopener noreferrer",
-              text: it.id
+              text: label
             }),
-            el("span", { style: "font-family:var(--font-mono);font-size:12.5px;color:var(--text-muted)", text: ` — ${it.template_path}` })
+            el("span", { style: "font-family:var(--font-mono);font-size:12.5px;color:var(--text-muted)", text: ` — ${it.template}` })
           ]);
         }))
       ])
