@@ -11,10 +11,10 @@ Read earlier decisions first. Ask one short question if only one decision is mis
 | Existing Style Guide, Client-First version, approved typography, shared dependencies, component naming | Global styles |
 | Editable content, static vs CMS, repeat patterns, fields, references, items, sorting, filters, links, empty and pagination states | CMS or component setup |
 | Which updates should propagate, which values vary, whether editors can insert or reorder modules, default or hierarchical composition | Reusable structure |
-| Native Slider vs existing Splide, touch, looping, autoplay, controls, dependencies and responsive settings | Slider implementation |
+| Per-slider engine (Webflow Slider, Swiper or Splide), CMS bindings, linked thumbnails, touch, looping, autoplay, controls, dependencies and responsive settings | Slider implementation |
 | Motion trigger, sequence, interaction scope, reduced-motion state, permitted exceptions, staging permissions | Motion and testing |
 
-If the source already uses Splide or the brief explicitly asks for reusable components, carry that forward. Ask only for ambiguous choices. If an apparent source defect conflicts with fidelity or accessibility, document it and propose a specific correction. Never silently reproduce a broken action.
+If the source already uses Swiper or Splide or the brief explicitly asks for reusable components, carry that forward. Ask only for ambiguous choices. If an apparent source defect conflicts with fidelity or accessibility, document it and propose a specific correction. Never silently reproduce a broken action.
 
 ## Save tokens without losing fidelity
 

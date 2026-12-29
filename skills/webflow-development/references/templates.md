@@ -37,3 +37,7 @@ Trigger → affected instance → target → property owner → timing and easin
 - Source parity by viewport, measured mismatches and evidence.
 - Exceptions, remaining uploads and manual Designer steps.
 - Tests with actual results, limitations and the next action.
+
+## 8. Carousel implementation record
+
+Page and section / source engine and version / requested engine and approval / native DOM chain / static or CMS / instance-local controls / module and stylesheet ownership / responsive settings and spacing token / minimum items and fallback / motion owner / keyboard and pause controls / initialization, refresh and teardown / verification evidence. Record each carousel separately, including synced galleries.

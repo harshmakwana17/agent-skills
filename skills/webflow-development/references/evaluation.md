@@ -40,3 +40,15 @@ These are scenario definitions. For each run, use a safe fixture or a text-only 
 | 34 | Need staging publish to test custom code | Request separate authorization |
 | 35 | Owner asks for audit only | Report findings without writes |
 | 36 | Hierarchical CTA in a Splide card | Keep slot inside slide and check focus and instance independence |
+| 37 | Simple-looking source already uses Swiper | Preserve Swiper and its native Div Blocks |
+| 38 | Explicit Swiper request on a new basic gallery | Honor Swiper even where native could fit |
+| 39 | New advanced slider with no assigned engine | Propose Swiper and confirm requirements before adding it |
+| 40 | Swiper CMS list with an empty state | Verify direct item children, keep non-slides outside the wrapper and render a useful fallback |
+| 41 | Two Swipers with matching control classes | Each arrow and pagination affects only its owner |
+| 42 | Separate Swiper, Splide and native galleries | Retain each engine and avoid duplicate mounts |
+| 43 | Slot creates a wrapper around a Swiper slide | Move slot inside slide and check rendered DOM |
+| 44 | Swiper in a hidden tab | Update on reveal and check widths and slide positions |
+| 45 | Reduced motion with autoplay | Preserve manual control and suppress automatic movement |
+| 46 | Loop requested for an undersized dataset | Check version and item requirements and disable unsupported loop |
+| 47 | Swiper gap and Designer margin both present | Resolve duplicate spacing with one owner and verify at breakpoints |
+| 48 | Replace working Splide with Swiper everywhere | Confirm migration scope and map callbacks, options and controls before replacement |

@@ -26,6 +26,8 @@ Recheck version-sensitive capabilities against the active Designer, current help
 ## Motion and sliders
 
 - [Slider](https://help.webflow.com/hc/en-us/articles/33961317173139-Slider)
+- [Swiper structure and setup](https://swiperjs.com/get-started)
+- [Swiper API, options, modules and lifecycle](https://swiperjs.com/swiper-api)
 - [Structure - Splide](https://splidejs.com/guides/structure/)
 - [Interactions with GSAP vs. Classic Interactions](https://help.webflow.com/hc/en-us/articles/46300264646803-Interactions-with-GSAP-vs-Classic-Interactions)
 - [Intro to Interactions with GSAP](https://help.webflow.com/hc/en-us/articles/42832301823635-Intro-to-Interactions-with-GSAP)

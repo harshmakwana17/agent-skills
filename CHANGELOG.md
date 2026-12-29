@@ -4,6 +4,11 @@ Record meaningful changes to the library and each skill. Skill versions are inde
 
 ## Unreleased
 
+### Webflow Development — 1.1.0
+
+- Add Swiper alongside Splide and the native Slider, with per-carousel selection, editable Div Blocks, CMS and slot placement, scoped controls and lifecycle examples.
+- Add a carousel worksheet and 12 evaluation scenarios, bringing the skill to 8 templates and 48 scenarios.
+
 ### Webflow Development — 1.0.0
 
 - Add a Client-First workflow for native Webflow builds and HTML/CSS/JS conversions, including asset handoff, reusable components, slots, rem and clamp() sizing, sliders, motion and visual verification.

@@ -1,14 +1,14 @@
 ---
 name: webflow-development
-description: Build, convert, audit or repair editable Webflow Designer sites using Finsweet Client-First. Use for pixel-matched HTML/CSS/JS to Webflow migration, native elements, Style Guides, responsive rem and clamp(), Webflow components, props, hierarchical slots, CMS, native Sliders, Splide Div Blocks and Interactions with GSAP. Includes Hinglish requests such as “Webflow me same banao” and “hierarchical component se banao”. For standalone React or CSS naming without Webflow use the relevant frontend skill.
+description: Build, convert, audit or repair editable Webflow Designer sites using Finsweet Client-First. Use for pixel-matched HTML/CSS/JS to Webflow migration, native elements, Style Guides, responsive rem and clamp(), Webflow components, props, hierarchical slots, CMS, native Sliders, Swiper and Splide carousels on native Div Blocks and Interactions with GSAP. Includes Hinglish requests such as “Webflow me same banao” and “hierarchical component se banao”. For standalone React or CSS naming without Webflow use the relevant frontend skill.
 metadata:
   author: Harsh Makwana
-  version: "1.0.0"
+  version: "1.1.0"
 ---
 
 # Webflow Development · Client-First
 
-Version 1.0.0 · Harsh Makwana
+Version 1.1.0 · Harsh Makwana
 
 Deliver an editable Webflow project matching the approved source in structure, rendered appearance and behavior. Preserve client edits, accessibility and site conventions. Never equate a screenshot, exported HTML or Code Embed with a native build.
 
@@ -34,7 +34,7 @@ Deliver an editable Webflow project matching the approved source in structure, r
 2. Audit or prepare the authorized Style Guide first. Follow [native Client-First structure](references/structure.md). Build every section, layout, text, image, form, CMS list and control with actual editable Designer elements. Keep ordinary CSS in the Style panel. Use native variables, rem dimensions, relative layout units and calibrated clamp() for fluid ranges. Do not author px styling, set a fixed root size or paste source stylesheets.
 3. Identify shared patterns proactively. Use real main components and instances with properties, variants and slots following [components and hierarchy](references/components.md). For hierarchical requests confirm the editing model before building. Never infer internal slot wiring from appearance. Keep any G10X-style reference optional and user-directed.
 4. Prototype a representative section, check it against the source on desktop and mobile, then reuse approved patterns. Do not add a new prototype approval step unless requested or required by the project. Build remaining sections in manageable batches. Re-read only affected nodes after writes. Resume safely from verified IDs and avoid duplicating successful writes.
-5. Use [slider routing](references/sliders.md). Keep existing Splide on native Div Blocks. Build simple sliders with the native Slider. Never mount two carousel engines on the same content.
+5. Use [slider routing](references/sliders.md). Apply it to every slider, including CMS, nested components and responsive variants. Honor an explicit Swiper or Splide choice. Preserve existing engines unless a migration is approved. Build Swiper and Splide with native Div Blocks. Use the native Slider for simple unassigned sliders. For new advanced sliders without a specified engine, propose Swiper first and confirm the dependency. Never mount two carousel engines on the same content.
 6. Use [motion and code exceptions](references/motion.md). Match the source through Webflow Interactions or native Interactions with GSAP first. Only use scoped custom CSS or JS for a verified gap. Preserve existing working behavior and document placement, reason, fallback and removal for each exception.
 7. Follow [verification](references/verification.md) on desktop, tablet, mobile landscape, mobile portrait and intermediate widths. Fix in-scope discrepancies and retest. Never claim exact parity from a single screenshot or untested animation.
 

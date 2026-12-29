@@ -8,7 +8,7 @@ Use the existing Style Guide page. For an authorized new system, establish a Sty
 
 - Start with native variable collections and semantic aliases for color, type, spacing, radius, content widths and motion values where supported. Prefer an existing token only when its design purpose matches. Reuse real spacing values from the design. Verify that variable modes and inherited breakpoints resolve correctly.
 - Use global utilities such as `padding-global`, `container-large`, `padding-section-medium`, `heading-style-h2` and `text-size-large` when they have a shared purpose. Use a base plus an `is-` modifier for local variants, e.g. `button is-secondary`. Inspect class order before changing a combo.
-- Group custom classes by purpose with an underscore and hyphenate multiword identifiers, e.g. `section_home-hero`, `home-hero_content`, `service-card_title`. Library classes such as `splide__track` are integration contracts. Keep them literal. Place script hooks on data attributes where possible.
+- Group custom classes by purpose with an underscore and hyphenate multiword identifiers, e.g. `section_home-hero`, `home-hero_content`, `service-card_title`. Library classes such as `swiper`, `swiper-wrapper`, `swiper-slide` and `splide__track` are integration contracts. Keep them literal. Place script hooks on data attributes where possible.
 - Use shared utilities for shared visual rules and native components for shared structure. Avoid duplicated numbered classes, page-specific styling on global utilities and arbitrary wrappers. Name key Navigator nodes for editors.
 
 ## Navigator example for a new page

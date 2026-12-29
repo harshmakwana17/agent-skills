@@ -36,7 +36,7 @@ Services Section · main component
     Footer Action · optional nested Button
 ```
 
-This is an editor model. Inspect the actual rendered wrappers before relying on grid or flex children. A slot's wrapper may need the layout styles itself. Keep the required Splide direct-child chain intact by placing the card and its Actions slot inside the slide. In a carousel, do not place the generic Cards slot between the list and its slides.
+This is an editor model. Inspect the actual rendered wrappers before relying on grid or flex children. A slot's wrapper may need the layout styles itself. Put the card and its Actions slot inside each `.swiper-slide` or `.splide__slide`. Keep the slide a direct child of `.swiper-wrapper` or `.splide__list` respectively. Do not insert a generic Cards slot or component wrapper between these nodes. Keep navigation targets local to each instance.
 
 ## Build and test
 
