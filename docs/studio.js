@@ -3,8 +3,15 @@
 
   const REPO_URL = "https://github.com/harshmakwana17/agent-skills";
   const RAW_BASE = "https://raw.githubusercontent.com/harshmakwana17/agent-skills/main/";
+  const THERMAL_COLORS = [
+    "#DC2626", "#DC2626", "#DC2626",
+    "#F05A24", "#F05A24", "#F05A24",
+    "#F59E0B", "#F59E0B", "#F59E0B",
+    "#FACC15", "#FACC15", "#FACC15",
+  ];
 
   let DATA = null;
+  let SEARCH_INDEX = [];
   const state = {
     query: "",
     openDomains: new Set(["ai", "seo"]),
@@ -14,9 +21,14 @@
     tabs: [{ id: "overview", label: "Overview", view: { type: "overview" }, pinned: true }],
     activeTabId: "overview",
     domainFilter: "all",
+    allSkillsFilter: "all",
+    selectedBarSlug: null,
     skillSubtab: "doc", // doc | refs | install
     installTool: "antigravity",
     refCache: new Map(),
+    paletteOpen: false,
+    paletteIdx: 0,
+    paletteMatches: [],
   };
 
   const TOOL_PATHS = {
@@ -57,7 +69,7 @@
     }
   ];
 
-  // ---------- Helpers ----------
+  // ---------- DOM & Text Helpers ----------
   function el(tag, attrs = {}, children = []) {
     const node = document.createElement(tag);
     for (const [k, v] of Object.entries(attrs)) {
@@ -102,7 +114,7 @@
       await navigator.clipboard.writeText(txt);
       showToast(label);
     } catch {
-      const ta = el("textarea", { value: txt, style: "position:fixed;opacity:0" });
+      const ta = el("textarea", { style: "position:fixed;opacity:0" });
       ta.value = txt;
       document.body.appendChild(ta);
       ta.select();
@@ -120,9 +132,20 @@
     return "#";
   }
 
+  function slugifyHeading(txt) {
+    return String(txt || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+  }
+
+  function activationPromptFor(sk) {
+    return `Use ${sk.slug} for this task.\nInspect existing docs and constraints first, ask only missing consequential decisions, propose a scoped plan, and wait for my explicit approval before editing code or running external actions.`;
+  }
+
   // Pure DOM Markdown renderer (zero innerHTML injection)
   function appendInline(parent, text) {
-    const tokenRe = /(`[^`]+`|\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g;
+    const tokenRe = /(`[^`]+`|\*\*[^*]+\*\*|\*[^*\n]+\*|\[[^\]]+\]\([^)]+\))/g;
     let last = 0;
     let m;
     while ((m = tokenRe.exec(text)) !== null) {
@@ -131,7 +154,13 @@
       if (tok.startsWith("`")) {
         parent.appendChild(el("code", { text: tok.slice(1, -1) }));
       } else if (tok.startsWith("**")) {
-        parent.appendChild(el("strong", { text: tok.slice(2, -2) }));
+        const strong = el("strong");
+        appendInline(strong, tok.slice(2, -2));
+        parent.appendChild(strong);
+      } else if (tok.startsWith("*")) {
+        const em = el("em");
+        appendInline(em, tok.slice(1, -1));
+        parent.appendChild(em);
       } else if (tok.startsWith("[")) {
         const lm = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(tok);
         if (lm) {
@@ -150,9 +179,10 @@
     if (last < text.length) parent.appendChild(document.createTextNode(text.slice(last)));
   }
 
-  function renderMarkdown(md) {
+  function renderMarkdown(md, opts = {}) {
     const container = el("div", { className: "md-doc" });
     const lines = (md || "").replace(/\r\n/g, "\n").split("\n");
+    const headings = [];
     let i = 0;
 
     while (i < lines.length) {
@@ -189,9 +219,13 @@
       // Headings
       const hm = /^(#{1,4})\s+(.+)$/.exec(line);
       if (hm) {
-        const h = el(`h${hm[1].length}`);
-        appendInline(h, hm[2].trim());
+        const lvl = hm[1].length;
+        const rawTitle = hm[2].trim();
+        const hid = `sec-${slugifyHeading(rawTitle)}`;
+        const h = el(`h${lvl}`, { id: hid });
+        appendInline(h, rawTitle);
         container.appendChild(h);
+        if (lvl === 2) headings.push({ id: hid, text: rawTitle });
         i++;
         continue;
       }
@@ -209,7 +243,7 @@
         continue;
       }
 
-      // Markdown table
+      // Markdown table (wrapped for mobile horizontal scroll)
       if (line.includes("|") && i + 1 < lines.length && /^\s*\|?[\s:-]+\|/.test(lines[i + 1])) {
         const parseRow = r => r.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(c => c.trim());
         const headers = parseRow(line);
@@ -236,7 +270,7 @@
           i++;
         }
         tbl.appendChild(tbody);
-        container.appendChild(tbl);
+        container.appendChild(el("div", { className: "table-scroll" }, tbl));
         continue;
       }
 
@@ -271,7 +305,226 @@
       appendInline(p, pLines.join(" "));
       container.appendChild(p);
     }
+
+    if (opts.withToc && headings.length > 2) {
+      const toc = el("div", { className: "toc-strip" }, [
+        el("span", { className: "toc-label", text: "[ SECTIONS ]" }),
+        ...headings.slice(0, 12).map(h => el("button", {
+          type: "button",
+          className: "toc-pill",
+          text: h.text,
+          onClick: () => {
+            const target = container.querySelector(`#${CSS.escape(h.id)}`);
+            target?.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }))
+      ]);
+      const frag = document.createDocumentFragment();
+      frag.append(toc, container);
+      return frag;
+    }
+
     return container;
+  }
+
+  // ---------- Reusable Thermal Card Builders ----------
+  function buildThermalMeter(refCount, maxSegs = 12) {
+    const lit = refCount === 0 ? 3 : Math.min(maxSegs, Math.max(3, Math.round(2 + (refCount / 59) * (maxSegs - 2))));
+    return el("div", { className: "scard-meter", title: `${refCount || "Standalone"} references` },
+      Array.from({ length: maxSegs }, (_, i) =>
+        el("span", {
+          className: "meter-seg",
+          style: i < lit ? `background:${THERMAL_COLORS[i % THERMAL_COLORS.length]}` : null
+        })
+      )
+    );
+  }
+
+  function buildSkillCard(sk) {
+    const dom = DATA.domains.find(d => d.id === sk.domain);
+    const badge = sk.refCount ? `v${sk.version} · ${sk.refCount} REFS` : `v${sk.version} · CORE`;
+    const tagLabel = sk.tag || (dom ? dom.short.toUpperCase() : sk.domain.toUpperCase());
+
+    const card = el("article", {
+      className: "scard",
+      style: `border-top:2px solid ${sk.color}`
+    });
+
+    const body = el("div", {
+      className: "scard-body",
+      role: "button",
+      tabindex: "0",
+      onClick: () => navigateTo({ type: "skill", slug: sk.slug }),
+      onKeydown: e => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          navigateTo({ type: "skill", slug: sk.slug });
+        }
+      }
+    }, [
+      el("div", { className: "tcard-top" }, [
+        el("span", { className: "tcard-tag", style: `color:${sk.color}` }, [
+          el("span", { className: "scard-beacon", style: `background:${sk.color}` }),
+          tagLabel
+        ]),
+        el("span", { className: "tcard-badge", text: badge })
+      ]),
+      el("h4", { className: "tcard-title", text: sk.title }),
+      el("div", { className: "scard-accent-line", style: `background:${sk.color}` }),
+      el("p", { className: "tcard-desc", text: sk.tagline || sk.description })
+    ]);
+
+    const foot = el("div", { className: "scard-foot" }, [
+      buildThermalMeter(sk.refCount),
+      el("div", { className: "scard-actions" }, [
+        el("button", {
+          type: "button",
+          className: "scard-mini-btn",
+          text: "Copy Prompt",
+          onClick: e => {
+            e.stopPropagation();
+            copyText(activationPromptFor(sk), `${sk.title} prompt copied`);
+          }
+        }),
+        el("button", {
+          type: "button",
+          className: "scard-mini-btn",
+          style: `color:${sk.color}`,
+          text: "SKILL.md ↗",
+          onClick: e => {
+            e.stopPropagation();
+            navigateTo({ type: "skill", slug: sk.slug });
+          }
+        })
+      ])
+    ]);
+
+    card.append(body, foot);
+    return card;
+  }
+
+  // ---------- Mobile Drawer Helpers ----------
+  function setMobileDrawer(open) {
+    const sb = document.getElementById("sidebar");
+    const bd = document.getElementById("sidebar-backdrop");
+    const btn = document.getElementById("mobile-menu-btn");
+    if (sb) sb.classList.toggle("mobile-open", open);
+    if (bd) bd.classList.toggle("open", open);
+    if (btn) btn.setAttribute("aria-expanded", String(open));
+  }
+
+  // ---------- Command Palette (⌘K) ----------
+  function buildSearchIndex() {
+    SEARCH_INDEX = [];
+    for (const sk of DATA.skills) {
+      const dom = DATA.domains.find(d => d.id === sk.domain);
+      SEARCH_INDEX.push({
+        kind: "SKILL",
+        tagClass: "skill",
+        title: sk.title,
+        sub: `${dom ? dom.short : sk.domain} · v${sk.version} · ${sk.refCount || "CORE"}`,
+        haystack: `${sk.title} ${sk.slug} ${sk.tag || ""} ${sk.description} ${sk.tagline || ""}`.toLowerCase(),
+        view: { type: "skill", slug: sk.slug }
+      });
+      for (const r of sk.refs) {
+        SEARCH_INDEX.push({
+          kind: r.kind || "REF",
+          tagClass: (r.kind || "ref").toLowerCase(),
+          title: `${sk.title} / ${r.title}`,
+          sub: `skills/${sk.slug}/references/${r.file}`,
+          haystack: `${sk.title} ${sk.slug} ${r.title} ${r.file}`.toLowerCase(),
+          view: { type: "ref", slug: sk.slug, file: r.file }
+        });
+      }
+    }
+    for (const d of DATA.docs) {
+      SEARCH_INDEX.push({
+        kind: "DOC",
+        tagClass: "ref",
+        title: d.title,
+        sub: d.path,
+        haystack: `${d.title} ${d.path} ${d.id}`.toLowerCase(),
+        view: { type: "doc", id: d.id }
+      });
+    }
+  }
+
+  function renderPaletteResults() {
+    const q = (document.getElementById("cmd-input")?.value || "").trim().toLowerCase();
+    const list = document.getElementById("cmd-results");
+    const countEl = document.getElementById("cmd-count");
+    if (!list) return;
+
+    let matches;
+    if (!q) {
+      matches = SEARCH_INDEX.filter(x => x.kind === "SKILL").slice(0, 14);
+    } else {
+      const terms = q.split(/\s+/).filter(Boolean);
+      matches = SEARCH_INDEX
+        .filter(item => terms.every(t => item.haystack.includes(t)))
+        .sort((a, b) => (a.kind === "SKILL" ? -1 : 1) - (b.kind === "SKILL" ? -1 : 1))
+        .slice(0, 36);
+    }
+
+    state.paletteMatches = matches;
+    if (state.paletteIdx >= matches.length) state.paletteIdx = 0;
+
+    list.replaceChildren();
+    if (matches.length === 0) {
+      list.appendChild(el("div", {
+        style: "padding:18px;text-align:center;font-family:var(--font-mono);font-size:12px;color:var(--text-muted);",
+        text: `No skills, references, or docs match "${q}".`
+      }));
+    } else {
+      matches.forEach((m, idx) => {
+        list.appendChild(el("button", {
+          type: "button",
+          className: `cmd-item${idx === state.paletteIdx ? " selected" : ""}`,
+          role: "option",
+          "aria-selected": String(idx === state.paletteIdx),
+          onMouseenter: () => {
+            state.paletteIdx = idx;
+            list.querySelectorAll(".cmd-item").forEach((elNode, j) => {
+              elNode.classList.toggle("selected", j === idx);
+            });
+          },
+          onClick: () => {
+            closeCmdPalette();
+            navigateTo(m.view);
+          }
+        }, [
+          el("span", { className: "cmd-item-left" }, [
+            el("span", { className: `method-tag ${m.tagClass}`, text: m.kind }),
+            el("span", { className: "cmd-item-title", text: m.title })
+          ]),
+          el("span", { className: "cmd-item-sub", text: m.sub })
+        ]));
+      });
+    }
+
+    if (countEl) {
+      countEl.textContent = q ? `${matches.length} RESULTS` : `${DATA.skills.length} SKILLS · ${DATA.meta.refCount} REFS · ${DATA.docs.length} DOCS`;
+    }
+    list.querySelector(".cmd-item.selected")?.scrollIntoView({ block: "nearest" });
+  }
+
+  function openCmdPalette(initialQuery = "") {
+    const pal = document.getElementById("cmd-palette");
+    const inp = document.getElementById("cmd-input");
+    if (!pal || !inp) return;
+    state.paletteOpen = true;
+    state.paletteIdx = 0;
+    pal.hidden = false;
+    if (initialQuery) inp.value = initialQuery;
+    renderPaletteResults();
+    setTimeout(() => { inp.focus(); inp.select(); }, 20);
+  }
+
+  function closeCmdPalette() {
+    const pal = document.getElementById("cmd-palette");
+    if (!pal) return;
+    state.paletteOpen = false;
+    pal.hidden = true;
   }
 
   // ---------- Navigation & Tabs ----------
@@ -298,6 +551,14 @@
       return d ? d.title : view.id;
     }
     return "Studio";
+  }
+
+  function hashForView(view) {
+    if (view.type === "skill") return `#skill/${view.slug}`;
+    if (view.type === "ref") return `#ref/${view.slug}/${view.file}`;
+    if (view.type === "doc") return `#doc/${view.id}`;
+    if (view.type === "overview") return "#";
+    return `#${view.type}`;
   }
 
   function navigateTo(view, opts = {}) {
@@ -329,6 +590,17 @@
     }
     state.activeTabId = tid;
 
+    // Update page title & hash safely without triggering duplicate hashchange
+    const lbl = labelForView(view);
+    document.title = view.type === "overview"
+      ? "Agent Skills Studio — 39 Reusable AI Agent Skills & 82 Templates | Harsh Makwana"
+      : `${lbl} — Agent Skills Studio`;
+
+    const targetHash = hashForView(view);
+    if (!opts.fromHash && location.hash !== targetHash) {
+      history.replaceState(null, "", targetHash === "#" ? location.pathname + location.search : targetHash);
+    }
+
     // Update rail active icon
     const railMap = {
       overview: "overview",
@@ -345,9 +617,7 @@
       b.classList.toggle("active", b.dataset.rail === rTarget);
     });
 
-    // Close mobile sidebar drawer on navigation
-    document.getElementById("sidebar")?.classList.remove("mobile-open");
-
+    setMobileDrawer(false);
     renderSidebar();
     renderTabs();
     renderMain();
@@ -359,7 +629,6 @@
     const scroll = document.getElementById("sidebar-scroll");
     scroll.replaceChildren();
 
-    // Top Quick Views
     scroll.appendChild(el("div", { className: "sidebar-section-label", text: "WORKSPACE" }));
     const quickItems = [
       { id: "overview", label: "Overview", count: "LIVE", color: "#DC2626" },
@@ -383,8 +652,7 @@
       ]));
     }
 
-    // Domain Folders & Nested Skill Trees
-    scroll.appendChild(el("div", { className: "sidebar-section-label", text: "SKILL DOMAINS (39)" }));
+    scroll.appendChild(el("div", { className: "sidebar-section-label", text: `SKILL DOMAINS (${DATA.skills.length})` }));
 
     let matchesTotal = 0;
     for (const dom of DATA.domains) {
@@ -465,7 +733,6 @@
         skRow.append(expBtn, rowBtn, countBadge);
         skNode.appendChild(skRow);
 
-        // Nested files inside skill (API-tree style: SKILL / TMPL / EVAL / SRCS / REFS)
         const skWrap = el("div", { className: "tree-children-wrap" });
         const skInner = el("div", { className: "tree-children-inner" });
 
@@ -561,8 +828,7 @@
       }));
     }
 
-    // Core Docs Folder
-    scroll.appendChild(el("div", { className: "sidebar-section-label", text: "DOCUMENTATION (9)" }));
+    scroll.appendChild(el("div", { className: "sidebar-section-label", text: `DOCUMENTATION (${DATA.docs.length})` }));
     for (const d of DATA.docs) {
       const isAct = state.activeView.type === "doc" && state.activeView.id === d.id;
       scroll.appendChild(el("button", {
@@ -630,7 +896,7 @@
   }
 
   function renderOverview(stage) {
-    // 1. Industrial Telemetry Hero + Interactive Breakdown
+    // 1. Industrial Telemetry Hero + Interactive Thermal Breakdown
     const hero = el("section", { className: "telemetry-hero" });
 
     const dots = el("div", { className: "pixel-dots" }, [
@@ -648,7 +914,12 @@
       el("p", {
         className: "hero-sub",
         text: "A documentation-first library of 39 portable SKILL.md packages, 680 specialist reference guides, and 82 project templates for Google Antigravity, Claude Code, Cursor, and OpenAI Codex."
-      })
+      }),
+      el("div", { style: "display:flex;flex-wrap:wrap;gap:8px;margin-top:14px" }, [
+        el("button", { type: "button", className: "top-btn accent", text: "Browse All 39 Cards →", onClick: () => navigateTo({ type: "all-skills" }) }),
+        el("button", { type: "button", className: "top-btn", text: "Quick Search (⌘K)", onClick: () => openCmdPalette() }),
+        el("button", { type: "button", className: "top-btn", text: "82 Templates", onClick: () => navigateTo({ type: "templates" }) }),
+      ])
     ]);
 
     const rightHero = el("div", { className: "bracket-stats" }, [
@@ -687,6 +958,7 @@
         className: `dropdown-opt${state.domainFilter === opt.id ? " selected" : ""}`,
         onClick: () => {
           state.domainFilter = opt.id;
+          state.selectedBarSlug = null;
           renderMain();
         }
       }, [
@@ -718,13 +990,15 @@
     DATA.skills.forEach((sk, idx) => {
       const pct = Math.max(20, Math.round(((sk.refCount || 8) / maxRefs) * 100));
       const dimmed = state.domainFilter !== "all" && sk.domain !== state.domainFilter;
+      const selected = state.selectedBarSlug === sk.slug;
       const btn = el("button", {
         type: "button",
-        className: `tbar${dimmed ? " dimmed" : ""}`,
+        className: `tbar${dimmed ? " dimmed" : ""}${selected ? " selected" : ""}`,
+        style: `--bar-idx:${idx}`,
         title: `${sk.title} (v${sk.version} · ${sk.refCount} refs)`,
         onMouseenter: () => {
           hoverBar.replaceChildren(
-            el("span", {}, ["[ ", el("strong", { text: sk.title }), ` ] · v${sk.version} · ${sk.refCount} reference guides`]),
+            el("span", {}, ["[ ", el("strong", { text: sk.title }), ` ] · v${sk.version} · ${sk.refCount || "CORE"} reference guides`]),
             el("span", { style: `color:${sk.color}`, text: "CLICK TO OPEN ↗" })
           );
         },
@@ -738,11 +1012,93 @@
       barsCanvas.appendChild(btn);
     });
 
-    breakdown.append(barsCanvas, hoverBar);
+    breakdown.append(el("div", { className: "bars-scroll" }, barsCanvas), hoverBar);
     hero.appendChild(breakdown);
     stage.appendChild(hero);
 
-    // 2. What It Does & Comparison Matrix
+    // 2. 5-Domain Architecture Cards (Interactive)
+    const domSec = el("section", { className: "sec-block" }, [
+      el("div", { className: "sec-kicker", text: "[ DOMAIN ARCHITECTURE · 5 SPECIALIST CLUSTERS ]" }),
+      el("h2", { className: "sec-title", text: "Explore 39 Skills by Engineering Domain" })
+    ]);
+    const domGrid = el("div", { className: "domain-cards-grid" });
+    for (const dom of DATA.domains) {
+      const domSkills = DATA.skills.filter(s => s.domain === dom.id);
+      const totalDomRefs = domSkills.reduce((a, b) => a + (b.refCount || 0), 0);
+      domGrid.appendChild(el("button", {
+        type: "button",
+        className: "dcard",
+        style: `border-top:2px solid ${dom.color}`,
+        onClick: () => {
+          state.allSkillsFilter = dom.id;
+          navigateTo({ type: "all-skills" });
+        }
+      }, [
+        el("div", {}, [
+          el("div", { className: "tcard-top" }, [
+            el("span", { className: "tcard-tag", style: `color:${dom.color}`, text: `[ DOMAIN ${dom.num} ]` }),
+            el("span", { className: "tcard-badge", text: `${domSkills.length} SKILLS · ${totalDomRefs} REFS` })
+          ]),
+          el("h3", { className: "tcard-title", text: dom.name }),
+          el("p", { className: "tcard-desc", text: domSkills.map(x => x.cardTitle || x.title).join(" · ") })
+        ]),
+        buildThermalMeter(Math.round(totalDomRefs / 4), 10)
+      ]));
+    }
+    domSec.appendChild(domGrid);
+    stage.appendChild(domSec);
+
+    // 3. Filterable Thermal Skill Cards Showcase directly on Overview
+    const cardsSec = el("section", { className: "sec-block" }, [
+      el("div", { className: "accordion-head", style: "flex-wrap:wrap" }, [
+        el("div", {}, [
+          el("div", { className: "sec-kicker", text: "[ SKILL CARDS · INTERACTIVE GRID ]" }),
+          el("h2", { className: "sec-title", style: "margin:0", text: "Filter & Launch Skill Packages" })
+        ]),
+        el("button", {
+          type: "button",
+          className: "top-btn accent",
+          text: "Open Full Catalog (39) →",
+          onClick: () => navigateTo({ type: "all-skills" })
+        })
+      ])
+    ]);
+
+    const pillBar = el("div", { className: "filter-pills" });
+    const pillOptions = [{ id: "all", label: "All Domains (39)", color: "#F5F5F5" }, ...DATA.domains.map(d => ({ id: d.id, label: `${d.num} · ${d.short} (${d.skills.length})`, color: d.color }))];
+    for (const po of pillOptions) {
+      pillBar.appendChild(el("button", {
+        type: "button",
+        className: `filter-pill${state.domainFilter === po.id ? " active" : ""}`,
+        onClick: () => {
+          state.domainFilter = po.id;
+          renderMain();
+        }
+      }, [
+        el("i", { style: `background:${po.color}` }),
+        po.label
+      ]));
+    }
+    cardsSec.appendChild(pillBar);
+
+    const visibleSkills = state.domainFilter === "all"
+      ? DATA.skills.slice(0, 8)
+      : DATA.skills.filter(s => s.domain === state.domainFilter);
+    const previewGrid = el("div", { className: "card-grid-2" }, visibleSkills.map(buildSkillCard));
+    cardsSec.appendChild(previewGrid);
+    if (state.domainFilter === "all") {
+      cardsSec.appendChild(el("div", { style: "margin-top:12px;text-align:center" }, [
+        el("button", {
+          type: "button",
+          className: "top-btn",
+          text: `Showing 8 of 39 skills — View all 39 skill cards →`,
+          onClick: () => { state.allSkillsFilter = "all"; navigateTo({ type: "all-skills" }); }
+        })
+      ]));
+    }
+    stage.appendChild(cardsSec);
+
+    // 4. What It Does & Comparison Matrix
     const cmpSec = el("section", { className: "sec-block" }, [
       el("div", { className: "sec-kicker", text: "[ WHAT IT DOES & COMPARISON ]" }),
       el("h2", { className: "sec-title", text: "Why use Agent Skills instead of ad-hoc prompts?" }),
@@ -767,7 +1123,7 @@
     cmpSec.appendChild(cmpGrid);
     stage.appendChild(cmpSec);
 
-    // 3. 4-Step How It Works
+    // 5. 4-Step How It Works
     const howSec = el("section", { className: "sec-block" }, [
       el("div", { className: "sec-kicker", text: "[ HOW IT WORKS ]" }),
       el("h2", { className: "sec-title", text: "4-Step Execution Pipeline" }),
@@ -780,7 +1136,7 @@
     ]);
     stage.appendChild(howSec);
 
-    // 4. Interactive Quick Start Switcher
+    // 6. Interactive Quick Start Switcher
     const qsSec = el("section", { className: "sec-block" }, [
       el("div", { className: "sec-kicker", text: "[ QUICK START ]" }),
       el("h2", { className: "sec-title", text: "Install in under 60 seconds" })
@@ -808,7 +1164,7 @@
     );
     stage.appendChild(qsSec);
 
-    // 5. Smooth Animated FAQ Section
+    // 7. Smooth Animated FAQ Section
     renderFaqSection(stage);
   }
 
@@ -823,32 +1179,39 @@
   function renderAllSkills(stage) {
     const head = el("section", { className: "sec-block" }, [
       el("div", { className: "sec-kicker", text: "[ SKILL CATALOG · 39 PACKAGES · 680 REFERENCES ]" }),
-      el("h2", { className: "sec-title", text: "Click any skill to open its SKILL.md, references & install prompt" })
+      el("h2", { className: "sec-title", text: "Thermal Skill Cards — Click any card to inspect SKILL.md, refs & prompt" })
     ]);
 
-    for (const dom of DATA.domains) {
+    const pillBar = el("div", { className: "filter-pills" });
+    const opts = [{ id: "all", label: "All Domains (39)", color: "#F5F5F5" }, ...DATA.domains.map(d => ({ id: d.id, label: `${d.num} · ${d.short} (${d.skills.length})`, color: d.color }))];
+    for (const po of opts) {
+      pillBar.appendChild(el("button", {
+        type: "button",
+        className: `filter-pill${state.allSkillsFilter === po.id ? " active" : ""}`,
+        onClick: () => {
+          state.allSkillsFilter = po.id;
+          renderMain();
+        }
+      }, [
+        el("i", { style: `background:${po.color}` }),
+        po.label
+      ]));
+    }
+    head.appendChild(pillBar);
+
+    const domainsToShow = state.allSkillsFilter === "all"
+      ? DATA.domains
+      : DATA.domains.filter(d => d.id === state.allSkillsFilter);
+
+    for (const dom of domainsToShow) {
       const domSkills = DATA.skills.filter(s => s.domain === dom.id);
+      const totalRefs = domSkills.reduce((a, b) => a + (b.refCount || 0), 0);
       head.appendChild(el("h3", {
         style: `margin:20px 0 10px;font-family:var(--font-mono);font-size:13px;color:${dom.color};letter-spacing:0.06em`,
-        text: `[ DOMAIN ${dom.num} ] ${dom.name.toUpperCase()} (${domSkills.length})`
+        text: `[ DOMAIN ${dom.num} ] ${dom.name.toUpperCase()} (${domSkills.length} SKILLS · ${totalRefs} REFS)`
       }));
 
-      const grid = el("div", { className: "card-grid-2" });
-      for (const sk of domSkills) {
-        grid.appendChild(el("button", {
-          type: "button",
-          className: "tcard clickable",
-          style: `border-top:2px solid ${sk.color}`,
-          onClick: () => navigateTo({ type: "skill", slug: sk.slug })
-        }, [
-          el("div", { className: "tcard-top" }, [
-            el("span", { className: "tcard-tag", style: `color:${sk.color}`, text: dom.short.toUpperCase() }),
-            el("span", { className: "tcard-badge", text: `v${sk.version} · ${sk.refCount ? `${sk.refCount} REFS` : "CORE"}` })
-          ]),
-          el("h4", { className: "tcard-title", text: sk.title }),
-          el("p", { className: "tcard-desc", text: sk.description })
-        ]));
-      }
+      const grid = el("div", { className: "card-grid-2" }, domSkills.map(buildSkillCard));
       head.appendChild(grid);
     }
     stage.appendChild(head);
@@ -860,7 +1223,7 @@
     const dom = DATA.domains.find(d => d.id === sk.domain);
 
     const head = el("section", { className: "inspector-head", style: `border-top:3px solid ${sk.color}` });
-    const promptTxt = `Use ${sk.slug} for this task.\nInspect existing docs and constraints first, ask only missing consequential decisions, propose a scoped plan, and wait for my explicit approval before editing code or running external actions.`;
+    const promptTxt = activationPromptFor(sk);
     const tp = TOOL_PATHS[state.installTool];
     const installCmd = `cp -r agent-skills/skills/${sk.slug} my-project/${tp.proj}`;
 
@@ -868,11 +1231,11 @@
       el("div", {}, [
         el("div", { className: "tcard-tag", style: `color:${sk.color}`, text: `[ DOMAIN ${dom.num} · ${dom.short.toUpperCase()} · v${sk.version} · ${sk.refCount || 0} REFS ]` }),
         el("h1", { className: "inspector-title", text: sk.title }),
-        el("p", { style: "margin:0;color:var(--text-secondary);font-size:13.5px;max-width:640px", text: sk.description })
+        el("p", { style: "margin:0;color:var(--text-secondary);font-size:13.5px;max-width:680px", text: sk.description })
       ]),
       el("div", { className: "inspector-actions" }, [
         el("button", { type: "button", className: "top-btn accent", text: "Copy Activation Prompt", onClick: () => copyText(promptTxt, `${sk.title} prompt copied`) }),
-        el("button", { type: "button", className: "top-btn", text: "Copy Install Cmd", onClick: () => copyText(installCmd, `Install command copied`) }),
+        el("button", { type: "button", className: "top-btn", text: "Copy Install Cmd", onClick: () => copyText(installCmd, "Install command copied") }),
         el("a", { className: "top-btn", href: `${REPO_URL}/blob/main/${sk.path}`, target: "_blank", rel: "noopener noreferrer", text: "GitHub ↗" })
       ])
     ]));
@@ -886,7 +1249,7 @@
     stage.appendChild(head);
 
     if (state.skillSubtab === "doc") {
-      stage.appendChild(renderMarkdown(sk.markdown));
+      stage.appendChild(renderMarkdown(sk.markdown, { withToc: true }));
     } else if (state.skillSubtab === "refs") {
       const box = el("section", { className: "sec-block" });
       if (sk.refs.length === 0) {
@@ -912,25 +1275,25 @@
       }
       stage.appendChild(box);
     } else {
+      const unixCmds = Object.values(TOOL_PATHS).map(t => `# ${t.name}\ncp -r agent-skills/skills/${sk.slug} my-project/${t.proj}`).join("\n\n");
+      const psCmds = Object.values(TOOL_PATHS).map(t => `# ${t.name} (PowerShell)\nCopy-Item -Recurse -Force "agent-skills\\skills\\${sk.slug}" "my-project\\${t.proj.replace(/\//g, "\\")}"`).join("\n\n");
+
       const ins = el("section", { className: "sec-block" }, [
         el("div", { className: "sec-kicker", text: "[ INSTALL & ACTIVATION ]" }),
         el("h2", { className: "sec-title", text: `Use ${sk.title} in your project` }),
         el("div", { className: "code-block-wrap" }, [
           el("div", { className: "code-block-bar" }, [
-            el("span", { text: "SHELL COPY COMMANDS (ALL 4 TOOLS)" }),
-            el("button", {
-              type: "button",
-              className: "mini-icon-btn",
-              text: "Copy",
-              onClick: () => copyText(
-                Object.values(TOOL_PATHS).map(t => `# ${t.name}\ncp -r agent-skills/skills/${sk.slug} my-project/${t.proj}`).join("\n\n"),
-                "Commands copied"
-              )
-            })
+            el("span", { text: "BASH / ZSH COPY COMMANDS (ALL 4 TOOLS)" }),
+            el("button", { type: "button", className: "mini-icon-btn", text: "Copy", onClick: () => copyText(unixCmds, "Bash commands copied") })
           ]),
-          el("pre", {}, el("code", {
-            text: Object.values(TOOL_PATHS).map(t => `# ${t.name}\ncp -r agent-skills/skills/${sk.slug} my-project/${t.proj}`).join("\n\n")
-          }))
+          el("pre", {}, el("code", { text: unixCmds }))
+        ]),
+        el("div", { className: "code-block-wrap" }, [
+          el("div", { className: "code-block-bar" }, [
+            el("span", { text: "WINDOWS POWERSHELL COPY COMMANDS" }),
+            el("button", { type: "button", className: "mini-icon-btn", text: "Copy", onClick: () => copyText(psCmds, "PowerShell commands copied") })
+          ]),
+          el("pre", {}, el("code", { text: psCmds }))
         ]),
         el("div", { className: "code-block-wrap" }, [
           el("div", { className: "code-block-bar" }, [
@@ -949,7 +1312,7 @@
     const refObj = sk?.refs.find(r => r.file === file);
     const relPath = `skills/${slug}/references/${file}`;
 
-    const head = el("section", { className: "inspector-head" }, [
+    const head = el("section", { className: "inspector-head", style: `border-top:3px solid ${sk?.color || "var(--amber)"}` }, [
       el("div", { className: "inspector-top" }, [
         el("div", {}, [
           el("div", { className: "tcard-tag", style: `color:${sk?.color || "var(--amber)"}`, text: `[ ${sk?.title || slug} · ${refObj?.kind || "REF"} ]` }),
@@ -968,7 +1331,7 @@
     stage.appendChild(bodySlot);
 
     if (state.refCache.has(relPath)) {
-      bodySlot.replaceWith(renderMarkdown(state.refCache.get(relPath)));
+      bodySlot.replaceWith(renderMarkdown(state.refCache.get(relPath), { withToc: true }));
       return;
     }
 
@@ -982,10 +1345,10 @@
 
     if (md !== null) {
       state.refCache.set(relPath, md);
-      bodySlot.replaceWith(renderMarkdown(md));
+      bodySlot.replaceWith(renderMarkdown(md, { withToc: true }));
     } else {
       bodySlot.replaceChildren(
-        el("p", { text: "Direct file preview is unavailable in offline single-file mode." }),
+        el("p", { text: "Direct file preview is unavailable in offline mode." }),
         el("a", { className: "top-btn accent", href: `${REPO_URL}/blob/main/${relPath}`, target: "_blank", rel: "noopener noreferrer", text: `Read ${file} on GitHub ↗` })
       );
     }
@@ -1003,7 +1366,7 @@
         el("a", { className: "top-btn accent", href: `${REPO_URL}/blob/main/${doc.path}`, target: "_blank", rel: "noopener noreferrer", text: "Open on GitHub ↗" })
       ])
     ]));
-    stage.appendChild(renderMarkdown(doc.markdown));
+    stage.appendChild(renderMarkdown(doc.markdown, { withToc: true }));
   }
 
   function renderTemplates(stage) {
@@ -1130,6 +1493,39 @@
     stage.appendChild(sec);
   }
 
+  function resolveHashNavigation() {
+    const hash = location.hash.replace(/^#/, "");
+    if (hash.startsWith("skill/")) {
+      const slug = hash.slice(6);
+      if (DATA.skills.some(s => s.slug === slug)) {
+        navigateTo({ type: "skill", slug }, { fromHash: true });
+        return true;
+      }
+    } else if (hash.startsWith("ref/")) {
+      const rest = hash.slice(4);
+      const slash = rest.indexOf("/");
+      if (slash !== -1) {
+        const slug = rest.slice(0, slash);
+        const file = rest.slice(slash + 1);
+        const sk = DATA.skills.find(s => s.slug === slug);
+        if (sk && sk.refs.some(r => r.file === file)) {
+          navigateTo({ type: "ref", slug, file }, { fromHash: true });
+          return true;
+        }
+      }
+    } else if (hash.startsWith("doc/")) {
+      const id = hash.slice(4);
+      if (DATA.docs.some(d => d.id === id)) {
+        navigateTo({ type: "doc", id }, { fromHash: true });
+        return true;
+      }
+    } else if (["all-skills", "templates", "workflow", "faq"].includes(hash)) {
+      navigateTo({ type: hash }, { fromHash: true });
+      return true;
+    }
+    return false;
+  }
+
   // ---------- Boot & Event Wiring ----------
   async function boot() {
     if (window.__STUDIO_DATA__) {
@@ -1138,26 +1534,71 @@
       const res = await fetch("./explorer-data.json");
       DATA = await res.json();
     }
+    buildSearchIndex();
 
-    // Search input
     const searchInput = document.getElementById("sidebar-search");
     searchInput.addEventListener("input", e => {
       state.query = e.target.value;
       renderSidebar();
-    });
-
-    // Cmd/Ctrl+K or '/' focuses search
-    document.addEventListener("keydown", e => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
-        e.preventDefault();
-        searchInput.focus();
-      } else if (e.key === "/" && document.activeElement !== searchInput && !["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName)) {
-        e.preventDefault();
-        searchInput.focus();
+      // On mobile where sidebar is hidden, launch Command Palette cleanly on input
+      if (window.innerWidth <= 960 && state.query.trim()) {
+        openCmdPalette(state.query);
       }
     });
 
-    // Close open custom dropdowns on outside click
+    const cmdInput = document.getElementById("cmd-input");
+    cmdInput?.addEventListener("input", () => {
+      state.paletteIdx = 0;
+      renderPaletteResults();
+    });
+
+    cmdInput?.addEventListener("keydown", e => {
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        if (state.paletteMatches.length) {
+          state.paletteIdx = (state.paletteIdx + 1) % state.paletteMatches.length;
+          renderPaletteResults();
+        }
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        if (state.paletteMatches.length) {
+          state.paletteIdx = (state.paletteIdx - 1 + state.paletteMatches.length) % state.paletteMatches.length;
+          renderPaletteResults();
+        }
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        const chosen = state.paletteMatches[state.paletteIdx];
+        if (chosen) {
+          closeCmdPalette();
+          navigateTo(chosen.view);
+        }
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        closeCmdPalette();
+      }
+    });
+
+    document.querySelectorAll("[data-cmd-close]").forEach(n => {
+      n.addEventListener("click", closeCmdPalette);
+    });
+    document.getElementById("btn-open-palette")?.addEventListener("click", () => openCmdPalette(searchInput.value));
+    document.getElementById("rail-cmd-btn")?.addEventListener("click", () => openCmdPalette());
+    document.getElementById("btn-home-brand")?.addEventListener("click", () => navigateTo({ type: "overview" }));
+
+    document.addEventListener("keydown", e => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        if (state.paletteOpen) closeCmdPalette();
+        else openCmdPalette(searchInput.value);
+      } else if (e.key === "/" && !state.paletteOpen && !["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName)) {
+        e.preventDefault();
+        openCmdPalette();
+      } else if (e.key === "Escape" && state.paletteOpen) {
+        e.preventDefault();
+        closeCmdPalette();
+      }
+    });
+
     document.addEventListener("click", () => {
       document.querySelectorAll(".dropdown-menu.open").forEach(m => {
         m.classList.remove("open");
@@ -1165,7 +1606,6 @@
       });
     });
 
-    // Sidebar Expand/Collapse All Folders
     document.getElementById("btn-expand-folders").addEventListener("click", () => {
       if (state.openDomains.size === DATA.domains.length) {
         state.openDomains.clear();
@@ -1176,8 +1616,7 @@
       renderSidebar();
     });
 
-    // Activity Rail clicks
-    document.querySelectorAll(".rail-btn").forEach(btn => {
+    document.querySelectorAll(".rail-btn[data-rail]").forEach(btn => {
       btn.addEventListener("click", () => {
         const target = btn.dataset.rail;
         if (target === "docs") navigateTo({ type: "doc", id: "installation" });
@@ -1185,32 +1624,23 @@
       });
     });
 
-    // Mobile drawer toggle
     document.getElementById("mobile-menu-btn").addEventListener("click", () => {
-      document.getElementById("sidebar").classList.toggle("mobile-open");
+      const sb = document.getElementById("sidebar");
+      setMobileDrawer(!sb.classList.contains("mobile-open"));
     });
+    document.getElementById("sidebar-backdrop")?.addEventListener("click", () => setMobileDrawer(false));
 
-    // Topbar Copy Clone button
     document.getElementById("btn-copy-clone").addEventListener("click", () => {
       copyText(`git clone ${REPO_URL}.git`, "git clone command copied");
     });
 
-    // Support URL hash deep linking (#skill/technical-seo)
-    const hash = location.hash.replace(/^#/, "");
-    if (hash.startsWith("skill/")) {
-      const slug = hash.slice(6);
-      if (DATA.skills.some(s => s.slug === slug)) {
-        navigateTo({ type: "skill", slug });
-        return;
-      }
-    } else if (["all-skills", "templates", "workflow", "faq"].includes(hash)) {
-      navigateTo({ type: hash });
-      return;
-    }
+    window.addEventListener("hashchange", resolveHashNavigation);
 
-    renderSidebar();
-    renderTabs();
-    renderMain();
+    if (!resolveHashNavigation()) {
+      renderSidebar();
+      renderTabs();
+      renderMain();
+    }
   }
 
   document.addEventListener("DOMContentLoaded", boot);
