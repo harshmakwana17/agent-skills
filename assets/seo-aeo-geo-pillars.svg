@@ -1,0 +1,63 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 228" width="1200" height="228" role="img" aria-labelledby="sag-title sag-desc">
+  <title id="sag-title">SEO, AEO, and GEO Discoverability Pillars</title>
+  <desc id="sag-desc">Animated three-pillar diagram explaining SEO (Search Engine Optimization), AEO (Answer Engine Optimization), and GEO (Generative Engine Optimization) used in Agent Skills documentation.</desc>
+
+  <defs>
+    <linearGradient id="sgBg" x1="0" y1="0" x2="1" y2="1">
+      <stop offset="0%" stop-color="#070B14"/>
+      <stop offset="100%" stop-color="#0D1628"/>
+    </linearGradient>
+    <style>
+      .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+      .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }
+      @media (prefers-reduced-motion: reduce) {
+        animate { display: none; }
+      }
+    </style>
+  </defs>
+
+  <rect width="1200" height="228" rx="18" fill="url(#sgBg)" stroke="#1E293B" stroke-width="1.2"/>
+
+  <text x="40" y="38" class="mono" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="#FBBF24">DISCOVERABILITY &amp; FAQ</text>
+  <text x="40" y="64" class="sans" font-size="21" font-weight="700" fill="#F8FAFC">Built for humans, search engines, and AI answer engines</text>
+
+  <!-- 3 Pillar Cards (w=360, gap=20, margin=40) -->
+  <!-- SEO -->
+  <g transform="translate(40, 86)">
+    <rect width="360" height="118" rx="14" fill="#111C33" stroke="#38BDF8" stroke-opacity="0.45">
+      <animate attributeName="stroke-opacity" values="0.35;0.95;0.35" dur="3.8s" begin="0s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="20" y="18" width="58" height="24" rx="12" fill="#0C2A44"/>
+    <text x="49" y="34" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#38BDF8">SEO</text>
+    <text x="90" y="35" class="sans" font-size="15" font-weight="700" fill="#F8FAFC">Search Optimization</text>
+    <text x="20" y="64" class="sans" font-size="12" fill="#CBD5E1">Semantic headings, clean URLs, alt text,</text>
+    <text x="20" y="82" class="sans" font-size="12" fill="#94A3B8">descriptive repo metadata &amp; 20 topics.</text>
+    <text x="20" y="103" class="mono" font-size="10.5" fill="#7DD3FC">Google · Bing · GitHub Search</text>
+  </g>
+
+  <!-- AEO -->
+  <g transform="translate(420, 86)">
+    <rect width="360" height="118" rx="14" fill="#111C33" stroke="#818CF8" stroke-opacity="0.45">
+      <animate attributeName="stroke-opacity" values="0.35;0.95;0.35" dur="3.8s" begin="1.2s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="20" y="18" width="58" height="24" rx="12" fill="#1F2250"/>
+    <text x="49" y="34" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#A5B4FC">AEO</text>
+    <text x="90" y="35" class="sans" font-size="15" font-weight="700" fill="#F8FAFC">Answer Optimization</text>
+    <text x="20" y="64" class="sans" font-size="12" fill="#CBD5E1">Direct answers, crisp comparisons,</text>
+    <text x="20" y="82" class="sans" font-size="12" fill="#94A3B8">and structured Q&amp;A accordion below.</text>
+    <text x="20" y="103" class="mono" font-size="10.5" fill="#C7D2FE">Featured Snippets · AI Overviews</text>
+  </g>
+
+  <!-- GEO -->
+  <g transform="translate(800, 86)">
+    <rect width="360" height="118" rx="14" fill="#111C33" stroke="#34D399" stroke-opacity="0.45">
+      <animate attributeName="stroke-opacity" values="0.35;0.95;0.35" dur="3.8s" begin="2.4s" repeatCount="indefinite"/>
+    </rect>
+    <rect x="20" y="18" width="58" height="24" rx="12" fill="#0B332A"/>
+    <text x="49" y="34" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#34D399">GEO</text>
+    <text x="90" y="35" class="sans" font-size="15" font-weight="700" fill="#F8FAFC">Generative Engine Opt.</text>
+    <text x="20" y="64" class="sans" font-size="12" fill="#CBD5E1">Consistent entity identity, verified facts,</text>
+    <text x="20" y="82" class="sans" font-size="12" fill="#94A3B8">honest scope &amp; optional llms.txt index.</text>
+    <text x="20" y="103" class="mono" font-size="10.5" fill="#6EE7B7">ChatGPT · Perplexity · Gemini · Claude</text>
+  </g>
+</svg>
