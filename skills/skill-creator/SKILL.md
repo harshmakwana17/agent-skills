@@ -10,7 +10,7 @@ metadata:
   version: 1.0.0
 ---
 
-# Skill Creator — Professional Skill
+# Skill Creator - Professional Skill
 
 Version: 1.0.0 | Maintainer: Harsh Makwana
 

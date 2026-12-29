@@ -2,7 +2,7 @@
 
 Copy only applicable records into the canonical project documents or approved evidence artifacts. Replace every field with observed data, a decision reference, or an explicit unknown/blocker. Do not create empty duplicate project files. Never include secrets or private user data. These are templates, not measured results.
 
-## Template 01 — Scope and permission record
+## Template 01 - Scope and permission record
 
 - Objective: 
 - mode: 
@@ -19,7 +19,7 @@ Copy only applicable records into the canonical project documents or approved ev
 - stop conditions: 
 - approvals with date and scope: 
 
-## Template 02 — Route and journey inventory
+## Template 02 - Route and journey inventory
 
 - Route ID: 
 - URL or redacted local path: 
@@ -33,7 +33,7 @@ Copy only applicable records into the canonical project documents or approved ev
 - current bottleneck: 
 - evidence gap: 
 
-## Template 03 — Benchmark protocol
+## Template 03 - Benchmark protocol
 
 - Protocol ID/version: 
 - build command and revision: 
@@ -51,7 +51,7 @@ Copy only applicable records into the canonical project documents or approved ev
 - variance rule: 
 - evidence locations: 
 
-## Template 04 — Raw measurement record
+## Template 04 - Raw measurement record
 
 - Run ID: 
 - protocol ID: 
@@ -67,7 +67,7 @@ Copy only applicable records into the canonical project documents or approved ev
 - included/excluded with documented reason: 
 - operator: 
 
-## Template 05 — Core Web Vitals record
+## Template 05 - Core Web Vitals record
 
 - Route or origin: 
 - field/lab source: 
@@ -82,7 +82,7 @@ Copy only applicable records into the canonical project documents or approved ev
 - missing metrics: 
 - comparison eligibility: 
 
-## Template 06 — Finding and bottleneck report
+## Template 06 - Finding and bottleneck report
 
 - PERF ID: 
 - severity P0–P4: 
@@ -99,7 +99,7 @@ Copy only applicable records into the canonical project documents or approved ev
 - risk and acceptance criteria: 
 - owner and status: 
 
-## Template 07 — Experiment ledger
+## Template 07 - Experiment ledger
 
 - Experiment ID: 
 - PERF ID: 
@@ -115,7 +115,7 @@ Copy only applicable records into the canonical project documents or approved ev
 - cleanup: 
 - next evidence-based step: 
 
-## Template 08 — Bundle inventory
+## Template 08 - Bundle inventory
 
 - Route: 
 - chunk/module and initiator: 
@@ -129,7 +129,7 @@ Copy only applicable records into the canonical project documents or approved ev
 - approved change: 
 - before/after result: 
 
-## Template 09 — Media and font inventory
+## Template 09 - Media and font inventory
 
 - Asset/face ID: 
 - original path: 
@@ -145,7 +145,7 @@ Copy only applicable records into the canonical project documents or approved ev
 - fallback: 
 - rollback mapping: 
 
-## Template 10 — Animation and WebGL profile
+## Template 10 - Animation and WebGL profile
 
 - Scene/route: 
 - owner: 
@@ -162,7 +162,7 @@ Copy only applicable records into the canonical project documents or approved ev
 - cleanup evidence: 
 - quality tier approval: 
 
-## Template 11 — API and database profile
+## Template 11 - API and database profile
 
 - Endpoint/query ID (redacted): 
 - fixture cardinality: 
@@ -179,7 +179,7 @@ Copy only applicable records into the canonical project documents or approved ev
 - RLS/contract verification: 
 - approved migration and recovery: 
 
-## Template 12 — Cache and integration inventory
+## Template 12 - Cache and integration inventory
 
 - Layer/provider: 
 - data classification: 
@@ -194,7 +194,7 @@ Copy only applicable records into the canonical project documents or approved ev
 - privacy and event/transaction tests: 
 - rollback: 
 
-## Template 13 — Performance budget
+## Template 13 - Performance budget
 
 - Budget ID: 
 - route/cohort: 
@@ -210,7 +210,7 @@ Copy only applicable records into the canonical project documents or approved ev
 - actual status: 
 - manual vs implemented enforcement: 
 
-## Template 14 — Implementation approval and batch plan
+## Template 14 - Implementation approval and batch plan
 
 - PERF IDs: 
 - approved documentation revision: 
@@ -225,7 +225,7 @@ Copy only applicable records into the canonical project documents or approved ev
 - approval reference: 
 - batch status: 
 
-## Template 15 — Before/after comparison
+## Template 15 - Before/after comparison
 
 - Protocol ID: 
 - revisions: 
@@ -241,7 +241,7 @@ Copy only applicable records into the canonical project documents or approved ev
 - raw artifacts: 
 - inconclusive reason: 
 
-## Template 16 — Regression and release report
+## Template 16 - Regression and release report
 
 - Requirement/test ID: 
 - baseline/current revision: 
@@ -257,7 +257,7 @@ Copy only applicable records into the canonical project documents or approved ev
 - documentation sync: 
 - next authorized action: 
 
-## Template 17 — Rollback and monitoring decision
+## Template 17 - Rollback and monitoring decision
 
 - Batch: 
 - failure/budget trigger: 

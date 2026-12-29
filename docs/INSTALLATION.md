@@ -10,7 +10,7 @@ The `skills/` directory in this repository is a source library, not necessarily 
 4. Copy a selected folder, e.g. `vibe-coding`, into the target agent's skill directory. Include all supporting files if present.
 5. Open or reload the target project as needed; verify that the agent can read the skill.
 
-## Google Antigravity — recommended for this library's maintainer
+## Google Antigravity - recommended for this library's maintainer
 
 For a specific project, create this directory in the target project, not in the source library:
 

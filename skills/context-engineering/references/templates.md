@@ -16,7 +16,7 @@ Read-only. Do not modify files, execute the target task, commit or deploy.
 ## 2. Task context packet
 
 ```markdown
-# Context Packet — [task]
+# Context Packet - [task]
 - Objective / deliverable:
 - Authorized scope / exclusions:
 - Workspace, branch, revision:
@@ -52,7 +52,7 @@ Do not edit files. Label unknowns and unexecuted checks.
 ## 5. Decision record
 
 ```markdown
-# Decision [ID] — [title]
+# Decision [ID] - [title]
 - Status: proposed / approved / superseded
 - Date / owner:
 - Problem and scope:
@@ -90,7 +90,7 @@ Do not claim tests or approvals that are not supported.
 ## 8. Handoff checkpoint
 
 ```markdown
-# Handoff — [task]
+# Handoff - [task]
 - Goal and scope:
 - Current workspace / branch / commit:
 - Dirty files and ownership:

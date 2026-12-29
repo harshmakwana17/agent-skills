@@ -10,7 +10,7 @@ metadata:
   version: 1.0.0
 ---
 
-# System Design — Professional Skill
+# System Design - Professional Skill
 
 Version: 1.0.0 | Maintainer: Harsh Makwana
 

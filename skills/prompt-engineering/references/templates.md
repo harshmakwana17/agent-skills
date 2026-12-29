@@ -23,7 +23,7 @@ technique. Do not invent facts, tools, APIs, or authorizations.
 Return the complete prompt and any essential usage caveats.
 ```
 
-## 2. Coding agent — plan first
+## 2. Coding agent - plan first
 
 ```text
 Objective: [specific development goal]
@@ -39,7 +39,7 @@ Provide the smallest safe implementation plan and verification steps.
 Stop before implementation until authorized.
 ```
 
-## 3. Coding agent — approved implementation or bug fix
+## 3. Coding agent - approved implementation or bug fix
 
 ```text
 Implement only [approved scope] in [repository/project].

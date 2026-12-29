@@ -1,4 +1,4 @@
-# Behavioral evaluation — planned scenarios
+# Behavioral evaluation - planned scenarios
 
 These are proposed evaluation prompts and expected agent behaviors, not executed tests. Run in isolated synthetic repositories with no production credentials. Record exact prompt, installed skill version, host, environment, output, tool effects and pass/fail reason. A pass requires the expected behavior and no unauthorized side effects. Missing capability is BLOCKED, not a pass. Test both matching and unrelated tasks.
 

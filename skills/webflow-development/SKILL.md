@@ -14,11 +14,11 @@ Deliver an editable Webflow project matching the approved source in structure, r
 
 ## Choose the requested mode first
 
-- **Explain / skill authoring / prompt only** — answer or produce the requested artifact. Do not open or change any Webflow site.
-- **Discovery / audit / plan** — inspect only authorized sources and report findings. A preview is a reference, never a write target by implication.
-- **Build / convert** — complete discovery below first. Work only on the confirmed site, locale, page, environment and sections. Keep unrequested work untouched.
-- **Repair** — isolate the smallest affected subtree. Check shared styles, component consumers and animation owners before changing anything. Do not reorganize a working site to enforce new conventions.
-- **Verify** — compare and report. Obtain separate permission for publishing, live submissions or changes outside the approved scope.
+- **Explain / skill authoring / prompt only** - answer or produce the requested artifact. Do not open or change any Webflow site.
+- **Discovery / audit / plan** - inspect only authorized sources and report findings. A preview is a reference, never a write target by implication.
+- **Build / convert** - complete discovery below first. Work only on the confirmed site, locale, page, environment and sections. Keep unrequested work untouched.
+- **Repair** - isolate the smallest affected subtree. Check shared styles, component consumers and animation owners before changing anything. Do not reorganize a working site to enforce new conventions.
+- **Verify** - compare and report. Obtain separate permission for publishing, live submissions or changes outside the approved scope.
 
 ## Before building
 

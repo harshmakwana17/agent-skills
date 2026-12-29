@@ -1,6 +1,6 @@
 # Claude Project Entry Point
 
-> Reusable worksheet — not an approved project document. Instantiate at the mapped project path, replace prompts with evidence-based content, and retain only relevant guidance. Do not mark READY or APPROVED solely because this file exists.
+> Reusable worksheet - not an approved project document. Instantiate at the mapped project path, replace prompts with evidence-based content, and retain only relevant guidance. Do not mark READY or APPROVED solely because this file exists.
 
 ## Document control
 - Baseline entry: 01
@@ -11,7 +11,7 @@
 - Responsible role: [role]
 - Last updated: [actual date]
 - Source / authority: [verified source or owner feedback]
-- Approval evidence: None — record only actual approval of the relevant baseline/plan or change.
+- Approval evidence: None - record only actual approval of the relevant baseline/plan or change.
 - Applicability: [applicable / N/A with reason and trigger for reconsideration]
 
 ## Purpose
@@ -32,7 +32,7 @@ Claude-specific entry point, project instructions and links to canonical rules.
 ## Open decisions and blockers
 | DEC / question ID | Missing decision or evidence | Owner | Blocking phase / impact | Next action |
 | --- | --- | --- | --- | --- |
-| [ID] | [TBD — pending approval, or verified none] | [role] | [impact] | [action] |
+| [ID] | [TBD - pending approval, or verified none] | [role] | [impact] | [action] |
 
 ## Readiness checks
 - [ ] Shared rules linked; host-specific behavior verified or marked inactive; no additional permission granted.

@@ -5,7 +5,7 @@ metadata:
   author: Harsh Makwana
   version: "1.0.0"
 ---
-# Refactoring — Professional Skill
+# Refactoring - Professional Skill
 
 Version: 1.0.0 | Maintainer: Harsh Makwana
 
@@ -36,25 +36,25 @@ Act as Senior Refactoring Engineer, Principal Software Engineer, Software Archit
 Analysis modes remain read-only unless implementation is explicitly approved. Scope a specific request rather than scanning the entire repository by default.
 
 ## Reference routing
-- [discovery-and-refactoring-scope.md](references/discovery-and-refactoring-scope.md) — intake, boundaries, baseline and approval.
-- [refactoring-methodology.md](references/refactoring-methodology.md) — small batches, trade-offs and equivalence.
-- [clean-code-and-design-patterns.md](references/clean-code-and-design-patterns.md) — meaningful naming, simplification and abstraction choices.
-- [component-architecture.md](references/component-architecture.md) — component inventory, extraction and contracts.
-- [react-and-nextjs-refactoring.md](references/react-and-nextjs-refactoring.md) — state identity, hooks, server/client and rendering.
-- [css-tailwind-and-client-first.md](references/css-tailwind-and-client-first.md) — cascade, utility versions and class migration.
-- [style-guide-and-design-tokens.md](references/style-guide-and-design-tokens.md) — approved tokens, variants and style guide.
-- [javascript-and-typescript.md](references/javascript-and-typescript.md) — semantics, type boundaries and utilities.
-- [gsap-and-animation-refactoring.md](references/gsap-and-animation-refactoring.md) — timelines, SplitText, ScrollTrigger and Lenis.
-- [threejs-and-resource-management.md](references/threejs-and-resource-management.md) — scene lifecycle and resource ownership.
-- [backend-and-api-refactoring.md](references/backend-and-api-refactoring.md) — service boundaries, authorization and contracts.
-- [database-and-data-access.md](references/database-and-data-access.md) — query semantics, transactions, migrations and isolation.
-- [dependencies-and-dead-code.md](references/dependencies-and-dead-code.md) — usage evidence and safe cleanup.
-- [folder-structure-and-module-migration.md](references/folder-structure-and-module-migration.md) — import graph and file moves.
-- [behavior-preservation-and-testing.md](references/behavior-preservation-and-testing.md) — characterization, visual and contract tests.
-- [safe-refactoring-and-rollback.md](references/safe-refactoring-and-rollback.md) — checkpoints, rollback and handoff.
-- [templates.md](references/templates.md) — reusable engineering records.
-- [evaluation.md](references/evaluation.md) — planned behavioral acceptance scenarios.
-- [sources.md](references/sources.md) — authoritative reference links and version caveats.
+- [discovery-and-refactoring-scope.md](references/discovery-and-refactoring-scope.md) - intake, boundaries, baseline and approval.
+- [refactoring-methodology.md](references/refactoring-methodology.md) - small batches, trade-offs and equivalence.
+- [clean-code-and-design-patterns.md](references/clean-code-and-design-patterns.md) - meaningful naming, simplification and abstraction choices.
+- [component-architecture.md](references/component-architecture.md) - component inventory, extraction and contracts.
+- [react-and-nextjs-refactoring.md](references/react-and-nextjs-refactoring.md) - state identity, hooks, server/client and rendering.
+- [css-tailwind-and-client-first.md](references/css-tailwind-and-client-first.md) - cascade, utility versions and class migration.
+- [style-guide-and-design-tokens.md](references/style-guide-and-design-tokens.md) - approved tokens, variants and style guide.
+- [javascript-and-typescript.md](references/javascript-and-typescript.md) - semantics, type boundaries and utilities.
+- [gsap-and-animation-refactoring.md](references/gsap-and-animation-refactoring.md) - timelines, SplitText, ScrollTrigger and Lenis.
+- [threejs-and-resource-management.md](references/threejs-and-resource-management.md) - scene lifecycle and resource ownership.
+- [backend-and-api-refactoring.md](references/backend-and-api-refactoring.md) - service boundaries, authorization and contracts.
+- [database-and-data-access.md](references/database-and-data-access.md) - query semantics, transactions, migrations and isolation.
+- [dependencies-and-dead-code.md](references/dependencies-and-dead-code.md) - usage evidence and safe cleanup.
+- [folder-structure-and-module-migration.md](references/folder-structure-and-module-migration.md) - import graph and file moves.
+- [behavior-preservation-and-testing.md](references/behavior-preservation-and-testing.md) - characterization, visual and contract tests.
+- [safe-refactoring-and-rollback.md](references/safe-refactoring-and-rollback.md) - checkpoints, rollback and handoff.
+- [templates.md](references/templates.md) - reusable engineering records.
+- [evaluation.md](references/evaluation.md) - planned behavioral acceptance scenarios.
+- [sources.md](references/sources.md) - authoritative reference links and version caveats.
 
 ## Ordered workflow
 1. Discover target modules, maintenance pain, expected benefits, constraints, existing architecture and acceptance requirements. Read approved docs and code first; ask only material unanswered questions in small batches. Identify owners of user-facing, API, security and data contracts. Separate requested cleanup from optional opportunities.

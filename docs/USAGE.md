@@ -4,13 +4,13 @@ Install a skill using the [installation guide](INSTALLATION.md) before relying o
 
 ## Vibe Coding examples
 
-### New project — plan first
+### New project - plan first
 
 ```text
 Use the vibe-coding skill in PLAN mode. Understand the product requirements, create the required documentation baseline, and prepare an implementation plan. Stop before application code until I approve the baseline and plan.
 ```
 
-### Existing project — focused implementation
+### Existing project - focused implementation
 
 ```text
 Use the vibe-coding skill. Inspect the current codebase and existing documentation. Implement only the authorized feature, preserve existing functionality and UI, and follow the documentation, Git, and verification gates. Report blockers before expanding scope.

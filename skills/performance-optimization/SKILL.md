@@ -5,7 +5,7 @@ metadata:
   author: Harsh Makwana
   version: "1.0.0"
 ---
-# Performance Optimization — Professional Skill
+# Performance Optimization - Professional Skill
 
 Version: 1.0.0 | Maintainer: Harsh Makwana
 
@@ -37,30 +37,30 @@ Act as Senior Web Performance Engineer, Frontend Optimization Specialist, Softwa
 | REPORT | Measured results, limitations, unresolved risks and next steps |
 
 ## Reference routing
-- [discovery-and-performance-scope.md](references/discovery-and-performance-scope.md) — Scope, consent, target journeys and intake.
-- [performance-audit-methodology.md](references/performance-audit-methodology.md) — Reproducible benchmark and prioritization.
-- [core-web-vitals.md](references/core-web-vitals.md) — Field metrics and diagnostic breakdowns.
-- [lighthouse-and-pagespeed.md](references/lighthouse-and-pagespeed.md) — Lab audit controls and PageSpeed interpretation.
-- [browser-and-rendering-performance.md](references/browser-and-rendering-performance.md) — Waterfall, main thread, paint and frame analysis.
-- [react-performance.md](references/react-performance.md) — Profiler, state and render boundaries.
-- [nextjs-and-rendering-optimization.md](references/nextjs-and-rendering-optimization.md) — Version-aware SSR, SSG, CSR and hydration.
-- [javascript-and-bundle-optimization.md](references/javascript-and-bundle-optimization.md) — Build graph, chunking and critical execution.
-- [css-and-layout-performance.md](references/css-and-layout-performance.md) — Cascade, layout, containment and animation cost.
-- [image-and-video-optimization.md](references/image-and-video-optimization.md) — Responsive media and visual fidelity.
-- [font-optimization.md](references/font-optimization.md) — Font payload, loading and layout stability.
-- [gsap-and-lenis-performance.md](references/gsap-and-lenis-performance.md) — Motion lifecycle and scroll coordination.
-- [threejs-and-webgl-performance.md](references/threejs-and-webgl-performance.md) — Scene, GPU, assets and disposal.
-- [mobile-and-adaptive-performance.md](references/mobile-and-adaptive-performance.md) — Real devices, network and quality tiers.
-- [backend-and-api-performance.md](references/backend-and-api-performance.md) — Server latency and bounded concurrency.
-- [database-performance.md](references/database-performance.md) — Query plans, indexes and transactional safety.
-- [caching-and-cdn.md](references/caching-and-cdn.md) — Cache boundaries, keys and invalidation.
-- [third-party-script-optimization.md](references/third-party-script-optimization.md) — Consent, integrations and script costs.
-- [memory-and-resource-management.md](references/memory-and-resource-management.md) — Leak diagnosis and ownership.
-- [performance-budgets-and-monitoring.md](references/performance-budgets-and-monitoring.md) — Route budgets and privacy-safe telemetry.
-- [regression-testing-and-verification.md](references/regression-testing-and-verification.md) — Comparable results and preserved behavior.
-- [templates.md](references/templates.md) — Reusable performance engineering records.
-- [evaluation.md](references/evaluation.md) — Planned behavioral acceptance scenarios.
-- [sources.md](references/sources.md) — Official technical references and version caveats.
+- [discovery-and-performance-scope.md](references/discovery-and-performance-scope.md) - Scope, consent, target journeys and intake.
+- [performance-audit-methodology.md](references/performance-audit-methodology.md) - Reproducible benchmark and prioritization.
+- [core-web-vitals.md](references/core-web-vitals.md) - Field metrics and diagnostic breakdowns.
+- [lighthouse-and-pagespeed.md](references/lighthouse-and-pagespeed.md) - Lab audit controls and PageSpeed interpretation.
+- [browser-and-rendering-performance.md](references/browser-and-rendering-performance.md) - Waterfall, main thread, paint and frame analysis.
+- [react-performance.md](references/react-performance.md) - Profiler, state and render boundaries.
+- [nextjs-and-rendering-optimization.md](references/nextjs-and-rendering-optimization.md) - Version-aware SSR, SSG, CSR and hydration.
+- [javascript-and-bundle-optimization.md](references/javascript-and-bundle-optimization.md) - Build graph, chunking and critical execution.
+- [css-and-layout-performance.md](references/css-and-layout-performance.md) - Cascade, layout, containment and animation cost.
+- [image-and-video-optimization.md](references/image-and-video-optimization.md) - Responsive media and visual fidelity.
+- [font-optimization.md](references/font-optimization.md) - Font payload, loading and layout stability.
+- [gsap-and-lenis-performance.md](references/gsap-and-lenis-performance.md) - Motion lifecycle and scroll coordination.
+- [threejs-and-webgl-performance.md](references/threejs-and-webgl-performance.md) - Scene, GPU, assets and disposal.
+- [mobile-and-adaptive-performance.md](references/mobile-and-adaptive-performance.md) - Real devices, network and quality tiers.
+- [backend-and-api-performance.md](references/backend-and-api-performance.md) - Server latency and bounded concurrency.
+- [database-performance.md](references/database-performance.md) - Query plans, indexes and transactional safety.
+- [caching-and-cdn.md](references/caching-and-cdn.md) - Cache boundaries, keys and invalidation.
+- [third-party-script-optimization.md](references/third-party-script-optimization.md) - Consent, integrations and script costs.
+- [memory-and-resource-management.md](references/memory-and-resource-management.md) - Leak diagnosis and ownership.
+- [performance-budgets-and-monitoring.md](references/performance-budgets-and-monitoring.md) - Route budgets and privacy-safe telemetry.
+- [regression-testing-and-verification.md](references/regression-testing-and-verification.md) - Comparable results and preserved behavior.
+- [templates.md](references/templates.md) - Reusable performance engineering records.
+- [evaluation.md](references/evaluation.md) - Planned behavioral acceptance scenarios.
+- [sources.md](references/sources.md) - Official technical references and version caveats.
 
 ## Ordered workflow
 1. Define scope, business goals, owners, approved quality constraints, environment and permissions. Identify representative routes (public landing, CMS detail, dashboard, editor, checkout as applicable), journeys, account roles, device classes and expected workload. Record target metrics and exclusions. Do not treat every route as a marketing page. Identify necessary decisions before making changes.

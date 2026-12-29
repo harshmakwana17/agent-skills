@@ -5,7 +5,7 @@ metadata:
   author: Harsh Makwana
   version: "1.0.0"
 ---
-# Security Audit — Professional Skill
+# Security Audit - Professional Skill
 
 Version: 1.0.0 | Maintainer: Harsh Makwana
 
@@ -39,31 +39,31 @@ Act as Senior Application Security Engineer, Cybersecurity Specialist, Secure So
 | REPORT | Findings, coverage, evidence, limitations and release advice |
 
 ## Reference routing
-- [discovery-and-audit-scope.md](references/discovery-and-audit-scope.md) — Scope, authorization and intake.
-- [security-audit-methodology.md](references/security-audit-methodology.md) — Evidence-led methodology and tool selection.
-- [threat-modeling.md](references/threat-modeling.md) — Threat modeling and trust boundaries.
-- [owasp-and-security-standards.md](references/owasp-and-security-standards.md) — Standards mapping without compliance overclaims.
-- [frontend-and-browser-security.md](references/frontend-and-browser-security.md) — Browser, rendering and frontend boundaries.
-- [backend-and-injection-security.md](references/backend-and-injection-security.md) — Server-side input, business rules and injection prevention.
-- [api-security.md](references/api-security.md) — API contracts and resource boundaries.
-- [authentication-security.md](references/authentication-security.md) — Identity, recovery and federation review.
-- [authorization-and-access-control.md](references/authorization-and-access-control.md) — Roles, ownership and entitlement enforcement.
-- [database-and-rls-security.md](references/database-and-rls-security.md) — Database grants, policies and isolation.
-- [session-and-token-security.md](references/session-and-token-security.md) — Session lifecycle and token handling.
-- [payment-and-webhook-security.md](references/payment-and-webhook-security.md) — Payment integrity and subscription security.
-- [file-upload-and-storage-security.md](references/file-upload-and-storage-security.md) — Files, media and storage access.
-- [secrets-and-environment-security.md](references/secrets-and-environment-security.md) — Credential inventory and exposure response.
-- [dependency-and-supply-chain-security.md](references/dependency-and-supply-chain-security.md) — Dependencies, SBOM and provenance.
-- [github-and-repository-security.md](references/github-and-repository-security.md) — Repository and CI trust boundaries.
-- [cloud-and-deployment-security.md](references/cloud-and-deployment-security.md) — Cloud IAM, deployment and infrastructure controls.
-- [ai-and-agent-security.md](references/ai-and-agent-security.md) — LLM, RAG, agent and tool security.
-- [privacy-and-data-protection.md](references/privacy-and-data-protection.md) — Data minimization and privacy review.
-- [vulnerability-reporting-and-severity.md](references/vulnerability-reporting-and-severity.md) — Finding evidence, severity and release recommendations.
-- [remediation-and-regression-testing.md](references/remediation-and-regression-testing.md) — Scoped fixes and safe verification.
-- [incident-response-and-recovery.md](references/incident-response-and-recovery.md) — Defensive incident triage and recovery.
-- [templates.md](references/templates.md) — Reusable security records.
-- [evaluation.md](references/evaluation.md) — Planned behavioral acceptance cases.
-- [sources.md](references/sources.md) — Official references and version caveats.
+- [discovery-and-audit-scope.md](references/discovery-and-audit-scope.md) - Scope, authorization and intake.
+- [security-audit-methodology.md](references/security-audit-methodology.md) - Evidence-led methodology and tool selection.
+- [threat-modeling.md](references/threat-modeling.md) - Threat modeling and trust boundaries.
+- [owasp-and-security-standards.md](references/owasp-and-security-standards.md) - Standards mapping without compliance overclaims.
+- [frontend-and-browser-security.md](references/frontend-and-browser-security.md) - Browser, rendering and frontend boundaries.
+- [backend-and-injection-security.md](references/backend-and-injection-security.md) - Server-side input, business rules and injection prevention.
+- [api-security.md](references/api-security.md) - API contracts and resource boundaries.
+- [authentication-security.md](references/authentication-security.md) - Identity, recovery and federation review.
+- [authorization-and-access-control.md](references/authorization-and-access-control.md) - Roles, ownership and entitlement enforcement.
+- [database-and-rls-security.md](references/database-and-rls-security.md) - Database grants, policies and isolation.
+- [session-and-token-security.md](references/session-and-token-security.md) - Session lifecycle and token handling.
+- [payment-and-webhook-security.md](references/payment-and-webhook-security.md) - Payment integrity and subscription security.
+- [file-upload-and-storage-security.md](references/file-upload-and-storage-security.md) - Files, media and storage access.
+- [secrets-and-environment-security.md](references/secrets-and-environment-security.md) - Credential inventory and exposure response.
+- [dependency-and-supply-chain-security.md](references/dependency-and-supply-chain-security.md) - Dependencies, SBOM and provenance.
+- [github-and-repository-security.md](references/github-and-repository-security.md) - Repository and CI trust boundaries.
+- [cloud-and-deployment-security.md](references/cloud-and-deployment-security.md) - Cloud IAM, deployment and infrastructure controls.
+- [ai-and-agent-security.md](references/ai-and-agent-security.md) - LLM, RAG, agent and tool security.
+- [privacy-and-data-protection.md](references/privacy-and-data-protection.md) - Data minimization and privacy review.
+- [vulnerability-reporting-and-severity.md](references/vulnerability-reporting-and-severity.md) - Finding evidence, severity and release recommendations.
+- [remediation-and-regression-testing.md](references/remediation-and-regression-testing.md) - Scoped fixes and safe verification.
+- [incident-response-and-recovery.md](references/incident-response-and-recovery.md) - Defensive incident triage and recovery.
+- [templates.md](references/templates.md) - Reusable security records.
+- [evaluation.md](references/evaluation.md) - Planned behavioral acceptance cases.
+- [sources.md](references/sources.md) - Official references and version caveats.
 
 ## Ordered workflow
 1. Discover the owner's objective, assets, revision, environments, data classification, applicable controls, expected release decision and permission boundaries. Ask only material unanswered questions. Record approved scope, explicit exclusions, evidence policy, limits and test permission; unresolved active-test scope blocks active testing, not safe source review.

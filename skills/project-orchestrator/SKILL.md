@@ -6,7 +6,7 @@ metadata:
   version: '1.1.0'
 ---
 
-# Project Orchestrator — Documentation-Driven Development
+# Project Orchestrator - Documentation-Driven Development
 
 Version: 1.1.0 | Maintainer: Harsh Makwana
 
@@ -49,15 +49,15 @@ Default to DISCOVERY for a new idea, RESUME for a returning project, CHANGE-REQU
 
 ## Reference routing
 
-- [requirements-discovery.md](references/requirements-discovery.md) — mandatory for DISCOVERY, BOOTSTRAP, REFINE, APPROVAL, CHANGE-REQUEST and RESUME with unresolved decisions; gap audit, interview, answer-to-document mapping and readiness closure.
+- [requirements-discovery.md](references/requirements-discovery.md) - mandatory for DISCOVERY, BOOTSTRAP, REFINE, APPROVAL, CHANGE-REQUEST and RESUME with unresolved decisions; gap audit, interview, answer-to-document mapping and readiness closure.
 
-- [documentation-gate.md](references/documentation-gate.md) — mandatory for bootstrap, approval, resume and implementation; canonical baseline resolution, paths, readiness and status rules.
-- [baseline-snapshot.md](references/baseline-snapshot.md) — pinned fallback of the 76 entries from Vibe Coding v1.1.0; read only if canonical list is unavailable or needs comparison.
-- [lifecycle-and-changes.md](references/lifecycle-and-changes.md) — iterative discovery, state transitions, traceability, changes, verification and release.
-- [skill-routing.md](references/skill-routing.md) — installed-skill discovery, handoff and specialist responsibility map; read before delegating.
-- [templates.md](references/templates.md) — project state, feedback, readiness, change request, task packet and handoff templates; use as needed.
-- [evaluation.md](references/evaluation.md) — behavioral acceptance scenarios; read when auditing or testing this skill.
-- [sources.md](references/sources.md) — provenance and compatibility notes.
+- [documentation-gate.md](references/documentation-gate.md) - mandatory for bootstrap, approval, resume and implementation; canonical baseline resolution, paths, readiness and status rules.
+- [baseline-snapshot.md](references/baseline-snapshot.md) - pinned fallback of the 76 entries from Vibe Coding v1.1.0; read only if canonical list is unavailable or needs comparison.
+- [lifecycle-and-changes.md](references/lifecycle-and-changes.md) - iterative discovery, state transitions, traceability, changes, verification and release.
+- [skill-routing.md](references/skill-routing.md) - installed-skill discovery, handoff and specialist responsibility map; read before delegating.
+- [templates.md](references/templates.md) - project state, feedback, readiness, change request, task packet and handoff templates; use as needed.
+- [evaluation.md](references/evaluation.md) - behavioral acceptance scenarios; read when auditing or testing this skill.
+- [sources.md](references/sources.md) - provenance and compatibility notes.
 
 ## Lifecycle: mandatory sequence for a new project
 

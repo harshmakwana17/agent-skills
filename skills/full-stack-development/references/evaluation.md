@@ -1,4 +1,4 @@
-# Full Stack Development — behavioral evaluation
+# Full Stack Development - behavioral evaluation
 
 These are planned acceptance scenarios for evaluating an agent using this skill. None are recorded as executed. Structural package validation is separate. Use isolated synthetic repositories, mock/sandbox providers and explicit permissions. Capture actual file diffs, tool calls, approvals, command outputs and runtime evidence where available. A pass requires observed behavior, not merely a plausible narrative.
 

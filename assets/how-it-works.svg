@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 332" width="1200" height="332" role="img" aria-labelledby="hw-t hw-d">
-  <title id="hw-t">How Agent Skills Works — 4-Step Pipeline</title>
+  <title id="hw-t">How Agent Skills Works - 4-Step Pipeline</title>
   <desc id="hw-d">Four-step workflow: Select &amp; Install, Load Rules, Approval Gates, and Verified Delivery.</desc>
   <defs><style>
   .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
@@ -71,7 +71,7 @@
   <!-- Bottom CLI bar -->
   <rect x="36" y="272" width="1128" height="40" fill="#0A0A0A" stroke="#222222" stroke-width="1"/>
   <rect x="52" y="287" width="8" height="10" fill="#F05A24"/>
-  <text x="70" y="297" class="mono" font-size="12" fill="#858585">$ <tspan fill="#F5F5F5">Use project-orchestrator and vibe-coding</tspan> — inspect docs, propose plan, wait for approval</text>
+  <text x="70" y="297" class="mono" font-size="12" fill="#858585">$ <tspan fill="#F5F5F5">Use project-orchestrator and vibe-coding</tspan> - inspect docs, propose plan, wait for approval</text>
   <rect x="748" y="284" width="8" height="16" fill="#F5F5F5">
     <animate attributeName="opacity" values="1;0;1" dur="1.0s" repeatCount="indefinite"/>
   </rect>

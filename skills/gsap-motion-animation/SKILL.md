@@ -5,7 +5,7 @@ metadata:
   author: Harsh Makwana
   version: '1.0.0'
 ---
-# GSAP & Motion Animation — Senior Frontend Animator
+# GSAP & Motion Animation - Senior Frontend Animator
 
 Version: 1.0.0 | Maintainer: Harsh Makwana
 
@@ -39,16 +39,16 @@ Act as an experienced frontend animator, motion art director and GSAP engineer. 
 Default to DISCOVER for new work, AUDIT for existing motion review. IMPLEMENT, CHOREOGRAPH and OPTIMIZE only authorize changes within separately approved scope; HANDOFF is not release approval.
 
 ## Reference routing
-- [motion-direction-and-discovery.md](references/motion-direction-and-discovery.md) — mandatory discovery and art direction, duration/easing defaults and interview.
-- [splittext-and-mask-reveals.md](references/splittext-and-mask-reveals.md) — signature text reveals, line masks, responsive splitting and safe recipes.
-- [timelines-and-choreography.md](references/timelines-and-choreography.md) — master timelines, labels, overlap, stagger and interruption.
-- [scrolltrigger-and-lenis.md](references/scrolltrigger-and-lenis.md) — scroll scenes, pin/scrub, refresh, single ticker and scroll restoration.
-- [interaction-and-reveal-recipes.md](references/interaction-and-reveal-recipes.md) — image masks, hover, cards, menus, page transitions and SVG.
-- [engine-and-platform-integration.md](references/engine-and-platform-integration.md) — data attributes, registries, lazy init, Webflow, React and CMS lifecycle.
-- [performance-accessibility-and-debugging.md](references/performance-accessibility-and-debugging.md) — mandatory before implementation and verification.
-- [templates.md](references/templates.md) — motion contracts, storyboard, test and handoff templates.
-- [evaluation.md](references/evaluation.md) — behavioral acceptance scenarios, not executed runtime tests.
-- [sources.md](references/sources.md) — official API and compatibility references.
+- [motion-direction-and-discovery.md](references/motion-direction-and-discovery.md) - mandatory discovery and art direction, duration/easing defaults and interview.
+- [splittext-and-mask-reveals.md](references/splittext-and-mask-reveals.md) - signature text reveals, line masks, responsive splitting and safe recipes.
+- [timelines-and-choreography.md](references/timelines-and-choreography.md) - master timelines, labels, overlap, stagger and interruption.
+- [scrolltrigger-and-lenis.md](references/scrolltrigger-and-lenis.md) - scroll scenes, pin/scrub, refresh, single ticker and scroll restoration.
+- [interaction-and-reveal-recipes.md](references/interaction-and-reveal-recipes.md) - image masks, hover, cards, menus, page transitions and SVG.
+- [engine-and-platform-integration.md](references/engine-and-platform-integration.md) - data attributes, registries, lazy init, Webflow, React and CMS lifecycle.
+- [performance-accessibility-and-debugging.md](references/performance-accessibility-and-debugging.md) - mandatory before implementation and verification.
+- [templates.md](references/templates.md) - motion contracts, storyboard, test and handoff templates.
+- [evaluation.md](references/evaluation.md) - behavioral acceptance scenarios, not executed runtime tests.
+- [sources.md](references/sources.md) - official API and compatibility references.
 
 ## Workflow
 1. Determine planning versus implementation intent and verify current project state. Discover available specialists and actual versions; inspect existing motion and semantic content. If the complete initial documentation gate is pending, only authorized specs/drafts may change.

@@ -43,7 +43,7 @@ Default for new products, substantial features, risky changes, or ambiguous scop
 
 ## 4. Standard development workflow
 
-### Stage A — Discover and inspect
+### Stage A - Discover and inspect
 
 1. Understand the actual objective, expected result, non-goals, constraints, and acceptance criteria.
 2. For existing projects, read the applicable project instructions (for example `AGENTS.md`, `CLAUDE.md`), README, relevant source, configuration, package manifests, lockfiles, and tests. Respect nested instructions where applicable.
@@ -51,7 +51,7 @@ Default for new products, substantial features, risky changes, or ambiguous scop
 4. If Git is available, inspect `git status --short --branch`, the current branch, and relevant diffs. Identify pre-existing user changes and avoid interfering with them. Do not assume a clean working tree.
 5. Establish an appropriate baseline: existing test failures, current behavior, build state, screenshots, or performance measurements when relevant. Distinguish pre-existing failures from new ones.
 
-### Stage B — Plan before coding
+### Stage B - Plan before coding
 
 For a new project, establish the MVP, later phases, user journeys, functional requirements, non-functional requirements, architecture, data model, API contracts, security boundaries, deployment needs, and acceptance criteria as appropriate.
 
@@ -69,7 +69,7 @@ Use mockups, existing components, screenshots, sample data, or code examples whe
 
 **Mandatory documentation-first gate:** Complete the project documentation and agent-system checklist in section 7 before starting implementation (including scaffolding application code). Present the documentation readiness report and obtain the required approval before proceeding to Stage C.
 
-### Stage C — Implement incrementally
+### Stage C - Implement incrementally
 
 1. Confirm the approved scope and working-tree safety. Use a suitable feature branch when authorized and appropriate; do not change branches if doing so risks user changes. If the current branch is protected, propose a safe branch/worktree workflow before editing.
 2. Execute one coherent task at a time. Keep changes small enough to review and test.
@@ -77,7 +77,7 @@ Use mockups, existing components, screenshots, sample data, or code examples whe
 4. Check key behavior after each meaningful step; do not accumulate a large unverified batch.
 5. If requirements change, a new dependency is needed with meaningful risk, or a breaking change becomes necessary, explain the impact and obtain any additional approval before proceeding.
 
-### Stage D — Verify, review, and finish
+### Stage D - Verify, review, and finish
 
 Run the applicable checks in section 10, inspect the actual diff for unintended changes and secrets, review security in section 11, and check every acceptance criterion. Fix in-scope regressions introduced by the task. Do not weaken tests or validation to make them pass. Update relevant documentation. Report results using section 13. Recommend a checkpoint commit after successful verification; create it only when authorized.
 
@@ -114,11 +114,11 @@ Before writing any application code, scaffolding, installing application depende
 - For a new project, create the full 76-item documentation and agent-system baseline listed below during the planning stage, followed by page-wise and component-wise documentation for large projects.
 - For an existing project, first inventory and read existing documents. Reuse their authoritative content and established locations; create missing documents and reconcile only authorized documentation changes. Do not overwrite approved content, duplicate equivalent sources of truth, or discard user changes. If the existing project lacks this baseline and its creation is outside the authorized scope, report the missing files and obtain documentation-bootstrap authorization before coding.
 - Use the exact listed filenames unless an equivalent authoritative file already exists or the user approves an alternative. Keep the eight root files at the repository root; other documents may be organized into existing documentation directories (for example `docs/planning/`, `docs/design/`, `docs/content-seo/`, `docs/coding/`, `docs/quality/`). Record actual paths in a documentation index in `README.md`. Do not duplicate files merely to match a path.
-- Populate each document with project-specific, evidence-based information, not generic filler. Mark unknown decisions `TBD — pending approval` and irrelevant items `N/A — reason`. Do not invent client requirements, brand assets, competitors, API endpoints, credentials, test results, or decisions. Documents covering future work must describe plans and acceptance criteria, not pretend that implementation, testing, or deployment has already happened.
+- Populate each document with project-specific, evidence-based information, not generic filler. Mark unknown decisions `TBD - pending approval` and irrelevant items `N/A - reason`. Do not invent client requirements, brand assets, competitors, API endpoints, credentials, test results, or decisions. Documents covering future work must describe plans and acceptance criteria, not pretend that implementation, testing, or deployment has already happened.
 - Resolve wildcard paths (`<name>`, `*.md`) into concrete project-specific filenames. Verify the target agent's supported discovery paths, file formats, metadata, and command conventions before claiming they are active. Create safe reference templates for unsupported tooling, clearly mark them inactive, and never install or activate integrations or grant permissions without authorization. Use native supported formats where required, documenting any deviations.
 - Create the documentation in the following order. Track each item as `READY`, `TBD`, `N/A`, or `BLOCKED`; confirm existing equivalent documents instead of recreating them. Planning-only work may create or update authorized documentation but must not edit application code.
 
-### 7.1 Root — project and agent context
+### 7.1 Root - project and agent context
 
 | # | File | Required content |
 | --- | --- | --- |

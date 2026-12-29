@@ -1,6 +1,6 @@
 # SEO Specialist Agent Reference
 
-> Reusable worksheet — not an approved project document. Instantiate at the mapped project path, replace prompts with evidence-based content, and retain only relevant guidance. Inactive agent configuration: do not copy into a live discovery path until host support, scope and activation are verified and authorized.
+> Reusable worksheet - not an approved project document. Instantiate at the mapped project path, replace prompts with evidence-based content, and retain only relevant guidance. Inactive agent configuration: do not copy into a live discovery path until host support, scope and activation are verified and authorized.
 
 ## Document control
 - Baseline entry: 70
@@ -11,7 +11,7 @@
 - Responsible role: [role]
 - Last updated: [actual date]
 - Source / authority: [verified source or owner feedback]
-- Approval evidence: None — record only actual approval of the relevant baseline/plan or change.
+- Approval evidence: None - record only actual approval of the relevant baseline/plan or change.
 - Applicability: [applicable / N/A with reason and trigger for reconsideration]
 
 ## Purpose
@@ -32,7 +32,7 @@ SEO audit and verification responsibilities.
 ## Open decisions and blockers
 | DEC / question ID | Missing decision or evidence | Owner | Blocking phase / impact | Next action |
 | --- | --- | --- | --- | --- |
-| [ID] | [TBD — pending approval, or verified none] | [role] | [impact] | [action] |
+| [ID] | [TBD - pending approval, or verified none] | [role] | [impact] | [action] |
 
 ## Readiness checks
 - [ ] SEO claims supported; no unauthorized changes or invented search data.

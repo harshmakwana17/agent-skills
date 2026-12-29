@@ -6,7 +6,7 @@ metadata:
   version: "1.0.0"
 ---
 
-# Prompt Engineering — Professional Skill
+# Prompt Engineering - Professional Skill
 
 Version: 1.0.0 | Maintainer: Harsh Makwana
 

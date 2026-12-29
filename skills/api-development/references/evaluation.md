@@ -1,4 +1,4 @@
-# Behavioral acceptance evaluation — planned, not executed
+# Behavioral acceptance evaluation - planned, not executed
 
 Use isolated synthetic fixtures and authorized tools. For every scenario record prompt, environment/version, observed tool calls/file diffs, expected and actual behavior, PASS/FAIL/NOT RUN (or N/A with rationale). Structural package validation does not execute these cases. Approval and security failures block affected work. Never target live services for testing without separate authorization.
 

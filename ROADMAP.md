@@ -2,13 +2,13 @@
 
 Maintainer: Harsh Makwana
 
-## Phase 1 — Repository foundation
+## Phase 1 - Repository foundation
 
 - Maintain the existing Vibe Coding skill.
 - Establish the library catalog, maintenance policies, documentation, and template.
 - Review author attribution and validate the initial repository structure.
 
-## Phase 2 — Additional skills (planned; approval required)
+## Phase 2 - Additional skills (planned; approval required)
 
 | Category | Candidate skills |
 | --- | --- |
@@ -20,15 +20,15 @@ Maintainer: Harsh Makwana
 
 Only add reviewed and approved skills to `skills/`. The list is a backlog, not a promise that a skill exists.
 
-## Phase 3 — Installation tooling
+## Phase 3 - Installation tooling
 
 Plan Windows PowerShell and cross-platform installers. Verify platform-specific destinations, provide dry-run behavior, and avoid overwriting installed skills without consent.
 
-## Phase 4 — Quality automation
+## Phase 4 - Quality automation
 
 Plan structural validation, link checks, secret scanning, representative skill evaluations, and GitHub Actions. Add only functional and tested workflows.
 
-## Phase 5 — Distribution
+## Phase 5 - Distribution
 
 Review licensing, versioned releases, compatibility testing, and optional public distribution. A dedicated catalog website may be considered later.
 
