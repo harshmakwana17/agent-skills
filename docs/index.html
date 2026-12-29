@@ -1,0 +1,170 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="color-scheme" content="dark" />
+  <title>Agent Skills Studio — 39 Reusable AI Agent Skills &amp; 82 Templates | Harsh Makwana</title>
+  <meta name="description" content="Interactive explorer for Agent Skills by Harsh Makwana: 39 portable SKILL.md packages, 680 reference guides, and 82 project documentation templates for Google Antigravity, Claude Code, Cursor, and OpenAI Codex." />
+  <link rel="canonical" href="https://harshmakwana17.github.io/agent-skills/" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Agent Skills Studio — 39 Reusable AI Agent Skills &amp; 82 Templates" />
+  <meta property="og:description" content="Explore 39 portable SKILL.md workflows, 680 specialist references, and 82 project templates for Antigravity, Claude Code, Cursor, and OpenAI Codex." />
+  <meta property="og:url" content="https://harshmakwana17.github.io/agent-skills/" />
+
+  <meta name="twitter:card" content="summary_large_image" />
+  <meta name="twitter:title" content="Agent Skills Studio — Reusable AI Agent Skills Library" />
+  <meta name="twitter:description" content="39 portable SKILL.md packages, 680 reference guides, and 82 project documentation templates by Harsh Makwana." />
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "SoftwareSourceCode",
+        "name": "Agent Skills",
+        "description": "A documentation-first library of 39 reusable AI agent skills, 680 reference guides, and 82 project templates for Google Antigravity, Claude Code, Cursor, and OpenAI Codex.",
+        "codeRepository": "https://github.com/harshmakwana17/agent-skills",
+        "programmingLanguage": "Markdown",
+        "author": {
+          "@type": "Person",
+          "name": "Harsh Makwana",
+          "url": "https://github.com/harshmakwana17"
+        }
+      },
+      {
+        "@type": "FAQPage",
+        "mainEntity": [
+          {
+            "@type": "Question",
+            "name": "What is an AI agent skill?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "An AI agent skill is a self-contained folder containing a SKILL.md file with YAML frontmatter and optional references/ guides that compatible AI coding tools read to execute repeatable domain-specific workflows."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "How do you install Agent Skills in Google Antigravity, Claude Code, Cursor, or OpenAI Codex?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "Clone or download harshmakwana17/agent-skills and copy selected skill folders into .agents/skills/ for Google Antigravity and OpenAI Codex, .claude/skills/ for Claude Code, or .cursor/skills/ for Cursor."
+            }
+          },
+          {
+            "@type": "Question",
+            "name": "Does installing a skill grant permissions or execute scripts automatically?",
+            "acceptedAnswer": {
+              "@type": "Answer",
+              "text": "No. Skills are Markdown instructions only; they do not grant filesystem, Git, or network permissions, install dependencies, or bypass tool approval prompts."
+            }
+          }
+        ]
+      }
+    ]
+  }
+  </script>
+
+  <link rel="stylesheet" href="./studio.css" />
+</head>
+<body>
+  <div class="studio-shell">
+    <!-- Top IDE Titlebar -->
+    <header class="topbar">
+      <div class="topbar-left">
+        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Toggle skills sidebar">
+          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+            <path d="M2 4h12M2 8h12M2 12h12"/>
+          </svg>
+        </button>
+        <div class="mac-dots" aria-hidden="true">
+          <span class="mac-dot red"></span>
+          <span class="mac-dot amber"></span>
+          <span class="mac-dot green"></span>
+        </div>
+        <span class="brand-mark">
+          <span class="pulse-sq" aria-hidden="true"></span>
+          AGENT SKILLS STUDIO
+        </span>
+      </div>
+
+      <div class="topbar-search">
+        <svg class="search-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+          <circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/>
+        </svg>
+        <input id="sidebar-search" type="search" placeholder="Search 39 skills, 680 refs..." aria-label="Search skills and reference guides" />
+        <span class="search-kbd" aria-hidden="true">⌘K</span>
+      </div>
+
+      <div class="topbar-actions">
+        <button id="btn-copy-clone" class="top-btn accent" type="button">Copy Clone</button>
+        <a class="top-btn" href="https://github.com/harshmakwana17/agent-skills" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
+      </div>
+    </header>
+
+    <!-- 3-Column IDE Workspace -->
+    <div class="workspace-body">
+      <!-- Far-Left Activity Rail -->
+      <nav class="activity-rail" aria-label="Workspace sections">
+        <div class="rail-group">
+          <button class="rail-btn active" type="button" data-rail="overview" title="Overview" aria-label="Overview">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M3 10.5L12 3l9 7.5V21h-6v-6H9v6H3z"/>
+            </svg>
+          </button>
+          <button class="rail-btn" type="button" data-rail="all-skills" title="All 39 Skills" aria-label="All 39 Skills">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
+              <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
+            </svg>
+          </button>
+          <button class="rail-btn" type="button" data-rail="templates" title="82 Templates" aria-label="82 Project Templates">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
+              <path d="M14 2v6h6M8 13h8M8 17h6"/>
+            </svg>
+          </button>
+          <button class="rail-btn" type="button" data-rail="workflow" title="Workflow &amp; Gates" aria-label="Workflow and Approval Gates">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/>
+              <path d="M9 6h6a3 3 0 0 1 3 3v6"/>
+            </svg>
+          </button>
+          <button class="rail-btn" type="button" data-rail="faq" title="SEO / AEO / GEO &amp; FAQ" aria-label="FAQ and Discoverability">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 .5c0 1.5-2.5 2-2.5 3.5"/><circle cx="12" cy="17" r="0.8" fill="currentColor"/>
+            </svg>
+          </button>
+          <button class="rail-btn" type="button" data-rail="docs" title="Documentation" aria-label="Repository Documentation">
+            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
+            </svg>
+          </button>
+        </div>
+      </nav>
+
+      <!-- Left Explorer Tree Sidebar -->
+      <aside id="sidebar" class="sidebar" aria-label="Skills Explorer Tree">
+        <div class="sidebar-head">
+          <span>EXPLORER · 39 SKILLS</span>
+          <div class="sidebar-head-actions">
+            <button id="btn-expand-folders" class="mini-icon-btn" type="button" title="Toggle all domain folders">[ +/- ]</button>
+          </div>
+        </div>
+        <div id="sidebar-scroll" class="sidebar-scroll"></div>
+      </aside>
+
+      <!-- Right Editor / Inspector Workspace -->
+      <main class="main-pane">
+        <div id="editor-tabs" class="editor-tabs" role="tablist" aria-label="Open documents"></div>
+        <div id="main-scroll" class="main-scroll"></div>
+      </main>
+    </div>
+  </div>
+
+  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+
+  <script src="./studio.js" defer></script>
+</body>
+</html>
