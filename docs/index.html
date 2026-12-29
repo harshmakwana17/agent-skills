@@ -2,7 +2,7 @@
 <html lang="en">
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="dark" />
   <title>Agent Skills Studio — 39 Reusable AI Agent Skills &amp; 82 Templates | Harsh Makwana</title>
   <meta name="description" content="Interactive explorer for Agent Skills by Harsh Makwana: 39 portable SKILL.md packages, 680 reference guides, and 82 project documentation templates for Google Antigravity, Claude Code, Cursor, and OpenAI Codex." />
@@ -74,8 +74,8 @@
     <header class="topbar">
       <div class="topbar-left">
         <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Toggle skills sidebar" aria-expanded="false">
-          <svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
-            <path d="M2 4h12M2 8h12M2 12h12"/>
+          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <path d="M2.5 4.5h13M2.5 9h13M2.5 13.5h13"/>
           </svg>
         </button>
         <div class="mac-dots" aria-hidden="true">
@@ -85,19 +85,27 @@
         </div>
         <button id="btn-home-brand" class="brand-mark-btn" type="button" title="Return to Overview">
           <span class="pulse-sq" aria-hidden="true"></span>
-          <span>AGENT SKILLS STUDIO</span>
+          <span class="brand-full">AGENT SKILLS STUDIO</span>
+          <span class="brand-short">AGENT SKILLS</span>
         </button>
       </div>
 
-      <div class="topbar-search">
-        <svg class="search-icon" width="14" height="14" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true">
+      <div class="topbar-search" id="topbar-search-wrap">
+        <svg class="search-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
           <circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/>
         </svg>
-        <input id="sidebar-search" type="search" placeholder="Search 39 skills, 680 refs..." aria-label="Search skills and reference guides" autocomplete="off" />
+        <input id="sidebar-search" type="search" placeholder="Search skills, refs, templates..." aria-label="Search skills, references, templates, and docs" autocomplete="off" />
+        <button id="btn-clear-search" class="search-clear-btn" type="button" aria-label="Clear search" hidden>×</button>
         <button id="btn-open-palette" class="search-kbd-btn" type="button" title="Open Command Palette (⌘K)" aria-label="Open Command Palette">⌘K</button>
+        <div id="live-search-dropdown" class="live-search-dropdown" role="listbox" aria-label="Instant search results" hidden></div>
       </div>
 
       <div class="topbar-actions">
+        <button id="mobile-search-trigger" class="mobile-search-btn" type="button" aria-label="Search all skills and docs">
+          <svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
+            <circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/>
+          </svg>
+        </button>
         <button id="btn-copy-clone" class="top-btn accent" type="button" title="Copy git clone command">
           <span class="btn-lbl-full">Copy Clone</span>
           <span class="btn-lbl-short">Clone</span>
@@ -110,7 +118,7 @@
     <div class="workspace-body">
       <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
 
-      <!-- Far-Left Activity Rail -->
+      <!-- Far-Left Activity Rail (Desktop) -->
       <nav class="activity-rail" aria-label="Workspace sections">
         <div class="rail-group">
           <button class="rail-btn active" type="button" data-rail="overview" title="Overview" aria-label="Overview">
@@ -173,23 +181,55 @@
         <div id="main-scroll" class="main-scroll"></div>
       </main>
     </div>
+
+    <!-- Mobile Bottom Quick Navigation (<= 960px) -->
+    <nav class="mobile-bottom-nav" aria-label="Mobile quick navigation">
+      <button class="mbnav-btn active" type="button" data-mbnav="overview">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>
+        <span>Home</span>
+      </button>
+      <button class="mbnav-btn" type="button" data-mbnav="all-skills">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
+        <span>Skills</span>
+      </button>
+      <button class="mbnav-btn" type="button" data-mbnav="search">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
+        <span>Search</span>
+      </button>
+      <button class="mbnav-btn" type="button" data-mbnav="templates">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>
+        <span>Templates</span>
+      </button>
+      <button class="mbnav-btn" type="button" data-mbnav="workflow">
+        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M9 6h6a3 3 0 0 1 3 3v6"/></svg>
+        <span>Workflow</span>
+      </button>
+    </nav>
   </div>
 
-  <!-- Global Command Palette (⌘K) -->
+  <!-- Global Command Palette / Search Modal (⌘K & Mobile Search) -->
   <div id="cmd-palette" class="cmd-palette" role="dialog" aria-modal="true" aria-labelledby="cmd-palette-title" hidden>
     <div class="cmd-backdrop" data-cmd-close="true"></div>
     <div class="cmd-modal">
       <div class="cmd-head">
-        <svg class="cmd-search-ic" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
+        <svg class="cmd-search-ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
           <circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/>
         </svg>
-        <input id="cmd-input" type="search" placeholder="Jump to any of 39 skills, 680 references, or 10 docs..." aria-label="Command palette search" autocomplete="off" />
-        <span id="cmd-palette-title" class="cmd-esc">ESC</span>
+        <input id="cmd-input" type="search" placeholder="Search 39 skills, 680 refs, 82 templates, 10 docs..." aria-label="Search skills, references, templates, and docs" autocomplete="off" />
+        <button id="cmd-clear-btn" class="search-clear-btn inline" type="button" aria-label="Clear search query" hidden>×</button>
+        <button id="cmd-palette-title" class="cmd-esc-btn" type="button" data-cmd-close="true">ESC</button>
+      </div>
+      <div id="cmd-scopes" class="cmd-scopes" role="tablist" aria-label="Search category filter">
+        <button class="cmd-scope-btn active" type="button" data-scope="all">All</button>
+        <button class="cmd-scope-btn" type="button" data-scope="SKILL">Skills (39)</button>
+        <button class="cmd-scope-btn" type="button" data-scope="REF">Refs (680)</button>
+        <button class="cmd-scope-btn" type="button" data-scope="TMPL">Templates (82)</button>
+        <button class="cmd-scope-btn" type="button" data-scope="DOC">Docs (10)</button>
       </div>
       <div id="cmd-results" class="cmd-results" role="listbox" aria-label="Search results"></div>
       <div class="cmd-foot">
-        <span>↑↓ Navigate · ↵ Open · ESC Close</span>
-        <span id="cmd-count">39 SKILLS · 680 REFS</span>
+        <span class="cmd-hints">↑↓ Navigate · ↵ Open · ESC Close</span>
+        <span id="cmd-count">811 INDEXED ITEMS</span>
       </div>
     </div>
   </div>
