@@ -155,13 +155,13 @@ Click any animated card below to open its canonical `SKILL.md`, expand any domai
 </p>
 
 <p align="center">
-  <a href="skills/project-orchestrator/SKILL.md"><img src="assets/cards/project-orchestrator.svg" alt="Project Orchestrator (v1.1.0 · 8 refs) — Discovery, documentation baseline, approval gates and specialist routing." width="420" /></a>
-  <a href="skills/vibe-coding/SKILL.md"><img src="assets/cards/vibe-coding.svg" alt="Vibe Coding (v1.0.0 · core) — Documentation-first software development, Git safety and verified delivery." width="420" /></a>
-  <a href="skills/skill-creator/SKILL.md"><img src="assets/cards/skill-creator.svg" alt="Skill Creator (v1.0.0 · 6 refs) — Create, maintain, package and evaluate reusable agent skills." width="420" /></a>
-  <a href="skills/prompt-engineering/SKILL.md"><img src="assets/cards/prompt-engineering.svg" alt="Prompt Engineering (v1.0.0 · 5 refs) — Design, optimize and evaluate reliable reusable prompts." width="420" /></a>
-  <a href="skills/context-engineering/SKILL.md"><img src="assets/cards/context-engineering.svg" alt="Context Engineering (v1.0.0 · 7 refs) — Manage project memory, retrieval, context and handoffs." width="420" /></a>
-  <a href="skills/agent-engineering/SKILL.md"><img src="assets/cards/agent-engineering.svg" alt="Agent Engineering (v1.0.0 · 8 refs) — Design bounded agents, tool contracts and multi-agent workflows." width="420" /></a>
-  <a href="skills/ai-research/SKILL.md"><img src="assets/cards/ai-research.svg" alt="AI Research (v1.0.0 · 6 refs) — Evidence-led research, comparisons and source verification." width="420" /></a>
+  <a href="skills/project-orchestrator/SKILL.md"><img src="assets/cards/project-orchestrator.svg" alt="Project Orchestrator (v1.1.0 · 8 refs) — Discovery, documentation baseline, approval gates and specialist routing." width="372" /></a>
+  <a href="skills/vibe-coding/SKILL.md"><img src="assets/cards/vibe-coding.svg" alt="Vibe Coding (v1.0.0 · core) — Documentation-first software development, Git safety and verified delivery." width="372" /></a>
+  <a href="skills/skill-creator/SKILL.md"><img src="assets/cards/skill-creator.svg" alt="Skill Creator (v1.0.0 · 6 refs) — Create, maintain, package and evaluate reusable agent skills." width="372" /></a>
+  <a href="skills/prompt-engineering/SKILL.md"><img src="assets/cards/prompt-engineering.svg" alt="Prompt Engineering (v1.0.0 · 5 refs) — Design, optimize and evaluate reliable reusable prompts." width="372" /></a>
+  <a href="skills/context-engineering/SKILL.md"><img src="assets/cards/context-engineering.svg" alt="Context Engineering (v1.0.0 · 7 refs) — Manage project memory, retrieval, context and handoffs." width="372" /></a>
+  <a href="skills/agent-engineering/SKILL.md"><img src="assets/cards/agent-engineering.svg" alt="Agent Engineering (v1.0.0 · 8 refs) — Design bounded agents, tool contracts and multi-agent workflows." width="372" /></a>
+  <a href="skills/ai-research/SKILL.md"><img src="assets/cards/ai-research.svg" alt="AI Research (v1.0.0 · 6 refs) — Evidence-led research, comparisons and source verification." width="372" /></a>
 </p>
 
 <details>
@@ -206,16 +206,16 @@ Click any animated card below to open its canonical `SKILL.md`, expand any domai
 </p>
 
 <p align="center">
-  <a href="skills/product-management/SKILL.md"><img src="assets/cards/product-management.svg" alt="Product Management (v1.0.0 · 31 refs) — Product discovery, PRDs, MVPs, roadmaps and success metrics." width="420" /></a>
-  <a href="skills/system-design/SKILL.md"><img src="assets/cards/system-design.svg" alt="System Design (v1.0.0 · 8 refs) — Architecture, capacity, reliability and system trade-offs." width="420" /></a>
-  <a href="skills/saas-development/SKILL.md"><img src="assets/cards/saas-development.svg" alt="SaaS Development (v1.0.0 · 59 refs) — Tenancy, billing, entitlements, AI features and release readiness." width="420" /></a>
-  <a href="skills/full-stack-development/SKILL.md"><img src="assets/cards/full-stack-development.svg" alt="Full Stack Development (v1.0.0 · 13 refs) — End-to-end implementation across frontend, backend, APIs and data." width="420" /></a>
-  <a href="skills/frontend-development/SKILL.md"><img src="assets/cards/frontend-development.svg" alt="Frontend Development (v1.0.0 · 11 refs) — Original responsive interfaces, components, state and API integration." width="420" /></a>
-  <a href="skills/backend-development/SKILL.md"><img src="assets/cards/backend-development.svg" alt="Backend Development (v1.0.0 · 13 refs) — Server-side business logic, services, jobs and persistence." width="420" /></a>
-  <a href="skills/api-development/SKILL.md"><img src="assets/cards/api-development.svg" alt="API Development (v1.0.0 · 13 refs) — API contracts, validation, authorization, webhooks and tests." width="420" /></a>
-  <a href="skills/database-engineering/SKILL.md"><img src="assets/cards/database-engineering.svg" alt="Database Engineering (v1.0.0 · 13 refs) — Schemas, indexes, migrations, data isolation and recovery." width="420" /></a>
-  <a href="skills/authentication-authorization/SKILL.md"><img src="assets/cards/authentication-authorization.svg" alt="Authentication &amp; Authorization (v1.0.0 · 16 refs) — Identity, sessions, permissions, MFA and tenant isolation." width="420" /></a>
-  <a href="skills/third-party-integration/SKILL.md"><img src="assets/cards/third-party-integration.svg" alt="Third-Party Integration (v1.0.0 · 17 refs) — Payment, email, AI, analytics and external provider integrations." width="420" /></a>
+  <a href="skills/product-management/SKILL.md"><img src="assets/cards/product-management.svg" alt="Product Management (v1.0.0 · 31 refs) — Product discovery, PRDs, MVPs, roadmaps and success metrics." width="372" /></a>
+  <a href="skills/system-design/SKILL.md"><img src="assets/cards/system-design.svg" alt="System Design (v1.0.0 · 8 refs) — Architecture, capacity, reliability and system trade-offs." width="372" /></a>
+  <a href="skills/saas-development/SKILL.md"><img src="assets/cards/saas-development.svg" alt="SaaS Development (v1.0.0 · 59 refs) — Tenancy, billing, entitlements, AI features and release readiness." width="372" /></a>
+  <a href="skills/full-stack-development/SKILL.md"><img src="assets/cards/full-stack-development.svg" alt="Full Stack Development (v1.0.0 · 13 refs) — End-to-end implementation across frontend, backend, APIs and data." width="372" /></a>
+  <a href="skills/frontend-development/SKILL.md"><img src="assets/cards/frontend-development.svg" alt="Frontend Development (v1.0.0 · 11 refs) — Original responsive interfaces, components, state and API integration." width="372" /></a>
+  <a href="skills/backend-development/SKILL.md"><img src="assets/cards/backend-development.svg" alt="Backend Development (v1.0.0 · 13 refs) — Server-side business logic, services, jobs and persistence." width="372" /></a>
+  <a href="skills/api-development/SKILL.md"><img src="assets/cards/api-development.svg" alt="API Development (v1.0.0 · 13 refs) — API contracts, validation, authorization, webhooks and tests." width="372" /></a>
+  <a href="skills/database-engineering/SKILL.md"><img src="assets/cards/database-engineering.svg" alt="Database Engineering (v1.0.0 · 13 refs) — Schemas, indexes, migrations, data isolation and recovery." width="372" /></a>
+  <a href="skills/authentication-authorization/SKILL.md"><img src="assets/cards/authentication-authorization.svg" alt="Authentication &amp; Authorization (v1.0.0 · 16 refs) — Identity, sessions, permissions, MFA and tenant isolation." width="372" /></a>
+  <a href="skills/third-party-integration/SKILL.md"><img src="assets/cards/third-party-integration.svg" alt="Third-Party Integration (v1.0.0 · 17 refs) — Payment, email, AI, analytics and external provider integrations." width="372" /></a>
 </p>
 
 <details>
@@ -272,14 +272,14 @@ Click any animated card below to open its canonical `SKILL.md`, expand any domai
 </p>
 
 <p align="center">
-  <a href="skills/ui-ux-design/SKILL.md"><img src="assets/cards/ui-ux-design.svg" alt="UI/UX Design (v1.0.0 · 8 refs) — User journeys, wireframes, interface design and usability." width="420" /></a>
-  <a href="skills/brand-identity/SKILL.md"><img src="assets/cards/brand-identity.svg" alt="Brand Identity (v1.0.0 · 8 refs) — Positioning, logos, visual identity and brand guidelines." width="420" /></a>
-  <a href="skills/design-system/SKILL.md"><img src="assets/cards/design-system.svg" alt="Design System (v1.0.0 · 9 refs) — Tokens, themes, reusable components and design-to-code parity." width="420" /></a>
-  <a href="skills/responsive-design/SKILL.md"><img src="assets/cards/responsive-design.svg" alt="Responsive Design (v1.0.0 · 9 refs) — Fluid layouts, adaptive behavior, device and input testing." width="420" /></a>
-  <a href="skills/client-first-development/SKILL.md"><img src="assets/cards/client-first-development.svg" alt="Client-First Development (v1.0.0 · 11 refs) — Approved naming methodology, Style Guide- first and reusable CSS." width="420" /></a>
-  <a href="skills/webflow-development/SKILL.md"><img src="assets/cards/webflow-development.svg" alt="Webflow Development (v1.2.0 · 11 refs) — Style Guide setup, HTML/CSS/JS conversion, slots, Swiper &amp; Splide." width="420" /></a>
-  <a href="skills/gsap-motion-animation/SKILL.md"><img src="assets/cards/gsap-motion-animation.svg" alt="GSAP &amp; Motion Animation (v1.0.0 · 10 refs) — Motion choreography, GSAP, SplitText, ScrollTrigger and a11y." width="420" /></a>
-  <a href="skills/threejs-3d-development/SKILL.md"><img src="assets/cards/threejs-3d-development.svg" alt="Three.js &amp; 3D Development (v1.0.0 · 11 refs) — Interactive 3D scenes, geometry, shaders and optimized rendering." width="420" /></a>
+  <a href="skills/ui-ux-design/SKILL.md"><img src="assets/cards/ui-ux-design.svg" alt="UI/UX Design (v1.0.0 · 8 refs) — User journeys, wireframes, interface design and usability." width="372" /></a>
+  <a href="skills/brand-identity/SKILL.md"><img src="assets/cards/brand-identity.svg" alt="Brand Identity (v1.0.0 · 8 refs) — Positioning, logos, visual identity and brand guidelines." width="372" /></a>
+  <a href="skills/design-system/SKILL.md"><img src="assets/cards/design-system.svg" alt="Design System (v1.0.0 · 9 refs) — Tokens, themes, reusable components and design-to-code parity." width="372" /></a>
+  <a href="skills/responsive-design/SKILL.md"><img src="assets/cards/responsive-design.svg" alt="Responsive Design (v1.0.0 · 9 refs) — Fluid layouts, adaptive behavior, device and input testing." width="372" /></a>
+  <a href="skills/client-first-development/SKILL.md"><img src="assets/cards/client-first-development.svg" alt="Client-First Development (v1.0.0 · 11 refs) — Approved naming methodology, Style Guide- first and reusable CSS." width="372" /></a>
+  <a href="skills/webflow-development/SKILL.md"><img src="assets/cards/webflow-development.svg" alt="Webflow Development (v1.2.0 · 11 refs) — Style Guide setup, HTML/CSS/JS conversion, slots, Swiper &amp; Splide." width="372" /></a>
+  <a href="skills/gsap-motion-animation/SKILL.md"><img src="assets/cards/gsap-motion-animation.svg" alt="GSAP &amp; Motion Animation (v1.0.0 · 10 refs) — Motion choreography, GSAP, SplitText, ScrollTrigger and a11y." width="372" /></a>
+  <a href="skills/threejs-3d-development/SKILL.md"><img src="assets/cards/threejs-3d-development.svg" alt="Three.js &amp; 3D Development (v1.0.0 · 11 refs) — Interactive 3D scenes, geometry, shaders and optimized rendering." width="372" /></a>
 </p>
 
 <details>
@@ -328,15 +328,15 @@ Click any animated card below to open its canonical `SKILL.md`, expand any domai
 </p>
 
 <p align="center">
-  <a href="skills/code-review/SKILL.md"><img src="assets/cards/code-review.svg" alt="Code Review (v1.0.0 · 18 refs) — Evidence-based review of code, diffs, architecture and risk." width="420" /></a>
-  <a href="skills/debugging/SKILL.md"><img src="assets/cards/debugging.svg" alt="Debugging (v1.0.0 · 18 refs) — Reproduce defects, isolate root causes and verify scoped fixes." width="420" /></a>
-  <a href="skills/refactoring/SKILL.md"><img src="assets/cards/refactoring.svg" alt="Refactoring (v1.0.0 · 19 refs) — Improve code structure while preserving observable behavior." width="420" /></a>
-  <a href="skills/software-testing/SKILL.md"><img src="assets/cards/software-testing.svg" alt="Software Testing (v1.0.0 · 22 refs) — Unit, integration, E2E, regression and acceptance testing." width="420" /></a>
-  <a href="skills/security-audit/SKILL.md"><img src="assets/cards/security-audit.svg" alt="Security Audit (v1.0.0 · 25 refs) — Authorized defensive audits, threat models and verification." width="420" /></a>
-  <a href="skills/accessibility-audit/SKILL.md"><img src="assets/cards/accessibility-audit.svg" alt="Accessibility Audit (v1.0.0 · 25 refs) — WCAG-oriented audits, keyboard, screen readers and inclusive UI." width="420" /></a>
-  <a href="skills/performance-optimization/SKILL.md"><img src="assets/cards/performance-optimization.svg" alt="Performance Optimization (v1.0.0 · 24 refs) — Core Web Vitals, profiling, bundle, API and database speed." width="420" /></a>
-  <a href="skills/git-github/SKILL.md"><img src="assets/cards/git-github.svg" alt="Git &amp; GitHub (v1.0.0 · 13 refs) — Version control, reviews, recovery, branches and safe releases." width="420" /></a>
-  <a href="skills/deployment-devops/SKILL.md"><img src="assets/cards/deployment-devops.svg" alt="Deployment &amp; DevOps (v1.0.0 · 31 refs) — CI/CD, staging, infrastructure, observability and rollbacks." width="420" /></a>
+  <a href="skills/code-review/SKILL.md"><img src="assets/cards/code-review.svg" alt="Code Review (v1.0.0 · 18 refs) — Evidence-based review of code, diffs, architecture and risk." width="372" /></a>
+  <a href="skills/debugging/SKILL.md"><img src="assets/cards/debugging.svg" alt="Debugging (v1.0.0 · 18 refs) — Reproduce defects, isolate root causes and verify scoped fixes." width="372" /></a>
+  <a href="skills/refactoring/SKILL.md"><img src="assets/cards/refactoring.svg" alt="Refactoring (v1.0.0 · 19 refs) — Improve code structure while preserving observable behavior." width="372" /></a>
+  <a href="skills/software-testing/SKILL.md"><img src="assets/cards/software-testing.svg" alt="Software Testing (v1.0.0 · 22 refs) — Unit, integration, E2E, regression and acceptance testing." width="372" /></a>
+  <a href="skills/security-audit/SKILL.md"><img src="assets/cards/security-audit.svg" alt="Security Audit (v1.0.0 · 25 refs) — Authorized defensive audits, threat models and verification." width="372" /></a>
+  <a href="skills/accessibility-audit/SKILL.md"><img src="assets/cards/accessibility-audit.svg" alt="Accessibility Audit (v1.0.0 · 25 refs) — WCAG-oriented audits, keyboard, screen readers and inclusive UI." width="372" /></a>
+  <a href="skills/performance-optimization/SKILL.md"><img src="assets/cards/performance-optimization.svg" alt="Performance Optimization (v1.0.0 · 24 refs) — Core Web Vitals, profiling, bundle, API and database speed." width="372" /></a>
+  <a href="skills/git-github/SKILL.md"><img src="assets/cards/git-github.svg" alt="Git &amp; GitHub (v1.0.0 · 13 refs) — Version control, reviews, recovery, branches and safe releases." width="372" /></a>
+  <a href="skills/deployment-devops/SKILL.md"><img src="assets/cards/deployment-devops.svg" alt="Deployment &amp; DevOps (v1.0.0 · 31 refs) — CI/CD, staging, infrastructure, observability and rollbacks." width="372" /></a>
 </p>
 
 <details>
@@ -389,11 +389,11 @@ Click any animated card below to open its canonical `SKILL.md`, expand any domai
 </p>
 
 <p align="center">
-  <a href="skills/technical-seo/SKILL.md"><img src="assets/cards/technical-seo.svg" alt="Technical SEO, AEO &amp; GEO (v1.0.0 · 37 refs) — Rendering, crawlability, indexing, structured data and AI visibility." width="420" /></a>
-  <a href="skills/content-copywriting/SKILL.md"><img src="assets/cards/content-copywriting.svg" alt="Content &amp; Copywriting (v1.0.0 · 36 refs) — Brand-aligned content, messaging, editorial strategy and UX copy." width="420" /></a>
-  <a href="skills/technical-documentation/SKILL.md"><img src="assets/cards/technical-documentation.svg" alt="Technical Documentation (v1.0.0 · 35 refs) — Accurate READMEs, ADRs, API documentation, runbooks and handover." width="420" /></a>
-  <a href="skills/project-management/SKILL.md"><img src="assets/cards/project-management.svg" alt="Project Management (v1.0.0 · 32 refs) — Delivery planning, estimates, risks, scope and change control." width="420" /></a>
-  <a href="skills/client-communication/SKILL.md"><img src="assets/cards/client-communication.svg" alt="Client Communication (v1.0.0 · 34 refs) — Proposals, discovery, updates, revisions and professional handoffs." width="420" /></a>
+  <a href="skills/technical-seo/SKILL.md"><img src="assets/cards/technical-seo.svg" alt="Technical SEO, AEO &amp; GEO (v1.0.0 · 37 refs) — Rendering, crawlability, indexing, structured data and AI visibility." width="372" /></a>
+  <a href="skills/content-copywriting/SKILL.md"><img src="assets/cards/content-copywriting.svg" alt="Content &amp; Copywriting (v1.0.0 · 36 refs) — Brand-aligned content, messaging, editorial strategy and UX copy." width="372" /></a>
+  <a href="skills/technical-documentation/SKILL.md"><img src="assets/cards/technical-documentation.svg" alt="Technical Documentation (v1.0.0 · 35 refs) — Accurate READMEs, ADRs, API documentation, runbooks and handover." width="372" /></a>
+  <a href="skills/project-management/SKILL.md"><img src="assets/cards/project-management.svg" alt="Project Management (v1.0.0 · 32 refs) — Delivery planning, estimates, risks, scope and change control." width="372" /></a>
+  <a href="skills/client-communication/SKILL.md"><img src="assets/cards/client-communication.svg" alt="Client Communication (v1.0.0 · 34 refs) — Proposals, discovery, updates, revisions and professional handoffs." width="372" /></a>
 </p>
 
 <details>
@@ -745,14 +745,14 @@ agent-skills/
 ## Library Maintenance &amp; Docs
 
 <p align="center">
-  <a href="docs/INSTALLATION.md"><img src="assets/cards/doc-installation.svg" alt="Installation Guide — Set up and update complete skill packages across AI tools." width="420" /></a>
-  <a href="docs/COMPATIBILITY.md"><img src="assets/cards/doc-compatibility.svg" alt="Compatibility Guide — Host-specific discovery paths, portability rules and limits." width="420" /></a>
-  <a href="docs/USAGE.md"><img src="assets/cards/doc-usage.svg" alt="Usage Guide — Invocation examples and evidence-based completion reports." width="420" /></a>
-  <a href="docs/SKILL-STANDARDS.md"><img src="assets/cards/doc-standards.svg" alt="Skill Standards — Authoring rules, YAML metadata, SemVer and validation." width="420" /></a>
-  <a href="templates/project-template/README.md"><img src="assets/cards/doc-templates.svg" alt="Project Template Guide — Instantiate the 76-entry baseline plus 6 worksheets." width="420" /></a>
-  <a href="CONTRIBUTING.md"><img src="assets/cards/doc-contributing.svg" alt="Contribution Guidelines — Feature branches, diff review and approval workflow." width="420" /></a>
-  <a href="SECURITY.md"><img src="assets/cards/doc-security.svg" alt="Security Policy — Responsible security practices, secrets and safeguards." width="420" /></a>
-  <a href="llms.txt"><img src="assets/cards/doc-llms.svg" alt="llms.txt Index — Optional experimental machine-readable index of public content." width="420" /></a>
+  <a href="docs/INSTALLATION.md"><img src="assets/cards/doc-installation.svg" alt="Installation Guide — Set up and update complete skill packages across AI tools." width="372" /></a>
+  <a href="docs/COMPATIBILITY.md"><img src="assets/cards/doc-compatibility.svg" alt="Compatibility Guide — Host-specific discovery paths, portability rules and limits." width="372" /></a>
+  <a href="docs/USAGE.md"><img src="assets/cards/doc-usage.svg" alt="Usage Guide — Invocation examples and evidence-based completion reports." width="372" /></a>
+  <a href="docs/SKILL-STANDARDS.md"><img src="assets/cards/doc-standards.svg" alt="Skill Standards — Authoring rules, YAML metadata, SemVer and validation." width="372" /></a>
+  <a href="templates/project-template/README.md"><img src="assets/cards/doc-templates.svg" alt="Project Template Guide — Instantiate the 76-entry baseline plus 6 worksheets." width="372" /></a>
+  <a href="CONTRIBUTING.md"><img src="assets/cards/doc-contributing.svg" alt="Contribution Guidelines — Feature branches, diff review and approval workflow." width="372" /></a>
+  <a href="SECURITY.md"><img src="assets/cards/doc-security.svg" alt="Security Policy — Responsible security practices, secrets and safeguards." width="372" /></a>
+  <a href="llms.txt"><img src="assets/cards/doc-llms.svg" alt="llms.txt Index — Optional experimental machine-readable index of public content." width="372" /></a>
 </p>
 
 <details>

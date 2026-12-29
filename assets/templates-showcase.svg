@@ -1,4 +1,4 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 296" width="1200" height="296" role="img" aria-labelledby="tm-t tm-d">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 304" width="1200" height="304" role="img" aria-labelledby="tm-t tm-d">
   <title id="tm-t">82 Project Documentation Templates</title>
   <desc id="tm-d">76 core baseline docs plus 6 supplementary worksheets mapped via manifest.json.</desc>
   <defs><style>
@@ -8,72 +8,72 @@
     animate, animateMotion, animateTransform { display: none; }
   }
 </style></defs>
-  <rect width="1200" height="296" fill="#050505" stroke="#222222" stroke-width="1.2"/>
-  <text x="40" y="38" class="mono" font-size="11" font-weight="700" letter-spacing="1.4" fill="#F59E0B">[ TEMPLATE LIBRARY · v1.1.0 ]</text>
-  <text x="40" y="65" class="sans" font-size="22" font-weight="700" fill="#F5F5F5">82 ready-to-populate worksheets mapped via manifest.json</text>
+  <rect width="1200" height="304" fill="#050505" stroke="#222222" stroke-width="1.2"/>
+  <text x="40" y="38" class="mono" font-size="13.5" font-weight="700" letter-spacing="1.4" fill="#F59E0B">[ TEMPLATE LIBRARY · v1.1.0 ]</text>
+  <text x="40" y="68" class="sans" font-size="24" font-weight="700" fill="#F5F5F5">82 ready-to-populate worksheets mapped via manifest.json</text>
   
-  <g transform="translate(40, 86)">
-    <rect width="265" height="84" fill="#0A0A0A" stroke="#222222" stroke-width="1.2"/>
-    <rect x="0" y="0" width="265" height="2" fill="#DC2626" opacity="0.8"/>
-    <text x="16" y="30" class="sans" font-size="14" font-weight="700" fill="#F5F5F5">Root Records</text>
-    <text x="249" y="30" text-anchor="end" class="mono" font-size="13" font-weight="700" fill="#DC2626">[08]</text>
-    <text x="16" y="50" class="mono" font-size="10" fill="#858585">README, AGENTS, CLAUDE, TASKS</text>
-    <rect x="16" y="64" width="11" height="5" fill="#DC2626"></rect><rect x="32" y="64" width="11" height="5" fill="#DC2626"></rect><rect x="48" y="64" width="11" height="5" fill="#DC2626"></rect><rect x="64" y="64" width="11" height="5" fill="#DC2626"></rect><rect x="80" y="64" width="11" height="5" fill="#DC2626"></rect><rect x="96" y="64" width="11" height="5" fill="#DC2626"></rect><rect x="112" y="64" width="11" height="5" fill="#DC2626"></rect><rect x="128" y="64" width="11" height="5" fill="#DC2626"><animate attributeName="opacity" values="0.35;1;0.35" dur="2.0s" repeatCount="indefinite"/></rect><rect x="144" y="64" width="11" height="5" fill="#181818"/><rect x="160" y="64" width="11" height="5" fill="#181818"/><rect x="176" y="64" width="11" height="5" fill="#181818"/><rect x="192" y="64" width="11" height="5" fill="#181818"/><rect x="208" y="64" width="11" height="5" fill="#181818"/><rect x="224" y="64" width="11" height="5" fill="#181818"/>
+  <g transform="translate(40, 88)">
+    <rect width="265" height="88" fill="#0A0A0A" stroke="#222222" stroke-width="1.2"/>
+    <rect x="0" y="0" width="265" height="2.5" fill="#DC2626" opacity="0.85"/>
+    <text x="16" y="32" class="sans" font-size="16" font-weight="700" fill="#F5F5F5">Root Records</text>
+    <text x="249" y="32" text-anchor="end" class="mono" font-size="14.5" font-weight="700" fill="#DC2626">[08]</text>
+    <text x="16" y="54" class="sans" font-size="13" fill="#A0A0AE">README, AGENTS, CLAUDE, TASKS</text>
+    <rect x="16" y="68" width="11" height="5.5" fill="#DC2626"></rect><rect x="32" y="68" width="11" height="5.5" fill="#DC2626"></rect><rect x="48" y="68" width="11" height="5.5" fill="#DC2626"></rect><rect x="64" y="68" width="11" height="5.5" fill="#DC2626"></rect><rect x="80" y="68" width="11" height="5.5" fill="#DC2626"></rect><rect x="96" y="68" width="11" height="5.5" fill="#DC2626"></rect><rect x="112" y="68" width="11" height="5.5" fill="#DC2626"></rect><rect x="128" y="68" width="11" height="5.5" fill="#DC2626"><animate attributeName="opacity" values="0.35;1;0.35" dur="2.0s" repeatCount="indefinite"/></rect><rect x="144" y="68" width="11" height="5.5" fill="#181818"/><rect x="160" y="68" width="11" height="5.5" fill="#181818"/><rect x="176" y="68" width="11" height="5.5" fill="#181818"/><rect x="192" y="68" width="11" height="5.5" fill="#181818"/><rect x="208" y="68" width="11" height="5.5" fill="#181818"/><rect x="224" y="68" width="11" height="5.5" fill="#181818"/>
   </g>
-  <g transform="translate(325, 86)">
-    <rect width="265" height="84" fill="#0A0A0A" stroke="#222222" stroke-width="1.2"/>
-    <rect x="0" y="0" width="265" height="2" fill="#F05A24" opacity="0.8"/>
-    <text x="16" y="30" class="sans" font-size="14" font-weight="700" fill="#F5F5F5">Planning &amp; Scope</text>
-    <text x="249" y="30" text-anchor="end" class="mono" font-size="13" font-weight="700" fill="#F05A24">[12]</text>
-    <text x="16" y="50" class="mono" font-size="10" fill="#858585">PRD, Architecture, Sitemap, Flow</text>
-    <rect x="16" y="64" width="11" height="5" fill="#F05A24"></rect><rect x="32" y="64" width="11" height="5" fill="#F05A24"></rect><rect x="48" y="64" width="11" height="5" fill="#F05A24"></rect><rect x="64" y="64" width="11" height="5" fill="#F05A24"></rect><rect x="80" y="64" width="11" height="5" fill="#F05A24"></rect><rect x="96" y="64" width="11" height="5" fill="#F05A24"></rect><rect x="112" y="64" width="11" height="5" fill="#F05A24"></rect><rect x="128" y="64" width="11" height="5" fill="#F05A24"></rect><rect x="144" y="64" width="11" height="5" fill="#F05A24"></rect><rect x="160" y="64" width="11" height="5" fill="#F05A24"></rect><rect x="176" y="64" width="11" height="5" fill="#F05A24"></rect><rect x="192" y="64" width="11" height="5" fill="#F05A24"><animate attributeName="opacity" values="0.35;1;0.35" dur="2.2s" repeatCount="indefinite"/></rect><rect x="208" y="64" width="11" height="5" fill="#181818"/><rect x="224" y="64" width="11" height="5" fill="#181818"/>
+  <g transform="translate(325, 88)">
+    <rect width="265" height="88" fill="#0A0A0A" stroke="#222222" stroke-width="1.2"/>
+    <rect x="0" y="0" width="265" height="2.5" fill="#F05A24" opacity="0.85"/>
+    <text x="16" y="32" class="sans" font-size="16" font-weight="700" fill="#F5F5F5">Planning &amp; Scope</text>
+    <text x="249" y="32" text-anchor="end" class="mono" font-size="14.5" font-weight="700" fill="#F05A24">[12]</text>
+    <text x="16" y="54" class="sans" font-size="13" fill="#A0A0AE">PRD, Architecture, Sitemap, Flow</text>
+    <rect x="16" y="68" width="11" height="5.5" fill="#F05A24"></rect><rect x="32" y="68" width="11" height="5.5" fill="#F05A24"></rect><rect x="48" y="68" width="11" height="5.5" fill="#F05A24"></rect><rect x="64" y="68" width="11" height="5.5" fill="#F05A24"></rect><rect x="80" y="68" width="11" height="5.5" fill="#F05A24"></rect><rect x="96" y="68" width="11" height="5.5" fill="#F05A24"></rect><rect x="112" y="68" width="11" height="5.5" fill="#F05A24"></rect><rect x="128" y="68" width="11" height="5.5" fill="#F05A24"></rect><rect x="144" y="68" width="11" height="5.5" fill="#F05A24"></rect><rect x="160" y="68" width="11" height="5.5" fill="#F05A24"></rect><rect x="176" y="68" width="11" height="5.5" fill="#F05A24"></rect><rect x="192" y="68" width="11" height="5.5" fill="#F05A24"><animate attributeName="opacity" values="0.35;1;0.35" dur="2.2s" repeatCount="indefinite"/></rect><rect x="208" y="68" width="11" height="5.5" fill="#181818"/><rect x="224" y="68" width="11" height="5.5" fill="#181818"/>
   </g>
-  <g transform="translate(610, 86)">
-    <rect width="265" height="84" fill="#0A0A0A" stroke="#222222" stroke-width="1.2"/>
-    <rect x="0" y="0" width="265" height="2" fill="#F59E0B" opacity="0.8"/>
-    <text x="16" y="30" class="sans" font-size="14" font-weight="700" fill="#F5F5F5">Design &amp; UX</text>
-    <text x="249" y="30" text-anchor="end" class="mono" font-size="13" font-weight="700" fill="#F59E0B">[11]</text>
-    <text x="16" y="50" class="mono" font-size="10" fill="#858585">Style Guide, Brand, Colors, A11y</text>
-    <rect x="16" y="64" width="11" height="5" fill="#F59E0B"></rect><rect x="32" y="64" width="11" height="5" fill="#F59E0B"></rect><rect x="48" y="64" width="11" height="5" fill="#F59E0B"></rect><rect x="64" y="64" width="11" height="5" fill="#F59E0B"></rect><rect x="80" y="64" width="11" height="5" fill="#F59E0B"></rect><rect x="96" y="64" width="11" height="5" fill="#F59E0B"></rect><rect x="112" y="64" width="11" height="5" fill="#F59E0B"></rect><rect x="128" y="64" width="11" height="5" fill="#F59E0B"></rect><rect x="144" y="64" width="11" height="5" fill="#F59E0B"></rect><rect x="160" y="64" width="11" height="5" fill="#F59E0B"></rect><rect x="176" y="64" width="11" height="5" fill="#F59E0B"><animate attributeName="opacity" values="0.35;1;0.35" dur="2.4s" repeatCount="indefinite"/></rect><rect x="192" y="64" width="11" height="5" fill="#181818"/><rect x="208" y="64" width="11" height="5" fill="#181818"/><rect x="224" y="64" width="11" height="5" fill="#181818"/>
+  <g transform="translate(610, 88)">
+    <rect width="265" height="88" fill="#0A0A0A" stroke="#222222" stroke-width="1.2"/>
+    <rect x="0" y="0" width="265" height="2.5" fill="#F59E0B" opacity="0.85"/>
+    <text x="16" y="32" class="sans" font-size="16" font-weight="700" fill="#F5F5F5">Design &amp; UX</text>
+    <text x="249" y="32" text-anchor="end" class="mono" font-size="14.5" font-weight="700" fill="#F59E0B">[11]</text>
+    <text x="16" y="54" class="sans" font-size="13" fill="#A0A0AE">Style Guide, Brand, Colors, A11y</text>
+    <rect x="16" y="68" width="11" height="5.5" fill="#F59E0B"></rect><rect x="32" y="68" width="11" height="5.5" fill="#F59E0B"></rect><rect x="48" y="68" width="11" height="5.5" fill="#F59E0B"></rect><rect x="64" y="68" width="11" height="5.5" fill="#F59E0B"></rect><rect x="80" y="68" width="11" height="5.5" fill="#F59E0B"></rect><rect x="96" y="68" width="11" height="5.5" fill="#F59E0B"></rect><rect x="112" y="68" width="11" height="5.5" fill="#F59E0B"></rect><rect x="128" y="68" width="11" height="5.5" fill="#F59E0B"></rect><rect x="144" y="68" width="11" height="5.5" fill="#F59E0B"></rect><rect x="160" y="68" width="11" height="5.5" fill="#F59E0B"></rect><rect x="176" y="68" width="11" height="5.5" fill="#F59E0B"><animate attributeName="opacity" values="0.35;1;0.35" dur="2.4s" repeatCount="indefinite"/></rect><rect x="192" y="68" width="11" height="5.5" fill="#181818"/><rect x="208" y="68" width="11" height="5.5" fill="#181818"/><rect x="224" y="68" width="11" height="5.5" fill="#181818"/>
   </g>
-  <g transform="translate(895, 86)">
-    <rect width="265" height="84" fill="#0A0A0A" stroke="#222222" stroke-width="1.2"/>
-    <rect x="0" y="0" width="265" height="2" fill="#FACC15" opacity="0.8"/>
-    <text x="16" y="30" class="sans" font-size="14" font-weight="700" fill="#F5F5F5">Content &amp; SEO</text>
-    <text x="249" y="30" text-anchor="end" class="mono" font-size="13" font-weight="700" fill="#FACC15">[11]</text>
-    <text x="16" y="50" class="mono" font-size="10" fill="#858585">SEO, Schema, Meta, Keywords</text>
-    <rect x="16" y="64" width="11" height="5" fill="#FACC15"></rect><rect x="32" y="64" width="11" height="5" fill="#FACC15"></rect><rect x="48" y="64" width="11" height="5" fill="#FACC15"></rect><rect x="64" y="64" width="11" height="5" fill="#FACC15"></rect><rect x="80" y="64" width="11" height="5" fill="#FACC15"></rect><rect x="96" y="64" width="11" height="5" fill="#FACC15"></rect><rect x="112" y="64" width="11" height="5" fill="#FACC15"></rect><rect x="128" y="64" width="11" height="5" fill="#FACC15"></rect><rect x="144" y="64" width="11" height="5" fill="#FACC15"></rect><rect x="160" y="64" width="11" height="5" fill="#FACC15"></rect><rect x="176" y="64" width="11" height="5" fill="#FACC15"><animate attributeName="opacity" values="0.35;1;0.35" dur="2.6s" repeatCount="indefinite"/></rect><rect x="192" y="64" width="11" height="5" fill="#181818"/><rect x="208" y="64" width="11" height="5" fill="#181818"/><rect x="224" y="64" width="11" height="5" fill="#181818"/>
+  <g transform="translate(895, 88)">
+    <rect width="265" height="88" fill="#0A0A0A" stroke="#222222" stroke-width="1.2"/>
+    <rect x="0" y="0" width="265" height="2.5" fill="#FACC15" opacity="0.85"/>
+    <text x="16" y="32" class="sans" font-size="16" font-weight="700" fill="#F5F5F5">Content &amp; SEO</text>
+    <text x="249" y="32" text-anchor="end" class="mono" font-size="14.5" font-weight="700" fill="#FACC15">[11]</text>
+    <text x="16" y="54" class="sans" font-size="13" fill="#A0A0AE">SEO, Schema, Meta, Keywords</text>
+    <rect x="16" y="68" width="11" height="5.5" fill="#FACC15"></rect><rect x="32" y="68" width="11" height="5.5" fill="#FACC15"></rect><rect x="48" y="68" width="11" height="5.5" fill="#FACC15"></rect><rect x="64" y="68" width="11" height="5.5" fill="#FACC15"></rect><rect x="80" y="68" width="11" height="5.5" fill="#FACC15"></rect><rect x="96" y="68" width="11" height="5.5" fill="#FACC15"></rect><rect x="112" y="68" width="11" height="5.5" fill="#FACC15"></rect><rect x="128" y="68" width="11" height="5.5" fill="#FACC15"></rect><rect x="144" y="68" width="11" height="5.5" fill="#FACC15"></rect><rect x="160" y="68" width="11" height="5.5" fill="#FACC15"></rect><rect x="176" y="68" width="11" height="5.5" fill="#FACC15"><animate attributeName="opacity" values="0.35;1;0.35" dur="2.6s" repeatCount="indefinite"/></rect><rect x="192" y="68" width="11" height="5.5" fill="#181818"/><rect x="208" y="68" width="11" height="5.5" fill="#181818"/><rect x="224" y="68" width="11" height="5.5" fill="#181818"/>
   </g>
-  <g transform="translate(40, 188)">
-    <rect width="265" height="84" fill="#0A0A0A" stroke="#222222" stroke-width="1.2"/>
-    <rect x="0" y="0" width="265" height="2" fill="#DC2626" opacity="0.8"/>
-    <text x="16" y="30" class="sans" font-size="14" font-weight="700" fill="#F5F5F5">Engineering</text>
-    <text x="249" y="30" text-anchor="end" class="mono" font-size="13" font-weight="700" fill="#DC2626">[11]</text>
-    <text x="16" y="50" class="mono" font-size="10" fill="#858585">API, DB, ENV, Git, Naming, CSS</text>
-    <rect x="16" y="64" width="11" height="5" fill="#DC2626"></rect><rect x="32" y="64" width="11" height="5" fill="#DC2626"></rect><rect x="48" y="64" width="11" height="5" fill="#DC2626"></rect><rect x="64" y="64" width="11" height="5" fill="#DC2626"></rect><rect x="80" y="64" width="11" height="5" fill="#DC2626"></rect><rect x="96" y="64" width="11" height="5" fill="#DC2626"></rect><rect x="112" y="64" width="11" height="5" fill="#DC2626"></rect><rect x="128" y="64" width="11" height="5" fill="#DC2626"></rect><rect x="144" y="64" width="11" height="5" fill="#DC2626"></rect><rect x="160" y="64" width="11" height="5" fill="#DC2626"></rect><rect x="176" y="64" width="11" height="5" fill="#DC2626"><animate attributeName="opacity" values="0.35;1;0.35" dur="2.8s" repeatCount="indefinite"/></rect><rect x="192" y="64" width="11" height="5" fill="#181818"/><rect x="208" y="64" width="11" height="5" fill="#181818"/><rect x="224" y="64" width="11" height="5" fill="#181818"/>
+  <g transform="translate(40, 192)">
+    <rect width="265" height="88" fill="#0A0A0A" stroke="#222222" stroke-width="1.2"/>
+    <rect x="0" y="0" width="265" height="2.5" fill="#DC2626" opacity="0.85"/>
+    <text x="16" y="32" class="sans" font-size="16" font-weight="700" fill="#F5F5F5">Engineering</text>
+    <text x="249" y="32" text-anchor="end" class="mono" font-size="14.5" font-weight="700" fill="#DC2626">[11]</text>
+    <text x="16" y="54" class="sans" font-size="13" fill="#A0A0AE">API, DB, ENV, Git, Naming, CSS</text>
+    <rect x="16" y="68" width="11" height="5.5" fill="#DC2626"></rect><rect x="32" y="68" width="11" height="5.5" fill="#DC2626"></rect><rect x="48" y="68" width="11" height="5.5" fill="#DC2626"></rect><rect x="64" y="68" width="11" height="5.5" fill="#DC2626"></rect><rect x="80" y="68" width="11" height="5.5" fill="#DC2626"></rect><rect x="96" y="68" width="11" height="5.5" fill="#DC2626"></rect><rect x="112" y="68" width="11" height="5.5" fill="#DC2626"></rect><rect x="128" y="68" width="11" height="5.5" fill="#DC2626"></rect><rect x="144" y="68" width="11" height="5.5" fill="#DC2626"></rect><rect x="160" y="68" width="11" height="5.5" fill="#DC2626"></rect><rect x="176" y="68" width="11" height="5.5" fill="#DC2626"><animate attributeName="opacity" values="0.35;1;0.35" dur="2.8s" repeatCount="indefinite"/></rect><rect x="192" y="68" width="11" height="5.5" fill="#181818"/><rect x="208" y="68" width="11" height="5.5" fill="#181818"/><rect x="224" y="68" width="11" height="5.5" fill="#181818"/>
   </g>
-  <g transform="translate(325, 188)">
-    <rect width="265" height="84" fill="#0A0A0A" stroke="#222222" stroke-width="1.2"/>
-    <rect x="0" y="0" width="265" height="2" fill="#F05A24" opacity="0.8"/>
-    <text x="16" y="30" class="sans" font-size="14" font-weight="700" fill="#F5F5F5">Testing &amp; Launch</text>
-    <text x="249" y="30" text-anchor="end" class="mono" font-size="13" font-weight="700" fill="#F05A24">[10]</text>
-    <text x="16" y="50" class="mono" font-size="10" fill="#858585">QA, Perf, Deploy, Security, Bugs</text>
-    <rect x="16" y="64" width="11" height="5" fill="#F05A24"></rect><rect x="32" y="64" width="11" height="5" fill="#F05A24"></rect><rect x="48" y="64" width="11" height="5" fill="#F05A24"></rect><rect x="64" y="64" width="11" height="5" fill="#F05A24"></rect><rect x="80" y="64" width="11" height="5" fill="#F05A24"></rect><rect x="96" y="64" width="11" height="5" fill="#F05A24"></rect><rect x="112" y="64" width="11" height="5" fill="#F05A24"></rect><rect x="128" y="64" width="11" height="5" fill="#F05A24"></rect><rect x="144" y="64" width="11" height="5" fill="#F05A24"></rect><rect x="160" y="64" width="11" height="5" fill="#F05A24"><animate attributeName="opacity" values="0.35;1;0.35" dur="3.0s" repeatCount="indefinite"/></rect><rect x="176" y="64" width="11" height="5" fill="#181818"/><rect x="192" y="64" width="11" height="5" fill="#181818"/><rect x="208" y="64" width="11" height="5" fill="#181818"/><rect x="224" y="64" width="11" height="5" fill="#181818"/>
+  <g transform="translate(325, 192)">
+    <rect width="265" height="88" fill="#0A0A0A" stroke="#222222" stroke-width="1.2"/>
+    <rect x="0" y="0" width="265" height="2.5" fill="#F05A24" opacity="0.85"/>
+    <text x="16" y="32" class="sans" font-size="16" font-weight="700" fill="#F5F5F5">Testing &amp; Launch</text>
+    <text x="249" y="32" text-anchor="end" class="mono" font-size="14.5" font-weight="700" fill="#F05A24">[10]</text>
+    <text x="16" y="54" class="sans" font-size="13" fill="#A0A0AE">QA, Perf, Deploy, Security, Bugs</text>
+    <rect x="16" y="68" width="11" height="5.5" fill="#F05A24"></rect><rect x="32" y="68" width="11" height="5.5" fill="#F05A24"></rect><rect x="48" y="68" width="11" height="5.5" fill="#F05A24"></rect><rect x="64" y="68" width="11" height="5.5" fill="#F05A24"></rect><rect x="80" y="68" width="11" height="5.5" fill="#F05A24"></rect><rect x="96" y="68" width="11" height="5.5" fill="#F05A24"></rect><rect x="112" y="68" width="11" height="5.5" fill="#F05A24"></rect><rect x="128" y="68" width="11" height="5.5" fill="#F05A24"></rect><rect x="144" y="68" width="11" height="5.5" fill="#F05A24"></rect><rect x="160" y="68" width="11" height="5.5" fill="#F05A24"><animate attributeName="opacity" values="0.35;1;0.35" dur="3.0s" repeatCount="indefinite"/></rect><rect x="176" y="68" width="11" height="5.5" fill="#181818"/><rect x="192" y="68" width="11" height="5.5" fill="#181818"/><rect x="208" y="68" width="11" height="5.5" fill="#181818"/><rect x="224" y="68" width="11" height="5.5" fill="#181818"/>
   </g>
-  <g transform="translate(610, 188)">
-    <rect width="265" height="84" fill="#0A0A0A" stroke="#222222" stroke-width="1.2"/>
-    <rect x="0" y="0" width="265" height="2" fill="#F59E0B" opacity="0.8"/>
-    <text x="16" y="30" class="sans" font-size="14" font-weight="700" fill="#F5F5F5">Agent System</text>
-    <text x="249" y="30" text-anchor="end" class="mono" font-size="13" font-weight="700" fill="#F59E0B">[13]</text>
-    <text x="16" y="50" class="mono" font-size="10" fill="#858585">Commands, Agents, Memory, Rules</text>
-    <rect x="16" y="64" width="11" height="5" fill="#F59E0B"></rect><rect x="32" y="64" width="11" height="5" fill="#F59E0B"></rect><rect x="48" y="64" width="11" height="5" fill="#F59E0B"></rect><rect x="64" y="64" width="11" height="5" fill="#F59E0B"></rect><rect x="80" y="64" width="11" height="5" fill="#F59E0B"></rect><rect x="96" y="64" width="11" height="5" fill="#F59E0B"></rect><rect x="112" y="64" width="11" height="5" fill="#F59E0B"></rect><rect x="128" y="64" width="11" height="5" fill="#F59E0B"></rect><rect x="144" y="64" width="11" height="5" fill="#F59E0B"></rect><rect x="160" y="64" width="11" height="5" fill="#F59E0B"></rect><rect x="176" y="64" width="11" height="5" fill="#F59E0B"></rect><rect x="192" y="64" width="11" height="5" fill="#F59E0B"></rect><rect x="208" y="64" width="11" height="5" fill="#F59E0B"><animate attributeName="opacity" values="0.35;1;0.35" dur="3.2s" repeatCount="indefinite"/></rect><rect x="224" y="64" width="11" height="5" fill="#181818"/>
+  <g transform="translate(610, 192)">
+    <rect width="265" height="88" fill="#0A0A0A" stroke="#222222" stroke-width="1.2"/>
+    <rect x="0" y="0" width="265" height="2.5" fill="#F59E0B" opacity="0.85"/>
+    <text x="16" y="32" class="sans" font-size="16" font-weight="700" fill="#F5F5F5">Agent System</text>
+    <text x="249" y="32" text-anchor="end" class="mono" font-size="14.5" font-weight="700" fill="#F59E0B">[13]</text>
+    <text x="16" y="54" class="sans" font-size="13" fill="#A0A0AE">Commands, Agents, Memory, Rules</text>
+    <rect x="16" y="68" width="11" height="5.5" fill="#F59E0B"></rect><rect x="32" y="68" width="11" height="5.5" fill="#F59E0B"></rect><rect x="48" y="68" width="11" height="5.5" fill="#F59E0B"></rect><rect x="64" y="68" width="11" height="5.5" fill="#F59E0B"></rect><rect x="80" y="68" width="11" height="5.5" fill="#F59E0B"></rect><rect x="96" y="68" width="11" height="5.5" fill="#F59E0B"></rect><rect x="112" y="68" width="11" height="5.5" fill="#F59E0B"></rect><rect x="128" y="68" width="11" height="5.5" fill="#F59E0B"></rect><rect x="144" y="68" width="11" height="5.5" fill="#F59E0B"></rect><rect x="160" y="68" width="11" height="5.5" fill="#F59E0B"></rect><rect x="176" y="68" width="11" height="5.5" fill="#F59E0B"></rect><rect x="192" y="68" width="11" height="5.5" fill="#F59E0B"></rect><rect x="208" y="68" width="11" height="5.5" fill="#F59E0B"><animate attributeName="opacity" values="0.35;1;0.35" dur="3.2s" repeatCount="indefinite"/></rect><rect x="224" y="68" width="11" height="5.5" fill="#181818"/>
   </g>
-  <g transform="translate(895, 188)">
-    <rect width="265" height="84" fill="#0A0A0A" stroke="#222222" stroke-width="1.2"/>
-    <rect x="0" y="0" width="265" height="2" fill="#FACC15" opacity="0.8"/>
-    <text x="16" y="30" class="sans" font-size="14" font-weight="700" fill="#F5F5F5">Supplementary</text>
-    <text x="249" y="30" text-anchor="end" class="mono" font-size="13" font-weight="700" fill="#FACC15">[+06]</text>
-    <text x="16" y="50" class="mono" font-size="10" fill="#858585">State, CR, Approvals, Page Specs</text>
-    <rect x="16" y="64" width="11" height="5" fill="#FACC15"></rect><rect x="32" y="64" width="11" height="5" fill="#FACC15"></rect><rect x="48" y="64" width="11" height="5" fill="#FACC15"></rect><rect x="64" y="64" width="11" height="5" fill="#FACC15"></rect><rect x="80" y="64" width="11" height="5" fill="#FACC15"></rect><rect x="96" y="64" width="11" height="5" fill="#FACC15"><animate attributeName="opacity" values="0.35;1;0.35" dur="3.4s" repeatCount="indefinite"/></rect><rect x="112" y="64" width="11" height="5" fill="#181818"/><rect x="128" y="64" width="11" height="5" fill="#181818"/><rect x="144" y="64" width="11" height="5" fill="#181818"/><rect x="160" y="64" width="11" height="5" fill="#181818"/><rect x="176" y="64" width="11" height="5" fill="#181818"/><rect x="192" y="64" width="11" height="5" fill="#181818"/><rect x="208" y="64" width="11" height="5" fill="#181818"/><rect x="224" y="64" width="11" height="5" fill="#181818"/>
+  <g transform="translate(895, 192)">
+    <rect width="265" height="88" fill="#0A0A0A" stroke="#222222" stroke-width="1.2"/>
+    <rect x="0" y="0" width="265" height="2.5" fill="#FACC15" opacity="0.85"/>
+    <text x="16" y="32" class="sans" font-size="16" font-weight="700" fill="#F5F5F5">Supplementary</text>
+    <text x="249" y="32" text-anchor="end" class="mono" font-size="14.5" font-weight="700" fill="#FACC15">[+06]</text>
+    <text x="16" y="54" class="sans" font-size="13" fill="#A0A0AE">State, CR, Approvals, Page Specs</text>
+    <rect x="16" y="68" width="11" height="5.5" fill="#FACC15"></rect><rect x="32" y="68" width="11" height="5.5" fill="#FACC15"></rect><rect x="48" y="68" width="11" height="5.5" fill="#FACC15"></rect><rect x="64" y="68" width="11" height="5.5" fill="#FACC15"></rect><rect x="80" y="68" width="11" height="5.5" fill="#FACC15"></rect><rect x="96" y="68" width="11" height="5.5" fill="#FACC15"><animate attributeName="opacity" values="0.35;1;0.35" dur="3.4s" repeatCount="indefinite"/></rect><rect x="112" y="68" width="11" height="5.5" fill="#181818"/><rect x="128" y="68" width="11" height="5.5" fill="#181818"/><rect x="144" y="68" width="11" height="5.5" fill="#181818"/><rect x="160" y="68" width="11" height="5.5" fill="#181818"/><rect x="176" y="68" width="11" height="5.5" fill="#181818"/><rect x="192" y="68" width="11" height="5.5" fill="#181818"/><rect x="208" y="68" width="11" height="5.5" fill="#181818"/><rect x="224" y="68" width="11" height="5.5" fill="#181818"/>
   </g>
 </svg>
