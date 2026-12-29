@@ -1,0 +1,80 @@
+# Agent Skills
+
+> Documentation-first library of 39 reusable AI agent skills, 680 specialist reference guides, and 82 project documentation templates for Google Antigravity, Claude Code, Cursor, and OpenAI Codex. Created and maintained by Harsh Makwana.
+
+Note: This file is an optional, experimental machine-readable index mirroring public canonical content in `https://github.com/harshmakwana17/agent-skills`. It is not a verified Google ranking requirement and grants no redistribution license or permissions.
+
+## Core Documentation
+
+- [README](README.md): Library overview, how it works, quick start, complete 39-skill catalog, 82 project templates, workflow, usage examples, and FAQ.
+- [Installation](docs/INSTALLATION.md): Copy-based setup for Google Antigravity, Claude Code, Cursor, and OpenAI Codex.
+- [Compatibility](docs/COMPATIBILITY.md): Documented project-level and user-wide skill discovery paths and portability rules.
+- [Usage](docs/USAGE.md): Invocation examples and evidence-based completion report expectations.
+- [Skill Standards](docs/SKILL-STANDARDS.md): Authoring, YAML frontmatter, semantic versioning, and validation standards.
+- [Contributing](CONTRIBUTING.md): Review, branching, and approval workflow.
+- [Security](SECURITY.md): Security practices and safeguards.
+- [Changelog](CHANGELOG.md): Meaningful library and skill version changes.
+- [Roadmap](ROADMAP.md): Planned backlog (not installed capabilities).
+
+## AI & Project Orchestration (7 skills)
+
+- [Project Orchestrator v1.1.0](skills/project-orchestrator/SKILL.md): Discovery, documentation baseline, approval gates and specialist routing.
+- [Vibe Coding v1.0.0](skills/vibe-coding/SKILL.md): Documentation-first software development, Git safety and verified delivery.
+- [Skill Creator v1.0.0](skills/skill-creator/SKILL.md): Create, maintain, package and evaluate reusable agent skills.
+- [Prompt Engineering v1.0.0](skills/prompt-engineering/SKILL.md): Design, optimize and evaluate reliable reusable prompts.
+- [Context Engineering v1.0.0](skills/context-engineering/SKILL.md): Manage project memory, retrieval, context and handoffs.
+- [Agent Engineering v1.0.0](skills/agent-engineering/SKILL.md): Design bounded agents, tool contracts and multi-agent workflows.
+- [AI Research v1.0.0](skills/ai-research/SKILL.md): Evidence-led research, comparisons and source verification.
+
+## Product, Architecture & Engineering (10 skills)
+
+- [Product Management v1.0.0](skills/product-management/SKILL.md): Product discovery, PRDs, MVPs, roadmaps and success metrics.
+- [System Design v1.0.0](skills/system-design/SKILL.md): Architecture, capacity, reliability and system trade-offs.
+- [SaaS Development v1.0.0](skills/saas-development/SKILL.md): SaaS discovery, tenancy, billing, entitlements, AI features and release readiness.
+- [Full Stack Development v1.0.0](skills/full-stack-development/SKILL.md): End-to-end implementation across frontend, backend, APIs and data.
+- [Frontend Development v1.0.0](skills/frontend-development/SKILL.md): Original responsive interfaces, components, state and API integration.
+- [Backend Development v1.0.0](skills/backend-development/SKILL.md): Server-side business logic, services, jobs and persistence.
+- [API Development v1.0.0](skills/api-development/SKILL.md): API contracts, validation, authorization, webhooks and integration tests.
+- [Database Engineering v1.0.0](skills/database-engineering/SKILL.md): Schemas, indexes, migrations, data isolation and recovery.
+- [Authentication & Authorization v1.0.0](skills/authentication-authorization/SKILL.md): Identity, sessions, permissions, MFA and tenant isolation.
+- [Third-Party Integration v1.0.0](skills/third-party-integration/SKILL.md): Payment, email, AI, analytics and external provider integrations.
+
+## Design, Frontend Systems & Creative Development (8 skills)
+
+- [UI/UX Design v1.0.0](skills/ui-ux-design/SKILL.md): User journeys, wireframes, interface design and usability.
+- [Brand Identity v1.0.0](skills/brand-identity/SKILL.md): Positioning, logos, visual identity and brand guidelines.
+- [Design System v1.0.0](skills/design-system/SKILL.md): Tokens, themes, reusable components and design-to-code consistency.
+- [Responsive Design v1.0.0](skills/responsive-design/SKILL.md): Fluid layouts, adaptive behavior, device and input testing.
+- [Client-First Development v1.0.0](skills/client-first-development/SKILL.md): Approved naming methodology, Style Guide-first workflow and reusable CSS architecture.
+- [Webflow Development v1.2.0](skills/webflow-development/SKILL.md): Client-First Style Guide-first native Webflow builds, HTML/CSS/JS conversion, components, slots, responsive sizing, interactions and native, Swiper or Splide sliders.
+- [GSAP & Motion Animation v1.0.0](skills/gsap-motion-animation/SKILL.md): Motion choreography, GSAP, SplitText, ScrollTrigger and accessible transitions.
+- [Three.js & 3D Development v1.0.0](skills/threejs-3d-development/SKILL.md): Interactive 3D scenes, geometry, shaders and optimized rendering.
+
+## Quality, Security & Release Engineering (9 skills)
+
+- [Code Review v1.0.0](skills/code-review/SKILL.md): Evidence-based review of code, diffs, architecture and regression risk.
+- [Debugging v1.0.0](skills/debugging/SKILL.md): Reproduce defects, isolate root causes and verify scoped fixes.
+- [Refactoring v1.0.0](skills/refactoring/SKILL.md): Improve structure while preserving observable behavior.
+- [Software Testing v1.0.0](skills/software-testing/SKILL.md): Unit, integration, E2E, regression and acceptance testing.
+- [Security Audit v1.0.0](skills/security-audit/SKILL.md): Authorized defensive audits, threat models and remediation verification.
+- [Accessibility Audit v1.0.0](skills/accessibility-audit/SKILL.md): WCAG-oriented audits, keyboard, assistive technology and inclusive UI.
+- [Performance Optimization v1.0.0](skills/performance-optimization/SKILL.md): Core Web Vitals, profiling, bundle, API and database performance.
+- [Git & GitHub v1.0.0](skills/git-github/SKILL.md): Version control, reviews, recovery, branches and safe release workflow.
+- [Deployment & DevOps v1.0.0](skills/deployment-devops/SKILL.md): CI/CD, staging, infrastructure, observability and rollback readiness.
+
+## Search, Content & Agency Delivery (5 skills)
+
+- [Technical SEO, AEO & GEO v1.0.0](skills/technical-seo/SKILL.md): Rendering, crawlability, indexing, structured data and answer visibility.
+- [Content & Copywriting v1.0.0](skills/content-copywriting/SKILL.md): Brand-aligned content, messaging, editorial strategy and UX copy.
+- [Technical Documentation v1.0.0](skills/technical-documentation/SKILL.md): Accurate READMEs, ADRs, API documentation, runbooks and handover.
+- [Project Management v1.0.0](skills/project-management/SKILL.md): Delivery planning, estimates, risks, scope and change management.
+- [Client Communication v1.0.0](skills/client-communication/SKILL.md): Proposals, discovery, updates, revisions and professional handoffs.
+
+## Project Documentation Templates
+
+- [Project Template Guide v1.1.0](templates/project-template/README.md): 76 logical baseline templates plus 6 supplementary worksheets (82 total).
+- [Template Manifest](templates/project-template/manifest.json): Maps baseline IDs to worksheet paths and recommended project locations.
+
+## Optional
+
+- [Skill Authoring Scaffold](templates/skill-template/SKILL.md): Inactive starter template for creating new skills (do not install as an active skill).

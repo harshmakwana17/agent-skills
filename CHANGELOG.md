@@ -4,6 +4,13 @@ Record meaningful changes to the library and each skill. Skill versions are inde
 
 ## Unreleased
 
+### Repository discoverability & animated README
+
+- Add 6 self-contained animated SVG visuals under `assets/` (`hero-banner.svg`, `stats-bar.svg`, `how-it-works.svg`, `categories-overview.svg`, `workflow-animated.svg`, `footer-wave.svg`) with accessible `<title>`, `<desc>`, and reduced-motion fallbacks.
+- Restructure `README.md` with clear **What It Does**, **How It Works**, comparison table, quick start, verified reference counts (**680** reference guides across **39** skills and **82** templates), accessible Mermaid workflow fallback, and direct-answer FAQ for SEO, AEO, and GEO clarity.
+- Add an optional, experimental `llms.txt` index mirroring public canonical content (explicitly labeled as not a verified Google ranking requirement).
+- Update GitHub repository description and topics (20 accurate topics aligned with library contents).
+
 ### Webflow Development — 1.2.0
 
 - Require native Style Guide samples and verified shared classes before page construction. Cover heading styles, base buttons, variants, states and responsive values.
