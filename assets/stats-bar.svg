@@ -1,88 +1,58 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 132" width="1200" height="132" role="img" aria-labelledby="stats-title stats-desc">
-  <title id="stats-title">Agent Skills Library Inventory</title>
-  <desc id="stats-desc">Summary metrics: 39 versioned skill packages, 680 reference guides, 82 project documentation worksheets, 4 documented AI tool mappings, and portable Markdown format.</desc>
-
-  <defs>
-    <linearGradient id="cardBg" x1="0" y1="0" x2="0" y2="1">
-      <stop offset="0%" stop-color="#111C33"/>
-      <stop offset="100%" stop-color="#0B1324"/>
-    </linearGradient>
-    <style>
-      .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
-      .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }
-      @media (prefers-reduced-motion: reduce) {
-        animate { display: none; }
-      }
-    </style>
-  </defs>
-
-  <!-- Card 1: 39 Skills -->
-  <g transform="translate(0, 6)">
-    <rect width="224" height="120" rx="14" fill="url(#cardBg)" stroke="#1E3A5F" stroke-width="1.2"/>
-    <rect x="18" y="0" width="60" height="3" rx="1.5" fill="#38BDF8">
-      <animate attributeName="x" values="18;146;18" dur="6s" repeatCount="indefinite"/>
-    </rect>
-    <circle cx="200" cy="24" r="3.5" fill="#38BDF8">
-      <animate attributeName="opacity" values="0.35;1;0.35" dur="2.6s" repeatCount="indefinite"/>
-    </circle>
-    <text x="22" y="60" class="sans" font-size="38" font-weight="800" fill="#38BDF8">39</text>
-    <text x="22" y="84" class="sans" font-size="14" font-weight="700" fill="#F8FAFC">Skill Packages</text>
-    <text x="22" y="103" class="mono" font-size="10.5" fill="#94A3B8">independently versioned</text>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 144" width="1200" height="144" role="img" aria-labelledby="st-t st-d">
+  <title id="st-t">Agent Skills Library Inventory</title>
+  <desc id="st-d">39 skill packages, 680 reference docs, 82 project templates, 4+ AI tools, and 100% portable Markdown.</desc>
+  <defs><style>
+  .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+  .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }
+  @media (prefers-reduced-motion: reduce) {
+    animate, animateMotion, animateTransform { display: none; }
+  }
+</style></defs>
+  <rect width="1200" height="144" fill="#050505" stroke="#222222" stroke-width="1.2"/>
+  
+  <g transform="translate(20, 14)">
+    <rect width="222" height="116" fill="#0A0A0A" stroke="#222222" stroke-width="1.2"/>
+    <rect x="0" y="0" width="222" height="2" fill="#DC2626" opacity="0.85"/>
+    <text x="18" y="42" class="mono" font-size="32" font-weight="800" fill="#F5F5F5">39</text>
+    <rect x="196" y="20" width="8" height="8" fill="#DC2626"/>
+    <text x="18" y="65" class="mono" font-size="11.5" font-weight="700" letter-spacing="0.6" fill="#F5F5F5">SKILL PACKAGES</text>
+    <text x="18" y="83" class="mono" font-size="10.5" fill="#858585">versioned SKILL.md</text>
+    <rect x="18" y="96" width="13" height="6" fill="#DC2626"></rect><rect x="36" y="96" width="13" height="6" fill="#DC2626"></rect><rect x="54" y="96" width="13" height="6" fill="#DC2626"></rect><rect x="72" y="96" width="13" height="6" fill="#F05A24"></rect><rect x="90" y="96" width="13" height="6" fill="#F05A24"></rect><rect x="108" y="96" width="13" height="6" fill="#F05A24"></rect><rect x="126" y="96" width="13" height="6" fill="#F59E0B"></rect><rect x="144" y="96" width="13" height="6" fill="#F59E0B"></rect><rect x="162" y="96" width="13" height="6" fill="#FACC15"></rect><rect x="180" y="96" width="13" height="6" fill="#FACC15"><animate attributeName="opacity" values="0.65;1;0.65" dur="2.2s" repeatCount="indefinite"/></rect>
   </g>
-
-  <!-- Card 2: 680 References -->
-  <g transform="translate(244, 6)">
-    <rect width="224" height="120" rx="14" fill="url(#cardBg)" stroke="#2E325C" stroke-width="1.2"/>
-    <rect x="18" y="0" width="60" height="3" rx="1.5" fill="#818CF8">
-      <animate attributeName="x" values="146;18;146" dur="6.8s" repeatCount="indefinite"/>
-    </rect>
-    <circle cx="200" cy="24" r="3.5" fill="#818CF8">
-      <animate attributeName="opacity" values="0.35;1;0.35" dur="3.0s" repeatCount="indefinite"/>
-    </circle>
-    <text x="22" y="60" class="sans" font-size="38" font-weight="800" fill="#818CF8">680</text>
-    <text x="22" y="84" class="sans" font-size="14" font-weight="700" fill="#F8FAFC">Reference Guides</text>
-    <text x="22" y="103" class="mono" font-size="10.5" fill="#94A3B8">templates, evals &amp; sources</text>
+  <g transform="translate(254, 14)">
+    <rect width="222" height="116" fill="#0A0A0A" stroke="#222222" stroke-width="1.2"/>
+    <rect x="0" y="0" width="222" height="2" fill="#F05A24" opacity="0.85"/>
+    <text x="18" y="42" class="mono" font-size="32" font-weight="800" fill="#F5F5F5">680</text>
+    <rect x="196" y="20" width="8" height="8" fill="#F05A24"/>
+    <text x="18" y="65" class="mono" font-size="11.5" font-weight="700" letter-spacing="0.6" fill="#F5F5F5">REFERENCE DOCS</text>
+    <text x="18" y="83" class="mono" font-size="10.5" fill="#858585">templates · evals</text>
+    <rect x="18" y="96" width="13" height="6" fill="#DC2626"></rect><rect x="36" y="96" width="13" height="6" fill="#DC2626"></rect><rect x="54" y="96" width="13" height="6" fill="#DC2626"></rect><rect x="72" y="96" width="13" height="6" fill="#F05A24"></rect><rect x="90" y="96" width="13" height="6" fill="#F05A24"></rect><rect x="108" y="96" width="13" height="6" fill="#F05A24"></rect><rect x="126" y="96" width="13" height="6" fill="#F59E0B"></rect><rect x="144" y="96" width="13" height="6" fill="#F59E0B"></rect><rect x="162" y="96" width="13" height="6" fill="#FACC15"></rect><rect x="180" y="96" width="13" height="6" fill="#FACC15"><animate attributeName="opacity" values="0.65;1;0.65" dur="2.5s" repeatCount="indefinite"/></rect>
   </g>
-
-  <!-- Card 3: 82 Templates -->
-  <g transform="translate(488, 6)">
-    <rect width="224" height="120" rx="14" fill="url(#cardBg)" stroke="#164E4A" stroke-width="1.2"/>
-    <rect x="18" y="0" width="60" height="3" rx="1.5" fill="#34D399">
-      <animate attributeName="x" values="18;146;18" dur="7.2s" repeatCount="indefinite"/>
-    </rect>
-    <circle cx="200" cy="24" r="3.5" fill="#34D399">
-      <animate attributeName="opacity" values="0.35;1;0.35" dur="2.8s" repeatCount="indefinite"/>
-    </circle>
-    <text x="22" y="60" class="sans" font-size="38" font-weight="800" fill="#34D399">82</text>
-    <text x="22" y="84" class="sans" font-size="14" font-weight="700" fill="#F8FAFC">Project Templates</text>
-    <text x="22" y="103" class="mono" font-size="10.5" fill="#94A3B8">76 baseline + 6 extra</text>
+  <g transform="translate(488, 14)">
+    <rect width="222" height="116" fill="#0A0A0A" stroke="#222222" stroke-width="1.2"/>
+    <rect x="0" y="0" width="222" height="2" fill="#F59E0B" opacity="0.85"/>
+    <text x="18" y="42" class="mono" font-size="32" font-weight="800" fill="#F5F5F5">82</text>
+    <rect x="196" y="20" width="8" height="8" fill="#F59E0B"/>
+    <text x="18" y="65" class="mono" font-size="11.5" font-weight="700" letter-spacing="0.6" fill="#F5F5F5">TEMPLATES</text>
+    <text x="18" y="83" class="mono" font-size="10.5" fill="#858585">76 base + 6 extra</text>
+    <rect x="18" y="96" width="13" height="6" fill="#DC2626"></rect><rect x="36" y="96" width="13" height="6" fill="#DC2626"></rect><rect x="54" y="96" width="13" height="6" fill="#DC2626"></rect><rect x="72" y="96" width="13" height="6" fill="#F05A24"></rect><rect x="90" y="96" width="13" height="6" fill="#F05A24"></rect><rect x="108" y="96" width="13" height="6" fill="#F05A24"></rect><rect x="126" y="96" width="13" height="6" fill="#F59E0B"></rect><rect x="144" y="96" width="13" height="6" fill="#F59E0B"><animate attributeName="opacity" values="0.65;1;0.65" dur="2.8s" repeatCount="indefinite"/></rect><rect x="162" y="96" width="13" height="6" fill="#1A1A1A"></rect><rect x="180" y="96" width="13" height="6" fill="#1A1A1A"></rect>
   </g>
-
-  <!-- Card 4: 4+ AI Tools -->
-  <g transform="translate(732, 6)">
-    <rect width="224" height="120" rx="14" fill="url(#cardBg)" stroke="#3B2E5E" stroke-width="1.2"/>
-    <rect x="18" y="0" width="60" height="3" rx="1.5" fill="#A78BFA">
-      <animate attributeName="x" values="146;18;146" dur="6.4s" repeatCount="indefinite"/>
-    </rect>
-    <circle cx="200" cy="24" r="3.5" fill="#A78BFA">
-      <animate attributeName="opacity" values="0.35;1;0.35" dur="3.3s" repeatCount="indefinite"/>
-    </circle>
-    <text x="22" y="60" class="sans" font-size="38" font-weight="800" fill="#A78BFA">4+</text>
-    <text x="22" y="84" class="sans" font-size="14" font-weight="700" fill="#F8FAFC">AI Coding Tools</text>
-    <text x="22" y="103" class="mono" font-size="10.5" fill="#94A3B8">Antigravity · Claude · Cursor</text>
+  <g transform="translate(722, 14)">
+    <rect width="222" height="116" fill="#0A0A0A" stroke="#222222" stroke-width="1.2"/>
+    <rect x="0" y="0" width="222" height="2" fill="#FACC15" opacity="0.85"/>
+    <text x="18" y="42" class="mono" font-size="32" font-weight="800" fill="#F5F5F5">4+</text>
+    <rect x="196" y="20" width="8" height="8" fill="#FACC15"/>
+    <text x="18" y="65" class="mono" font-size="11.5" font-weight="700" letter-spacing="0.6" fill="#F5F5F5">AI CODING TOOLS</text>
+    <text x="18" y="83" class="mono" font-size="10.5" fill="#858585">Antigravity · Claude</text>
+    <rect x="18" y="96" width="13" height="6" fill="#DC2626"></rect><rect x="36" y="96" width="13" height="6" fill="#DC2626"></rect><rect x="54" y="96" width="13" height="6" fill="#DC2626"></rect><rect x="72" y="96" width="13" height="6" fill="#F05A24"></rect><rect x="90" y="96" width="13" height="6" fill="#F05A24"></rect><rect x="108" y="96" width="13" height="6" fill="#F05A24"></rect><rect x="126" y="96" width="13" height="6" fill="#F59E0B"><animate attributeName="opacity" values="0.65;1;0.65" dur="3.1s" repeatCount="indefinite"/></rect><rect x="144" y="96" width="13" height="6" fill="#1A1A1A"></rect><rect x="162" y="96" width="13" height="6" fill="#1A1A1A"></rect><rect x="180" y="96" width="13" height="6" fill="#1A1A1A"></rect>
   </g>
-
-  <!-- Card 5: 100% Markdown -->
-  <g transform="translate(976, 6)">
-    <rect width="224" height="120" rx="14" fill="url(#cardBg)" stroke="#4D3D1A" stroke-width="1.2"/>
-    <rect x="18" y="0" width="60" height="3" rx="1.5" fill="#FBBF24">
-      <animate attributeName="x" values="18;146;18" dur="7.6s" repeatCount="indefinite"/>
-    </rect>
-    <circle cx="200" cy="24" r="3.5" fill="#FBBF24">
-      <animate attributeName="opacity" values="0.35;1;0.35" dur="2.5s" repeatCount="indefinite"/>
-    </circle>
-    <text x="22" y="60" class="sans" font-size="38" font-weight="800" fill="#FBBF24">100%</text>
-    <text x="22" y="84" class="sans" font-size="14" font-weight="700" fill="#F8FAFC">Portable Markdown</text>
-    <text x="22" y="103" class="mono" font-size="10.5" fill="#94A3B8">zero hidden runtime deps</text>
+  <g transform="translate(956, 14)">
+    <rect width="222" height="116" fill="#0A0A0A" stroke="#222222" stroke-width="1.2"/>
+    <rect x="0" y="0" width="222" height="2" fill="#F5F5F5" opacity="0.85"/>
+    <text x="18" y="42" class="mono" font-size="32" font-weight="800" fill="#F5F5F5">100%</text>
+    <rect x="196" y="20" width="8" height="8" fill="#F5F5F5"/>
+    <text x="18" y="65" class="mono" font-size="11.5" font-weight="700" letter-spacing="0.6" fill="#F5F5F5">PORTABLE MD</text>
+    <text x="18" y="83" class="mono" font-size="10.5" fill="#858585">zero runtime deps</text>
+    <rect x="18" y="96" width="13" height="6" fill="#DC2626"></rect><rect x="36" y="96" width="13" height="6" fill="#DC2626"></rect><rect x="54" y="96" width="13" height="6" fill="#DC2626"></rect><rect x="72" y="96" width="13" height="6" fill="#F05A24"></rect><rect x="90" y="96" width="13" height="6" fill="#F05A24"></rect><rect x="108" y="96" width="13" height="6" fill="#F05A24"></rect><rect x="126" y="96" width="13" height="6" fill="#F59E0B"></rect><rect x="144" y="96" width="13" height="6" fill="#F59E0B"></rect><rect x="162" y="96" width="13" height="6" fill="#FACC15"></rect><rect x="180" y="96" width="13" height="6" fill="#FACC15"><animate attributeName="opacity" values="0.65;1;0.65" dur="3.4s" repeatCount="indefinite"/></rect>
   </g>
 </svg>

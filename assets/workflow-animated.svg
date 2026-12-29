@@ -1,105 +1,70 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 248" width="1200" height="248" role="img" aria-labelledby="wf-title wf-desc">
-  <title id="wf-title">Recommended Approval-Gated Project Workflow</title>
-  <desc id="wf-desc">Animated lifecycle showing Discovery, Baseline Docs, Owner Approval Gate, Specialist Skill Routing, Implementation, Verification, and Release Readiness Gate with feedback loops.</desc>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 248" width="1200" height="248" role="img" aria-labelledby="wf-t wf-d">
+  <title id="wf-t">Recommended Approval-Gated Project Workflow</title>
+  <desc id="wf-d">Seven-stage lifecycle with explicit Owner Sign-Off Gate 1 and Release Auth Gate 2.</desc>
+  <defs><style>
+  .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+  .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }
+  @media (prefers-reduced-motion: reduce) {
+    animate, animateMotion, animateTransform { display: none; }
+  }
+</style></defs>
+  <rect width="1200" height="248" fill="#050505" stroke="#222222" stroke-width="1.2"/>
 
-  <defs>
-    <linearGradient id="wfBg" x1="0" y1="0" x2="1" y2="0.5">
-      <stop offset="0%" stop-color="#070B14"/>
-      <stop offset="100%" stop-color="#0E172A"/>
-    </linearGradient>
-    <filter id="wfGlow" x="-40%" y="-40%" width="180%" height="180%">
-      <feGaussianBlur stdDeviation="2.5" result="b"/>
-      <feMerge>
-        <feMergeNode in="b"/>
-        <feMergeNode in="SourceGraphic"/>
-      </feMerge>
-    </filter>
-    <style>
-      .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
-      .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }
-      .flow { stroke-dasharray: 5 5; animation: fdash 1.2s linear infinite; }
-      .loop { stroke-dasharray: 4 6; animation: ldash 2.4s linear infinite; }
-      @keyframes fdash { to { stroke-dashoffset: -10; } }
-      @keyframes ldash { to { stroke-dashoffset: -20; } }
-      @media (prefers-reduced-motion: reduce) {
-        .flow, .loop { animation: none; }
-      }
-    </style>
-  </defs>
+  <text x="40" y="38" class="mono" font-size="11" font-weight="700" letter-spacing="1.4" fill="#DC2626">[ APPROVAL-GATED LIFECYCLE ]</text>
+  <text x="40" y="64" class="sans" font-size="20" font-weight="700" fill="#F5F5F5">Two explicit human approval gates keep every AI agent inside authorized scope</text>
 
-  <rect width="1200" height="248" rx="18" fill="url(#wfBg)" stroke="#1E293B" stroke-width="1.2"/>
+  <!-- Main bus line -->
+  <line x1="112" y1="136" x2="1088" y2="136" stroke="#222222" stroke-width="2"/>
+  <rect y="132" width="10" height="8" fill="#F05A24">
+    <animate attributeName="x" values="112;1078" dur="5.2s" repeatCount="indefinite"/>
+    <animate attributeName="fill" values="#DC2626;#F05A24;#F59E0B;#FACC15" dur="5.2s" repeatCount="indefinite"/>
+  </rect>
 
-  <text x="40" y="38" class="mono" font-size="11.5" font-weight="700" letter-spacing="1.4" fill="#34D399">APPROVAL-GATED LIFECYCLE</text>
-  <text x="40" y="62" class="sans" font-size="19" font-weight="700" fill="#F8FAFC">Two explicit human approval gates keep every AI agent inside authorized scope</text>
+  <!-- Orthogonal feedback buses -->
+  <polyline points="437,168 437,202 112,202 112,164" fill="none" stroke="#DC2626" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.75"/>
+  <text x="275" y="218" text-anchor="middle" class="mono" font-size="10.5" fill="#F05A24">[ revise until approved ]</text>
 
-  <!-- Main track line -->
-  <line x1="112" y1="138" x2="1088" y2="138" stroke="#1E293B" stroke-width="4" stroke-linecap="round"/>
-  <line class="flow" x1="112" y1="138" x2="1088" y2="138" stroke="#38BDF8" stroke-width="2" opacity="0.65"/>
+  <polyline points="925,164 925,202 762,202 762,164" fill="none" stroke="#FACC15" stroke-width="1.2" stroke-dasharray="4 4" opacity="0.75"/>
+  <text x="844" y="218" text-anchor="middle" class="mono" font-size="10.5" fill="#FACC15">[ resolve within scope ]</text>
 
-  <!-- Moving packet across full track -->
-  <circle r="5" fill="#38BDF8" filter="url(#wfGlow)">
-    <animateMotion dur="5.8s" repeatCount="indefinite" path="M 112 138 L 1088 138"/>
-    <animate attributeName="fill" values="#38BDF8;#818CF8;#FBBF24;#38BDF8;#818CF8;#34D399;#FBBF24" dur="5.8s" repeatCount="indefinite"/>
-  </circle>
-
-  <!-- Loopback arcs -->
-  <path class="loop" d="M 437 174 C 437 212, 112 212, 112 168" fill="none" stroke="#FBBF24" stroke-width="1.4" opacity="0.55"/>
-  <text x="275" y="218" text-anchor="middle" class="mono" font-size="10.5" fill="#FCD34D">revise until approved</text>
-
-  <path class="loop" d="M 925 174 C 925 212, 762 212, 762 168" fill="none" stroke="#34D399" stroke-width="1.4" opacity="0.55"/>
-  <text x="844" y="218" text-anchor="middle" class="mono" font-size="10.5" fill="#6EE7B7">resolve within scope</text>
-
-  <!-- 7 Nodes spaced evenly: x = 112, 275, 437, 600, 762, 925, 1088 -->
-  <!-- Node 1: Discover -->
-  <g transform="translate(112, 138)">
-    <rect x="-60" y="-28" width="120" height="56" rx="12" fill="#111C33" stroke="#38BDF8" stroke-width="1.4"/>
-    <text x="0" y="-4" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#F8FAFC">Discover</text>
-    <text x="0" y="14" text-anchor="middle" class="mono" font-size="10" fill="#7DD3FC">decisions</text>
+  
+  <g transform="translate(112, 136)">
+    <rect x="-60" y="-28" width="120" height="56" fill="#0A0A0A" stroke="#222222" stroke-width="1.2"/>
+    <text x="0" y="-4" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#F5F5F5">Discover</text>
+    <text x="0" y="14" text-anchor="middle" class="mono" font-size="10" fill="#858585">decisions</text>
   </g>
-
-  <!-- Node 2: Baseline Docs -->
-  <g transform="translate(275, 138)">
-    <rect x="-60" y="-28" width="120" height="56" rx="12" fill="#111C33" stroke="#818CF8" stroke-width="1.4"/>
-    <text x="0" y="-4" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#F8FAFC">Baseline</text>
-    <text x="0" y="14" text-anchor="middle" class="mono" font-size="10" fill="#C7D2FE">76 templates</text>
+  <g transform="translate(275, 136)">
+    <rect x="-60" y="-28" width="120" height="56" fill="#0A0A0A" stroke="#222222" stroke-width="1.2"/>
+    <text x="0" y="-4" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#F5F5F5">Baseline</text>
+    <text x="0" y="14" text-anchor="middle" class="mono" font-size="10" fill="#858585">76 templates</text>
   </g>
-
-  <!-- Node 3: GATE 1 -->
-  <g transform="translate(437, 138)">
-    <rect x="-62" y="-32" width="124" height="64" rx="14" fill="#3B2B0B" stroke="#FBBF24" stroke-width="2">
-      <animate attributeName="stroke-opacity" values="0.6;1;0.6" dur="2.2s" repeatCount="indefinite"/>
+  <g transform="translate(437, 136)">
+    <rect x="-62" y="-32" width="124" height="64" fill="#121212" stroke="#DC2626" stroke-width="1.8">
+      <animate attributeName="stroke-opacity" values="0.55;1;0.55" dur="2.2s" repeatCount="indefinite"/>
     </rect>
-    <text x="0" y="-6" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#FBBF24">GATE 1</text>
-    <text x="0" y="13" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#FEF3C7">Owner Sign-Off</text>
+    <text x="0" y="-6" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#DC2626">[ GATE 1 ]</text>
+    <text x="0" y="14" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#F5F5F5">Owner Sign-Off</text>
   </g>
-
-  <!-- Node 4: Route Skills -->
-  <g transform="translate(600, 138)">
-    <rect x="-60" y="-28" width="120" height="56" rx="12" fill="#111C33" stroke="#38BDF8" stroke-width="1.4"/>
-    <text x="0" y="-4" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#F8FAFC">Route Skills</text>
-    <text x="0" y="14" text-anchor="middle" class="mono" font-size="10" fill="#7DD3FC">smallest set</text>
+  <g transform="translate(600, 136)">
+    <rect x="-60" y="-28" width="120" height="56" fill="#0A0A0A" stroke="#222222" stroke-width="1.2"/>
+    <text x="0" y="-4" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#F5F5F5">Route Skills</text>
+    <text x="0" y="14" text-anchor="middle" class="mono" font-size="10" fill="#858585">smallest set</text>
   </g>
-
-  <!-- Node 5: Build -->
-  <g transform="translate(762, 138)">
-    <rect x="-60" y="-28" width="120" height="56" rx="12" fill="#111C33" stroke="#818CF8" stroke-width="1.4"/>
-    <text x="0" y="-4" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#F8FAFC">Implement</text>
-    <text x="0" y="14" text-anchor="middle" class="mono" font-size="10" fill="#C7D2FE">scoped tasks</text>
+  <g transform="translate(762, 136)">
+    <rect x="-60" y="-28" width="120" height="56" fill="#0A0A0A" stroke="#222222" stroke-width="1.2"/>
+    <text x="0" y="-4" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#F5F5F5">Implement</text>
+    <text x="0" y="14" text-anchor="middle" class="mono" font-size="10" fill="#858585">scoped tasks</text>
   </g>
-
-  <!-- Node 6: Verify -->
-  <g transform="translate(925, 138)">
-    <rect x="-60" y="-28" width="120" height="56" rx="12" fill="#111C33" stroke="#34D399" stroke-width="1.4"/>
-    <text x="0" y="-4" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#F8FAFC">Verify</text>
-    <text x="0" y="14" text-anchor="middle" class="mono" font-size="10" fill="#6EE7B7">real checks</text>
+  <g transform="translate(925, 136)">
+    <rect x="-60" y="-28" width="120" height="56" fill="#0A0A0A" stroke="#222222" stroke-width="1.2"/>
+    <text x="0" y="-4" text-anchor="middle" class="sans" font-size="13" font-weight="700" fill="#F5F5F5">Verify</text>
+    <text x="0" y="14" text-anchor="middle" class="mono" font-size="10" fill="#858585">real checks</text>
   </g>
-
-  <!-- Node 7: GATE 2 -->
-  <g transform="translate(1088, 138)">
-    <rect x="-62" y="-32" width="124" height="64" rx="14" fill="#0B332A" stroke="#34D399" stroke-width="2">
-      <animate attributeName="stroke-opacity" values="0.6;1;0.6" dur="2.2s" begin="1.1s" repeatCount="indefinite"/>
+  <g transform="translate(1088, 136)">
+    <rect x="-62" y="-32" width="124" height="64" fill="#121212" stroke="#FACC15" stroke-width="1.8">
+      <animate attributeName="stroke-opacity" values="0.55;1;0.55" dur="2.2s" repeatCount="indefinite"/>
     </rect>
-    <text x="0" y="-6" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#34D399">GATE 2</text>
-    <text x="0" y="13" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#D1FAE5">Release Auth</text>
+    <text x="0" y="-6" text-anchor="middle" class="mono" font-size="10" font-weight="700" fill="#FACC15">[ GATE 2 ]</text>
+    <text x="0" y="14" text-anchor="middle" class="sans" font-size="12.5" font-weight="700" fill="#F5F5F5">Release Auth</text>
   </g>
 </svg>

@@ -11,6 +11,7 @@ Record meaningful changes to the library and each skill. Skill versions are inde
 - Add an optional, experimental `llms.txt` index mirroring public canonical content (explicitly labeled as not a verified Google ranking requirement).
 - Update GitHub repository description and topics (20 accurate topics aligned with library contents).
 - Upgrade the lower README into a full animated, webpage-style layout with 11 additional SVG panels (`comparison-matrix.svg`, `inventory-grid.svg`, `quickstart-panel.svg`, 5 domain header banners, `templates-showcase.svg`, `repo-layout.svg`, `seo-aeo-geo-pillars.svg`), 2-column card grids, and collapsible `<details>` accordions (17 SVGs total, 0 raw Markdown tables remaining).
+- Redesign all 17 animated SVGs in an authentic industrial telemetry aesthetic (`#050505` void black, `#0A0A0A` surfaces, `#222222` hairlines, 14-segment display typography, square-bracket telemetry readouts, and `#DC2626`/`#F05A24`/`#F59E0B`/`#FACC15` thermal spectrum bars).
 
 ### Webflow Development — 1.2.0
 
