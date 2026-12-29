@@ -13,6 +13,7 @@
 </p>
 
 <p align="center">
+  <a href="#interactive-studio-preview">Interactive Studio</a> ·
   <a href="#what-it-does">What It Does</a> ·
   <a href="#how-it-works">How It Works</a> ·
   <a href="#quick-start">Quick Start</a> ·
@@ -26,6 +27,31 @@
 <p align="center">
   <img src="assets/stats-bar.svg" alt="Library inventory: 39 independently versioned skill packages, 680 reference guides, 82 project templates (76 baseline plus 6 supplementary), 4+ documented AI coding tools, and 100% portable Markdown with zero runtime dependencies" width="100%" />
 </p>
+
+---
+
+## Interactive Studio Preview
+
+Want a left-sidebar IDE explorer with smooth animated dropdowns, `⌘K` live search across all **39 skills** and **680 reference guides**, 1-click prompt copying, and multi-tab Markdown inspection? Click the preview below to launch **Agent Skills Studio**, or use the collapsible tree directly inside GitHub:
+
+<p align="center">
+  <a href="https://harshmakwana17.github.io/agent-skills/"><img src="assets/studio-showcase.svg" alt="Agent Skills Studio — Interactive Left-Sidebar Explorer preview showing 5 domains, 39 skills, nested SKILL/EVAL/SRCS/TMPL files, and live Markdown workspace. Click to open." width="100%" /></a>
+</p>
+
+<p align="center">
+  <a href="https://harshmakwana17.github.io/agent-skills/"><strong>[ LAUNCH FULL INTERACTIVE STUDIO (LEFT SIDEBAR + SMOOTH DROPDOWNS) ↗ ]</strong></a>
+</p>
+
+<details>
+<summary><strong>[ EXPLORER TREE ] Quick-jump to any of the 39 skills directly on GitHub</strong></summary>
+
+- **01 · AI &amp; Project Orchestration (7):** [Project Orchestrator](skills/project-orchestrator/SKILL.md) (`1.1.0`) · [Vibe Coding](skills/vibe-coding/SKILL.md) · [Skill Creator](skills/skill-creator/SKILL.md) · [Prompt Engineering](skills/prompt-engineering/SKILL.md) · [Context Engineering](skills/context-engineering/SKILL.md) · [Agent Engineering](skills/agent-engineering/SKILL.md) · [AI Research](skills/ai-research/SKILL.md)
+- **02 · Product, Architecture &amp; Engineering (10):** [Product Management](skills/product-management/SKILL.md) · [System Design](skills/system-design/SKILL.md) · [SaaS Development](skills/saas-development/SKILL.md) · [Full Stack](skills/full-stack-development/SKILL.md) · [Frontend](skills/frontend-development/SKILL.md) · [Backend](skills/backend-development/SKILL.md) · [API](skills/api-development/SKILL.md) · [Database](skills/database-engineering/SKILL.md) · [Auth](skills/authentication-authorization/SKILL.md) · [Integrations](skills/third-party-integration/SKILL.md)
+- **03 · Design, Frontend Systems &amp; Creative (8):** [UI/UX](skills/ui-ux-design/SKILL.md) · [Brand Identity](skills/brand-identity/SKILL.md) · [Design System](skills/design-system/SKILL.md) · [Responsive](skills/responsive-design/SKILL.md) · [Client-First](skills/client-first-development/SKILL.md) · [Webflow](skills/webflow-development/SKILL.md) (`1.2.0`) · [GSAP Motion](skills/gsap-motion-animation/SKILL.md) · [Three.js 3D](skills/threejs-3d-development/SKILL.md)
+- **04 · Quality, Security &amp; Release (9):** [Code Review](skills/code-review/SKILL.md) · [Debugging](skills/debugging/SKILL.md) · [Refactoring](skills/refactoring/SKILL.md) · [Testing](skills/software-testing/SKILL.md) · [Security Audit](skills/security-audit/SKILL.md) · [Accessibility](skills/accessibility-audit/SKILL.md) · [Performance](skills/performance-optimization/SKILL.md) · [Git &amp; GitHub](skills/git-github/SKILL.md) · [Deployment &amp; DevOps](skills/deployment-devops/SKILL.md)
+- **05 · Search, Content &amp; Delivery (5):** [Technical SEO, AEO &amp; GEO](skills/technical-seo/SKILL.md) · [Content &amp; Copywriting](skills/content-copywriting/SKILL.md) · [Technical Docs](skills/technical-documentation/SKILL.md) · [Project Management](skills/project-management/SKILL.md) · [Client Communication](skills/client-communication/SKILL.md)
+
+</details>
 
 ---
 

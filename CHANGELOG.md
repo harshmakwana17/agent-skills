@@ -14,6 +14,7 @@ Record meaningful changes to the library and each skill. Skill versions are inde
 - Redesign all 17 animated SVGs in an authentic industrial telemetry aesthetic (`#050505` void black, `#0A0A0A` surfaces, `#222222` hairlines, 14-segment display typography, square-bracket telemetry readouts, and `#DC2626`/`#F05A24`/`#F59E0B`/`#FACC15` thermal spectrum bars).
 - Add 47 clickable industrial SVG cards under `assets/cards/` (39 skill cards + 8 documentation cards), boost mobile legibility on domain headers, and replace all remaining raw HTML `<table>` grids in `README.md` for clean mobile stacking and desktop 2-column layout.
 - Add interactive Agent Skills Studio (`docs/index.html`, `docs/studio.css`, `docs/studio.js`, `docs/explorer-data.json`, `docs/sitemap.xml`, `docs/robots.txt`) featuring a left-sidebar IDE skill tree, smoothly animated dropdowns/accordions, live search, IDE tabs, safe Markdown inspector, and JSON-LD SEO/AEO/GEO metadata while keeping `README.md` intact.
+- Embed animated `assets/studio-showcase.svg` clickable preview and collapsible Explorer quick-jump tree directly inside `README.md`, linking to the live GitHub Pages Studio while preserving all 64 existing thermal cards and banners.
 
 ### Webflow Development — 1.2.0
 
