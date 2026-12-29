@@ -4,7 +4,7 @@ Follow Finsweet's current structure and class conventions for new work. On exist
 
 ## Style Guide first
 
-Use the existing Style Guide page. For an authorized new system, establish a Style Guide page with the site's approved typography, heading tags and visual utilities, text styles, links, buttons and states, inputs, rich text, colors, spacing, containers, grids and repeatable components. Verify basic, focus, hover, disabled and error states where supported. Protect existing public navigation and indexing settings. Avoid publishing a working style guide by accident.
+Before any page section, populate and verify the existing Style Guide page with native specimens and actual shared classes. For an authorized new system, establish a Style Guide page with the site's approved typography, heading tags and visual utilities, text styles, links, buttons and states, inputs, rich text, colors, spacing, containers, grids and repeatable components. Verify basic, focus, hover, disabled and error states where supported. Protect existing public navigation and indexing settings. Avoid publishing a working style guide by accident.
 
 - Start with native variable collections and semantic aliases for color, type, spacing, radius, content widths and motion values where supported. Prefer an existing token only when its design purpose matches. Reuse real spacing values from the design. Verify that variable modes and inherited breakpoints resolve correctly.
 - Use global utilities such as `padding-global`, `container-large`, `padding-section-medium`, `heading-style-h2` and `text-size-large` when they have a shared purpose. Use a base plus an `is-` modifier for local variants, e.g. `button is-secondary`. Inspect class order before changing a combo.

@@ -2,6 +2,8 @@
 
 ## Inspect native editability
 
+- Check that the Style Guide was populated before page sections. Compare the real heading and button class bindings on both the guide and the page. Verify semantic heading tags, base and combo states, responsive values and shared consumers. Record any duplicated or conflicting local overrides.
+
 - Confirm the exact target, page, branch or environment and locale. Compare Navigator to source section order, semantics, wrappers, relationships and hooks. Inspect actual Designer elements and styles. A screenshot alone cannot verify native editability.
 - Inspect classes, variables, Style Guide, shared selectors, overrides and actual main component links. Check properties, slot contents and variants on two instances. Test global propagation only in a safe authorized context.
 - Review authored units and CSS locations. Check every Embed and custom script for scope, justification, duplicate loads and removal instructions. Flag pasted page markup, raw layout stylesheets or custom scripts replacing native interactions.

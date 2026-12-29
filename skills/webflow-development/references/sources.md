@@ -4,6 +4,8 @@ Recheck version-sensitive capabilities against the active Designer, current help
 
 ## Finsweet Client-First
 
+- [Typography strategy](https://finsweet.com/client-first/docs/typography-strategy)
+- [Utility class systems](https://finsweet.com/client-first/docs/utility-class-systems)
 - [Core Structure strategy - Client-First](https://finsweet.com/client-first/docs/core-structure-strategy)
 - [Classes strategy 2 - Client-First](https://finsweet.com/client-first/docs/classes-strategy-2)
 - [Sizes and rem - Client-First](https://finsweet.com/client-first/docs/sizes-and-rem)

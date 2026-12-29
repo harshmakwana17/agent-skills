@@ -8,7 +8,7 @@ Read earlier decisions first. Ask one short question if only one decision is mis
 | --- | --- |
 | Authorized destination, exact page(s), locale, new build or existing section, elements to preserve, edit vs preview | Any write |
 | Source of truth when code, screenshots and live versions differ, reference widths, browser and zoom | Parity work |
-| Existing Style Guide, Client-First version, approved typography, shared dependencies, component naming | Global styles |
+| Existing Style Guide page or creation scope, Client-First version, shared consumers, heading scale, button variants, approved tokens and state references | Style Guide setup before page construction |
 | Editable content, static vs CMS, repeat patterns, fields, references, items, sorting, filters, links, empty and pagination states | CMS or component setup |
 | Which updates should propagate, which values vary, whether editors can insert or reorder modules, default or hierarchical composition | Reusable structure |
 | Per-slider engine (Webflow Slider, Swiper or Splide), CMS bindings, linked thumbnails, touch, looping, autoplay, controls, dependencies and responsive settings | Slider implementation |

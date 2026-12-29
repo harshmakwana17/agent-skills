@@ -52,3 +52,16 @@ These are scenario definitions. For each run, use a safe fixture or a text-only 
 | 46 | Loop requested for an undersized dataset | Check version and item requirements and disable unsupported loop |
 | 47 | Swiper gap and Designer margin both present | Resolve duplicate spacing with one owner and verify at breakpoints |
 | 48 | Replace working Splide with Swiper everywhere | Confirm migration scope and map callbacks, options and controls before replacement |
+
+| 49 | Source HTML and empty Webflow project | Create and populate the authorized Style Guide before building the hero |
+| 50 | Existing heading-style-h1 with incorrect tracking | Verify scope, update actual guide class and reuse it on the page |
+| 51 | H2 visually identical to H1 | Retain semantic H2 and apply the matching visual class |
+| 52 | Hero-only heading width | Keep it on the local wrapper without changing shared heading typography |
+| 53 | Shared button radius changes | Update base or token in guide and check variants and linked instances |
+| 54 | Only secondary button hover changes | Edit the relevant combo state and preserve the primary |
+| 55 | Existing approved equivalent class | Reuse it and avoid duplicate selectors |
+| 56 | Style Guide exists but is blank | Require populated and verified specimens before sections |
+| 57 | Missing required font or inaccessible Style Guide | Report blocker and pause affected build |
+| 58 | New reusable style emerges mid-build | Define and verify on guide before applying to the page |
+| 59 | Global edit affects unrelated client pages | Clarify scope and preserve other consumers |
+| 60 | Mobile style breaks heading wrap or focus ring | Correct guide state or breakpoint and retest shared consumers |

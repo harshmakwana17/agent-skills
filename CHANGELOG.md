@@ -4,6 +4,11 @@ Record meaningful changes to the library and each skill. Skill versions are inde
 
 ## Unreleased
 
+### Webflow Development — 1.2.0
+
+- Require native Style Guide samples and verified shared classes before page construction. Cover heading styles, base buttons, variants, states and responsive values.
+- Add a Style Guide coverage worksheet and 12 scenarios for 60 total evaluation cases.
+
 ### Webflow Development — 1.1.0
 
 - Add Swiper alongside Splide and the native Slider, with per-carousel selection, editable Div Blocks, CMS and slot placement, scoped controls and lifecycle examples.

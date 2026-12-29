@@ -6,6 +6,8 @@ Inspect the authorized source and render it in a safe context where permitted. R
 
 For each section record the source selector, DOM order, native target, class and token, link or CMS binding, data attributes, pseudo-elements, interaction owner and responsive overrides. Preserve IDs, hashes, nested positioning, containing blocks, z-index, overflow, grid children and any relationships used by scripts. Preserve content exactly unless copy edits are requested.
 
+Complete the shared style map on the actual Style Guide before recreating the first section. Transfer source heading properties to the matching heading-style class and shared button properties to the base or appropriate combo. Keep section layout separate.
+
 Treat the source hierarchy as the conversion baseline. Add only essential Webflow wrappers. If a widget changes the rendered DOM, verify direct-child selectors, sibling order, focus order and accessible semantics. Do not add a generic wrapper stack where it changes geometry. Do not reproduce browser-generated nodes, runtime clones or duplicate mobile navigation by accident.
 
 ## Numeric fidelity without authored pixel styling

@@ -41,3 +41,15 @@ Trigger → affected instance → target → property owner → timing and easin
 ## 8. Carousel implementation record
 
 Page and section / source engine and version / requested engine and approval / native DOM chain / static or CMS / instance-local controls / module and stylesheet ownership / responsive settings and spacing token / minimum items and fallback / motion owner / keyboard and pause controls / initialization, refresh and teardown / verification evidence. Record each carousel separately, including synced galleries.
+
+## 9. Style Guide coverage before page work
+
+Record the target guide page and active modes. Use one row per shared property or state. Replace the illustrations below with observed values.
+
+| Source pattern | Property | Guide class or token | Scope | Decision | Verification |
+| --- | --- | --- | --- | --- | --- |
+| Primary heading | Size and tracking | heading-style-h1 | Shared typography | Reuse or update | Compare source and guide at each width |
+| Primary CTA | Padding and radius | button | Base | Check consumers | Inspect linked button instances |
+| Secondary CTA | Hover foreground | button is-secondary | Variant only | Update combo | Verify primary remains unchanged |
+
+Record missing guide items, remaining blockers and whether section construction can start.
