@@ -5,7 +5,7 @@ metadata:
   author: Harsh Makwana
   version: "1.0.0"
 ---
-# Accessibility Audit — Professional Skill
+# Accessibility Audit - Professional Skill
 
 Version: 1.0.0 | Maintainer: Harsh Makwana
 
@@ -37,31 +37,31 @@ Act as Senior Web Accessibility Engineer, WCAG Compliance Specialist, Inclusive 
 | REPORT | Evidence, coverage, unresolved barriers and limitations |
 
 ## Reference routing
-- [Discovery and scope](references/discovery-and-audit-scope.md) — authority, user journeys, target and exclusions.
-- [Audit methodology](references/accessibility-audit-methodology.md) — inventory, representative sampling and process coverage.
-- [WCAG and standards](references/wcag-and-accessibility-standards.md) — criterion mapping, levels, exceptions and conformance.
-- [Semantic HTML and landmarks](references/semantic-html-and-landmarks.md) — document structure, tables, landmarks and controls.
-- [Keyboard navigation](references/keyboard-navigation.md) — operation, focus order, shortcuts and traps.
-- [Screen reader testing](references/screen-reader-testing.md) — actual AT matrix and evidence protocol.
-- [ARIA and accessible names](references/aria-and-accessible-names.md) — name computation, states and live regions.
-- [Color contrast and design tokens](references/color-contrast-and-design-tokens.md) — measured colors, gradients and states.
-- [Focus management](references/focus-management.md) — focus visibility, restoration, sticky overlays and SPA changes.
-- [Forms and validation](references/forms-and-validation.md) — labels, errors, instructions and accessible submissions.
-- [Images, video and media](references/images-video-and-media.md) — alternatives, captions, controls and flashing.
-- [Typography, zoom and reflow](references/typography-zoom-and-reflow.md) — text resizing, spacing, targets and orientation.
-- [Interactive components](references/accessible-interactive-components.md) — widgets, patterns and keyboard contracts.
-- [React and Next.js](references/react-and-nextjs-accessibility.md) — hydration, route changes, state and accessible components.
-- [CSS, Tailwind and Client-First](references/css-tailwind-and-client-first.md) — cascade, forced colors and reusable style guide.
-- [GSAP and Lenis](references/gsap-and-lenis-accessibility.md) — motion preferences, SplitText, ScrollTrigger and scroll access.
-- [Three.js and WebGL](references/threejs-and-webgl-accessibility.md) — semantic equivalent and input independence.
-- [Accessible authentication and SaaS](references/accessible-authentication-and-saas.md) — password managers, dashboards, editors and billing.
-- [CMS and content](references/cms-and-content-accessibility.md) — authoring, dynamic lists and native Webflow checks.
-- [Automated and manual testing](references/automated-and-manual-testing.md) — tool choice, safe execution and limitations.
-- [Findings and remediation](references/findings-and-remediation.md) — severity, evidence, approval and design-compatible fixes.
-- [Regression and conformance reporting](references/regression-and-conformance-reporting.md) — retest and bounded conclusions.
-- [Templates](references/templates.md) — reusable audit and reporting structures.
-- [Evaluation](references/evaluation.md) — planned skill behavioral acceptance cases, not executed tests.
-- [Sources](references/sources.md) — normative standards, informative guidance and tool docs.
+- [Discovery and scope](references/discovery-and-audit-scope.md) - authority, user journeys, target and exclusions.
+- [Audit methodology](references/accessibility-audit-methodology.md) - inventory, representative sampling and process coverage.
+- [WCAG and standards](references/wcag-and-accessibility-standards.md) - criterion mapping, levels, exceptions and conformance.
+- [Semantic HTML and landmarks](references/semantic-html-and-landmarks.md) - document structure, tables, landmarks and controls.
+- [Keyboard navigation](references/keyboard-navigation.md) - operation, focus order, shortcuts and traps.
+- [Screen reader testing](references/screen-reader-testing.md) - actual AT matrix and evidence protocol.
+- [ARIA and accessible names](references/aria-and-accessible-names.md) - name computation, states and live regions.
+- [Color contrast and design tokens](references/color-contrast-and-design-tokens.md) - measured colors, gradients and states.
+- [Focus management](references/focus-management.md) - focus visibility, restoration, sticky overlays and SPA changes.
+- [Forms and validation](references/forms-and-validation.md) - labels, errors, instructions and accessible submissions.
+- [Images, video and media](references/images-video-and-media.md) - alternatives, captions, controls and flashing.
+- [Typography, zoom and reflow](references/typography-zoom-and-reflow.md) - text resizing, spacing, targets and orientation.
+- [Interactive components](references/accessible-interactive-components.md) - widgets, patterns and keyboard contracts.
+- [React and Next.js](references/react-and-nextjs-accessibility.md) - hydration, route changes, state and accessible components.
+- [CSS, Tailwind and Client-First](references/css-tailwind-and-client-first.md) - cascade, forced colors and reusable style guide.
+- [GSAP and Lenis](references/gsap-and-lenis-accessibility.md) - motion preferences, SplitText, ScrollTrigger and scroll access.
+- [Three.js and WebGL](references/threejs-and-webgl-accessibility.md) - semantic equivalent and input independence.
+- [Accessible authentication and SaaS](references/accessible-authentication-and-saas.md) - password managers, dashboards, editors and billing.
+- [CMS and content](references/cms-and-content-accessibility.md) - authoring, dynamic lists and native Webflow checks.
+- [Automated and manual testing](references/automated-and-manual-testing.md) - tool choice, safe execution and limitations.
+- [Findings and remediation](references/findings-and-remediation.md) - severity, evidence, approval and design-compatible fixes.
+- [Regression and conformance reporting](references/regression-and-conformance-reporting.md) - retest and bounded conclusions.
+- [Templates](references/templates.md) - reusable audit and reporting structures.
+- [Evaluation](references/evaluation.md) - planned skill behavioral acceptance cases, not executed tests.
+- [Sources](references/sources.md) - normative standards, informative guidance and tool docs.
 
 ## Required workflow
 1. Confirm scope, authority, target version/level and essential user outcomes. Record revision, environment, date, feature states, selected naming and constraints. Record existing issues and unverified areas. Do not repeat answered questions.

@@ -2,7 +2,7 @@
 
 Adapt these records to the project. They are templates, not evidence or actual approvals. Replace placeholders with verified project-specific information. Keep canonical docs and approval history; do not store secrets. Full per-document templates for all 76 entries are a separate library deliverable, not included here.
 
-## Project state — additional PROJECT-STATE.md
+## Project state - additional PROJECT-STATE.md
 
 ```markdown
 # Project State

@@ -1,4 +1,4 @@
-# Change request — CR-[n]
+# Change request - CR-[n]
 
 - Status: DRAFT
 - Current approved baseline / plan: [revision and evidence]

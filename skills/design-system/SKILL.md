@@ -5,7 +5,7 @@ metadata:
   author: Harsh Makwana
   version: '1.0.0'
 ---
-# Design System — Professional Skill
+# Design System - Professional Skill
 
 Version: 1.0.0 | Maintainer: Harsh Makwana
 
@@ -39,15 +39,15 @@ Create a coherent, maintainable visual language whose tokens and component contr
 Select the smallest applicable mode. New projects start at DISCOVER; existing changes start by checking approved scope and change control. HANDOFF is not authorization to implement. Implementation remains with relevant engineering skills after approval.
 
 ## Reference routing
-- [discovery-and-foundations.md](references/discovery-and-foundations.md) — required for discovery; missing inputs, questions, visual foundations.
-- [tokens-and-themes.md](references/tokens-and-themes.md) — token tiers, typing, aliases, theming and consistency.
-- [components-and-patterns.md](references/components-and-patterns.md) — component contracts, composition, variants and states.
-- [platform-mapping.md](references/platform-mapping.md) — Webflow, CSS, React, Tailwind and design-tool mappings.
-- [accessibility-and-quality.md](references/accessibility-and-quality.md) — accessibility, responsive and verification requirements.
-- [governance-and-handoff.md](references/governance-and-handoff.md) — canonical documents, approval, migration and release governance.
-- [templates.md](references/templates.md) — reusable worksheets, not competing canonical docs.
-- [evaluation.md](references/evaluation.md) — behavioral acceptance cases.
-- [sources.md](references/sources.md) — authoritative references and version notes.
+- [discovery-and-foundations.md](references/discovery-and-foundations.md) - required for discovery; missing inputs, questions, visual foundations.
+- [tokens-and-themes.md](references/tokens-and-themes.md) - token tiers, typing, aliases, theming and consistency.
+- [components-and-patterns.md](references/components-and-patterns.md) - component contracts, composition, variants and states.
+- [platform-mapping.md](references/platform-mapping.md) - Webflow, CSS, React, Tailwind and design-tool mappings.
+- [accessibility-and-quality.md](references/accessibility-and-quality.md) - accessibility, responsive and verification requirements.
+- [governance-and-handoff.md](references/governance-and-handoff.md) - canonical documents, approval, migration and release governance.
+- [templates.md](references/templates.md) - reusable worksheets, not competing canonical docs.
+- [evaluation.md](references/evaluation.md) - behavioral acceptance cases.
+- [sources.md](references/sources.md) - authoritative references and version notes.
 
 ## Workflow
 1. Inspect context and resolve canonical paths via README/manifest. Read PRD, REQUIREMENTS, DESIGN, BRAND-KIT, STYLE-GUIDE, COLORS, TYPOGRAPHY, SPACING, COMPONENTS, RESPONSIVE, ANIMATIONS, ICONS, ACCESSIBILITY, CSS-RULES, NAMING and relevant existing code. Check project state, baseline revision and approval status.

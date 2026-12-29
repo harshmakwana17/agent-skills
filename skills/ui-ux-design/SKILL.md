@@ -6,7 +6,7 @@ metadata:
   version: '1.0.0'
 ---
 
-# UI/UX Design — Professional Skill
+# UI/UX Design - Professional Skill
 
 Version: 1.0.0 | Maintainer: Harsh Makwana
 
@@ -39,14 +39,14 @@ Translate confirmed product goals and user needs into usable, distinctive, acces
 For a new project default to DISCOVER. For existing project changes inspect the current approved scope and route material changes through CHANGE-REQUEST. For standalone advice or audits use read-only mode unless editing is requested. Never assume all modes are needed.
 
 ## Reference routing
-- [discovery-and-research.md](references/discovery-and-research.md) — mandatory for DISCOVER and RESEARCH; question inventory, evidence and research methods.
-- [flows-and-wireframes.md](references/flows-and-wireframes.md) — information architecture, screens, content and complete interaction paths.
-- [visual-and-responsive.md](references/visual-and-responsive.md) — visual direction, layout, responsive behavior and anti-generic design rules.
-- [accessibility-and-usability.md](references/accessibility-and-usability.md) — accessibility requirements, ethical UX and evaluation.
-- [handoff-and-change-control.md](references/handoff-and-change-control.md) — documentation mapping, stage gates, change tracking and handoff.
-- [templates.md](references/templates.md) — reusable deliverable formats.
-- [evaluation.md](references/evaluation.md) — behavioral acceptance tests for this skill.
-- [sources.md](references/sources.md) — provenance, standards and compatibility notes.
+- [discovery-and-research.md](references/discovery-and-research.md) - mandatory for DISCOVER and RESEARCH; question inventory, evidence and research methods.
+- [flows-and-wireframes.md](references/flows-and-wireframes.md) - information architecture, screens, content and complete interaction paths.
+- [visual-and-responsive.md](references/visual-and-responsive.md) - visual direction, layout, responsive behavior and anti-generic design rules.
+- [accessibility-and-usability.md](references/accessibility-and-usability.md) - accessibility requirements, ethical UX and evaluation.
+- [handoff-and-change-control.md](references/handoff-and-change-control.md) - documentation mapping, stage gates, change tracking and handoff.
+- [templates.md](references/templates.md) - reusable deliverable formats.
+- [evaluation.md](references/evaluation.md) - behavioral acceptance tests for this skill.
+- [sources.md](references/sources.md) - provenance, standards and compatibility notes.
 
 ## Workflow
 1. **Inspect context.** Identify project root, authorized scope, project state, approved baseline revision, design artifacts and existing constraints. Resolve paths using the project README/manifest, not assumed paths. Consult PRD, REQUIREMENTS, SCOPE, CLIENT-BRIEF, USER-PERSONAS, USER-FLOW, SITEMAP, DESIGN and BRAND-KIT. Read the relevant references and native tool rules. Verify tools before promising deliverables.

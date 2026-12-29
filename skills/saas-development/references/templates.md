@@ -2,7 +2,7 @@
 
 These are inert, fillable scaffolds. Map fields into existing canonical project documents; do not create competing files. Bracketed prompts are intentionally unresolved, not evidence or approval. Each template inherits revision, requirement IDs, owner, status and evidence fields.
 
-## T01 — SaaS Project Discovery
+## T01 - SaaS Project Discovery
 ```text
 Revision: [actual revision]
 Requirement IDs: [linked IDs]
@@ -17,7 +17,7 @@ Evidence sources: [record verified information or TBD with reason]
 Evidence / open decisions: [links or NOT RUN]
 Approval reference: [actual authorization or pending]
 ```
-## T02 — Existing Product Audit
+## T02 - Existing Product Audit
 ```text
 Revision: [actual revision]
 Requirement IDs: [linked IDs]
@@ -32,7 +32,7 @@ Risk and blockers: [record verified information or TBD with reason]
 Evidence / open decisions: [links or NOT RUN]
 Approval reference: [actual authorization or pending]
 ```
-## T03 — Product Requirements
+## T03 - Product Requirements
 ```text
 Revision: [actual revision]
 Requirement IDs: [linked IDs]
@@ -48,7 +48,7 @@ Acceptance criteria: [record verified information or TBD with reason]
 Evidence / open decisions: [links or NOT RUN]
 Approval reference: [actual authorization or pending]
 ```
-## T04 — MVP Scope
+## T04 - MVP Scope
 ```text
 Revision: [actual revision]
 Requirement IDs: [linked IDs]
@@ -63,7 +63,7 @@ Owner approval: [record verified information or TBD with reason]
 Evidence / open decisions: [links or NOT RUN]
 Approval reference: [actual authorization or pending]
 ```
-## T05 — Feature Roadmap
+## T05 - Feature Roadmap
 ```text
 Revision: [actual revision]
 Requirement IDs: [linked IDs]
@@ -78,7 +78,7 @@ Decision owner: [record verified information or TBD with reason]
 Evidence / open decisions: [links or NOT RUN]
 Approval reference: [actual authorization or pending]
 ```
-## T06 — Technology Stack Decision
+## T06 - Technology Stack Decision
 ```text
 Revision: [actual revision]
 Requirement IDs: [linked IDs]
@@ -94,7 +94,7 @@ Decision: [record verified information or TBD with reason]
 Evidence / open decisions: [links or NOT RUN]
 Approval reference: [actual authorization or pending]
 ```
-## T07 — Architecture Decision Record
+## T07 - Architecture Decision Record
 ```text
 Revision: [actual revision]
 Requirement IDs: [linked IDs]
@@ -109,7 +109,7 @@ Approval revision: [record verified information or TBD with reason]
 Evidence / open decisions: [links or NOT RUN]
 Approval reference: [actual authorization or pending]
 ```
-## T08 — Feature Implementation Plan
+## T08 - Feature Implementation Plan
 ```text
 Revision: [actual revision]
 Requirement IDs: [linked IDs]
@@ -125,7 +125,7 @@ Approval: [record verified information or TBD with reason]
 Evidence / open decisions: [links or NOT RUN]
 Approval reference: [actual authorization or pending]
 ```
-## T09 — System Architecture
+## T09 - System Architecture
 ```text
 Revision: [actual revision]
 Requirement IDs: [linked IDs]
@@ -141,7 +141,7 @@ Deployment topology: [record verified information or TBD with reason]
 Evidence / open decisions: [links or NOT RUN]
 Approval reference: [actual authorization or pending]
 ```
-## T10 — Database Schema
+## T10 - Database Schema
 ```text
 Revision: [actual revision]
 Requirement IDs: [linked IDs]
@@ -157,7 +157,7 @@ Migration dependencies: [record verified information or TBD with reason]
 Evidence / open decisions: [links or NOT RUN]
 Approval reference: [actual authorization or pending]
 ```
-## T11 — Database Migration
+## T11 - Database Migration
 ```text
 Revision: [actual revision]
 Requirement IDs: [linked IDs]
@@ -173,7 +173,7 @@ Live approval: [record verified information or TBD with reason]
 Evidence / open decisions: [links or NOT RUN]
 Approval reference: [actual authorization or pending]
 ```
-## T12 — Multi-Tenant Architecture
+## T12 - Multi-Tenant Architecture
 ```text
 Revision: [actual revision]
 Requirement IDs: [linked IDs]
@@ -188,7 +188,7 @@ Cross-tenant tests: [record verified information or TBD with reason]
 Evidence / open decisions: [links or NOT RUN]
 Approval reference: [actual authorization or pending]
 ```
-## T13 — Organization & Workspace Model
+## T13 - Organization & Workspace Model
 ```text
 Revision: [actual revision]
 Requirement IDs: [linked IDs]
@@ -203,7 +203,7 @@ Audit events: [record verified information or TBD with reason]
 Evidence / open decisions: [links or NOT RUN]
 Approval reference: [actual authorization or pending]
 ```
-## T14 — Authentication Specification
+## T14 - Authentication Specification
 ```text
 Revision: [actual revision]
 Requirement IDs: [linked IDs]
@@ -219,7 +219,7 @@ Negative tests: [record verified information or TBD with reason]
 Evidence / open decisions: [links or NOT RUN]
 Approval reference: [actual authorization or pending]
 ```
-## T15 — RBAC Permission Matrix
+## T15 - RBAC Permission Matrix
 ```text
 Revision: [actual revision]
 Requirement IDs: [linked IDs]
@@ -235,7 +235,7 @@ Test ID: [record verified information or TBD with reason]
 Evidence / open decisions: [links or NOT RUN]
 Approval reference: [actual authorization or pending]
 ```
-## T16 — API Contract
+## T16 - API Contract
 ```text
 Revision: [actual revision]
 Requirement IDs: [linked IDs]
@@ -252,7 +252,7 @@ Contract test: [record verified information or TBD with reason]
 Evidence / open decisions: [links or NOT RUN]
 Approval reference: [actual authorization or pending]
 ```
-## T17 — API Versioning Plan
+## T17 - API Versioning Plan
 ```text
 Revision: [actual revision]
 Requirement IDs: [linked IDs]
@@ -267,7 +267,7 @@ Contract checks: [record verified information or TBD with reason]
 Evidence / open decisions: [links or NOT RUN]
 Approval reference: [actual authorization or pending]
 ```
-## T18 — Integration Specification
+## T18 - Integration Specification
 ```text
 Revision: [actual revision]
 Requirement IDs: [linked IDs]
@@ -283,7 +283,7 @@ Sandbox evidence: [record verified information or TBD with reason]
 Evidence / open decisions: [links or NOT RUN]
 Approval reference: [actual authorization or pending]
 ```
-## T19 — Pricing Plan Matrix
+## T19 - Pricing Plan Matrix
 ```text
 Revision: [actual revision]
 Requirement IDs: [linked IDs]
@@ -299,7 +299,7 @@ Approval: [record verified information or TBD with reason]
 Evidence / open decisions: [links or NOT RUN]
 Approval reference: [actual authorization or pending]
 ```
-## T20 — Subscription Lifecycle
+## T20 - Subscription Lifecycle
 ```text
 Revision: [actual revision]
 Requirement IDs: [linked IDs]
@@ -314,7 +314,7 @@ Reconciliation trigger: [record verified information or TBD with reason]
 Evidence / open decisions: [links or NOT RUN]
 Approval reference: [actual authorization or pending]
 ```
-## T21 — Feature Entitlement Matrix
+## T21 - Feature Entitlement Matrix
 ```text
 Revision: [actual revision]
 Requirement IDs: [linked IDs]
@@ -330,7 +330,7 @@ Test ID: [record verified information or TBD with reason]
 Evidence / open decisions: [links or NOT RUN]
 Approval reference: [actual authorization or pending]
 ```
-## T22 — Payment Gateway Integration
+## T22 - Payment Gateway Integration
 ```text
 Revision: [actual revision]
 Requirement IDs: [linked IDs]
@@ -346,7 +346,7 @@ Live approval: [record verified information or TBD with reason]
 Evidence / open decisions: [links or NOT RUN]
 Approval reference: [actual authorization or pending]
 ```
-## T23 — Billing Lifecycle
+## T23 - Billing Lifecycle
 ```text
 Revision: [actual revision]
 Requirement IDs: [linked IDs]
@@ -362,7 +362,7 @@ Reconciliation: [record verified information or TBD with reason]
 Evidence / open decisions: [links or NOT RUN]
 Approval reference: [actual authorization or pending]
 ```
-## T24 — Webhook Specification
+## T24 - Webhook Specification
 ```text
 Revision: [actual revision]
 Requirement IDs: [linked IDs]
@@ -378,7 +378,7 @@ Test evidence: [record verified information or TBD with reason]
 Evidence / open decisions: [links or NOT RUN]
 Approval reference: [actual authorization or pending]
 ```
-## T25 — Usage Metering
+## T25 - Usage Metering
 ```text
 Revision: [actual revision]
 Requirement IDs: [linked IDs]
@@ -394,7 +394,7 @@ Overage policy: [record verified information or TBD with reason]
 Evidence / open decisions: [links or NOT RUN]
 Approval reference: [actual authorization or pending]
 ```
-## T26 — Refund & Reconciliation
+## T26 - Refund & Reconciliation
 ```text
 Revision: [actual revision]
 Requirement IDs: [linked IDs]
@@ -410,7 +410,7 @@ Discrepancy owner: [record verified information or TBD with reason]
 Evidence / open decisions: [links or NOT RUN]
 Approval reference: [actual authorization or pending]
 ```
-## T27 — Admin Dashboard
+## T27 - Admin Dashboard
 ```text
 Revision: [actual revision]
 Requirement IDs: [linked IDs]
@@ -426,7 +426,7 @@ Negative test: [record verified information or TBD with reason]
 Evidence / open decisions: [links or NOT RUN]
 Approval reference: [actual authorization or pending]
 ```
-## T28 — User Onboarding
+## T28 - User Onboarding
 ```text
 Revision: [actual revision]
 Requirement IDs: [linked IDs]
@@ -442,7 +442,7 @@ Accessibility check: [record verified information or TBD with reason]
 Evidence / open decisions: [links or NOT RUN]
 Approval reference: [actual authorization or pending]
 ```
-## T29 — Feature Flag Register
+## T29 - Feature Flag Register
 ```text
 Revision: [actual revision]
 Requirement IDs: [linked IDs]
@@ -458,7 +458,7 @@ Expiry: [record verified information or TBD with reason]
 Evidence / open decisions: [links or NOT RUN]
 Approval reference: [actual authorization or pending]
 ```
-## T30 — Background Job Specification
+## T30 - Background Job Specification
 ```text
 Revision: [actual revision]
 Requirement IDs: [linked IDs]
@@ -475,7 +475,7 @@ Recovery: [record verified information or TBD with reason]
 Evidence / open decisions: [links or NOT RUN]
 Approval reference: [actual authorization or pending]
 ```
-## T31 — AI Integration
+## T31 - AI Integration
 ```text
 Revision: [actual revision]
 Requirement IDs: [linked IDs]
@@ -491,7 +491,7 @@ Evaluation: [record verified information or TBD with reason]
 Evidence / open decisions: [links or NOT RUN]
 Approval reference: [actual authorization or pending]
 ```
-## T32 — AI Usage & Cost Controls
+## T32 - AI Usage & Cost Controls
 ```text
 Revision: [actual revision]
 Requirement IDs: [linked IDs]
@@ -507,7 +507,7 @@ Alert owner: [record verified information or TBD with reason]
 Evidence / open decisions: [links or NOT RUN]
 Approval reference: [actual authorization or pending]
 ```
-## T33 — Threat Model
+## T33 - Threat Model
 ```text
 Revision: [actual revision]
 Requirement IDs: [linked IDs]
@@ -524,7 +524,7 @@ Owner: [record verified information or TBD with reason]
 Evidence / open decisions: [links or NOT RUN]
 Approval reference: [actual authorization or pending]
 ```
-## T34 — Security Review
+## T34 - Security Review
 ```text
 Revision: [actual revision]
 Requirement IDs: [linked IDs]
@@ -541,7 +541,7 @@ Status: [record verified information or TBD with reason]
 Evidence / open decisions: [links or NOT RUN]
 Approval reference: [actual authorization or pending]
 ```
-## T35 — Privacy & Data Retention
+## T35 - Privacy & Data Retention
 ```text
 Revision: [actual revision]
 Requirement IDs: [linked IDs]
@@ -558,7 +558,7 @@ Review owner: [record verified information or TBD with reason]
 Evidence / open decisions: [links or NOT RUN]
 Approval reference: [actual authorization or pending]
 ```
-## T36 — SaaS Testing Matrix
+## T36 - SaaS Testing Matrix
 ```text
 Revision: [actual revision]
 Requirement IDs: [linked IDs]
@@ -575,7 +575,7 @@ Status: [record verified information or TBD with reason]
 Evidence / open decisions: [links or NOT RUN]
 Approval reference: [actual authorization or pending]
 ```
-## T37 — Performance Audit
+## T37 - Performance Audit
 ```text
 Revision: [actual revision]
 Requirement IDs: [linked IDs]
@@ -591,7 +591,7 @@ Repeat measurement: [record verified information or TBD with reason]
 Evidence / open decisions: [links or NOT RUN]
 Approval reference: [actual authorization or pending]
 ```
-## T38 — Accessibility Audit
+## T38 - Accessibility Audit
 ```text
 Revision: [actual revision]
 Requirement IDs: [linked IDs]
@@ -607,7 +607,7 @@ Status: [record verified information or TBD with reason]
 Evidence / open decisions: [links or NOT RUN]
 Approval reference: [actual authorization or pending]
 ```
-## T39 — Hybrid Rendering Route Matrix
+## T39 - Hybrid Rendering Route Matrix
 ```text
 Revision: [actual revision]
 Requirement IDs: [linked IDs]
@@ -623,7 +623,7 @@ Hydration test: [record verified information or TBD with reason]
 Evidence / open decisions: [links or NOT RUN]
 Approval reference: [actual authorization or pending]
 ```
-## T40 — SEO Metadata Registry
+## T40 - SEO Metadata Registry
 ```text
 Revision: [actual revision]
 Requirement IDs: [linked IDs]
@@ -640,7 +640,7 @@ Verification: [record verified information or TBD with reason]
 Evidence / open decisions: [links or NOT RUN]
 Approval reference: [actual authorization or pending]
 ```
-## T41 — AEO & GEO Checklist
+## T41 - AEO & GEO Checklist
 ```text
 Revision: [actual revision]
 Requirement IDs: [linked IDs]
@@ -655,7 +655,7 @@ Unsupported claim review: [record verified information or TBD with reason]
 Evidence / open decisions: [links or NOT RUN]
 Approval reference: [actual authorization or pending]
 ```
-## T42 — Product Analytics Plan
+## T42 - Product Analytics Plan
 ```text
 Revision: [actual revision]
 Requirement IDs: [linked IDs]
@@ -671,7 +671,7 @@ Privacy review: [record verified information or TBD with reason]
 Evidence / open decisions: [links or NOT RUN]
 Approval reference: [actual authorization or pending]
 ```
-## T43 — Customer Retention Plan
+## T43 - Customer Retention Plan
 ```text
 Revision: [actual revision]
 Requirement IDs: [linked IDs]
@@ -687,7 +687,7 @@ Stop criterion: [record verified information or TBD with reason]
 Evidence / open decisions: [links or NOT RUN]
 Approval reference: [actual authorization or pending]
 ```
-## T44 — Infrastructure Cost Estimate
+## T44 - Infrastructure Cost Estimate
 ```text
 Revision: [actual revision]
 Requirement IDs: [linked IDs]
@@ -703,7 +703,7 @@ Budget owner: [record verified information or TBD with reason]
 Evidence / open decisions: [links or NOT RUN]
 Approval reference: [actual authorization or pending]
 ```
-## T45 — Backup & Recovery Plan
+## T45 - Backup & Recovery Plan
 ```text
 Revision: [actual revision]
 Requirement IDs: [linked IDs]
@@ -719,7 +719,7 @@ Observed restore evidence: [record verified information or TBD with reason]
 Evidence / open decisions: [links or NOT RUN]
 Approval reference: [actual authorization or pending]
 ```
-## T46 — Deployment Checklist
+## T46 - Deployment Checklist
 ```text
 Revision: [actual revision]
 Requirement IDs: [linked IDs]
@@ -735,7 +735,7 @@ Smoke checks: [record verified information or TBD with reason]
 Evidence / open decisions: [links or NOT RUN]
 Approval reference: [actual authorization or pending]
 ```
-## T47 — Rollback Plan
+## T47 - Rollback Plan
 ```text
 Revision: [actual revision]
 Requirement IDs: [linked IDs]
@@ -751,7 +751,7 @@ Irreversible effects: [record verified information or TBD with reason]
 Evidence / open decisions: [links or NOT RUN]
 Approval reference: [actual authorization or pending]
 ```
-## T48 — Incident Response
+## T48 - Incident Response
 ```text
 Revision: [actual revision]
 Requirement IDs: [linked IDs]
@@ -767,7 +767,7 @@ Communication owner: [record verified information or TBD with reason]
 Evidence / open decisions: [links or NOT RUN]
 Approval reference: [actual authorization or pending]
 ```
-## T49 — Production Readiness Report
+## T49 - Production Readiness Report
 ```text
 Revision: [actual revision]
 Requirement IDs: [linked IDs]
@@ -783,7 +783,7 @@ Release authority: [record verified information or TBD with reason]
 Evidence / open decisions: [links or NOT RUN]
 Approval reference: [actual authorization or pending]
 ```
-## T50 — Maintenance Plan
+## T50 - Maintenance Plan
 ```text
 Revision: [actual revision]
 Requirement IDs: [linked IDs]

@@ -5,7 +5,7 @@ metadata:
   author: Harsh Makwana
   version: "1.0.0"
 ---
-# Authentication & Authorization — Professional Skill
+# Authentication & Authorization - Professional Skill
 
 Version: 1.0.0 | Maintainer: Harsh Makwana
 

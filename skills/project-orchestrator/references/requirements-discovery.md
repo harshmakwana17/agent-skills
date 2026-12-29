@@ -1,4 +1,4 @@
-# Proactive requirements discovery — mandatory interview protocol
+# Proactive requirements discovery - mandatory interview protocol
 
 ## Objective and authority
 A partial project idea is the beginning of discovery, not a complete specification. The agent owns finding information gaps, the owner owns business/design decisions unless explicitly delegated, and reliable evidence establishes facts. All 76 logical baseline entries and applicable page/component specifications must be checked. The existing baseline and approval gates remain unchanged. Use the installed template library and manifest if accessible; otherwise inspect actual docs and the canonical baseline. Never claim inaccessible templates were loaded.

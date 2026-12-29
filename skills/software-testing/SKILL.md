@@ -5,7 +5,7 @@ metadata:
   author: Harsh Makwana
   version: "1.0.0"
 ---
-# Software Testing — Professional Skill
+# Software Testing - Professional Skill
 
 Version: 1.0.0 | Maintainer: Harsh Makwana
 
@@ -37,28 +37,28 @@ Act as Senior QA Engineer, Test Automation Architect, Software Quality Assurance
 | REPORT | Evidence, defects, gaps and release recommendation |
 
 ## Reference routing
-- [discovery-and-test-strategy.md](references/discovery-and-test-strategy.md) — intake, risk, traceability and coverage plan.
-- [testing-framework-selection.md](references/testing-framework-selection.md) — version-compatible tool decisions and permission checks.
-- [unit-testing.md](references/unit-testing.md) — meaningful assertions, partitions, boundaries and time.
-- [integration-testing.md](references/integration-testing.md) — local real boundaries, contracts and side effects.
-- [component-testing.md](references/component-testing.md) — user-centered UI and state tests.
-- [playwright-and-e2e-testing.md](references/playwright-and-e2e-testing.md) — isolated journeys, locators and trace artifacts.
-- [browser-and-responsive-testing.md](references/browser-and-responsive-testing.md) — browser engines, real devices, viewport boundaries and website checks.
-- [visual-regression-testing.md](references/visual-regression-testing.md) — stable capture and explicit baseline review.
-- [gsap-and-animation-testing.md](references/gsap-and-animation-testing.md) — real motion, masks, timing and lifecycle.
-- [threejs-and-webgl-testing.md](references/threejs-and-webgl-testing.md) — render, input, resource ownership and fallback.
-- [api-and-backend-testing.md](references/api-and-backend-testing.md) — contracts, auth, error responses and writes.
-- [database-testing.md](references/database-testing.md) — isolation, migrations, RLS and concurrency.
-- [authentication-and-payment-testing.md](references/authentication-and-payment-testing.md) — identity, roles, payment sandbox and entitlements.
-- [accessibility-and-performance-testing.md](references/accessibility-and-performance-testing.md) — manual plus automated checks, lab/field separation.
-- [test-data-mocking-and-isolation.md](references/test-data-mocking-and-isolation.md) — fixtures, mocks, test environment and secrets.
-- [regression-and-flaky-tests.md](references/regression-and-flaky-tests.md) — baseline comparison, bounded retries and quarantine.
-- [coverage-and-test-quality.md](references/coverage-and-test-quality.md) — coverage definitions, assertion quality and optional mutation tests.
-- [user-acceptance-and-release-readiness.md](references/user-acceptance-and-release-readiness.md) — acceptance and release criteria.
-- [bug-reporting-and-test-evidence.md](references/bug-reporting-and-test-evidence.md) — severity, artifacts and accurate reporting.
-- [templates.md](references/templates.md) — reusable QA records.
-- [evaluation.md](references/evaluation.md) — planned behavioral acceptance scenarios, not executed tests.
-- [sources.md](references/sources.md) — authoritative sources and version caveats.
+- [discovery-and-test-strategy.md](references/discovery-and-test-strategy.md) - intake, risk, traceability and coverage plan.
+- [testing-framework-selection.md](references/testing-framework-selection.md) - version-compatible tool decisions and permission checks.
+- [unit-testing.md](references/unit-testing.md) - meaningful assertions, partitions, boundaries and time.
+- [integration-testing.md](references/integration-testing.md) - local real boundaries, contracts and side effects.
+- [component-testing.md](references/component-testing.md) - user-centered UI and state tests.
+- [playwright-and-e2e-testing.md](references/playwright-and-e2e-testing.md) - isolated journeys, locators and trace artifacts.
+- [browser-and-responsive-testing.md](references/browser-and-responsive-testing.md) - browser engines, real devices, viewport boundaries and website checks.
+- [visual-regression-testing.md](references/visual-regression-testing.md) - stable capture and explicit baseline review.
+- [gsap-and-animation-testing.md](references/gsap-and-animation-testing.md) - real motion, masks, timing and lifecycle.
+- [threejs-and-webgl-testing.md](references/threejs-and-webgl-testing.md) - render, input, resource ownership and fallback.
+- [api-and-backend-testing.md](references/api-and-backend-testing.md) - contracts, auth, error responses and writes.
+- [database-testing.md](references/database-testing.md) - isolation, migrations, RLS and concurrency.
+- [authentication-and-payment-testing.md](references/authentication-and-payment-testing.md) - identity, roles, payment sandbox and entitlements.
+- [accessibility-and-performance-testing.md](references/accessibility-and-performance-testing.md) - manual plus automated checks, lab/field separation.
+- [test-data-mocking-and-isolation.md](references/test-data-mocking-and-isolation.md) - fixtures, mocks, test environment and secrets.
+- [regression-and-flaky-tests.md](references/regression-and-flaky-tests.md) - baseline comparison, bounded retries and quarantine.
+- [coverage-and-test-quality.md](references/coverage-and-test-quality.md) - coverage definitions, assertion quality and optional mutation tests.
+- [user-acceptance-and-release-readiness.md](references/user-acceptance-and-release-readiness.md) - acceptance and release criteria.
+- [bug-reporting-and-test-evidence.md](references/bug-reporting-and-test-evidence.md) - severity, artifacts and accurate reporting.
+- [templates.md](references/templates.md) - reusable QA records.
+- [evaluation.md](references/evaluation.md) - planned behavioral acceptance scenarios, not executed tests.
+- [sources.md](references/sources.md) - authoritative sources and version caveats.
 
 ## Ordered workflow
 1. Discover target project, requested modes, requirements revision, scope, actors/roles, routes, supported platforms, critical journeys, business invariants, known issues, environment, tools, data restrictions, budget and release criteria. Inspect actual project before proposing tests. Ask only missing material decisions; mark unavailable requirements unresolved instead of inventing behavior.

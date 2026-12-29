@@ -4,11 +4,11 @@ The skill is independently authored. These official resources inform specific sa
 
 | Source | Relevance | URL |
 | --- | --- | --- |
-| GitHub Docs — Repository roles | Least-privilege access based on actual role; confirm repository/organization context | https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization |
-| Webflow Help — Transfer a site with a paid Site plan | Client payments, site transfer and ongoing guest access depend on platform conditions | https://help.webflow.com/hc/en-us/articles/39930381200019-Can-I-transfer-a-site-with-a-paid-Site-plan-to-my-client |
-| Upwork Help — Get to know each other before a contract | Pre-contract communication restrictions; verify exceptions and current terms | https://support.upwork.com/hc/en-us/articles/360052511833-Get-to-know-each-other-before-a-contract |
-| Upwork Help — Circumvention | Platform communication/payment boundaries | https://support.upwork.com/hc/en-us/articles/360052511133-Circumvention-and-why-it-s-against-the-rules |
-| UK ICO — Direct marketing using electronic mail | UK-specific consent, service versus marketing and opt-out guidance; not a universal rule | https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-direct-marketing-using-electronic-mail/ |
+| GitHub Docs - Repository roles | Least-privilege access based on actual role; confirm repository/organization context | https://docs.github.com/en/organizations/managing-user-access-to-your-organizations-repositories/managing-repository-roles/repository-roles-for-an-organization |
+| Webflow Help - Transfer a site with a paid Site plan | Client payments, site transfer and ongoing guest access depend on platform conditions | https://help.webflow.com/hc/en-us/articles/39930381200019-Can-I-transfer-a-site-with-a-paid-Site-plan-to-my-client |
+| Upwork Help - Get to know each other before a contract | Pre-contract communication restrictions; verify exceptions and current terms | https://support.upwork.com/hc/en-us/articles/360052511833-Get-to-know-each-other-before-a-contract |
+| Upwork Help - Circumvention | Platform communication/payment boundaries | https://support.upwork.com/hc/en-us/articles/360052511133-Circumvention-and-why-it-s-against-the-rules |
+| UK ICO - Direct marketing using electronic mail | UK-specific consent, service versus marketing and opt-out guidance; not a universal rule | https://ico.org.uk/for-organisations/direct-marketing-and-privacy-and-electronic-communications/guidance-on-direct-marketing-using-electronic-mail/ |
 
 ## Project sources
 

@@ -15,7 +15,7 @@ Use Authorization Code with PKCE (S256) for supported interactive clients. Avoid
 
 ## Account linking and unlinking
 - Require existing authenticated account and recent reauthentication/step-up before adding a provider; require proof of new identity in a bound transaction.
-- Enforce unique external identity relation; if identity already belongs to another user, do not merge or transfer automatically. Provide approved recovery path. Matching email—even verified—does not alone authorize linking under the default policy.
+- Enforce unique external identity relation; if identity already belongs to another user, do not merge or transfer automatically. Provide approved recovery path. Matching email-even verified-does not alone authorize linking under the default policy.
 - Avoid unlinking last usable credential/recovery route. Revoke provider access where supported and authorized; distinguish local unlink from provider revocation. Notify owner and audit changes without recording token data.
 - Store minimal scopes and provider metadata, protect access/refresh credentials if retained for approved integration. Login alone rarely requires ongoing API access. Handle provider revocation and expired consent; do not reauthorize silently.
 

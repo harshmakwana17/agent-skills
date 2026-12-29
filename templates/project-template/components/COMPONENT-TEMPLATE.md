@@ -1,4 +1,4 @@
-# Component specification — [actual component name]
+# Component specification - [actual component name]
 
 - CMP-ID: [ID]
 - Revision: [draft]

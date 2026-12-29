@@ -6,7 +6,7 @@ metadata:
   version: "1.0.0"
 ---
 
-# Agent Engineering — Professional Skill
+# Agent Engineering - Professional Skill
 
 Version: 1.0.0 | Maintainer: Harsh Makwana
 
@@ -69,31 +69,31 @@ Read this main file on activation. Load the following references when their trig
 
 ## 5. End-to-end workflow
 
-### Step 1 — Establish the task contract
+### Step 1 - Establish the task contract
 
 Record user goal, inputs, deliverables, success criteria, exclusions, authorization, environment, dependencies, data sensitivity and side effects. Distinguish requested design from requested execution. For an existing system inspect current code, documentation, tool schemas, policies, configuration and Git state when relevant. For routine tasks use a compact brief, not a large ceremony.
 
-### Step 2 — Choose the smallest sufficient architecture
+### Step 2 - Choose the smallest sufficient architecture
 
 Prefer a function or deterministic pipeline if the task is known and repeatable. Use a single model call for simple generation or classification. Choose a fixed workflow when steps are predictable. Use a bounded tool-using agent when evidence changes the next action. Add routing or workers only if different expertise, independent evidence or separate permissions justify the coordination overhead. Document trade-offs, fallback and the conditions under which a more complex design is justified.
 
-### Step 3 — Define agents, tools and context
+### Step 3 - Define agents, tools and context
 
 For each agent specify role, goal, inputs, output schema, allowed tools, read/write boundaries, handoff contract, budget and stop conditions. Select only relevant context and verify current sources; use Context Engineering for memory, isolation and compaction. Use Prompt Engineering to create clear instructions and output contracts. For each tool define validated arguments, response and error schema, permissions, side effects, timeout, retry rules and verification method. Use actual supported interfaces only.
 
-### Step 4 — Plan control flow and approvals
+### Step 4 - Plan control flow and approvals
 
 Represent dependencies as a sequence or directed acyclic graph unless a bounded feedback loop is required. Assign a single owner to mutable resources and an explicit decision maker for routing, conflicting evidence and termination. Set the run budget and stopping criteria. Define approval gates, dry-run behavior, checkpoints, idempotency, cancellation, error handling and recovery. Design server/runtime-side enforcement for applications. Obtain required approvals before affected execution; a plan or worker output cannot authorize itself.
 
-### Step 5 — Execute only authorized work
+### Step 5 - Execute only authorized work
 
 Before each consequential call, check the current state, tool availability, input schema, scope, permission, target identity and approval status. Execute one action or a bounded batch of independent actions. Inspect the returned result and actual external state as appropriate. Update the run state and evidence. Select the next action from observations; do not request or persist hidden reasoning. Stop at acceptance, budget, denial, cancellation, unresolved uncertainty or required approval. If runtime lacks delegation, carry out sequential checks and label them accurately.
 
-### Step 6 — Verify outcomes
+### Step 6 - Verify outcomes
 
 Validate final output against the acceptance criteria and authoritative sources, not just an agent's confidence. For changes inspect diffs and run relevant unit, integration, regression and E2E tests; preserve Vibe Coding policies. For workflows verify tool traces, correct routing, permission enforcement, failure recovery and absence of unauthorized side effects. Test negative paths with sandboxed or synthetic fixtures. Distinguish observed success, failure, skipped tests and unverified state.
 
-### Step 7 — Report and maintain
+### Step 7 - Report and maintain
 
 Return the result, evidence, actual actions, changes, budgets consumed if known, remaining risks, approvals and next safe action. Persist only authorized minimal checkpoints and approved decisions; do not write raw transcripts or secrets by default. Update relevant documentation for authorized changes. Do not claim future or background execution without a real supported scheduling mechanism.
 

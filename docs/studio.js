@@ -753,8 +753,8 @@
 
     const lbl = labelForView(view);
     document.title = view.type === "overview"
-      ? "Agent Skills Studio — 39 Reusable AI Agent Skills & 82 Templates | Harsh Makwana"
-      : `${lbl} — Agent Skills Studio`;
+      ? "Agent Skills Studio - 39 Reusable AI Agent Skills & 82 Templates | Harsh Makwana"
+      : `${lbl} - Agent Skills Studio`;
 
     const targetHash = hashForView(view);
     if (!opts.fromHash && location.hash !== targetHash) {
@@ -1252,7 +1252,7 @@
         el("button", {
           type: "button",
           className: "top-btn",
-          text: `Showing 8 of 39 skills — View all 39 skill cards →`,
+          text: `Showing 8 of 39 skills - View all 39 skill cards →`,
           onClick: () => { state.allSkillsFilter = "all"; navigateTo({ type: "all-skills" }); }
         })
       ]));
@@ -1345,7 +1345,7 @@
   function renderAllSkills(stage) {
     const head = el("section", { className: "sec-block" }, [
       el("div", { className: "sec-kicker", text: "[ SKILL CATALOG · 39 PACKAGES · 680 REFERENCES ]" }),
-      el("h2", { className: "sec-title", text: "Thermal Skill Cards — Tap any card to inspect SKILL.md, refs & prompt" })
+      el("h2", { className: "sec-title", text: "Thermal Skill Cards - Tap any card to inspect SKILL.md, refs & prompt" })
     ]);
 
     const pillBar = el("div", { className: "filter-pills" });
@@ -1577,7 +1577,7 @@
                 rel: "noopener noreferrer",
                 text: label
               }),
-              el("span", { style: "font-family:var(--font-mono);font-size:12.5px;color:var(--text-muted)", text: ` — ${it.template}` })
+              el("span", { style: "font-family:var(--font-mono);font-size:12.5px;color:var(--text-muted)", text: ` - ${it.template}` })
             ]);
           }))
         ])
@@ -1600,7 +1600,7 @@
               rel: "noopener noreferrer",
               text: label
             }),
-            el("span", { style: "font-family:var(--font-mono);font-size:12.5px;color:var(--text-muted)", text: ` — ${it.template}` })
+            el("span", { style: "font-family:var(--font-mono);font-size:12.5px;color:var(--text-muted)", text: ` - ${it.template}` })
           ]);
         }))
       ])

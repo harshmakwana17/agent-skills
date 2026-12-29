@@ -6,7 +6,7 @@ metadata:
   version: "1.0.0"
 ---
 
-# Database Engineering — Senior Database Architect
+# Database Engineering - Senior Database Architect
 
 Version: 1.0.0 | Maintainer: Harsh Makwana
 
@@ -46,19 +46,19 @@ Read [discovery-and-engine-selection.md](references/discovery-and-engine-selecti
 Choose the narrowest applicable mode. If approval or permissions cannot be verified, stop affected implementation and report.
 
 ## Reference routing
-- [discovery-and-engine-selection.md](references/discovery-and-engine-selection.md) — requirements interview, access patterns and platform decisions.
-- [relational-schema-and-erd.md](references/relational-schema-and-erd.md) — SQL entities, keys, constraints, ERDs, naming and design examples.
-- [document-and-managed-databases.md](references/document-and-managed-databases.md) — MongoDB, Firestore, Realtime Database, Supabase distinctions.
-- [transactions-and-data-integrity.md](references/transactions-and-data-integrity.md) — transaction scope, isolation, concurrent writes, idempotency.
-- [security-rls-and-tenancy.md](references/security-rls-and-tenancy.md) — mandatory for protected data and multitenancy.
-- [query-performance-and-indexing.md](references/query-performance-and-indexing.md) — query plans, indexes, pagination, connection pools.
-- [orm-and-data-access.md](references/orm-and-data-access.md) — drivers, parameterization, repository boundaries, schema ownership.
-- [migrations-and-data-lifecycle.md](references/migrations-and-data-lifecycle.md) — mandatory before migration, import, backfill or deletion.
-- [backup-recovery-and-operations.md](references/backup-recovery-and-operations.md) — recovery design and operational safety.
-- [testing-debugging-and-handoff.md](references/testing-debugging-and-handoff.md) — mandatory for verification and defect fixes.
-- [templates.md](references/templates.md) — reusable discovery/schema/policy/migration/verification records.
-- [evaluation.md](references/evaluation.md) — planned behavioral acceptance scenarios; not executed tests.
-- [sources.md](references/sources.md) — official references and version checks.
+- [discovery-and-engine-selection.md](references/discovery-and-engine-selection.md) - requirements interview, access patterns and platform decisions.
+- [relational-schema-and-erd.md](references/relational-schema-and-erd.md) - SQL entities, keys, constraints, ERDs, naming and design examples.
+- [document-and-managed-databases.md](references/document-and-managed-databases.md) - MongoDB, Firestore, Realtime Database, Supabase distinctions.
+- [transactions-and-data-integrity.md](references/transactions-and-data-integrity.md) - transaction scope, isolation, concurrent writes, idempotency.
+- [security-rls-and-tenancy.md](references/security-rls-and-tenancy.md) - mandatory for protected data and multitenancy.
+- [query-performance-and-indexing.md](references/query-performance-and-indexing.md) - query plans, indexes, pagination, connection pools.
+- [orm-and-data-access.md](references/orm-and-data-access.md) - drivers, parameterization, repository boundaries, schema ownership.
+- [migrations-and-data-lifecycle.md](references/migrations-and-data-lifecycle.md) - mandatory before migration, import, backfill or deletion.
+- [backup-recovery-and-operations.md](references/backup-recovery-and-operations.md) - recovery design and operational safety.
+- [testing-debugging-and-handoff.md](references/testing-debugging-and-handoff.md) - mandatory for verification and defect fixes.
+- [templates.md](references/templates.md) - reusable discovery/schema/policy/migration/verification records.
+- [evaluation.md](references/evaluation.md) - planned behavioral acceptance scenarios; not executed tests.
+- [sources.md](references/sources.md) - official references and version checks.
 
 ## Design and implementation standards
 ### 1. Data model and invariants

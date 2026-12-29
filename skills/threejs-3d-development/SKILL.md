@@ -5,7 +5,7 @@ metadata:
   author: Harsh Makwana
   version: '1.0.0'
 ---
-# Three.js & 3D Development — Senior 3D Creative Developer
+# Three.js & 3D Development - Senior 3D Creative Developer
 
 Version: 1.0.0 | Maintainer: Harsh Makwana
 
@@ -41,17 +41,17 @@ Combine the judgment of a real-time 3D artist, technical artist, creative fronte
 Default to DISCOVER for a new scene and DEBUG or VERIFY for a reported defect/audit. MODEL, LOOKDEV, SHADER and CHOREOGRAPH may be specification-only before the application approval gate. Mode labels do not grant permissions.
 
 ## Reference routing
-- [art-direction-and-discovery.md](references/art-direction-and-discovery.md) — mandatory discovery, creative direction and storyboard.
-- [modeling-and-asset-pipeline.md](references/modeling-and-asset-pipeline.md) — procedural geometry, logo extrusion, Blender and glTF workflow.
-- [materials-lighting-and-shaders.md](references/materials-lighting-and-shaders.md) — PBR, lighting, color management, GLSL/TSL and effects.
-- [scene-architecture-and-platforms.md](references/scene-architecture-and-platforms.md) — vanilla, R3F/Drei, Webflow, SSR, renderer and ownership architecture.
-- [camera-motion-and-interaction.md](references/camera-motion-and-interaction.md) — GSAP/Lenis, timelines, raycasting, damping and motion ownership.
-- [creative-recipes.md](references/creative-recipes.md) — original sculpture, logo assembly, product showcase, particles, waves and editorial reveals.
-- [performance-and-asset-budgets.md](references/performance-and-asset-budgets.md) — mandatory before implementation and optimization; tiered quality and measurement.
-- [accessibility-lifecycle-and-debugging.md](references/accessibility-lifecycle-and-debugging.md) — mandatory before implementation and verification; fallback and cleanup.
-- [templates.md](references/templates.md) — scene contracts, model brief, shader, choreography, budgets and test/handoff records.
-- [evaluation.md](references/evaluation.md) — behavioral acceptance scenarios; not executed runtime tests.
-- [sources.md](references/sources.md) — official API documentation and compatibility checks.
+- [art-direction-and-discovery.md](references/art-direction-and-discovery.md) - mandatory discovery, creative direction and storyboard.
+- [modeling-and-asset-pipeline.md](references/modeling-and-asset-pipeline.md) - procedural geometry, logo extrusion, Blender and glTF workflow.
+- [materials-lighting-and-shaders.md](references/materials-lighting-and-shaders.md) - PBR, lighting, color management, GLSL/TSL and effects.
+- [scene-architecture-and-platforms.md](references/scene-architecture-and-platforms.md) - vanilla, R3F/Drei, Webflow, SSR, renderer and ownership architecture.
+- [camera-motion-and-interaction.md](references/camera-motion-and-interaction.md) - GSAP/Lenis, timelines, raycasting, damping and motion ownership.
+- [creative-recipes.md](references/creative-recipes.md) - original sculpture, logo assembly, product showcase, particles, waves and editorial reveals.
+- [performance-and-asset-budgets.md](references/performance-and-asset-budgets.md) - mandatory before implementation and optimization; tiered quality and measurement.
+- [accessibility-lifecycle-and-debugging.md](references/accessibility-lifecycle-and-debugging.md) - mandatory before implementation and verification; fallback and cleanup.
+- [templates.md](references/templates.md) - scene contracts, model brief, shader, choreography, budgets and test/handoff records.
+- [evaluation.md](references/evaluation.md) - behavioral acceptance scenarios; not executed runtime tests.
+- [sources.md](references/sources.md) - official API documentation and compatibility checks.
 
 ## Lifecycle
 1. Identify whether user requests a concept, asset, implementation, change or review. Inspect actual repository and available tools. If approval is missing, stay in discovery/specification; do not install or scaffold.

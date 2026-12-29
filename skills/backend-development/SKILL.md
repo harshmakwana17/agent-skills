@@ -6,7 +6,7 @@ metadata:
   version: "1.0.0"
 ---
 
-# Backend Development — Senior Backend Engineer
+# Backend Development - Senior Backend Engineer
 
 Version: 1.0.0 | Maintainer: Harsh Makwana
 

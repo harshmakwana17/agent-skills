@@ -5,7 +5,7 @@ metadata:
   author: Harsh Makwana
   version: "1.0.0"
 ---
-# Code Review — Professional Skill
+# Code Review - Professional Skill
 
 Version: 1.0.0 | Maintainer: Harsh Makwana
 
@@ -37,24 +37,24 @@ Read [discovery-and-review-scope.md](references/discovery-and-review-scope.md). 
 | REPORT | Summarize findings, coverage, checks, blockers and next action |
 
 ## Reference routing (load only relevant files)
-- [discovery-and-review-scope.md](references/discovery-and-review-scope.md) — charter, baseline, risk and coverage.
-- [review-methodology.md](references/review-methodology.md) — tracing, evidence, false positives and prioritization.
-- [code-quality-and-architecture.md](references/code-quality-and-architecture.md) — design, duplication, complexity and maintainability.
-- [frontend-and-react-review.md](references/frontend-and-react-review.md) — hooks, state, components and data flows.
-- [nextjs-and-rendering-review.md](references/nextjs-and-rendering-review.md) — router/version-specific rendering, cache and server boundaries.
-- [backend-and-api-review.md](references/backend-and-api-review.md) — business logic, contracts and reliability.
-- [database-and-data-integrity.md](references/database-and-data-integrity.md) — transactions, tenant boundaries and migrations.
-- [css-and-client-first-review.md](references/css-and-client-first-review.md) — approved naming, tokens, variants and interaction rules.
-- [animation-and-3d-review.md](references/animation-and-3d-review.md) — GSAP, SplitText, Lenis and Three.js lifecycle.
-- [security-and-dependency-review.md](references/security-and-dependency-review.md) — trust boundaries, dependencies and safe scanning.
-- [performance-and-accessibility.md](references/performance-and-accessibility.md) — measured performance and accessibility risks.
-- [testing-and-regression-review.md](references/testing-and-regression-review.md) — test validity, coverage and evidence.
-- [git-and-pull-request-review.md](references/git-and-pull-request-review.md) — exact diff, Git safety and publication boundaries.
-- [findings-and-severity-system.md](references/findings-and-severity-system.md) — issue schema, confidence, severity and optional scores.
-- [approved-fixes-and-verification.md](references/approved-fixes-and-verification.md) — scope-controlled fixes and regression checks.
-- [templates.md](references/templates.md) — reusable review and handoff records.
-- [evaluation.md](references/evaluation.md) — planned behavioral scenarios, not executed tests.
-- [sources.md](references/sources.md) — authoritative reference map and version caveats.
+- [discovery-and-review-scope.md](references/discovery-and-review-scope.md) - charter, baseline, risk and coverage.
+- [review-methodology.md](references/review-methodology.md) - tracing, evidence, false positives and prioritization.
+- [code-quality-and-architecture.md](references/code-quality-and-architecture.md) - design, duplication, complexity and maintainability.
+- [frontend-and-react-review.md](references/frontend-and-react-review.md) - hooks, state, components and data flows.
+- [nextjs-and-rendering-review.md](references/nextjs-and-rendering-review.md) - router/version-specific rendering, cache and server boundaries.
+- [backend-and-api-review.md](references/backend-and-api-review.md) - business logic, contracts and reliability.
+- [database-and-data-integrity.md](references/database-and-data-integrity.md) - transactions, tenant boundaries and migrations.
+- [css-and-client-first-review.md](references/css-and-client-first-review.md) - approved naming, tokens, variants and interaction rules.
+- [animation-and-3d-review.md](references/animation-and-3d-review.md) - GSAP, SplitText, Lenis and Three.js lifecycle.
+- [security-and-dependency-review.md](references/security-and-dependency-review.md) - trust boundaries, dependencies and safe scanning.
+- [performance-and-accessibility.md](references/performance-and-accessibility.md) - measured performance and accessibility risks.
+- [testing-and-regression-review.md](references/testing-and-regression-review.md) - test validity, coverage and evidence.
+- [git-and-pull-request-review.md](references/git-and-pull-request-review.md) - exact diff, Git safety and publication boundaries.
+- [findings-and-severity-system.md](references/findings-and-severity-system.md) - issue schema, confidence, severity and optional scores.
+- [approved-fixes-and-verification.md](references/approved-fixes-and-verification.md) - scope-controlled fixes and regression checks.
+- [templates.md](references/templates.md) - reusable review and handoff records.
+- [evaluation.md](references/evaluation.md) - planned behavioral scenarios, not executed tests.
+- [sources.md](references/sources.md) - authoritative reference map and version caveats.
 
 ## Ordered review workflow
 1. Establish authorized review scope and immutable revision where possible. Inspect branch, HEAD, staged/unstaged/untracked changes, approved docs, dependencies and existing test scripts without changing them. For PRs record base, merge base, head and review timestamp. If revision changes, mark review stale and recheck.
