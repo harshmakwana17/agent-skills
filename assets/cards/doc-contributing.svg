@@ -1,21 +1,45 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 132" width="580" height="132" role="img" aria-labelledby="t-doc-contributing d-doc-contributing">
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 148" width="580" height="148" role="img" aria-labelledby="t-doc-contributing d-doc-contributing">
   <title id="t-doc-contributing">Contribution Guide</title>
   <desc id="d-doc-contributing">Feature branches, diff review and approval workflow.</desc>
-  <defs><style>
+  <defs>
+    <style>
   .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
   .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }
   @media (prefers-reduced-motion: reduce) {
-    animate { display: none; }
+    animate, animateMotion, animateTransform { display: none; }
   }
-</style></defs>
-  <rect width="580" height="132" fill="#0A0A0A" stroke="#242424" stroke-width="1.4"/>
-  <rect x="0" y="0" width="4" height="132" fill="#F05A24"/>
-  <rect x="22" y="19" width="8" height="8" fill="#F05A24">
-    <animate attributeName="opacity" values="0.4;1;0.4" dur="2.6s" repeatCount="indefinite"/>
-  </rect>
-  <text x="38" y="27" class="mono" font-size="11.5" font-weight="700" letter-spacing="1" fill="#F05A24">[ DOCS / 06 ]</text>
-  <text x="556" y="27" text-anchor="end" class="mono" font-size="11.5" font-weight="700" fill="#F5F5F5">OPEN <tspan fill="#F05A24">↗</tspan></text>
-  <text x="22" y="58" class="sans" font-size="22" font-weight="800" fill="#F5F5F5">Contribution Guide</text>
-  <text x="22" y="85" class="mono" font-size="13" fill="#B8B8B8">Feature branches, diff review and approval</text>
-  <text x="22" y="106" class="mono" font-size="13" fill="#8E8E8E">workflow.</text>
+</style>
+    <linearGradient id="dbeam-doc-contributing" x1="0" y1="0" x2="1" y2="0">
+      <stop offset="0%" stop-color="#F05A24" stop-opacity="0"/>
+      <stop offset="50%" stop-color="#FACC15" stop-opacity="0.9"/>
+      <stop offset="100%" stop-color="#F05A24" stop-opacity="0"/>
+    </linearGradient>
+    <clipPath id="dclip-doc-contributing"><rect width="580" height="148"/></clipPath>
+  </defs>
+  <g clip-path="url(#dclip-doc-contributing)">
+    <rect width="580" height="148" fill="#0A0A0D" stroke="#24242A" stroke-width="1.4"/>
+    <rect x="0" y="0" width="4" height="148" fill="#F05A24"/>
+    <rect x="-140" y="0" width="140" height="2" fill="url(#dbeam-doc-contributing)">
+      <animate attributeName="x" values="-140;580;-140" dur="5.40s" begin="1.5s" repeatCount="indefinite"/>
+    </rect>
+
+    <rect x="22" y="20" width="8" height="8" fill="#F05A24">
+      <animate attributeName="opacity" values="0.35;1;0.35" dur="2.50s" repeatCount="indefinite"/>
+    </rect>
+    <text x="38" y="28" class="mono" font-size="11.5" font-weight="700" letter-spacing="1" fill="#F05A24">[ DOCS / 06 ]</text>
+
+    <rect x="444" y="14" width="114" height="22" fill="#050506" stroke="#24242A"/>
+    <path d="M 449 17 H 445 V 33 H 449" fill="none" stroke="#F5F5F5" stroke-width="1.2"/>
+    <path d="M 553 17 H 557 V 33 H 553" fill="none" stroke="#F5F5F5" stroke-width="1.2"/>
+    <text x="501" y="29" text-anchor="middle" class="mono" font-size="11" font-weight="700" fill="#F5F5F5">WORKFLOW <tspan fill="#F05A24">↗</tspan></text>
+
+    <text x="22" y="62" class="sans" font-size="22" font-weight="800" fill="#F5F5F5">Contribution Guide</text>
+    <text x="22" y="92" class="mono" font-size="13" fill="#C8C8D2">Feature branches, diff review and approval</text>
+    <text x="22" y="113" class="mono" font-size="13" fill="#92929E">workflow.</text>
+
+    <rect x="22" y="130" width="88" height="3" fill="#F05A24" opacity="0.45"/>
+    <rect x="116" y="130" width="24" height="3" fill="#FACC15" opacity="0.65">
+      <animate attributeName="opacity" values="0.25;0.9;0.25" dur="2.50s" repeatCount="indefinite"/>
+    </rect>
+  </g>
 </svg>
