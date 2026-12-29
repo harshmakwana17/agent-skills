@@ -1,0 +1,34 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 184" width="580" height="184" role="img" aria-labelledby="t-accessibility-audit d-accessibility-audit">
+  <title id="t-accessibility-audit">Accessibility Audit (v1.0.0)</title>
+  <desc id="d-accessibility-audit">WCAG-oriented audits, keyboard, screen readers and inclusive UI. (25 REFS)</desc>
+  <defs><style>
+  .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+  .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }
+  @media (prefers-reduced-motion: reduce) {
+    animate { display: none; }
+  }
+</style></defs>
+
+  <rect width="580" height="184" fill="#0A0A0A" stroke="#242424" stroke-width="1.4"/>
+  <rect x="0" y="0" width="580" height="3" fill="#FACC15"/>
+
+  <!-- Top row: domain tag + bracketed version/refs pill -->
+  <rect x="24" y="20" width="8" height="8" fill="#FACC15"/>
+  <text x="40" y="28" class="mono" font-size="12" font-weight="700" letter-spacing="1" fill="#FACC15">QA / WCAG</text>
+
+  <rect x="398.8" y="14" width="157.2" height="24" fill="#050505" stroke="#242424" stroke-width="1"/>
+  <path d="M 404.8 17 H 399.8 V 35 H 404.8" fill="none" stroke="#F5F5F5" stroke-width="1.3"/>
+  <path d="M 550.0 17 H 555.0 V 35 H 550.0" fill="none" stroke="#F5F5F5" stroke-width="1.3"/>
+  <text x="477.4" y="30" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#F5F5F5">v1.0.0 · 25 REFS</text>
+
+  <!-- Title & 2-line description -->
+  <text x="24" y="68" class="sans" font-size="24" font-weight="800" fill="#F5F5F5">Accessibility Audit</text>
+  <text x="24" y="96" class="mono" font-size="13.5" fill="#B8B8B8">WCAG-oriented audits, keyboard, screen</text>
+  <text x="24" y="117" class="mono" font-size="13.5" fill="#8E8E8E">readers and inclusive UI.</text>
+
+  <!-- Footer telemetry strip -->
+  <rect x="1" y="138" width="578" height="45" fill="#050505"/>
+  <line x1="0" y1="138" x2="580" y2="138" stroke="#242424" stroke-width="1"/>
+  <rect x="24" y="156" width="13" height="6" fill="#DC2626"></rect><rect x="42" y="156" width="13" height="6" fill="#DC2626"></rect><rect x="60" y="156" width="13" height="6" fill="#DC2626"></rect><rect x="78" y="156" width="13" height="6" fill="#F05A24"></rect><rect x="96" y="156" width="13" height="6" fill="#F05A24"></rect><rect x="114" y="156" width="13" height="6" fill="#F05A24"><animate attributeName="opacity" values="0.45;1;0.45" dur="2.0s" repeatCount="indefinite"/></rect><rect x="132" y="156" width="13" height="6" fill="#1A1A1A"></rect><rect x="150" y="156" width="13" height="6" fill="#1A1A1A"></rect><rect x="168" y="156" width="13" height="6" fill="#1A1A1A"></rect><rect x="186" y="156" width="13" height="6" fill="#1A1A1A"></rect>
+  <text x="556" y="164" text-anchor="end" class="mono" font-size="12.5" font-weight="700" fill="#F5F5F5">SKILL.md <tspan fill="#FACC15">↗</tspan></text>
+</svg>

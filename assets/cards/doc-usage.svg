@@ -1,0 +1,21 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 580 132" width="580" height="132" role="img" aria-labelledby="t-doc-usage d-doc-usage">
+  <title id="t-doc-usage">Usage Guide</title>
+  <desc id="d-doc-usage">Invocation examples and evidence-based completion reports.</desc>
+  <defs><style>
+  .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
+  .mono { font-family: ui-monospace, SFMono-Regular, 'SF Mono', Menlo, Consolas, monospace; }
+  @media (prefers-reduced-motion: reduce) {
+    animate { display: none; }
+  }
+</style></defs>
+  <rect width="580" height="132" fill="#0A0A0A" stroke="#242424" stroke-width="1.4"/>
+  <rect x="0" y="0" width="4" height="132" fill="#F59E0B"/>
+  <rect x="22" y="19" width="8" height="8" fill="#F59E0B">
+    <animate attributeName="opacity" values="0.4;1;0.4" dur="3.0s" repeatCount="indefinite"/>
+  </rect>
+  <text x="38" y="27" class="mono" font-size="11.5" font-weight="700" letter-spacing="1" fill="#F59E0B">[ DOCS / 03 ]</text>
+  <text x="556" y="27" text-anchor="end" class="mono" font-size="11.5" font-weight="700" fill="#F5F5F5">OPEN <tspan fill="#F59E0B">↗</tspan></text>
+  <text x="22" y="58" class="sans" font-size="22" font-weight="800" fill="#F5F5F5">Usage Guide</text>
+  <text x="22" y="85" class="mono" font-size="13" fill="#B8B8B8">Invocation examples and evidence-based</text>
+  <text x="22" y="106" class="mono" font-size="13" fill="#8E8E8E">completion reports.</text>
+</svg>
