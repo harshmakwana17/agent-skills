@@ -16,6 +16,9 @@
     domainFilter: "all",
     skillSubtab: "doc", // doc | refs | install
     installTool: "antigravity",
+    composerSelected: new Set(["project-orchestrator", "vibe-coding"]),
+    composerTool: "antigravity",
+    composerFilter: "",
     refCache: new Map(),
   };
 
@@ -284,6 +287,7 @@
 
   function labelForView(view) {
     if (view.type === "overview") return "Overview";
+    if (view.type === "composer") return "Stack Composer";
     if (view.type === "all-skills") return "All Skills (39)";
     if (view.type === "templates") return "Templates (82)";
     if (view.type === "workflow") return "Workflow & Gates";
@@ -332,6 +336,7 @@
     // Update rail active icon
     const railMap = {
       overview: "overview",
+      composer: "composer",
       "all-skills": "all-skills",
       skill: "all-skills",
       ref: "all-skills",
@@ -363,10 +368,11 @@
     scroll.appendChild(el("div", { className: "sidebar-section-label", text: "WORKSPACE" }));
     const quickItems = [
       { id: "overview", label: "Overview", count: "LIVE", color: "#DC2626" },
-      { id: "all-skills", label: "All Skills", count: String(DATA.meta.skillCount), color: "#F05A24" },
-      { id: "templates", label: "Project Templates", count: "82", color: "#F59E0B" },
-      { id: "workflow", label: "Workflow & Gates", count: "02", color: "#FACC15" },
-      { id: "faq", label: "SEO · AEO · GEO & FAQ", count: "07", color: "#DC2626" },
+      { id: "composer", label: "Skill Stack Composer", count: "NEW", color: "#F05A24" },
+      { id: "all-skills", label: "All Skills", count: String(DATA.meta.skillCount), color: "#F59E0B" },
+      { id: "templates", label: "Project Templates", count: "82", color: "#FACC15" },
+      { id: "workflow", label: "Workflow & Gates", count: "02", color: "#DC2626" },
+      { id: "faq", label: "SEO · AEO · GEO & FAQ", count: "07", color: "#F05A24" },
     ];
     for (const qi of quickItems) {
       const isAct = state.activeView.type === qi.id;
@@ -618,6 +624,7 @@
 
     const v = state.activeView;
     if (v.type === "overview") renderOverview(stage);
+    else if (v.type === "composer") renderComposer(stage);
     else if (v.type === "all-skills") renderAllSkills(stage);
     else if (v.type === "templates") renderTemplates(stage);
     else if (v.type === "workflow") renderWorkflow(stage);
@@ -627,6 +634,101 @@
     else if (v.type === "doc") renderDocInspector(stage, v.id);
 
     container.replaceChildren(stage);
+  }
+
+  function renderComposer(stage) {
+    const PRESETS = {
+      saas: ["project-orchestrator", "saas-development", "authentication-authorization", "software-testing", "security-audit"],
+      webflow: ["project-orchestrator", "ui-ux-design", "client-first-development", "webflow-development", "responsive-design"],
+      seo: ["technical-seo", "content-copywriting", "performance-optimization", "accessibility-audit"],
+      release: ["code-review", "software-testing", "security-audit", "git-github", "deployment-devops"],
+    };
+
+    const sec = el("section", { className: "sec-block" }, [
+      el("div", { className: "sec-kicker", text: "[ SKILL STACK COMPOSER · LIVE LOADOUT BUILDER ]" }),
+      el("h1", { className: "sec-title", text: "Compose your custom skill bundle & auto-generate CLI + Prompt" }),
+    ]);
+
+    const presetRow = el("div", { className: "subtabs", style: "border-top:none;padding-top:0;margin-bottom:14px" });
+    [
+      ["saas", "Preset: SaaS Launch"],
+      ["webflow", "Preset: Webflow + Client-First"],
+      ["seo", "Preset: SEO / AEO / GEO Audit"],
+      ["release", "Preset: Release Gate"],
+    ].forEach(([key, label]) => {
+      presetRow.appendChild(el("button", {
+        type: "button",
+        className: "subtab",
+        text: label,
+        onClick: () => {
+          state.composerSelected = new Set(PRESETS[key]);
+          renderMain();
+          showToast(`Loaded ${label}`);
+        }
+      }));
+    });
+
+    const toolTabs = el("div", { className: "subtabs", style: "border-top:none;padding-top:0;margin-bottom:14px" });
+    for (const [k, info] of Object.entries(TOOL_PATHS)) {
+      toolTabs.appendChild(el("button", {
+        type: "button",
+        className: `subtab${state.composerTool === k ? " active" : ""}`,
+        text: info.name,
+        onClick: () => { state.composerTool = k; renderMain(); }
+      }));
+    }
+
+    const picked = DATA.skills.filter(s => state.composerSelected.has(s.slug));
+    const totalRefs = picked.reduce((a, b) => a + (b.refCount || 0), 0);
+    const slugs = picked.length ? picked.map(s => s.slug) : ["project-orchestrator"];
+    const cliCmd = `npx @harshmakwana17/agent-skills add ${slugs.join(" ")} --tool ${state.composerTool}`;
+    const masterPrompt = `Use ${slugs.join(", ")} for this task.\nInspect existing docs first, ask only missing consequential decisions, populate applicable baseline worksheets, and wait for my explicit approval before writing code or running Git/external actions.\nReport verification checks as PASS, FAIL, BLOCKED, NOT RUN, or N/A.`;
+
+    const stats = el("div", { className: "card-grid-3", style: "margin-bottom:14px" }, [
+      buildMiniCard("LOADOUT", `${picked.length} Skills`, "Selected packages", "var(--red)"),
+      buildMiniCard("COVERAGE", `${totalRefs} Refs`, "Specialist reference guides", "var(--orange)"),
+      buildMiniCard("TARGET", TOOL_PATHS[state.composerTool].proj, TOOL_PATHS[state.composerTool].name, "var(--yellow)"),
+    ]);
+
+    const cliBox = el("div", { className: "code-block-wrap" }, [
+      el("div", { className: "code-block-bar" }, [
+        el("span", { text: "1-COMMAND CLI INSTALL" }),
+        el("button", { type: "button", className: "mini-icon-btn", text: "Copy CLI", onClick: () => copyText(cliCmd, "CLI command copied") })
+      ]),
+      el("pre", {}, el("code", { text: cliCmd }))
+    ]);
+
+    const promptBox = el("div", { className: "code-block-wrap" }, [
+      el("div", { className: "code-block-bar" }, [
+        el("span", { text: "GENERATED MASTER AGENT PROMPT" }),
+        el("button", { type: "button", className: "mini-icon-btn", text: "Copy Prompt", onClick: () => copyText(masterPrompt, "Master prompt copied") })
+      ]),
+      el("pre", {}, el("code", { text: masterPrompt }))
+    ]);
+
+    const pickerGrid = el("div", { className: "card-grid-2", style: "margin-top:16px" });
+    for (const sk of DATA.skills) {
+      const on = state.composerSelected.has(sk.slug);
+      pickerGrid.appendChild(el("button", {
+        type: "button",
+        className: "tcard clickable",
+        style: on ? `border-color:${sk.color};border-top:2px solid ${sk.color};background:var(--bg-active)` : "",
+        onClick: () => {
+          if (state.composerSelected.has(sk.slug)) state.composerSelected.delete(sk.slug);
+          else state.composerSelected.add(sk.slug);
+          renderMain();
+        }
+      }, [
+        el("div", { className: "tcard-top" }, [
+          el("span", { className: "tcard-tag", style: `color:${on ? sk.color : "var(--text-muted)"}`, text: on ? "[ ✓ SELECTED ]" : "[ + ADD ]" }),
+          el("span", { className: "tcard-badge", text: `v${sk.version} · ${sk.refCount || 0}r` })
+        ]),
+        el("div", { className: "tcard-title", text: sk.title })
+      ]));
+    }
+
+    sec.append(presetRow, toolTabs, stats, cliBox, promptBox, pickerGrid);
+    stage.appendChild(sec);
   }
 
   function renderOverview(stage) {
@@ -1190,9 +1292,9 @@
       document.getElementById("sidebar").classList.toggle("mobile-open");
     });
 
-    // Topbar Copy Clone button
+    // Topbar Copy CLI button
     document.getElementById("btn-copy-clone").addEventListener("click", () => {
-      copyText(`git clone ${REPO_URL}.git`, "git clone command copied");
+      copyText("npx @harshmakwana17/agent-skills add project-orchestrator vibe-coding", "CLI install command copied");
     });
 
     // Support URL hash deep linking (#skill/technical-seo)
@@ -1203,7 +1305,7 @@
         navigateTo({ type: "skill", slug });
         return;
       }
-    } else if (["all-skills", "templates", "workflow", "faq"].includes(hash)) {
+    } else if (["composer", "all-skills", "templates", "workflow", "faq"].includes(hash)) {
       navigateTo({ type: hash });
       return;
     }
