@@ -4,13 +4,14 @@
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
   <meta name="color-scheme" content="dark" />
-  <title>Agent Skills Studio - 39 Reusable AI Agent Skills &amp; 82 Templates | Harsh Makwana</title>
-  <meta name="description" content="Interactive explorer and CLI library for Agent Skills by Harsh Makwana: 39 portable SKILL.md packages, 680 reference guides, and 82 project documentation templates for Google Antigravity, Claude Code, Cursor, and OpenAI Codex." />
+  <title>Agent Skills — 39 Reusable AI Agent Skills, 680 Guides &amp; 82 Templates | Harsh Makwana</title>
+  <meta name="description" content="Cinematic showcase and CLI library for Agent Skills by Harsh Makwana: 39 portable SKILL.md packages, 680 specialist reference guides, and 82 project documentation templates for Google Antigravity, Claude Code, Cursor, and OpenAI Codex." />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%23dc2626'/%3E%3Cstop offset='55%25' stop-color='%23f05a24'/%3E%3Cstop offset='100%25' stop-color='%23f59e0b'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='url(%23g)'/%3E%3Ctext x='32' y='41' text-anchor='middle' font-family='monospace' font-weight='800' font-size='26' fill='%23070709'%3EAS%3C/text%3E%3C/svg%3E" />
   <link rel="canonical" href="https://harshmakwana17.github.io/agent-skills/" />
 
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Agent Skills by Harsh Makwana" />
-  <meta property="og:title" content="Agent Skills Studio - 39 Reusable AI Agent Skills &amp; 82 Templates" />
+  <meta property="og:title" content="Agent Skills — 39 Reusable AI Agent Skills &amp; 82 Templates | Harsh Makwana" />
   <meta property="og:description" content="Explore 39 portable SKILL.md workflows, 680 specialist references, and 82 project templates for Antigravity, Claude Code, Cursor, and OpenAI Codex." />
   <meta property="og:url" content="https://harshmakwana17.github.io/agent-skills/" />
   <meta property="og:image" content="https://harshmakwana17.github.io/agent-skills/og-image.png" />
@@ -19,9 +20,14 @@
   <meta property="og:image:alt" content="Agent Skills — 39 packages, 680 reference docs, 82 project templates by Harsh Makwana" />
 
   <meta name="twitter:card" content="summary_large_image" />
-  <meta name="twitter:title" content="Agent Skills Studio - Reusable AI Agent Skills Library" />
+  <meta name="twitter:title" content="Agent Skills — Reusable AI Agent Skills Library" />
   <meta name="twitter:description" content="39 portable SKILL.md packages, 680 reference guides, and 82 project documentation templates by Harsh Makwana." />
   <meta name="twitter:image" content="https://harshmakwana17.github.io/agent-skills/og-image.png" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600;700&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./studio.css" />
 
   <script type="application/ld+json">
 {
@@ -410,197 +416,488 @@
   ]
 }
   </script>
-
-  <link rel="stylesheet" href="./studio.css" />
 </head>
 <body>
-  <div class="studio-shell">
-    <!-- Top IDE Titlebar -->
-    <header class="topbar">
-      <div class="topbar-left">
-        <button id="mobile-menu-btn" class="mobile-menu-btn" type="button" aria-label="Toggle skills sidebar" aria-expanded="false">
-          <svg width="18" height="18" viewBox="0 0 18 18" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <path d="M2.5 4.5h13M2.5 9h13M2.5 13.5h13"/>
-          </svg>
-        </button>
-        <div class="mac-dots" aria-hidden="true">
-          <span class="mac-dot red"></span>
-          <span class="mac-dot amber"></span>
-          <span class="mac-dot green"></span>
-        </div>
-        <button id="btn-home-brand" class="brand-mark-btn" type="button" title="Return to Overview">
-          <span class="pulse-sq" aria-hidden="true"></span>
-          <span class="brand-full">AGENT SKILLS STUDIO</span>
-          <span class="brand-short">AGENT SKILLS</span>
-        </button>
-      </div>
+  <div class="grain-overlay" aria-hidden="true"></div>
+  <div class="scroll-progress" aria-hidden="true"></div>
 
-      <div class="topbar-search" id="topbar-search-wrap">
-        <svg class="search-icon" width="15" height="15" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true">
-          <circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/>
-        </svg>
-        <input id="sidebar-search" type="search" placeholder="Search skills, refs, templates..." aria-label="Search skills, references, templates, and docs" autocomplete="off" />
-        <button id="btn-clear-search" class="search-clear-btn" type="button" aria-label="Clear search" hidden>×</button>
-        <button id="btn-open-palette" class="search-kbd-btn" type="button" title="Open Command Palette (⌘K)" aria-label="Open Command Palette">⌘K</button>
-        <div id="live-search-dropdown" class="live-search-dropdown" role="listbox" aria-label="Instant search results" hidden></div>
-      </div>
+  <!-- Floating Glass Navigation -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <a href="#hero" class="brand">
+        <span class="brand-mark">AS</span>
+        <span>Agent Skills</span>
+        <span class="brand-tag">v1.0.0</span>
+      </a>
 
-      <div class="topbar-actions">
-        <button id="mobile-search-trigger" class="mobile-search-btn" type="button" aria-label="Search all skills and docs">
-          <svg width="17" height="17" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-            <circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/>
-          </svg>
-        </button>
-        <button id="btn-copy-clone" class="top-btn accent" type="button" title="Copy npx CLI install command">
-          <span class="btn-lbl-full">Copy CLI</span>
-          <span class="btn-lbl-short">CLI</span>
-        </button>
-        <a class="top-btn" href="https://github.com/harshmakwana17/agent-skills" target="_blank" rel="noopener noreferrer">GitHub ↗</a>
-      </div>
-    </header>
-
-    <!-- 3-Column IDE Workspace -->
-    <div class="workspace-body">
-      <div id="sidebar-backdrop" class="sidebar-backdrop" aria-hidden="true"></div>
-
-      <!-- Far-Left Activity Rail (Desktop) -->
-      <nav class="activity-rail" aria-label="Workspace sections">
-        <div class="rail-group">
-          <button class="rail-btn active" type="button" data-rail="overview" title="Overview" aria-label="Overview">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <path d="M3 10.5L12 3l9 7.5V21h-6v-6H9v6H3z"/>
-            </svg>
-          </button>
-          <button class="rail-btn" type="button" data-rail="composer" title="Skill Stack Composer" aria-label="Skill Stack Composer">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <path d="M12 2L2 7l10 5 10-5-10-5zM2 17l10 5 10-5M2 12l10 5 10-5"/>
-            </svg>
-          </button>
-          <button class="rail-btn" type="button" data-rail="all-skills" title="All 39 Skills" aria-label="All 39 Skills">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/>
-              <rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/>
-            </svg>
-          </button>
-          <button class="rail-btn" type="button" data-rail="templates" title="82 Templates" aria-label="82 Project Templates">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/>
-              <path d="M14 2v6h6M8 13h8M8 17h6"/>
-            </svg>
-          </button>
-          <button class="rail-btn" type="button" data-rail="workflow" title="Workflow &amp; Gates" aria-label="Workflow and Approval Gates">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/>
-              <path d="M9 6h6a3 3 0 0 1 3 3v6"/>
-            </svg>
-          </button>
-          <button class="rail-btn" type="button" data-rail="faq" title="SEO / AEO / GEO &amp; FAQ" aria-label="FAQ and Discoverability">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <circle cx="12" cy="12" r="9"/><path d="M9.5 9a2.5 2.5 0 0 1 5 .5c0 1.5-2.5 2-2.5 3.5"/><circle cx="12" cy="17" r="0.8" fill="currentColor"/>
-            </svg>
-          </button>
-          <button class="rail-btn" type="button" data-rail="docs" title="Documentation" aria-label="Repository Documentation">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/>
-            </svg>
-          </button>
-        </div>
-        <div class="rail-group">
-          <button id="rail-cmd-btn" class="rail-btn" type="button" title="Command Palette (⌘K)" aria-label="Open Command Palette">
-            <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-              <circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/>
-            </svg>
-          </button>
-        </div>
+      <nav class="nav-links" aria-label="Primary">
+        <a href="#domains">Domains</a>
+        <a href="#workflow">Workflow</a>
+        <a href="#catalog">39 Skills</a>
+        <a href="#composer">Composer</a>
+        <a href="#templates">Templates</a>
+        <a href="#faq">FAQ</a>
       </nav>
 
-      <!-- Left Explorer Tree Sidebar -->
-      <aside id="sidebar" class="sidebar" aria-label="Skills Explorer Tree">
-        <div class="sidebar-head">
-          <span>EXPLORER · 39 SKILLS</span>
-          <div class="sidebar-head-actions">
-            <button id="btn-expand-folders" class="mini-icon-btn" type="button" title="Toggle all domain folders">[ +/- ]</button>
+      <div class="header-actions">
+        <button type="button" id="cmdk-trigger" class="cmd-trigger" aria-label="Search skills with Command K">
+          <span>Search</span>
+          <kbd>⌘K</kbd>
+        </button>
+        <a href="https://www.npmjs.com/package/@harshmakwana17/agent-skills" target="_blank" rel="noopener noreferrer" class="btn-pill">npm</a>
+        <a href="https://github.com/harshmakwana17/agent-skills" target="_blank" rel="noopener noreferrer" class="btn-pill primary">GitHub ↗</a>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ACT I: Full-Screen Cinematic Hero -->
+    <section id="hero" class="hero">
+      <canvas id="hero-canvas" aria-hidden="true"></canvas>
+      <div class="container hero-grid">
+        <div>
+          <div class="hero-eyebrow hero-stagger">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>Open-Source AI Engineering Playbook · MIT Licensed</span>
+          </div>
+
+          <h1 class="hero-title">
+            <span class="line-mask"><span class="line-inner">Ship Production</span></span>
+            <span class="line-mask"><span class="line-inner gradient-text">AI Software With</span></span>
+            <span class="line-mask"><span class="line-inner">39 Agent Skills.</span></span>
+          </h1>
+
+          <p class="hero-sub hero-stagger">
+            A documentation-first library of <strong>39 portable <code>SKILL.md</code> packages</strong>,
+            <strong>680 specialist reference guides</strong>, and <strong>82 project templates</strong> engineered
+            for Google Antigravity, Claude Code, Cursor, and OpenAI Codex.
+          </p>
+
+          <div class="hero-cta-row hero-stagger">
+            <a href="#catalog" class="btn-hero primary">Explore 39 Skills ↓</a>
+            <button type="button" id="hero-copy-npx" class="btn-hero mono-cmd">$ npx @harshmakwana17/agent-skills</button>
+          </div>
+
+          <div class="hero-trust-row hero-stagger">
+            <span>✓ Zero Runtime Dependencies</span>
+            <span>✓ Antigravity · Claude · Cursor · Codex</span>
+            <span>✓ Maintained by Harsh Makwana</span>
           </div>
         </div>
-        <div id="sidebar-scroll" class="sidebar-scroll"></div>
-      </aside>
 
-      <!-- Right Editor / Inspector Workspace -->
-      <main class="main-pane">
-        <div id="editor-tabs" class="editor-tabs" role="tablist" aria-label="Open documents"></div>
-        <div id="main-scroll" class="main-scroll">
-          <div id="static-ssr-fallback" class="view-stage">
-          <section class="telemetry-hero">
-            <h1 class="hero-title">AGENT SKILLS — REUSABLE AI AGENT SKILLS LIBRARY</h1>
-            <p class="hero-sub">A documentation-first library of 39 portable SKILL.md packages, 680 specialist reference guides, and 82 project templates for Google Antigravity, Claude Code, Cursor, and OpenAI Codex. Maintained by Harsh Makwana (MIT License).</p>
-            <p class="hero-sub">Quick install: <code>npx @harshmakwana17/agent-skills add technical-seo vibe-coding</code></p>
-          </section>
-          <section><h2>01 · AI &amp; Project Orchestration</h2><div class="card-grid-2"><article class="tcard"><h3><a href="https://github.com/harshmakwana17/agent-skills/blob/main/skills/project-orchestrator/SKILL.md">Project Orchestrator (v1.1.0)</a></h3><p>Orchestrate documentation-driven software projects from idea discovery and iterative requirements through the mandatory 76-entry documentation baseline, explicit approval, skill routing, implementation, change requests, verification, handoff and release. Use for starting, managing, resuming or materially changing a project. Do not use for unrelated standalone writing or skill-library maintenance.</p></article><article class="tcard"><h3><a href="https://github.com/harshmakwana17/agent-skills/blob/main/skills/vibe-coding/SKILL.md">Vibe Coding (v1.0.0)</a></h3><p>Use for AI-assisted software development, including new projects, feature implementation, bug fixes, refactoring, code review, testing, security audits, and release preparation. Follow a plan-first, scope-controlled, evidence-driven workflow that preserves existing functionality, uses safe Git checkpoints, maintains project context, and verifies changes before declaring completion.</p></article><article class="tcard"><h3><a href="https://github.com/harshmakwana17/agent-skills/blob/main/skills/skill-creator/SKILL.md">Skill Creator (v1.0.0)</a></h3><p>Create, review, improve, package and validate reusable Agent Skills with</p></article><article class="tcard"><h3><a href="https://github.com/harshmakwana17/agent-skills/blob/main/skills/prompt-engineering/SKILL.md">Prompt Engineering (v1.0.0)</a></h3><p>Design, rewrite, optimize, audit, test, and version prompts for AI assistants, coding agents, APIs, RAG, structured outputs, and tool-using workflows. Use when asked for a prompt, system instructions, reusable templates, prompt reliability, injection defense, evaluation, or model configuration; preserve intent, scope, and authorization.</p></article><article class="tcard"><h3><a href="https://github.com/harshmakwana17/agent-skills/blob/main/skills/context-engineering/SKILL.md">Context Engineering (v1.0.0)</a></h3><p>Assemble, select, maintain, retrieve, compress, isolate, and verify context for AI assistants and coding agents. Use for repository onboarding, project memory, long sessions, handoffs, context audits, RAG, tool context, conflicting documentation, or context-window optimization. Preserve approved requirements and access boundaries; never invent memory or authorization.</p></article><article class="tcard"><h3><a href="https://github.com/harshmakwana17/agent-skills/blob/main/skills/agent-engineering/SKILL.md">Agent Engineering (v1.0.0)</a></h3><p>Design, orchestrate, audit, debug, and evaluate AI agents, tool calling, MCP integrations, subagents, multi-agent workflows, and bounded automation. Use for agent architecture, execution controls, handoffs, permissions, or reliability. Do not use for ordinary prompt drafting, context-only tasks, or routine coding without agent orchestration.</p></article><article class="tcard"><h3><a href="https://github.com/harshmakwana17/agent-skills/blob/main/skills/ai-research/SKILL.md">AI Research (v1.0.0)</a></h3><p>Plan, conduct, verify, compare and synthesize evidence using authorized</p></article></div></section><section><h2>02 · Product, Architecture &amp; Engineering</h2><div class="card-grid-2"><article class="tcard"><h3><a href="https://github.com/harshmakwana17/agent-skills/blob/main/skills/product-management/SKILL.md">Product Management (v1.0.0)</a></h3><p>Discover and validate product ideas, define strategy, PRDs, MVP scope, requirements, prioritization, roadmaps, pricing, SaaS and AI product rules, analytics, experiments, feedback and launch readiness. Use for product planning and evidence-based decisions; default to read-only research and drafting, protect existing features, and require explicit scope and implementation approval before changes.</p></article><article class="tcard"><h3><a href="https://github.com/harshmakwana17/agent-skills/blob/main/skills/system-design/SKILL.md">System Design (v1.0.0)</a></h3><p>Design, compare, review and evolve software architectures for web apps,</p></article><article class="tcard"><h3><a href="https://github.com/harshmakwana17/agent-skills/blob/main/skills/saas-development/SKILL.md">SaaS Development (v1.0.0)</a></h3><p>Plan, architect, implement and verify SaaS applications using documentation-first, scope-controlled workflows. Use for SaaS product discovery, full-stack development, tenant isolation, identity, billing, subscriptions, entitlements, AI features, API integrations, SEO, security, testing, release readiness and maintenance. Preserve existing approved behavior, enforce server-side trust boundaries and obtain explicit authorization for material changes, financial operations, Git and releases.</p></article><article class="tcard"><h3><a href="https://github.com/harshmakwana17/agent-skills/blob/main/skills/full-stack-development/SKILL.md">Full Stack Development (v1.0.0)</a></h3><p>Lead end-to-end web application and SaaS feature delivery across frontend, backend, API, database, authentication, integrations and deployment readiness. Use for cross-layer architecture, vertical slices, full-stack implementation, integration debugging, contract alignment, secure data flows and end-to-end verification. Requires documentation-first approval and user-approved stack; delegates specialist concerns to relevant installed skills without duplicating their rules.</p></article><article class="tcard"><h3><a href="https://github.com/harshmakwana17/agent-skills/blob/main/skills/frontend-development/SKILL.md">Frontend Development (v1.0.0)</a></h3><p>Implement approved original, responsive, accessible web interfaces as a senior frontend engineer. Use for frontend architecture, design-to-code, components, CSS and JavaScript or TypeScript stack discovery, forms, state, routing, API integration, smooth FAQ, navigation and sidebar transitions, debugging, testing and frontend handoff. Requires documentation-first approvals; never select an unapproved stack or create generic AI-looking UI.</p></article><article class="tcard"><h3><a href="https://github.com/harshmakwana17/agent-skills/blob/main/skills/backend-development/SKILL.md">Backend Development (v1.0.0)</a></h3><p>Design, implement, integrate, secure, debug and verify approved server-side features as a senior backend engineer. Use for backend stack discovery, business logic, modular services, database transactions, APIs, middleware, background jobs, realtime, storage, SaaS billing, reliability and backend testing. Requires documentation-first approval and server-side authorization; never choose an unapproved stack or modify live data without authorization.</p></article><article class="tcard"><h3><a href="https://github.com/harshmakwana17/agent-skills/blob/main/skills/api-development/SKILL.md">API Development (v1.0.0)</a></h3><p>Design, implement, integrate, secure, debug and verify approved APIs and service contracts, including REST, OpenAPI, GraphQL, RPC, WebSocket, SSE, webhooks, pagination, validation, authorization, versioning and reliability. Use for frontend-backend contracts, public or internal APIs, provider integrations and API compatibility testing. Requires proactive requirements discovery, documentation-first approval and least-privilege execution.</p></article><article class="tcard"><h3><a href="https://github.com/harshmakwana17/agent-skills/blob/main/skills/database-engineering/SKILL.md">Database Engineering (v1.0.0)</a></h3><p>Design, implement, review and optimize approved database schemas, relational and document models, indexes, transactions, migrations, data access policies, tenancy, backup and recovery. Use for PostgreSQL, MySQL, SQLite, MongoDB, Supabase, Firebase and other approved data engines, ORM integration, query debugging and data integrity verification. Requires proactive requirements discovery, documentation-first approval, least privilege and environment-safe execution.</p></article><article class="tcard"><h3><a href="https://github.com/harshmakwana17/agent-skills/blob/main/skills/authentication-authorization/SKILL.md">Authentication &amp; Authorization (v1.0.0)</a></h3><p>Design, implement, integrate, audit and test approved identity and access systems for websites, APIs, dashboards and SaaS products. Use for registration, login, recovery, OAuth/OIDC, passkeys, MFA, sessions, RBAC, resource permissions, tenant isolation, account administration and subscription entitlements. Preserve existing providers and require documented user decisions, server-side authorization and real security verification before claiming completion.</p></article><article class="tcard"><h3><a href="https://github.com/harshmakwana17/agent-skills/blob/main/skills/third-party-integration/SKILL.md">Third-Party Integration (v1.0.0)</a></h3><p>Design, implement, secure, debug and verify approved external service integrations for websites, SaaS and applications, including payments, AI APIs, email, messaging, storage, analytics, CRM, automation, search, CMS, realtime and webhooks. Use for provider selection, adapter architecture, credential handling, cost controls, reliability, migration and sandbox verification. Requires documentation-first approval, explicit external-action authorization and evidence-backed testing.</p></article></div></section><section><h2>03 · Design, Frontend Systems &amp; Creative Dev</h2><div class="card-grid-2"><article class="tcard"><h3><a href="https://github.com/harshmakwana17/agent-skills/blob/main/skills/ui-ux-design/SKILL.md">UI/UX Design (v1.0.0)</a></h3><p>Design and review user-centered interfaces for websites, Webflow sites, SaaS, dashboards, ecommerce and apps. Use for UX discovery, information architecture, user journeys, wireframes, visual direction, responsive layouts, interaction states, accessible design, usability testing and developer handoff. Follow project-orchestrator documentation and approval gates; do not implement application code in planning or invent brand or user requirements.</p></article><article class="tcard"><h3><a href="https://github.com/harshmakwana17/agent-skills/blob/main/skills/brand-identity/SKILL.md">Brand Identity (v1.0.0)</a></h3><p>Discover, design, audit and govern original brand identities for businesses, products, agencies and digital experiences. Use for positioning, naming, brand personality, logo concepts, palettes, typography, visual language, brand kits, asset specifications, usage guidelines and rebranding. Ask for missing decisions, preserve approved branding and follow Project Orchestrator documentation and approval gates. Not UI screen design, software architecture or component implementation.</p></article><article class="tcard"><h3><a href="https://github.com/harshmakwana17/agent-skills/blob/main/skills/design-system/SKILL.md">Design System (v1.0.0)</a></h3><p>Design, audit and evolve reusable UI design systems for websites, Webflow, SaaS and applications. Use for design tokens, color roles, typography, spacing, responsive foundations, component contracts, variants, themes, accessibility, platform mappings and design-to-code consistency. Ask for missing inputs and follow project-orchestrator documentation and approval gates before implementation. Not software system architecture or brand identity creation.</p></article><article class="tcard"><h3><a href="https://github.com/harshmakwana17/agent-skills/blob/main/skills/responsive-design/SKILL.md">Responsive Design (v1.0.0)</a></h3><p>Plan, specify, audit and implement responsive web layouts across viewport sizes, containers, input modes and browsers. Use for mobile-first or existing desktop-first layouts, fluid typography and spacing, CSS Grid, Flexbox, media and container queries, responsive media, Webflow breakpoints, overflow, touch and device testing. Ask for missing requirements, update canonical project Markdown and respect project-orchestrator approval gates before implementation. Not a substitute for brand, UX, design system or frontend engineering skills.</p></article><article class="tcard"><h3><a href="https://github.com/harshmakwana17/agent-skills/blob/main/skills/client-first-development/SKILL.md">Client-First Development (v1.0.0)</a></h3><p>Apply a user-approved Client-First-inspired naming methodology to React, Next.js and other web frontends with Tailwind CSS, plain CSS, SCSS or CSS Modules. Use for naming discovery, semantic class architecture, project-specific Style Guide first, reusable components, variants, token mapping, audits and approved migrations. Ask CSS technology and naming separately; do not impose Client-First when another methodology is selected. No Webflow MCP required. Respect documentation and Style Guide approval gates.</p></article><article class="tcard"><h3><a href="https://github.com/harshmakwana17/agent-skills/blob/main/skills/webflow-development/SKILL.md">Webflow Development (v1.2.0)</a></h3><p>Build, convert, audit or repair editable Webflow Designer sites using Finsweet Client-First. Use for pixel-matched HTML/CSS/JS to Webflow migration, native elements, mandatory Style Guide setup, heading and button classes, responsive rem and clamp(), Webflow components, props, hierarchical slots, CMS, native Sliders, Swiper and Splide carousels on native Div Blocks and Interactions with GSAP. Includes Hinglish requests such as “Webflow me same banao” and “hierarchical component se banao”. For standalone React or CSS naming without Webflow use the relevant frontend skill.</p></article><article class="tcard"><h3><a href="https://github.com/harshmakwana17/agent-skills/blob/main/skills/gsap-motion-animation/SKILL.md">GSAP &amp; Motion Animation (v1.0.0)</a></h3><p>Act as a senior frontend animator and motion engineer for premium web experiences. Use for GSAP, SplitText masked line and word reveals, smooth heading staggers, timelines, ScrollTrigger, Lenis, Motion for React, image reveals, hover interactions, SVG motion, page transitions and animation debugging. Discover missing motion requirements, maintain canonical Markdown specifications, respect project-orchestrator approval gates, implement scoped responsive animations and verify accessibility, cleanup and real performance. Not a substitute for full frontend, brand or 3D engineering.</p></article><article class="tcard"><h3><a href="https://github.com/harshmakwana17/agent-skills/blob/main/skills/threejs-3d-development/SKILL.md">Three.js &amp; 3D Development (v1.0.0)</a></h3><p>Act as a senior 3D creative developer, real-time 3D artist and motion engineer for premium interactive web experiences. Use for Three.js, React Three Fiber, Drei, procedural geometry, SVG logo extrusion, Blender/glTF model pipelines, PBR materials, lighting, GLSL/TSL shaders, particles, camera choreography, GSAP scroll-driven scenes, responsive WebGL/WebGPU and GPU performance debugging. Discover missing requirements, maintain canonical project documentation, respect project-orchestrator approval gates and deliver accessible, optimized 3D experiences with verified evidence. Not a general frontend, branding or offline VFX replacement.</p></article></div></section><section><h2>04 · Quality, Security &amp; Release Engineering</h2><div class="card-grid-2"><article class="tcard"><h3><a href="https://github.com/harshmakwana17/agent-skills/blob/main/skills/code-review/SKILL.md">Code Review (v1.0.0)</a></h3><p>Review application code, Git diffs, pull requests, files and architecture as a senior code reviewer. Identify evidence-backed correctness, security, maintainability, performance, accessibility, testing, documentation and regression risks across frontend, backend, APIs, databases and animations. Use for read-only reviews, prioritized findings, approved remediation planning and verification; never modify code or publish review actions without authorization.</p></article><article class="tcard"><h3><a href="https://github.com/harshmakwana17/agent-skills/blob/main/skills/debugging/SKILL.md">Debugging (v1.0.0)</a></h3><p>Diagnose, reproduce, isolate and resolve software bugs using evidence-driven root cause analysis. Use for frontend, React, Next.js, CSS, GSAP, Three.js, backend, API, database, authentication, payments, integrations, build, deployment and regression debugging. Preserve existing behavior and user work, bound investigation attempts, require scoped approval before fixes, and verify real outcomes without inventing evidence or bypassing security.</p></article><article class="tcard"><h3><a href="https://github.com/harshmakwana17/agent-skills/blob/main/skills/refactoring/SKILL.md">Refactoring (v1.0.0)</a></h3><p>Refactor approved software code and architecture without changing observable behavior. Use for clean code, duplicate components, React, Next.js, CSS, Tailwind, Client-First, design tokens, JavaScript, TypeScript, GSAP, Three.js, backend services, APIs, data access, dependencies and module organization. Establish baseline evidence, require scoped approval, preserve UI, motion, security and contracts, apply incremental changes and verify regressions before claiming completion.</p></article><article class="tcard"><h3><a href="https://github.com/harshmakwana17/agent-skills/blob/main/skills/software-testing/SKILL.md">Software Testing (v1.0.0)</a></h3><p>Plan, implement and execute evidence-based software QA for websites, applications and SaaS. Use for unit, integration, component, API, database, browser, E2E, visual, responsive, motion, accessibility, performance, regression and acceptance testing. Select project-compatible tools, isolate test data, protect existing behavior, report actual results and obtain approval before changing application code, adding dependencies or running risky tests.</p></article><article class="tcard"><h3><a href="https://github.com/harshmakwana17/agent-skills/blob/main/skills/security-audit/SKILL.md">Security Audit (v1.0.0)</a></h3><p>Perform authorized defensive security audits of websites, APIs, SaaS, cloud deployments and AI agents. Review threat models, application controls, authentication, authorization, tenant isolation, payments, secrets, dependencies, privacy and infrastructure. Produce evidence-based prioritized findings, plan approved remediation and verify security regressions without exposing secrets, modifying code by default or testing unauthorized systems.</p></article><article class="tcard"><h3><a href="https://github.com/harshmakwana17/agent-skills/blob/main/skills/accessibility-audit/SKILL.md">Accessibility Audit (v1.0.0)</a></h3><p>Audit and improve accessibility of websites, SaaS applications and interactive experiences using WCAG 2.2, semantic HTML, keyboard and screen reader testing, contrast, focus, forms, responsive reflow, ARIA, GSAP, Lenis and Three.js accessibility. Produce evidence-based findings, obtain approval for design-compatible remediation and verify accessibility and functionality without claiming untested conformance.</p></article><article class="tcard"><h3><a href="https://github.com/harshmakwana17/agent-skills/blob/main/skills/performance-optimization/SKILL.md">Performance Optimization (v1.0.0)</a></h3><p>Measure and improve website, SaaS and software performance using reproducible benchmarks, Core Web Vitals, browser and React profiling, asset and bundle analysis, GSAP, Lenis and Three.js optimization, backend, API, database and caching analysis. Produce evidence-based findings, obtain approval for targeted changes and verify performance and functional regressions while preserving approved design, animations, security, SEO and behavior.</p></article><article class="tcard"><h3><a href="https://github.com/harshmakwana17/agent-skills/blob/main/skills/git-github/SKILL.md">Git &amp; GitHub (v1.0.0)</a></h3><p>Manage Git and GitHub safely for documentation-driven software projects. Use for repository discovery, branches and worktrees, commit review, pull requests, merge conflicts, recovery, repository security, hooks, CI/CD planning, versioning and releases. Preserve existing work, inspect actual destination refs and require separate explicit authorization for commit, push, merge, settings changes, destructive operations and deployment. No GitHub MCP required; use available authorized local Git, CLI or connector tools. Do not install automation automatically.</p></article><article class="tcard"><h3><a href="https://github.com/harshmakwana17/agent-skills/blob/main/skills/deployment-devops/SKILL.md">Deployment &amp; DevOps (v1.0.0)</a></h3><p>Plan, audit and safely release applications across hosting, CI/CD, cloud, containers, DNS, environment variables, database migrations, observability and recovery. Use for deployment troubleshooting, preview/staging, Vercel Hybrid React SSG, Webflow publishing, DevSecOps, rollback, infrastructure and reliability. Default to read-only; preserve design, functionality, SEO, data, email and security. Obtain explicit scoped authorization for mutations and verify actual outcomes.</p></article></div></section><section><h2>05 · Search, Content &amp; Agency Delivery</h2><div class="card-grid-2"><article class="tcard"><h3><a href="https://github.com/harshmakwana17/agent-skills/blob/main/skills/technical-seo/SKILL.md">Technical SEO, AEO &amp; GEO (v1.0.0)</a></h3><p>Audit, plan and improve technical SEO, AEO, GEO and search experience for websites, Webflow CMS and React/Next.js SaaS. Use Hybrid React SSG plus CSR, strict hyphen-separated meta titles under 60 characters, unique descriptions, large Open Graph cards, H3 FAQ questions, crawl/index controls, schema, redirects, AI crawler policy, content quality and evidence-based search visibility. Preserve approved design, metadata and functionality, obtain approval before changes, and verify outcomes without ranking guarantees.</p></article><article class="tcard"><h3><a href="https://github.com/harshmakwana17/agent-skills/blob/main/skills/content-copywriting/SKILL.md">Content &amp; Copywriting (v1.0.0)</a></h3><p>Audit, plan, write, edit and validate original brand-aligned website, landing page, SaaS, ecommerce, blog, UX, social, email and advertising copy. Use for audience research, messaging, SEO, AEO, GEO, conversion, metadata, editorial calendars, localization, case studies and evidence-based content optimization. Preserve approved content and functionality; never fabricate claims or publish without authorization.</p></article><article class="tcard"><h3><a href="https://github.com/harshmakwana17/agent-skills/blob/main/skills/technical-documentation/SKILL.md">Technical Documentation (v1.0.0)</a></h3><p>Audit, plan, author, review and synchronize accurate technical documentation for software, websites, SaaS, APIs, databases, design systems and AI agents. Use for Markdown docs, README, ADRs, diagrams, API contracts, developer setup, tutorials, runbooks, release notes, documentation readiness and handover. Preserve approved requirements and the existing documentation baseline. Do not use a documentation task to authorize application implementation, publishing or external changes.</p></article><article class="tcard"><h3><a href="https://github.com/harshmakwana17/agent-skills/blob/main/skills/project-management/SKILL.md">Project Management (v1.0.0)</a></h3><p>Plan, estimate, schedule, coordinate, track and close projects using approved scope, work breakdown, Agile, Scrum, Kanban, hybrid delivery, capacity, budgets, risk, change control, acceptance and handover. Use for agency, software, SaaS and AI-assisted delivery. Default to read-only planning; require explicit implementation and external action approval, evidence-based completion and preservation of existing functionality.</p></article><article class="tcard"><h3><a href="https://github.com/harshmakwana17/agent-skills/blob/main/skills/client-communication/SKILL.md">Client Communication (v1.0.0)</a></h3><p>Draft and review professional client messages, proposals, quotations, discovery briefs, transcript-derived tasks, onboarding, project updates, revisions, payment communication, escalation, handover and customer success. Use for agency, freelance, website, software and SaaS client work, including Hinglish-to-English communication. Preserve exact instructions and scope, protect confidential data, distinguish verified facts from assumptions, and never send or make commitments without specific authority.</p></article></div></section>
-          <section class="sec-block">
-            <h2>Frequently Asked Questions</h2>
-            <p><strong>What is an AI agent skill?</strong> A self-contained folder with SKILL.md (YAML frontmatter) and optional references/ guides.</p>
-            <p><strong>How do you install Agent Skills?</strong> Run <code>npx @harshmakwana17/agent-skills add &lt;skill&gt;</code> or copy folders into <code>.agents/skills/</code>, <code>.claude/skills/</code>, or <code>.cursor/skills/</code>.</p>
-            <p><strong>What is the license?</strong> MIT License, Copyright (c) 2026 Harsh Makwana.</p>
-          </section>
+        <aside class="cinema-terminal hero-stagger" aria-label="Live CLI Preview">
+          <div class="terminal-bar">
+            <div class="terminal-dots" aria-hidden="true">
+              <span></span><span></span><span></span>
+            </div>
+            <span class="terminal-title">@harshmakwana17/agent-skills — CLI</span>
+            <div class="terminal-actions">
+              <button type="button" id="terminal-toggle" class="mini-btn">Pause</button>
+              <button type="button" id="terminal-copy" class="mini-btn">Copy</button>
+            </div>
+          </div>
+          <div id="terminal-body" class="terminal-body" aria-live="polite"></div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ACT II: Kinetic Stats & Accessible Ecosystem Ticker -->
+    <section id="ecosystem" class="ecosystem-band" aria-label="Library metrics and ecosystem">
+      <div class="container">
+        <div class="stats-grid gsap-group">
+          <div class="stat-card gsap-item css-scroll-reveal">
+            <div class="stat-num" data-count="39" data-suffix="">39</div>
+            <div class="stat-label">Portable Skills</div>
+            <div class="stat-sub">Independently versioned <code>SKILL.md</code> packages</div>
+          </div>
+          <div class="stat-card gsap-item css-scroll-reveal">
+            <div class="stat-num" data-count="680" data-suffix="">680</div>
+            <div class="stat-label">Reference Guides</div>
+            <div class="stat-sub">Deep checklists, evaluations &amp; architecture specs</div>
+          </div>
+          <div class="stat-card gsap-item css-scroll-reveal">
+            <div class="stat-num" data-count="82" data-suffix="">82</div>
+            <div class="stat-label">Project Templates</div>
+            <div class="stat-sub">76 baseline entries + 6 supplementary records</div>
+          </div>
+          <div class="stat-card gsap-item css-scroll-reveal">
+            <div class="stat-num" data-count="4" data-suffix="+">4+</div>
+            <div class="stat-label">AI Platforms</div>
+            <div class="stat-sub">Antigravity, Claude Code, Cursor &amp; OpenAI Codex</div>
+          </div>
         </div>
+
+        <div id="ticker-wrap" class="ticker-wrap">
+          <div class="ticker-head">
+            <span>ECOSYSTEM STREAM · 5 SPECIALIST DOMAINS</span>
+            <button type="button" id="ticker-toggle" class="mini-btn">Pause Ticker</button>
+          </div>
+          <div class="ticker-viewport">
+            <div class="ticker-track is-running">
+              <span class="ticker-pill"><i style="background:#dc2626"></i>project-orchestrator</span>
+              <span class="ticker-pill"><i style="background:#dc2626"></i>vibe-coding</span>
+              <span class="ticker-pill"><i style="background:#f05a24"></i>system-design</span>
+              <span class="ticker-pill"><i style="background:#f05a24"></i>saas-development</span>
+              <span class="ticker-pill"><i style="background:#f59e0b"></i>ui-ux-design</span>
+              <span class="ticker-pill"><i style="background:#f59e0b"></i>gsap-motion-animation</span>
+              <span class="ticker-pill"><i style="background:#f59e0b"></i>threejs-3d-development</span>
+              <span class="ticker-pill"><i style="background:#facc15"></i>security-audit</span>
+              <span class="ticker-pill"><i style="background:#facc15"></i>performance-optimization</span>
+              <span class="ticker-pill"><i style="background:#dc2626"></i>technical-seo</span>
+              <span class="ticker-pill"><i style="background:#dc2626"></i>prompt-engineering</span>
+              <span class="ticker-pill"><i style="background:#f05a24"></i>api-development</span>
+              <!-- Duplicate track for seamless loop -->
+              <span class="ticker-pill" aria-hidden="true"><i style="background:#dc2626"></i>project-orchestrator</span>
+              <span class="ticker-pill" aria-hidden="true"><i style="background:#dc2626"></i>vibe-coding</span>
+              <span class="ticker-pill" aria-hidden="true"><i style="background:#f05a24"></i>system-design</span>
+              <span class="ticker-pill" aria-hidden="true"><i style="background:#f05a24"></i>saas-development</span>
+              <span class="ticker-pill" aria-hidden="true"><i style="background:#f59e0b"></i>ui-ux-design</span>
+              <span class="ticker-pill" aria-hidden="true"><i style="background:#f59e0b"></i>gsap-motion-animation</span>
+              <span class="ticker-pill" aria-hidden="true"><i style="background:#f59e0b"></i>threejs-3d-development</span>
+              <span class="ticker-pill" aria-hidden="true"><i style="background:#facc15"></i>security-audit</span>
+              <span class="ticker-pill" aria-hidden="true"><i style="background:#facc15"></i>performance-optimization</span>
+              <span class="ticker-pill" aria-hidden="true"><i style="background:#dc2626"></i>technical-seo</span>
+              <span class="ticker-pill" aria-hidden="true"><i style="background:#dc2626"></i>prompt-engineering</span>
+              <span class="ticker-pill" aria-hidden="true"><i style="background:#f05a24"></i>api-development</span>
+            </div>
+          </div>
         </div>
-      </main>
+      </div>
+    </section>
+
+    <!-- ACT III: The 5 Domains (Spotlight Bento Grid) -->
+    <section id="domains" class="section">
+      <div class="container">
+        <div class="section-head css-scroll-reveal">
+          <div class="section-kicker">01 — Architecture</div>
+          <h2 class="section-title">Five Specialist Domains.<br />One Unified Operating System.</h2>
+          <p class="section-desc">
+            Instead of bloated ad-hoc prompts, Agent Skills routes each phase of software delivery to focused,
+            auditable specialists with explicit gates and verification rules.
+          </p>
+        </div>
+
+        <div class="bento-grid gsap-group">
+          <article class="spotlight-card bento-span-3 gsap-item css-scroll-reveal">
+            <div class="domain-top">
+              <span class="domain-num">DOMAIN 01</span>
+              <span class="domain-count">7 Skills</span>
+            </div>
+            <h3>AI &amp; Project Orchestration</h3>
+            <p>Discovery interviews, 76-entry documentation gates, prompt engineering, context memory, and multi-agent coordination.</p>
+            <div class="domain-tags">
+              <span>project-orchestrator</span><span>vibe-coding</span><span>prompt-engineering</span><span>agent-engineering</span>
+            </div>
+            <button type="button" class="domain-jump" data-domain-filter="ai">Filter AI &amp; Orchestration →</button>
+          </article>
+
+          <article class="spotlight-card bento-span-3 gsap-item css-scroll-reveal">
+            <div class="domain-top">
+              <span class="domain-num">DOMAIN 02</span>
+              <span class="domain-count">10 Skills</span>
+            </div>
+            <h3>Product, Architecture &amp; Engineering</h3>
+            <p>PRDs, system design, multi-tenant SaaS, frontend/backend APIs, database engineering, auth, and third-party webhooks.</p>
+            <div class="domain-tags">
+              <span>system-design</span><span>saas-development</span><span>full-stack</span><span>database-engineering</span>
+            </div>
+            <button type="button" class="domain-jump" data-domain-filter="engineering">Filter Engineering →</button>
+          </article>
+
+          <article class="spotlight-card bento-span-2 gsap-item css-scroll-reveal">
+            <div class="domain-top">
+              <span class="domain-num">DOMAIN 03</span>
+              <span class="domain-count">8 Skills</span>
+            </div>
+            <h3>Design, Motion &amp; 3D</h3>
+            <p>UI/UX wireframes, brand identity, design tokens, Webflow Client-First, GSAP SplitText choreography, and Three.js.</p>
+            <div class="domain-tags">
+              <span>ui-ux-design</span><span>gsap-motion-animation</span><span>threejs-3d</span>
+            </div>
+            <button type="button" class="domain-jump" data-domain-filter="design">Filter Design →</button>
+          </article>
+
+          <article class="spotlight-card bento-span-2 gsap-item css-scroll-reveal">
+            <div class="domain-top">
+              <span class="domain-num">DOMAIN 04</span>
+              <span class="domain-count">9 Skills</span>
+            </div>
+            <h3>Quality, Security &amp; DevOps</h3>
+            <p>Code reviews, root-cause debugging, test pyramids, OWASP security audits, WCAG 2.2 AA, Core Web Vitals, and CI/CD.</p>
+            <div class="domain-tags">
+              <span>security-audit</span><span>accessibility-audit</span><span>software-testing</span>
+            </div>
+            <button type="button" class="domain-jump" data-domain-filter="quality">Filter Quality →</button>
+          </article>
+
+          <article class="spotlight-card bento-span-2 gsap-item css-scroll-reveal">
+            <div class="domain-top">
+              <span class="domain-num">DOMAIN 05</span>
+              <span class="domain-count">5 Skills</span>
+            </div>
+            <h3>Search, Content &amp; Delivery</h3>
+            <p>Technical SEO, AEO/GEO structured data, conversion copywriting, technical docs, project delivery, and client handoff.</p>
+            <div class="domain-tags">
+              <span>technical-seo</span><span>content-copywriting</span><span>client-communication</span>
+            </div>
+            <button type="button" class="domain-jump" data-domain-filter="seo">Filter Search &amp; Delivery →</button>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT IV: Scrollytelling Workflow -->
+    <section id="workflow" class="section section-alt">
+      <div class="container workflow-layout">
+        <div class="workflow-sticky css-scroll-reveal">
+          <div class="section-kicker">02 — Scrollytelling Workflow</div>
+          <h2 class="section-title">From Raw Idea to Verified Release Without Prompt Drift.</h2>
+          <p class="section-desc">
+            Every skill enforces explicit boundaries: no premature coding before requirements, no unverified
+            completions, and no silent overwrites of your work.
+          </p>
+        </div>
+
+        <div class="workflow-steps gsap-group">
+          <div class="step-card gsap-item css-scroll-reveal">
+            <span class="step-badge">STEP 01 · DISCOVER &amp; GATE</span>
+            <h3>Structured Discovery &amp; Documentation Baseline</h3>
+            <p><code>project-orchestrator</code> interviews for missing requirements, populates the 76-entry Vibe Coding baseline, and locks implementation behind explicit maintainer approval.</p>
+          </div>
+          <div class="step-card gsap-item css-scroll-reveal">
+            <span class="step-badge">STEP 02 · ROUTE SPECIALISTS</span>
+            <h3>Precision Specialist Handoffs</h3>
+            <p>Design tasks route to <code>ui-ux-design</code> &amp; <code>gsap-motion-animation</code>; architecture routes to <code>system-design</code>; search visibility routes to <code>technical-seo</code>.</p>
+          </div>
+          <div class="step-card gsap-item css-scroll-reveal">
+            <span class="step-badge">STEP 03 · IMPLEMENT INCREMENTALLY</span>
+            <h3>Feature Branches &amp; Evidence-Driven Code</h3>
+            <p><code>vibe-coding</code> builds in small, reversible increments with clean separation of concerns, zero hardcoded secrets, and preserved documentation integrity.</p>
+          </div>
+          <div class="step-card gsap-item css-scroll-reveal">
+            <span class="step-badge">STEP 04 · VERIFY &amp; SHIP</span>
+            <h3>Real Checks, Accessibility &amp; Release Control</h3>
+            <p>Every claim is backed by actual test, build, and browser verification before proposing commits, PR merges, or npm/GitHub releases.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT V: Interactive 39-Skill Catalog -->
+    <section id="catalog" class="section">
+      <div class="container">
+        <div class="section-head css-scroll-reveal">
+          <div class="section-kicker">03 — Interactive Catalog</div>
+          <h2 class="section-title">Inspect All 39 Skills &amp; 680 Guides Live.</h2>
+          <p class="section-desc">
+            Filter by domain or search any capability. Click any card to open its full <code>SKILL.md</code> playbook,
+            reference guides, and 1-click <code>npx</code> install command.
+          </p>
+        </div>
+
+        <div class="catalog-controls">
+          <div class="filter-pills" role="tablist" aria-label="Skill domains">
+            <button type="button" class="filter-btn active" data-domain-filter="all">All (39)</button>
+            <button type="button" class="filter-btn" data-domain-filter="ai">01 AI &amp; Orch (7)</button>
+            <button type="button" class="filter-btn" data-domain-filter="engineering">02 Engineering (10)</button>
+            <button type="button" class="filter-btn" data-domain-filter="design">03 Design &amp; Motion (8)</button>
+            <button type="button" class="filter-btn" data-domain-filter="quality">04 Quality &amp; Security (9)</button>
+            <button type="button" class="filter-btn" data-domain-filter="seo">05 Search &amp; Delivery (5)</button>
+          </div>
+
+          <div class="search-box">
+            <label for="catalog-search" class="sr-only">Search skills</label>
+            <input id="catalog-search" type="search" placeholder="Filter skills (e.g. seo, gsap, auth)..." autocomplete="off" />
+          </div>
+        </div>
+
+        <p id="catalog-count" style="font-family:var(--font-mono);font-size:0.8rem;color:var(--text-2);margin-bottom:1.25rem;">
+          Loading 39 skills...
+        </p>
+
+        <div id="skills-grid" class="skills-grid"></div>
+      </div>
+    </section>
+
+    <!-- ACT VI: Interactive Skill Stack Composer -->
+    <section id="composer" class="section section-alt">
+      <div class="container">
+        <div class="section-head css-scroll-reveal">
+          <div class="section-kicker">04 — Stack Composer</div>
+          <h2 class="section-title">Compose Your Custom Agent Stack.</h2>
+          <p class="section-desc">
+            Pick a preset or toggle individual skills below to generate a single <code>npx @harshmakwana17/agent-skills</code> command for your workspace.
+          </p>
+        </div>
+
+        <div class="composer-shell css-scroll-reveal">
+          <div>
+            <div class="preset-row">
+              <button type="button" class="filter-btn" data-preset="saas">Full-Stack SaaS</button>
+              <button type="button" class="filter-btn" data-preset="cinematic">Cinematic Frontend</button>
+              <button type="button" class="filter-btn" data-preset="seo">SEO &amp; Growth</button>
+              <button type="button" class="filter-btn" data-preset="qa">Security &amp; QA</button>
+            </div>
+            <div id="composer-chips" class="composer-chips"></div>
+          </div>
+
+          <div class="composer-output">
+            <div>
+              <div style="font-family:var(--font-mono);font-size:0.78rem;color:var(--text-2);margin-bottom:0.6rem;">TARGET AI PLATFORM</div>
+              <div class="agent-tabs">
+                <button type="button" class="filter-btn active" data-agent="antigravity">Antigravity</button>
+                <button type="button" class="filter-btn" data-agent="claude">Claude Code</button>
+                <button type="button" class="filter-btn" data-agent="cursor">Cursor</button>
+                <button type="button" class="filter-btn" data-agent="codex">Codex</button>
+              </div>
+            </div>
+
+            <div>
+              <div style="font-family:var(--font-mono);font-size:0.78rem;color:var(--text-2);margin-bottom:0.6rem;">GENERATED CLI COMMAND</div>
+              <div id="composer-cmd" class="cmd-preview">npx @harshmakwana17/agent-skills install project-orchestrator vibe-coding</div>
+            </div>
+
+            <button type="button" id="composer-copy" class="btn-hero primary" style="justify-content:center;">Copy Command</button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT VII: 82 Project Templates -->
+    <section id="templates" class="section">
+      <div class="container">
+        <div class="section-head css-scroll-reveal">
+          <div class="section-kicker">05 — Documentation Blueprint</div>
+          <h2 class="section-title">82 Project Templates Ready to Bootstrap.</h2>
+          <p class="section-desc">
+            Every new project gets a complete 76-entry documentation baseline plus 6 supplementary governance records so AI agents never lose architectural context.
+          </p>
+        </div>
+
+        <div class="templates-grid gsap-group">
+          <div class="tpl-card gsap-item css-scroll-reveal">
+            <div class="tpl-count">08 ENTRIES · ROOT</div>
+            <h3>Project &amp; Agent Context</h3>
+            <p><code>CLAUDE.md</code>, <code>AGENTS.md</code>, <code>README.md</code>, <code>TASKS.md</code>, <code>PROGRESS.md</code>, <code>CHANGELOG.md</code>, <code>TODO.md</code>, <code>CONTRIBUTING.md</code>.</p>
+          </div>
+          <div class="tpl-card gsap-item css-scroll-reveal">
+            <div class="tpl-count">12 ENTRIES · PLANNING</div>
+            <h3>Product &amp; Architecture</h3>
+            <p><code>PRD.md</code>, <code>ARCHITECTURE.md</code>, <code>SITEMAP.md</code>, <code>USER-FLOW.md</code>, <code>SCOPE.md</code>, <code>DECISIONS.md</code>, and <code>REQUIREMENTS.md</code>.</p>
+          </div>
+          <div class="tpl-card gsap-item css-scroll-reveal">
+            <div class="tpl-count">11 ENTRIES · DESIGN</div>
+            <h3>Design &amp; Motion System</h3>
+            <p><code>DESIGN.md</code>, <code>STYLE-GUIDE.md</code>, <code>COLORS.md</code>, <code>TYPOGRAPHY.md</code>, <code>ANIMATIONS.md</code>, and <code>ACCESSIBILITY.md</code>.</p>
+          </div>
+          <div class="tpl-card gsap-item css-scroll-reveal">
+            <div class="tpl-count">11 ENTRIES · CONTENT &amp; SEO</div>
+            <h3>Search, Schema &amp; Copy</h3>
+            <p><code>SEO.md</code>, <code>KEYWORDS.md</code>, <code>SCHEMA.md</code>, <code>META-TAGS.md</code>, <code>INTERNAL-LINKING.md</code>, and <code>COPY-GUIDELINES.md</code>.</p>
+          </div>
+          <div class="tpl-card gsap-item css-scroll-reveal">
+            <div class="tpl-count">11 ENTRIES · CODING</div>
+            <h3>Engineering Standards</h3>
+            <p><code>CONVENTIONS.md</code>, <code>CSS-RULES.md</code>, <code>JS-RULES.md</code>, <code>API.md</code>, <code>DATABASE.md</code>, and <code>ENV.md</code>.</p>
+          </div>
+          <div class="tpl-card gsap-item css-scroll-reveal">
+            <div class="tpl-count">29 ENTRIES · QA &amp; AGENTS</div>
+            <h3>Testing, Launch &amp; Agent Commands</h3>
+            <p>10 QA/Launch/Security docs, 13 native Claude/Cursor agent configs, plus 6 supplementary approval &amp; readiness records.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ACT VIII: FAQ & Cinematic Finale -->
+    <section id="faq" class="section section-alt">
+      <div class="container">
+        <div class="section-head css-scroll-reveal">
+          <div class="section-kicker">06 — Answers</div>
+          <h2 class="section-title">Frequently Asked Questions.</h2>
+        </div>
+
+        <div class="faq-list" style="margin-bottom:4.5rem;">
+          <details class="faq-item" open>
+            <summary>What is Agent Skills by Harsh Makwana?</summary>
+            <p>Agent Skills is an open-source, MIT-licensed library of 39 portable <code>SKILL.md</code> packages, 680 specialist reference guides, and 82 project templates built to make AI coding agents follow real engineering, design, security, and SEO workflows.</p>
+          </details>
+          <details class="faq-item">
+            <summary>How do I install Agent Skills with npx?</summary>
+            <p>Run <code>npx @harshmakwana17/agent-skills list</code> to browse skills or <code>npx @harshmakwana17/agent-skills install project-orchestrator vibe-coding</code> to install directly into your project.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Which AI coding agents are supported?</summary>
+            <p>All skills follow the open Agent Skills specification and work out of the box with Google Antigravity, Claude Code, Cursor, and OpenAI Codex.</p>
+          </details>
+          <details class="faq-item">
+            <summary>Does it require runtime dependencies or API keys?</summary>
+            <p>No. Both the skill library and the <code>@harshmakwana17/agent-skills</code> CLI have zero third-party runtime dependencies and require no external API keys.</p>
+          </details>
+        </div>
+
+        <div class="cta-finale css-scroll-reveal">
+          <div class="section-kicker" style="justify-content:center;">READY TO BUILD</div>
+          <h2 class="section-title" style="margin-bottom:1rem;">Equip Your Coding Agent in One Command.</h2>
+          <p class="section-desc" style="max-width:56ch;margin:0 auto 2rem;">
+            Install all 39 skills or pick the exact specialists your next product needs.
+          </p>
+          <div class="hero-cta-row" style="justify-content:center;margin-bottom:0;">
+            <a href="https://www.npmjs.com/package/@harshmakwana17/agent-skills" target="_blank" rel="noopener noreferrer" class="btn-hero primary">View on npm ↗</a>
+            <a href="https://github.com/harshmakwana17/agent-skills" target="_blank" rel="noopener noreferrer" class="btn-hero">Star on GitHub ★</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container footer-inner">
+      <div>
+        <strong>Agent Skills</strong> · Created and maintained by <a href="https://github.com/harshmakwana17" target="_blank" rel="noopener noreferrer" style="color:var(--text-0);text-decoration:underline;">Harsh Makwana</a> · MIT License
+      </div>
+      <div class="footer-links">
+        <a href="./studio.html">IDE Studio</a>
+        <a href="https://github.com/harshmakwana17/agent-skills" target="_blank" rel="noopener noreferrer">GitHub</a>
+        <a href="https://www.npmjs.com/package/@harshmakwana17/agent-skills" target="_blank" rel="noopener noreferrer">npm</a>
+        <a href="./llms.txt">llms.txt</a>
+        <a href="./sitemap.xml">sitemap.xml</a>
+      </div>
     </div>
+  </footer>
 
-    <!-- Mobile Bottom Quick Navigation (<= 960px) -->
-    <nav class="mobile-bottom-nav" aria-label="Mobile quick navigation">
-      <button class="mbnav-btn active" type="button" data-mbnav="overview">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M3 10.5L12 3l9 7.5V21h-6v-6H9v6H3z"/></svg>
-        <span>Home</span>
-      </button>
-      <button class="mbnav-btn" type="button" data-mbnav="all-skills">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><rect x="3" y="3" width="7" height="7"/><rect x="14" y="3" width="7" height="7"/><rect x="3" y="14" width="7" height="7"/><rect x="14" y="14" width="7" height="7"/></svg>
-        <span>Skills</span>
-      </button>
-      <button class="mbnav-btn" type="button" data-mbnav="search">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="M20 20l-4-4"/></svg>
-        <span>Search</span>
-      </button>
-      <button class="mbnav-btn" type="button" data-mbnav="templates">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6M8 13h8M8 17h6"/></svg>
-        <span>Templates</span>
-      </button>
-      <button class="mbnav-btn" type="button" data-mbnav="workflow">
-        <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><circle cx="6" cy="6" r="3"/><circle cx="18" cy="18" r="3"/><path d="M9 6h6a3 3 0 0 1 3 3v6"/></svg>
-        <span>Workflow</span>
-      </button>
-    </nav>
-  </div>
-
-  <!-- Global Command Palette / Search Modal (⌘K & Mobile Search) -->
-  <div id="cmd-palette" class="cmd-palette" role="dialog" aria-modal="true" aria-labelledby="cmd-palette-title" hidden>
-    <div class="cmd-backdrop" data-cmd-close="true"></div>
-    <div class="cmd-modal">
-      <div class="cmd-head">
-        <svg class="cmd-search-ic" width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true">
-          <circle cx="7" cy="7" r="4.5"/><path d="M10.5 10.5L14 14"/>
-        </svg>
-        <input id="cmd-input" type="search" placeholder="Search 39 skills, 680 refs, 82 templates, 10 docs..." aria-label="Search skills, references, templates, and docs" autocomplete="off" />
-        <button id="cmd-clear-btn" class="search-clear-btn inline" type="button" aria-label="Clear search query" hidden>×</button>
-        <button id="cmd-palette-title" class="cmd-esc-btn" type="button" data-cmd-close="true">ESC</button>
+  <!-- Skill Inspector Modal -->
+  <dialog id="skill-dialog" class="cinema-dialog" aria-labelledby="dialog-skill-title">
+    <div class="dialog-head">
+      <div>
+        <h2 id="dialog-skill-title" style="margin:0;font-family:var(--font-display);font-size:1.3rem;">Skill</h2>
+        <div id="dialog-skill-meta" style="font-family:var(--font-mono);font-size:0.76rem;color:var(--text-2);margin-top:0.2rem;"></div>
       </div>
-      <div id="cmd-scopes" class="cmd-scopes" role="tablist" aria-label="Search category filter">
-        <button class="cmd-scope-btn active" type="button" data-scope="all">All</button>
-        <button class="cmd-scope-btn" type="button" data-scope="SKILL">Skills (39)</button>
-        <button class="cmd-scope-btn" type="button" data-scope="REF">Refs (680)</button>
-        <button class="cmd-scope-btn" type="button" data-scope="TMPL">Templates (82)</button>
-        <button class="cmd-scope-btn" type="button" data-scope="DOC">Docs (10)</button>
-      </div>
-      <div id="cmd-results" class="cmd-results" role="listbox" aria-label="Search results"></div>
-      <div class="cmd-foot">
-        <span class="cmd-hints">↑↓ Navigate · ↵ Open · ESC Close</span>
-        <span id="cmd-count">811 INDEXED ITEMS</span>
+      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;">
+        <button type="button" id="dialog-copy-cmd" class="btn-pill primary">Copy npx install</button>
+        <button type="button" id="dialog-toggle-stack" class="btn-pill">+ Add to Stack</button>
+        <button type="button" data-close-dialog class="btn-pill">Close ✕</button>
       </div>
     </div>
-  </div>
+    <div class="dialog-body">
+      <div id="dialog-ref-pills" class="ref-pills"></div>
+      <article id="dialog-md-body" class="md-body"></article>
+    </div>
+  </dialog>
 
-  <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <!-- Cmd+K Command Palette -->
+  <dialog id="cmdk-dialog" class="cinema-dialog" style="width:min(92vw,640px);" aria-label="Search Agent Skills">
+    <div class="dialog-head">
+      <input id="cmdk-input" type="search" placeholder="Search 39 skills by name, slug, or capability..." style="width:100%;background:transparent;border:none;outline:none;font-size:1rem;color:var(--text-0);" />
+      <button type="button" data-close-dialog class="mini-btn">ESC</button>
+    </div>
+    <div class="dialog-body" style="padding-top:0.75rem;">
+      <div id="cmdk-results" class="cmdk-list"></div>
+    </div>
+  </dialog>
 
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
   <script src="./studio.js" defer></script>
 </body>
 </html>
