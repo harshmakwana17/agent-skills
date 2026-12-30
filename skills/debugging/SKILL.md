@@ -5,7 +5,7 @@ metadata:
   author: Harsh Makwana
   version: "1.0.0"
 ---
-# Debugging — Professional Skill
+# Debugging - Professional Skill
 
 Version: 1.0.0 | Maintainer: Harsh Makwana
 
@@ -37,24 +37,24 @@ Collect the symptom, expected behavior and source of expectation; reproduction s
 | VERIFY | Run actual approved checks and report evidence and gaps |
 
 ## Reference routing
-- [discovery-and-bug-triage.md](references/discovery-and-bug-triage.md) — Bug intake, risk, reproducibility, environment and scope.
-- [root-cause-analysis.md](references/root-cause-analysis.md) — Hypothesis ledger, causal proof, bounded experiments and stop conditions.
-- [reproduction-and-evidence.md](references/reproduction-and-evidence.md) — Minimal reproduction, evidence handling and redaction.
-- [browser-and-devtools.md](references/browser-and-devtools.md) — Browser inspection, console, network, storage and profiling.
-- [react-and-nextjs-debugging.md](references/react-and-nextjs-debugging.md) — React lifecycle, hydration, routing and caching.
-- [css-and-responsive-debugging.md](references/css-and-responsive-debugging.md) — Layout, cascade, Tailwind and Client-First.
-- [gsap-and-animation-debugging.md](references/gsap-and-animation-debugging.md) — GSAP, SplitText, ScrollTrigger and Lenis lifecycle.
-- [threejs-and-webgl-debugging.md](references/threejs-and-webgl-debugging.md) — Rendering, resource ownership and WebGL recovery.
-- [backend-and-api-debugging.md](references/backend-and-api-debugging.md) — Request traces, business rules, errors and reliability.
-- [database-and-concurrency-debugging.md](references/database-and-concurrency-debugging.md) — Data integrity, queries, RLS and concurrent writes.
-- [authentication-and-integration-debugging.md](references/authentication-and-integration-debugging.md) — Identity, external providers, payments and webhooks.
-- [build-and-environment-debugging.md](references/build-and-environment-debugging.md) — Build parity, dependencies, configuration and hosting.
-- [production-and-incident-debugging.md](references/production-and-incident-debugging.md) — Safe incident triage, mitigation and postmortem.
-- [git-and-regression-analysis.md](references/git-and-regression-analysis.md) — Baseline, regression range, isolated bisect and recovery.
-- [safe-fixes-and-verification.md](references/safe-fixes-and-verification.md) — Approval, minimal patch, regression evidence and handoff.
-- [templates.md](references/templates.md) — Reusable debugging records.
-- [evaluation.md](references/evaluation.md) — Planned behavioral acceptance scenarios.
-- [sources.md](references/sources.md) — Official technical references and version caveats.
+- [discovery-and-bug-triage.md](references/discovery-and-bug-triage.md) - Bug intake, risk, reproducibility, environment and scope.
+- [root-cause-analysis.md](references/root-cause-analysis.md) - Hypothesis ledger, causal proof, bounded experiments and stop conditions.
+- [reproduction-and-evidence.md](references/reproduction-and-evidence.md) - Minimal reproduction, evidence handling and redaction.
+- [browser-and-devtools.md](references/browser-and-devtools.md) - Browser inspection, console, network, storage and profiling.
+- [react-and-nextjs-debugging.md](references/react-and-nextjs-debugging.md) - React lifecycle, hydration, routing and caching.
+- [css-and-responsive-debugging.md](references/css-and-responsive-debugging.md) - Layout, cascade, Tailwind and Client-First.
+- [gsap-and-animation-debugging.md](references/gsap-and-animation-debugging.md) - GSAP, SplitText, ScrollTrigger and Lenis lifecycle.
+- [threejs-and-webgl-debugging.md](references/threejs-and-webgl-debugging.md) - Rendering, resource ownership and WebGL recovery.
+- [backend-and-api-debugging.md](references/backend-and-api-debugging.md) - Request traces, business rules, errors and reliability.
+- [database-and-concurrency-debugging.md](references/database-and-concurrency-debugging.md) - Data integrity, queries, RLS and concurrent writes.
+- [authentication-and-integration-debugging.md](references/authentication-and-integration-debugging.md) - Identity, external providers, payments and webhooks.
+- [build-and-environment-debugging.md](references/build-and-environment-debugging.md) - Build parity, dependencies, configuration and hosting.
+- [production-and-incident-debugging.md](references/production-and-incident-debugging.md) - Safe incident triage, mitigation and postmortem.
+- [git-and-regression-analysis.md](references/git-and-regression-analysis.md) - Baseline, regression range, isolated bisect and recovery.
+- [safe-fixes-and-verification.md](references/safe-fixes-and-verification.md) - Approval, minimal patch, regression evidence and handoff.
+- [templates.md](references/templates.md) - Reusable debugging records.
+- [evaluation.md](references/evaluation.md) - Planned behavioral acceptance scenarios.
+- [sources.md](references/sources.md) - Official technical references and version caveats.
 
 ## Ordered workflow
 1. Establish bug ID, scope, severity, target environment, revision, current branch and existing user edits. Determine what actions are permitted. Record the expected behavior from requirements, contract, approved visual or user clarification; never silently redefine it.

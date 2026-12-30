@@ -5,7 +5,7 @@ metadata:
   author: Harsh Makwana
   version: "1.0.0"
 ---
-# Technical SEO, AEO & GEO — Professional Skill
+# Technical SEO, AEO & GEO - Professional Skill
 
 Version: 1.0.0 | Maintainer: Harsh Makwana
 

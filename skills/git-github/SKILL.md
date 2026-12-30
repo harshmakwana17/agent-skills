@@ -5,7 +5,7 @@ metadata:
   author: Harsh Makwana
   version: "1.0.0"
 ---
-# Git & GitHub — Professional Version Control Skill
+# Git & GitHub - Professional Version Control Skill
 
 Version: 1.0.0 | Maintainer: Harsh Makwana
 
@@ -103,19 +103,19 @@ Use approved version scheme; recommend SemVer for declared public API compatibil
 
 ## Reference routing
 Read only relevant references before affected tasks; keep main safety rules active.
-- [discovery-and-repository-setup.md](references/discovery-and-repository-setup.md) — identity, auth, policy and preflight.
-- [branching-and-worktrees.md](references/branching-and-worktrees.md) — safe isolation and ref updates.
-- [commits-and-code-review.md](references/commits-and-code-review.md) — index, scoped staging, review and push.
-- [pull-requests-and-merging.md](references/pull-requests-and-merging.md) — review, conflicts, merge gates.
-- [git-safety-and-recovery.md](references/git-safety-and-recovery.md) — recovery and destructive-risk decisions.
-- [repository-security.md](references/repository-security.md) — credentials, access, secret response.
-- [github-actions-and-ci.md](references/github-actions-and-ci.md) — optional trusted CI design.
-- [hooks-and-branch-protection.md](references/hooks-and-branch-protection.md) — optional local and server controls.
-- [versioning-and-releases.md](references/versioning-and-releases.md) — version and release planning.
-- [deployment-and-rollback.md](references/deployment-and-rollback.md) — trigger impact and recovery.
-- [templates.md](references/templates.md) — reusable draft records, not new required files.
-- [evaluation.md](references/evaluation.md) — planned behavioral acceptance scenarios, not executed results.
-- [sources.md](references/sources.md) — authoritative technical documentation.
+- [discovery-and-repository-setup.md](references/discovery-and-repository-setup.md) - identity, auth, policy and preflight.
+- [branching-and-worktrees.md](references/branching-and-worktrees.md) - safe isolation and ref updates.
+- [commits-and-code-review.md](references/commits-and-code-review.md) - index, scoped staging, review and push.
+- [pull-requests-and-merging.md](references/pull-requests-and-merging.md) - review, conflicts, merge gates.
+- [git-safety-and-recovery.md](references/git-safety-and-recovery.md) - recovery and destructive-risk decisions.
+- [repository-security.md](references/repository-security.md) - credentials, access, secret response.
+- [github-actions-and-ci.md](references/github-actions-and-ci.md) - optional trusted CI design.
+- [hooks-and-branch-protection.md](references/hooks-and-branch-protection.md) - optional local and server controls.
+- [versioning-and-releases.md](references/versioning-and-releases.md) - version and release planning.
+- [deployment-and-rollback.md](references/deployment-and-rollback.md) - trigger impact and recovery.
+- [templates.md](references/templates.md) - reusable draft records, not new required files.
+- [evaluation.md](references/evaluation.md) - planned behavioral acceptance scenarios, not executed results.
+- [sources.md](references/sources.md) - authoritative technical documentation.
 
 ## Documentation and final report
 Reuse canonical paths from the existing documentation index. Update GIT-WORKFLOW, DECISIONS, PROJECT-STATE, TASKS, PROGRESS, CHANGELOG, TESTING, SECURITY, DEPLOY, CONTRIBUTING, ENV and MEMORY only as affected. Do not duplicate the 76-entry baseline, add a mandatory new file list or mark approvals without evidence. For actual changes record branch, SHA, reviewed scope, checks and approvals, excluding credentials and private transcripts. For docs that do not apply, use reasoned N/A; unresolved material decisions remain TBD/blocked. Do not write claims of commit/push/deploy before observing them.

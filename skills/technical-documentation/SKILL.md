@@ -66,41 +66,41 @@ Approved owner decisions establish intended requirements. Current source, contra
 
 ## Reference routing
 Read only the references needed for the selected task. For full audits use the relevant technical references plus quality and integration. For a high-risk contract or release task include security, sync and applicable specialists.
-- [Discovery and documentation scope](references/discovery-and-documentation-scope.md) — use for discovery and documentation scope.
-- [Technical writing methodology](references/technical-writing-methodology.md) — use for technical writing methodology.
-- [Documentation architecture](references/documentation-architecture.md) — use for documentation architecture.
-- [Markdown and formatting standards](references/markdown-and-formatting-standards.md) — use for markdown and formatting standards.
-- [Documentation style guide](references/documentation-style-guide.md) — use for documentation style guide.
-- [Project and requirements documentation](references/project-and-requirements-documentation.md) — use for project and requirements documentation.
-- [Architecture documentation](references/architecture-documentation.md) — use for architecture documentation.
-- [Architecture decision records](references/architecture-decision-records.md) — use for architecture decision records.
-- [Technical diagrams and Mermaid](references/technical-diagrams-and-mermaid.md) — use for technical diagrams and mermaid.
-- [README documentation](references/readme-documentation.md) — use for readme documentation.
-- [API documentation](references/api-documentation.md) — use for api documentation.
-- [OpenAPI and API contracts](references/openapi-and-api-contracts.md) — use for openapi and api contracts.
-- [Database documentation](references/database-documentation.md) — use for database documentation.
-- [Code documentation](references/code-documentation.md) — use for code documentation.
-- [Developer setup and configuration](references/developer-setup-and-configuration.md) — use for developer setup and configuration.
-- [Frontend and component documentation](references/frontend-and-component-documentation.md) — use for frontend and component documentation.
-- [Backend and service documentation](references/backend-and-service-documentation.md) — use for backend and service documentation.
-- [Authentication and security documentation](references/authentication-and-security-documentation.md) — use for authentication and security documentation.
-- [Testing and quality documentation](references/testing-and-quality-documentation.md) — use for testing and quality documentation.
-- [Deployment and infrastructure documentation](references/deployment-and-infrastructure-documentation.md) — use for deployment and infrastructure documentation.
-- [Design system and Webflow documentation](references/design-system-and-webflow-documentation.md) — use for design system and webflow documentation.
-- [Tutorials and how-to guides](references/tutorials-and-how-to-guides.md) — use for tutorials and how-to guides.
-- [User and reference documentation](references/user-and-reference-documentation.md) — use for user and reference documentation.
-- [Changelog and release notes](references/changelog-and-release-notes.md) — use for changelog and release notes.
-- [Troubleshooting and runbooks](references/troubleshooting-and-runbooks.md) — use for troubleshooting and runbooks.
-- [AI agent and skill documentation](references/ai-agent-and-skill-documentation.md) — use for ai agent and skill documentation.
-- [Documentation websites and platforms](references/documentation-websites-and-platforms.md) — use for documentation websites and platforms.
-- [Documentation versioning and lifecycle](references/documentation-versioning-and-lifecycle.md) — use for documentation versioning and lifecycle.
-- [Documentation sync and traceability](references/documentation-sync-and-traceability.md) — use for documentation sync and traceability.
-- [Documentation quality and validation](references/documentation-quality-and-validation.md) — use for documentation quality and validation.
-- [Client handover and maintenance](references/client-handover-and-maintenance.md) — use for client handover and maintenance.
-- [Documentation and skill integration](references/documentation-and-skill-integration.md) — use for documentation and skill integration.
-- [Templates](references/templates.md) — reusable draft records; fill with actual project facts.
-- [Evaluation](references/evaluation.md) — planned behavioral tests; never treat them as executed.
-- [Sources](references/sources.md) — official standards and compatibility notes.
+- [Discovery and documentation scope](references/discovery-and-documentation-scope.md) - use for discovery and documentation scope.
+- [Technical writing methodology](references/technical-writing-methodology.md) - use for technical writing methodology.
+- [Documentation architecture](references/documentation-architecture.md) - use for documentation architecture.
+- [Markdown and formatting standards](references/markdown-and-formatting-standards.md) - use for markdown and formatting standards.
+- [Documentation style guide](references/documentation-style-guide.md) - use for documentation style guide.
+- [Project and requirements documentation](references/project-and-requirements-documentation.md) - use for project and requirements documentation.
+- [Architecture documentation](references/architecture-documentation.md) - use for architecture documentation.
+- [Architecture decision records](references/architecture-decision-records.md) - use for architecture decision records.
+- [Technical diagrams and Mermaid](references/technical-diagrams-and-mermaid.md) - use for technical diagrams and mermaid.
+- [README documentation](references/readme-documentation.md) - use for readme documentation.
+- [API documentation](references/api-documentation.md) - use for api documentation.
+- [OpenAPI and API contracts](references/openapi-and-api-contracts.md) - use for openapi and api contracts.
+- [Database documentation](references/database-documentation.md) - use for database documentation.
+- [Code documentation](references/code-documentation.md) - use for code documentation.
+- [Developer setup and configuration](references/developer-setup-and-configuration.md) - use for developer setup and configuration.
+- [Frontend and component documentation](references/frontend-and-component-documentation.md) - use for frontend and component documentation.
+- [Backend and service documentation](references/backend-and-service-documentation.md) - use for backend and service documentation.
+- [Authentication and security documentation](references/authentication-and-security-documentation.md) - use for authentication and security documentation.
+- [Testing and quality documentation](references/testing-and-quality-documentation.md) - use for testing and quality documentation.
+- [Deployment and infrastructure documentation](references/deployment-and-infrastructure-documentation.md) - use for deployment and infrastructure documentation.
+- [Design system and Webflow documentation](references/design-system-and-webflow-documentation.md) - use for design system and webflow documentation.
+- [Tutorials and how-to guides](references/tutorials-and-how-to-guides.md) - use for tutorials and how-to guides.
+- [User and reference documentation](references/user-and-reference-documentation.md) - use for user and reference documentation.
+- [Changelog and release notes](references/changelog-and-release-notes.md) - use for changelog and release notes.
+- [Troubleshooting and runbooks](references/troubleshooting-and-runbooks.md) - use for troubleshooting and runbooks.
+- [AI agent and skill documentation](references/ai-agent-and-skill-documentation.md) - use for ai agent and skill documentation.
+- [Documentation websites and platforms](references/documentation-websites-and-platforms.md) - use for documentation websites and platforms.
+- [Documentation versioning and lifecycle](references/documentation-versioning-and-lifecycle.md) - use for documentation versioning and lifecycle.
+- [Documentation sync and traceability](references/documentation-sync-and-traceability.md) - use for documentation sync and traceability.
+- [Documentation quality and validation](references/documentation-quality-and-validation.md) - use for documentation quality and validation.
+- [Client handover and maintenance](references/client-handover-and-maintenance.md) - use for client handover and maintenance.
+- [Documentation and skill integration](references/documentation-and-skill-integration.md) - use for documentation and skill integration.
+- [Templates](references/templates.md) - reusable draft records; fill with actual project facts.
+- [Evaluation](references/evaluation.md) - planned behavioral tests; never treat them as executed.
+- [Sources](references/sources.md) - official standards and compatibility notes.
 
 ## Completion report
 Return the project and selected mode, exact scope and source revisions; files created/updated/reused and why; requirements and evidence mapping; decisions and assumptions; actual checks with Pass/Fail/Blocked/Not Run; unresolved conflicts and security concerns; approval status and next action. For a readiness review include baseline coverage where applicable. For edits include diff scope and preserved files. State which skills and tools actually ran versus recommended/unavailable. Never claim publication, deployment, approval or runtime success without evidence.

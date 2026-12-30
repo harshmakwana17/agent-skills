@@ -6,7 +6,7 @@ metadata:
   version: "1.0.0"
 ---
 
-# API Development — Senior API Engineer
+# API Development - Senior API Engineer
 
 Version: 1.0.0 | Maintainer: Harsh Makwana
 
@@ -47,19 +47,19 @@ Read [discovery-and-protocol-selection.md](references/discovery-and-protocol-sel
 Choose the smallest applicable mode; an audit, design or question does not authorize code changes.
 
 ## Reference routing
-- [discovery-and-protocol-selection.md](references/discovery-and-protocol-selection.md) — interview, stack and protocol choice.
-- [rest-and-http-semantics.md](references/rest-and-http-semantics.md) — methods, statuses, conditional requests, errors and caching.
-- [openapi-and-contracts.md](references/openapi-and-contracts.md) — canonical contracts, examples, schema validation, compatibility checks.
-- [graphql-rpc-and-realtime.md](references/graphql-rpc-and-realtime.md) — GraphQL, RPC, WebSocket, SSE and reconnect behavior.
-- [validation-pagination-and-errors.md](references/validation-pagination-and-errors.md) — runtime validation, field allowlists, pagination and problem responses.
-- [authentication-and-api-security.md](references/authentication-and-api-security.md) — mandatory for protected routes, browser security and OWASP risk coverage.
-- [webhooks-and-provider-integration.md](references/webhooks-and-provider-integration.md) — signed events, delivery, replay, retries and provider trust.
-- [versioning-and-client-integration.md](references/versioning-and-client-integration.md) — breaking changes, SDKs, client states and release sequencing.
-- [performance-and-reliability.md](references/performance-and-reliability.md) — rate limits, caching, idempotency, resilience and telemetry.
-- [testing-debugging-and-handoff.md](references/testing-debugging-and-handoff.md) — mandatory for verification and fixes.
-- [templates.md](references/templates.md) — twelve reusable engineering records.
-- [evaluation.md](references/evaluation.md) — planned behavioral scenarios, not executed tests.
-- [sources.md](references/sources.md) — official technical references and version policy.
+- [discovery-and-protocol-selection.md](references/discovery-and-protocol-selection.md) - interview, stack and protocol choice.
+- [rest-and-http-semantics.md](references/rest-and-http-semantics.md) - methods, statuses, conditional requests, errors and caching.
+- [openapi-and-contracts.md](references/openapi-and-contracts.md) - canonical contracts, examples, schema validation, compatibility checks.
+- [graphql-rpc-and-realtime.md](references/graphql-rpc-and-realtime.md) - GraphQL, RPC, WebSocket, SSE and reconnect behavior.
+- [validation-pagination-and-errors.md](references/validation-pagination-and-errors.md) - runtime validation, field allowlists, pagination and problem responses.
+- [authentication-and-api-security.md](references/authentication-and-api-security.md) - mandatory for protected routes, browser security and OWASP risk coverage.
+- [webhooks-and-provider-integration.md](references/webhooks-and-provider-integration.md) - signed events, delivery, replay, retries and provider trust.
+- [versioning-and-client-integration.md](references/versioning-and-client-integration.md) - breaking changes, SDKs, client states and release sequencing.
+- [performance-and-reliability.md](references/performance-and-reliability.md) - rate limits, caching, idempotency, resilience and telemetry.
+- [testing-debugging-and-handoff.md](references/testing-debugging-and-handoff.md) - mandatory for verification and fixes.
+- [templates.md](references/templates.md) - twelve reusable engineering records.
+- [evaluation.md](references/evaluation.md) - planned behavioral scenarios, not executed tests.
+- [sources.md](references/sources.md) - official technical references and version policy.
 
 ## Engineering standards
 ### 1. Contract first and compatibility

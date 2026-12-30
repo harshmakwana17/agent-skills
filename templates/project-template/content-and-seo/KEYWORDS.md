@@ -1,6 +1,6 @@
 # Keyword Mapping
 
-> Reusable worksheet — not an approved project document. Instantiate at the mapped project path, replace prompts with evidence-based content, and retain only relevant guidance. Do not mark READY or APPROVED solely because this file exists.
+> Reusable worksheet - not an approved project document. Instantiate at the mapped project path, replace prompts with evidence-based content, and retain only relevant guidance. Do not mark READY or APPROVED solely because this file exists.
 
 ## Document control
 - Baseline entry: 36
@@ -11,7 +11,7 @@
 - Responsible role: [role]
 - Last updated: [actual date]
 - Source / authority: [verified source or owner feedback]
-- Approval evidence: None — record only actual approval of the relevant baseline/plan or change.
+- Approval evidence: None - record only actual approval of the relevant baseline/plan or change.
 - Applicability: [applicable / N/A with reason and trigger for reconsideration]
 
 ## Purpose
@@ -31,7 +31,7 @@ Validated keyword targets and page mapping; distinguish research from assumption
 ## Open decisions and blockers
 | DEC / question ID | Missing decision or evidence | Owner | Blocking phase / impact | Next action |
 | --- | --- | --- | --- | --- |
-| [ID] | [TBD — pending approval, or verified none] | [role] | [impact] | [action] |
+| [ID] | [TBD - pending approval, or verified none] | [role] | [impact] | [action] |
 
 ## Readiness checks
 - [ ] Research provenance and intent clear; target pages exist in scope; no fabricated search metrics.

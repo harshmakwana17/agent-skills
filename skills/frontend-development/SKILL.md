@@ -6,7 +6,7 @@ metadata:
   version: "1.0.0"
 ---
 
-# Frontend Development — Senior Frontend Engineer
+# Frontend Development - Senior Frontend Engineer
 
 Version: 1.0.0 | Maintainer: Harsh Makwana
 
@@ -57,17 +57,17 @@ Record each unresolved material choice in the existing DECISIONS.md question reg
 | HANDOFF | Record changes, evidence, remaining risks and next tasks |
 
 ## References (load only relevant files)
-- [discovery-and-stack.md](references/discovery-and-stack.md) — required for discovery and new stack decisions.
-- [original-ui-and-design-tokens.md](references/original-ui-and-design-tokens.md) — required for visual implementation, typography and hover rules.
-- [architecture-and-components.md](references/architecture-and-components.md) — component architecture, rendering, state and styling.
-- [interaction-patterns.md](references/interaction-patterns.md) — required for FAQ, menus, drawers, buttons and dialogs; accessible state machine.
-- [motion-and-platform-integration.md](references/motion-and-platform-integration.md) — GSAP, Motion, Lenis, Three.js, Webflow and framework lifecycle.
-- [data-forms-and-security.md](references/data-forms-and-security.md) — API, forms, validation and frontend security.
-- [responsive-accessibility-and-performance.md](references/responsive-accessibility-and-performance.md) — responsive layouts, accessibility and performance budgets.
-- [testing-debugging-and-handoff.md](references/testing-debugging-and-handoff.md) — verification, defects and handoff.
-- [templates.md](references/templates.md) — reusable planning, implementation and verification blocks.
-- [evaluation.md](references/evaluation.md) — planned behavioral acceptance cases.
-- [sources.md](references/sources.md) — technical source index and compatibility notes.
+- [discovery-and-stack.md](references/discovery-and-stack.md) - required for discovery and new stack decisions.
+- [original-ui-and-design-tokens.md](references/original-ui-and-design-tokens.md) - required for visual implementation, typography and hover rules.
+- [architecture-and-components.md](references/architecture-and-components.md) - component architecture, rendering, state and styling.
+- [interaction-patterns.md](references/interaction-patterns.md) - required for FAQ, menus, drawers, buttons and dialogs; accessible state machine.
+- [motion-and-platform-integration.md](references/motion-and-platform-integration.md) - GSAP, Motion, Lenis, Three.js, Webflow and framework lifecycle.
+- [data-forms-and-security.md](references/data-forms-and-security.md) - API, forms, validation and frontend security.
+- [responsive-accessibility-and-performance.md](references/responsive-accessibility-and-performance.md) - responsive layouts, accessibility and performance budgets.
+- [testing-debugging-and-handoff.md](references/testing-debugging-and-handoff.md) - verification, defects and handoff.
+- [templates.md](references/templates.md) - reusable planning, implementation and verification blocks.
+- [evaluation.md](references/evaluation.md) - planned behavioral acceptance cases.
+- [sources.md](references/sources.md) - technical source index and compatibility notes.
 
 ## Workflow
 1. Locate project and authority. Read AGENTS.md, project index, state, approvals, requirements, current repository and relevant skill instructions. If new, enter documentation-only discovery.

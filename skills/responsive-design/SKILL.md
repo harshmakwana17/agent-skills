@@ -5,7 +5,7 @@ metadata:
   author: Harsh Makwana
   version: '1.0.0'
 ---
-# Responsive Design — Professional Skill
+# Responsive Design - Professional Skill
 
 Version: 1.0.0 | Maintainer: Harsh Makwana
 
@@ -38,15 +38,15 @@ Design resilient interfaces that preserve content, functionality, readability an
 Default to DISCOVER for new projects and AUDIT for an existing layout. IMPLEMENT requires the verified approval gate; DEBUG does not authorize writes beyond approved scope. HANDOFF is not release authorization.
 
 ## Reference routing
-- [discovery-and-breakpoints.md](references/discovery-and-breakpoints.md) — mandatory for discovery and planning; input inventory, questions and breakpoint policies.
-- [fluid-layout-and-css.md](references/fluid-layout-and-css.md) — intrinsic sizing, grid/flex, fluid math, queries and safe fallbacks.
-- [components-and-responsive-media.md](references/components-and-responsive-media.md) — adaptation contracts, images, navigation, forms, tables and complex UI.
-- [platforms-and-motion.md](references/platforms-and-motion.md) — Webflow, React/CSS/Tailwind, input changes, GSAP and 3D integration.
-- [accessibility-and-testing.md](references/accessibility-and-testing.md) — WCAG scope, test matrix, performance and evidence.
-- [debugging-and-handoff.md](references/debugging-and-handoff.md) — diagnosis, change control and handoff.
-- [templates.md](references/templates.md) — reusable worksheets to populate existing docs, not parallel sources of truth.
-- [evaluation.md](references/evaluation.md) — behavioral acceptance scenarios; not executed tests.
-- [sources.md](references/sources.md) — authoritative sources and compatibility notes.
+- [discovery-and-breakpoints.md](references/discovery-and-breakpoints.md) - mandatory for discovery and planning; input inventory, questions and breakpoint policies.
+- [fluid-layout-and-css.md](references/fluid-layout-and-css.md) - intrinsic sizing, grid/flex, fluid math, queries and safe fallbacks.
+- [components-and-responsive-media.md](references/components-and-responsive-media.md) - adaptation contracts, images, navigation, forms, tables and complex UI.
+- [platforms-and-motion.md](references/platforms-and-motion.md) - Webflow, React/CSS/Tailwind, input changes, GSAP and 3D integration.
+- [accessibility-and-testing.md](references/accessibility-and-testing.md) - WCAG scope, test matrix, performance and evidence.
+- [debugging-and-handoff.md](references/debugging-and-handoff.md) - diagnosis, change control and handoff.
+- [templates.md](references/templates.md) - reusable worksheets to populate existing docs, not parallel sources of truth.
+- [evaluation.md](references/evaluation.md) - behavioral acceptance scenarios; not executed tests.
+- [sources.md](references/sources.md) - authoritative sources and compatibility notes.
 
 ## Workflow
 1. Inspect project state, authorization, manifest/index and approved baseline. For new projects, route to Project Orchestrator. Read RESPONSIVE, DESIGN, STYLE-GUIDE, COLORS, TYPOGRAPHY, SPACING, COMPONENTS, USER-FLOW, SITEMAP, ANIMATIONS, ACCESSIBILITY, CSS-RULES, ASSETS, IMAGE-GUIDELINES, PERFORMANCE, TESTING and relevant page/component specs. Inspect actual implementation if it exists and permissions allow.

@@ -3,8 +3,15 @@
 
   const REPO_URL = "https://github.com/harshmakwana17/agent-skills";
   const RAW_BASE = "https://raw.githubusercontent.com/harshmakwana17/agent-skills/main/";
+  const THERMAL_COLORS = [
+    "#DC2626", "#DC2626", "#DC2626",
+    "#F05A24", "#F05A24", "#F05A24",
+    "#F59E0B", "#F59E0B", "#F59E0B",
+    "#FACC15", "#FACC15", "#FACC15",
+  ];
 
   let DATA = null;
+  let SEARCH_INDEX = [];
   const state = {
     query: "",
     openDomains: new Set(["ai", "seo"]),
@@ -14,12 +21,21 @@
     tabs: [{ id: "overview", label: "Overview", view: { type: "overview" }, pinned: true }],
     activeTabId: "overview",
     domainFilter: "all",
+    allSkillsFilter: "all",
+    selectedBarSlug: null,
     skillSubtab: "doc", // doc | refs | install
     installTool: "antigravity",
     composerSelected: new Set(["project-orchestrator", "vibe-coding"]),
     composerTool: "antigravity",
     composerFilter: "",
     refCache: new Map(),
+    paletteOpen: false,
+    paletteScope: "all",
+    paletteIdx: 0,
+    paletteMatches: [],
+    liveIdx: -1,
+    liveMatches: [],
+    highlightTemplate: null,
   };
 
   const TOOL_PATHS = {
@@ -60,7 +76,7 @@
     }
   ];
 
-  // ---------- Helpers ----------
+  // ---------- DOM & Text Helpers ----------
   function el(tag, attrs = {}, children = []) {
     const node = document.createElement(tag);
     for (const [k, v] of Object.entries(attrs)) {
@@ -75,6 +91,25 @@
       node.appendChild(typeof child === "string" ? document.createTextNode(child) : child);
     }
     return node;
+  }
+
+  function appendHighlighted(parent, text, query) {
+    const str = String(text || "");
+    const terms = String(query || "").trim().toLowerCase().split(/\s+/).filter(t => t.length >= 2);
+    if (!terms.length) {
+      parent.appendChild(document.createTextNode(str));
+      return;
+    }
+    const escaped = terms.map(t => t.replace(/[.*+?^${}()|[\]\\]/g, "\\$&"));
+    const re = new RegExp(`(${escaped.join("|")})`, "ig");
+    let last = 0;
+    let m;
+    while ((m = re.exec(str)) !== null) {
+      if (m.index > last) parent.appendChild(document.createTextNode(str.slice(last, m.index)));
+      parent.appendChild(el("mark", { className: "search-hl", text: m[0] }));
+      last = re.lastIndex;
+    }
+    if (last < str.length) parent.appendChild(document.createTextNode(str.slice(last)));
   }
 
   function svgChev() {
@@ -105,7 +140,7 @@
       await navigator.clipboard.writeText(txt);
       showToast(label);
     } catch {
-      const ta = el("textarea", { value: txt, style: "position:fixed;opacity:0" });
+      const ta = el("textarea", { style: "position:fixed;opacity:0" });
       ta.value = txt;
       document.body.appendChild(ta);
       ta.select();
@@ -123,9 +158,29 @@
     return "#";
   }
 
+  function slugifyHeading(txt) {
+    return String(txt || "")
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, "-")
+      .replace(/^-|-$/g, "");
+  }
+
+  function brightTextColor(hex) {
+    const c = String(hex || "").toUpperCase();
+    if (c === "#DC2626") return "var(--text-red)";
+    if (c === "#F05A24") return "var(--text-orange)";
+    if (c === "#F59E0B") return "var(--text-amber)";
+    if (c === "#FACC15") return "var(--text-yellow)";
+    return hex || "var(--text-amber)";
+  }
+
+  function activationPromptFor(sk) {
+    return `Use ${sk.slug} for this task.\nInspect existing docs and constraints first, ask only missing consequential decisions, propose a scoped plan, and wait for my explicit approval before editing code or running external actions.`;
+  }
+
   // Pure DOM Markdown renderer (zero innerHTML injection)
   function appendInline(parent, text) {
-    const tokenRe = /(`[^`]+`|\*\*[^*]+\*\*|\[[^\]]+\]\([^)]+\))/g;
+    const tokenRe = /(`[^`]+`|\*\*[^*]+\*\*|\*[^*\n]+\*|\[[^\]]+\]\([^)]+\))/g;
     let last = 0;
     let m;
     while ((m = tokenRe.exec(text)) !== null) {
@@ -134,7 +189,13 @@
       if (tok.startsWith("`")) {
         parent.appendChild(el("code", { text: tok.slice(1, -1) }));
       } else if (tok.startsWith("**")) {
-        parent.appendChild(el("strong", { text: tok.slice(2, -2) }));
+        const strong = el("strong");
+        appendInline(strong, tok.slice(2, -2));
+        parent.appendChild(strong);
+      } else if (tok.startsWith("*")) {
+        const em = el("em");
+        appendInline(em, tok.slice(1, -1));
+        parent.appendChild(em);
       } else if (tok.startsWith("[")) {
         const lm = /^\[([^\]]+)\]\(([^)]+)\)$/.exec(tok);
         if (lm) {
@@ -153,16 +214,16 @@
     if (last < text.length) parent.appendChild(document.createTextNode(text.slice(last)));
   }
 
-  function renderMarkdown(md) {
+  function renderMarkdown(md, opts = {}) {
     const container = el("div", { className: "md-doc" });
     const lines = (md || "").replace(/\r\n/g, "\n").split("\n");
+    const headings = [];
     let i = 0;
 
     while (i < lines.length) {
       const line = lines[i];
       if (!line.trim()) { i++; continue; }
 
-      // Fenced code block
       if (line.startsWith("```")) {
         const lang = line.slice(3).trim() || "text";
         const buf = [];
@@ -189,17 +250,19 @@
         continue;
       }
 
-      // Headings
       const hm = /^(#{1,4})\s+(.+)$/.exec(line);
       if (hm) {
-        const h = el(`h${hm[1].length}`);
-        appendInline(h, hm[2].trim());
+        const lvl = hm[1].length;
+        const rawTitle = hm[2].trim();
+        const hid = `sec-${slugifyHeading(rawTitle)}`;
+        const h = el(`h${lvl}`, { id: hid });
+        appendInline(h, rawTitle);
         container.appendChild(h);
+        if (lvl === 2) headings.push({ id: hid, text: rawTitle });
         i++;
         continue;
       }
 
-      // Blockquote
       if (line.startsWith("> ")) {
         const bqLines = [];
         while (i < lines.length && lines[i].startsWith("> ")) {
@@ -212,7 +275,6 @@
         continue;
       }
 
-      // Markdown table
       if (line.includes("|") && i + 1 < lines.length && /^\s*\|?[\s:-]+\|/.test(lines[i + 1])) {
         const parseRow = r => r.trim().replace(/^\|/, "").replace(/\|$/, "").split("|").map(c => c.trim());
         const headers = parseRow(line);
@@ -239,11 +301,10 @@
           i++;
         }
         tbl.appendChild(tbody);
-        container.appendChild(tbl);
+        container.appendChild(el("div", { className: "table-scroll" }, tbl));
         continue;
       }
 
-      // Lists (unordered / ordered)
       if (/^\s*([-*]|\d+\.)\s+/.test(line)) {
         const isOrdered = /^\s*\d+\./.test(line);
         const list = el(isOrdered ? "ol" : "ul");
@@ -257,14 +318,12 @@
         continue;
       }
 
-      // Horizontal rule
       if (/^---+\s*$/.test(line)) {
         container.appendChild(el("hr", { style: "border:0;border-top:1px solid var(--border);margin:18px 0" }));
         i++;
         continue;
       }
 
-      // Paragraph
       const pLines = [];
       while (i < lines.length && lines[i].trim() && !/^(#{1,4}\s|```|>\s|\s*([-*]|\d+\.)\s|---)/.test(lines[i])) {
         pLines.push(lines[i].trim());
@@ -274,7 +333,361 @@
       appendInline(p, pLines.join(" "));
       container.appendChild(p);
     }
+
+    if (opts.withToc && headings.length > 2) {
+      const toc = el("div", { className: "toc-strip" }, [
+        el("span", { className: "toc-label", text: "[ SECTIONS ]" }),
+        ...headings.slice(0, 12).map(h => el("button", {
+          type: "button",
+          className: "toc-pill",
+          text: h.text,
+          onClick: () => {
+            const target = container.querySelector(`#${CSS.escape(h.id)}`);
+            target?.scrollIntoView({ behavior: "smooth", block: "start" });
+          }
+        }))
+      ]);
+      const frag = document.createDocumentFragment();
+      frag.append(toc, container);
+      return frag;
+    }
+
     return container;
+  }
+
+  // ---------- Reusable Thermal Card Builders ----------
+  function buildThermalMeter(refCount, maxSegs = 12) {
+    const lit = refCount === 0 ? 3 : Math.min(maxSegs, Math.max(3, Math.round(2 + (refCount / 59) * (maxSegs - 2))));
+    return el("div", { className: "scard-meter", title: `${refCount || "Standalone"} references` },
+      Array.from({ length: maxSegs }, (_, i) =>
+        el("span", {
+          className: "meter-seg",
+          style: i < lit ? `background:${THERMAL_COLORS[i % THERMAL_COLORS.length]}` : null
+        })
+      )
+    );
+  }
+
+  function buildSkillCard(sk, idx = 0) {
+    const dom = DATA.domains.find(d => d.id === sk.domain);
+    const badge = sk.refCount ? `v${sk.version} · ${sk.refCount} REFS` : `v${sk.version} · CORE`;
+    const tagLabel = sk.tag || (dom ? dom.short.toUpperCase() : sk.domain.toUpperCase());
+
+    const card = el("article", {
+      className: "scard",
+      style: `border-top:2.5px solid ${sk.color};--stagger:${idx}`
+    });
+
+    const body = el("div", {
+      className: "scard-body",
+      role: "button",
+      tabindex: "0",
+      onClick: () => navigateTo({ type: "skill", slug: sk.slug }),
+      onKeydown: e => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          navigateTo({ type: "skill", slug: sk.slug });
+        }
+      }
+    }, [
+      el("div", { className: "tcard-top" }, [
+        el("span", { className: "tcard-tag", style: `color:${brightTextColor(sk.color)}` }, [
+          el("span", { className: "scard-beacon", style: `background:${sk.color}` }),
+          tagLabel
+        ]),
+        el("span", { className: "tcard-badge", text: badge })
+      ]),
+      el("h4", { className: "tcard-title", text: sk.title }),
+      el("div", { className: "scard-accent-line", style: `background:${sk.color}` }),
+      el("p", { className: "tcard-desc", text: sk.tagline || sk.description })
+    ]);
+
+    const foot = el("div", { className: "scard-foot" }, [
+      buildThermalMeter(sk.refCount),
+      el("div", { className: "scard-actions" }, [
+        el("button", {
+          type: "button",
+          className: "scard-mini-btn",
+          text: "Copy Prompt",
+          onClick: e => {
+            e.stopPropagation();
+            copyText(activationPromptFor(sk), `${sk.title} prompt copied`);
+          }
+        }),
+        el("button", {
+          type: "button",
+          className: "scard-mini-btn",
+          style: "color:var(--text-yellow)",
+          text: "SKILL.md ↗",
+          onClick: e => {
+            e.stopPropagation();
+            navigateTo({ type: "skill", slug: sk.slug });
+          }
+        })
+      ])
+    ]);
+
+    card.append(body, foot);
+    return card;
+  }
+
+  // ---------- Mobile Drawer Helpers ----------
+  function setMobileDrawer(open) {
+    const sb = document.getElementById("sidebar");
+    const bd = document.getElementById("sidebar-backdrop");
+    const btn = document.getElementById("mobile-menu-btn");
+    if (sb) sb.classList.toggle("mobile-open", open);
+    if (bd) bd.classList.toggle("open", open);
+    if (btn) btn.setAttribute("aria-expanded", String(open));
+  }
+
+  // ---------- Ranked Search Engine (811 items: 39 skills, 680 refs, 82 templates, 10 docs) ----------
+  function buildSearchIndex() {
+    SEARCH_INDEX = [];
+    for (const sk of DATA.skills) {
+      const dom = DATA.domains.find(d => d.id === sk.domain);
+      SEARCH_INDEX.push({
+        kind: "SKILL",
+        scopeGroup: "SKILL",
+        tagClass: "skill",
+        title: sk.title,
+        sub: `${dom ? dom.short : sk.domain} · v${sk.version} · ${sk.refCount ? `${sk.refCount} refs` : "CORE"}`,
+        titleLow: sk.title.toLowerCase(),
+        slugLow: sk.slug.toLowerCase(),
+        haystack: `${sk.title} ${sk.slug} ${sk.tag || ""} ${sk.tagline || ""} ${sk.description}`.toLowerCase(),
+        skillObj: sk,
+        view: { type: "skill", slug: sk.slug }
+      });
+      for (const r of sk.refs) {
+        SEARCH_INDEX.push({
+          kind: r.kind || "REF",
+          scopeGroup: "REF",
+          tagClass: (r.kind || "ref").toLowerCase(),
+          title: `${sk.title} / ${r.title}`,
+          sub: `skills/${sk.slug}/references/${r.file}`,
+          titleLow: r.title.toLowerCase(),
+          slugLow: r.file.toLowerCase(),
+          haystack: `${sk.title} ${sk.slug} ${r.title} ${r.file} ${r.kind}`.toLowerCase(),
+          view: { type: "ref", slug: sk.slug, file: r.file }
+        });
+      }
+    }
+    for (const t of DATA.templates.entries) {
+      const tTitle = String(t.default_project_path || t.canonical_name || t.template || "");
+      const tPath = String(t.template || "");
+      const tDesc = String(t.required_content || "");
+      SEARCH_INDEX.push({
+        kind: "TMPL",
+        scopeGroup: "TMPL",
+        tagClass: "tmpl",
+        title: tTitle,
+        sub: `templates/project-template/${tPath}`,
+        titleLow: tTitle.toLowerCase(),
+        slugLow: tPath.toLowerCase(),
+        haystack: `${tTitle} ${tPath} ${t.category || ""} ${t.canonical_name || ""} ${tDesc}`.toLowerCase(),
+        view: { type: "templates", highlight: tTitle }
+      });
+    }
+    for (const t of DATA.templates.additional) {
+      const tTitle = String(t.suggested_project_path || t.template || "");
+      const tPath = String(t.template || "");
+      SEARCH_INDEX.push({
+        kind: "TMPL",
+        scopeGroup: "TMPL",
+        tagClass: "tmpl",
+        title: tTitle,
+        sub: `templates/project-template/${tPath}`,
+        titleLow: tTitle.toLowerCase(),
+        slugLow: tPath.toLowerCase(),
+        haystack: `${tTitle} ${tPath}`.toLowerCase(),
+        view: { type: "templates", highlight: tTitle }
+      });
+    }
+    for (const d of DATA.docs) {
+      SEARCH_INDEX.push({
+        kind: "DOC",
+        scopeGroup: "DOC",
+        tagClass: "doc",
+        title: d.title,
+        sub: d.path,
+        titleLow: d.title.toLowerCase(),
+        slugLow: d.id.toLowerCase(),
+        haystack: `${d.title} ${d.path} ${d.id}`.toLowerCase(),
+        view: { type: "doc", id: d.id }
+      });
+    }
+  }
+
+  function scoreAndSearch(query, scope = "all", limit = 36) {
+    const q = String(query || "").trim().toLowerCase();
+    const pool = scope === "all" ? SEARCH_INDEX : SEARCH_INDEX.filter(x => x.scopeGroup === scope);
+    if (!q) {
+      return pool.filter(x => scope !== "all" || x.scopeGroup === "SKILL").slice(0, limit);
+    }
+
+    const terms = q.split(/\s+/).filter(Boolean);
+    const scored = [];
+    for (const item of pool) {
+      if (!terms.every(t => item.haystack.includes(t))) continue;
+      let score = 0;
+      if (item.slugLow === q || item.titleLow === q) score += 160;
+      else if (item.titleLow.startsWith(q) || item.slugLow.startsWith(q)) score += 110;
+      else if (item.titleLow.includes(q)) score += 80;
+      else if (item.slugLow.includes(q)) score += 65;
+      for (const t of terms) {
+        if (item.titleLow.includes(t)) score += 25;
+        if (item.slugLow.includes(t)) score += 18;
+      }
+      if (item.scopeGroup === "SKILL") score += 35;
+      else if (item.scopeGroup === "DOC") score += 20;
+      else if (item.scopeGroup === "TMPL") score += 10;
+      scored.push({ item, score });
+    }
+
+    scored.sort((a, b) => b.score - a.score);
+    return scored.slice(0, limit).map(x => x.item);
+  }
+
+  function buildSearchResultRow(m, idx, isSelected, query, onPick) {
+    const row = el("button", {
+      type: "button",
+      className: `cmd-item${isSelected ? " selected" : ""}`,
+      role: "option",
+      "aria-selected": String(isSelected),
+      onClick: () => onPick(m)
+    });
+
+    const titleNode = el("span", { className: "cmd-item-title" });
+    appendHighlighted(titleNode, m.title, query);
+    const subNode = el("span", { className: "cmd-item-sub" });
+    appendHighlighted(subNode, m.sub, query);
+
+    const main = el("div", { className: "cmd-item-main" }, [
+      el("div", { className: "cmd-item-top" }, [
+        el("span", { className: `method-tag ${m.tagClass}`, text: m.kind }),
+        titleNode
+      ]),
+      subNode
+    ]);
+
+    row.append(main, el("span", { className: "cmd-item-act", text: "OPEN ↗" }));
+    return row;
+  }
+
+  // Desktop Topbar Instant Search Dropdown
+  function renderLiveDropdown() {
+    const drop = document.getElementById("live-search-dropdown");
+    const inp = document.getElementById("sidebar-search");
+    if (!drop || !inp) return;
+
+    const q = inp.value.trim();
+    if (!q) {
+      drop.hidden = true;
+      state.liveMatches = [];
+      state.liveIdx = -1;
+      return;
+    }
+
+    const matches = scoreAndSearch(q, "all", 12);
+    state.liveMatches = matches;
+    if (state.liveIdx >= matches.length) state.liveIdx = 0;
+
+    drop.replaceChildren();
+    drop.appendChild(el("div", { className: "live-search-meta" }, [
+      el("span", { text: `${matches.length} TOP MATCHES FOR "${q.toUpperCase()}"` }),
+      el("button", {
+        type: "button",
+        className: "mini-icon-btn",
+        text: "Full Filter (⌘K)",
+        onClick: e => {
+          e.stopPropagation();
+          drop.hidden = true;
+          openCmdPalette(q);
+        }
+      })
+    ]));
+
+    if (matches.length === 0) {
+      drop.appendChild(el("div", {
+        style: "padding:16px;text-align:center;font-family:var(--font-mono);font-size:13px;color:var(--text-muted);",
+        text: `No matches found for "${q}". Try skill name, tool (e.g. gsap, seo, prd), or filename.`
+      }));
+    } else {
+      matches.forEach((m, idx) => {
+        const row = buildSearchResultRow(m, idx, idx === state.liveIdx, q, picked => {
+          drop.hidden = true;
+          navigateTo(picked.view);
+        });
+        row.addEventListener("mouseenter", () => {
+          state.liveIdx = idx;
+          drop.querySelectorAll(".cmd-item").forEach((n, j) => n.classList.toggle("selected", j === idx));
+        });
+        drop.appendChild(row);
+      });
+    }
+    drop.hidden = false;
+  }
+
+  function renderPaletteResults() {
+    const inp = document.getElementById("cmd-input");
+    const q = (inp?.value || "").trim();
+    const list = document.getElementById("cmd-results");
+    const countEl = document.getElementById("cmd-count");
+    const clearBtn = document.getElementById("cmd-clear-btn");
+    if (!list) return;
+
+    if (clearBtn) clearBtn.hidden = !q;
+
+    const matches = scoreAndSearch(q, state.paletteScope, 40);
+    state.paletteMatches = matches;
+    if (state.paletteIdx >= matches.length) state.paletteIdx = 0;
+
+    list.replaceChildren();
+    if (matches.length === 0) {
+      list.appendChild(el("div", {
+        style: "padding:22px;text-align:center;font-family:var(--font-mono);font-size:13.5px;color:var(--text-muted);",
+        text: `No ${state.paletteScope === "all" ? "items" : state.paletteScope} matching "${q}".`
+      }));
+    } else {
+      matches.forEach((m, idx) => {
+        const row = buildSearchResultRow(m, idx, idx === state.paletteIdx, q, picked => {
+          closeCmdPalette();
+          navigateTo(picked.view);
+        });
+        row.addEventListener("mouseenter", () => {
+          state.paletteIdx = idx;
+          list.querySelectorAll(".cmd-item").forEach((n, j) => n.classList.toggle("selected", j === idx));
+        });
+        list.appendChild(row);
+      });
+    }
+
+    if (countEl) {
+      countEl.textContent = q
+        ? `${matches.length} RESULTS`
+        : `${SEARCH_INDEX.length} INDEXED ITEMS (39 SKILLS · 680 REFS · 82 TMPL · 10 DOCS)`;
+    }
+    list.querySelector(".cmd-item.selected")?.scrollIntoView({ block: "nearest" });
+  }
+
+  function openCmdPalette(initialQuery = "") {
+    const pal = document.getElementById("cmd-palette");
+    const inp = document.getElementById("cmd-input");
+    if (!pal || !inp) return;
+    document.getElementById("live-search-dropdown").hidden = true;
+    state.paletteOpen = true;
+    state.paletteIdx = 0;
+    pal.hidden = false;
+    if (initialQuery) inp.value = initialQuery;
+    renderPaletteResults();
+    setTimeout(() => { inp.focus(); }, 25);
+  }
+
+  function closeCmdPalette() {
+    const pal = document.getElementById("cmd-palette");
+    if (!pal) return;
+    state.paletteOpen = false;
+    pal.hidden = true;
   }
 
   // ---------- Navigation & Tabs ----------
@@ -304,8 +717,17 @@
     return "Studio";
   }
 
+  function hashForView(view) {
+    if (view.type === "skill") return `#skill/${view.slug}`;
+    if (view.type === "ref") return `#ref/${view.slug}/${view.file}`;
+    if (view.type === "doc") return `#doc/${view.id}`;
+    if (view.type === "overview") return "#";
+    return `#${view.type}`;
+  }
+
   function navigateTo(view, opts = {}) {
     state.activeView = view;
+    state.highlightTemplate = view.highlight || null;
     if (view.type === "skill") {
       const sk = DATA.skills.find(s => s.slug === view.slug);
       if (sk) {
@@ -333,7 +755,16 @@
     }
     state.activeTabId = tid;
 
-    // Update rail active icon
+    const lbl = labelForView(view);
+    document.title = view.type === "overview"
+      ? "Agent Skills Studio - 39 Reusable AI Agent Skills & 82 Templates | Harsh Makwana"
+      : `${lbl} - Agent Skills Studio`;
+
+    const targetHash = hashForView(view);
+    if (!opts.fromHash && location.hash !== targetHash) {
+      history.replaceState(null, "", targetHash === "#" ? location.pathname + location.search : targetHash);
+    }
+
     const railMap = {
       overview: "overview",
       composer: "composer",
@@ -346,13 +777,14 @@
       doc: "docs",
     };
     const rTarget = railMap[view.type] || "overview";
-    document.querySelectorAll(".rail-btn").forEach(b => {
+    document.querySelectorAll(".rail-btn[data-rail]").forEach(b => {
       b.classList.toggle("active", b.dataset.rail === rTarget);
     });
+    document.querySelectorAll(".mbnav-btn[data-mbnav]").forEach(b => {
+      b.classList.toggle("active", b.dataset.mbnav === rTarget);
+    });
 
-    // Close mobile sidebar drawer on navigation
-    document.getElementById("sidebar")?.classList.remove("mobile-open");
-
+    setMobileDrawer(false);
     renderSidebar();
     renderTabs();
     renderMain();
@@ -364,7 +796,6 @@
     const scroll = document.getElementById("sidebar-scroll");
     scroll.replaceChildren();
 
-    // Top Quick Views
     scroll.appendChild(el("div", { className: "sidebar-section-label", text: "WORKSPACE" }));
     const quickItems = [
       { id: "overview", label: "Overview", count: "LIVE", color: "#DC2626" },
@@ -389,8 +820,7 @@
       ]));
     }
 
-    // Domain Folders & Nested Skill Trees
-    scroll.appendChild(el("div", { className: "sidebar-section-label", text: "SKILL DOMAINS (39)" }));
+    scroll.appendChild(el("div", { className: "sidebar-section-label", text: `SKILL DOMAINS (${DATA.skills.length})` }));
 
     let matchesTotal = 0;
     for (const dom of DATA.domains) {
@@ -471,7 +901,6 @@
         skRow.append(expBtn, rowBtn, countBadge);
         skNode.appendChild(skRow);
 
-        // Nested files inside skill (API-tree style: SKILL / TMPL / EVAL / SRCS / REFS)
         const skWrap = el("div", { className: "tree-children-wrap" });
         const skInner = el("div", { className: "tree-children-inner" });
 
@@ -562,13 +991,12 @@
 
     if (q && matchesTotal === 0) {
       scroll.appendChild(el("div", {
-        style: "padding:14px 10px;font-family:var(--font-mono);font-size:12px;color:var(--text-muted);",
+        style: "padding:14px 10px;font-family:var(--font-mono);font-size:13px;color:var(--text-muted);",
         text: `No skills or refs matching "${state.query}".`
       }));
     }
 
-    // Core Docs Folder
-    scroll.appendChild(el("div", { className: "sidebar-section-label", text: "DOCUMENTATION (9)" }));
+    scroll.appendChild(el("div", { className: "sidebar-section-label", text: `DOCUMENTATION (${DATA.docs.length})` }));
     for (const d of DATA.docs) {
       const isAct = state.activeView.type === "doc" && state.activeView.id === d.id;
       scroll.appendChild(el("button", {
@@ -577,7 +1005,7 @@
         onClick: () => navigateTo({ type: "doc", id: d.id })
       }, [
         el("span", { className: "nav-item-left" }, [
-          el("span", { className: "method-tag ref", text: "DOC" }),
+          el("span", { className: "method-tag doc", text: "DOC" }),
           el("span", { className: "nav-item-label", text: d.title })
         ])
       ]));
@@ -732,7 +1160,7 @@
   }
 
   function renderOverview(stage) {
-    // 1. Industrial Telemetry Hero + Interactive Breakdown
+    // 1. Industrial Telemetry Hero + Interactive Thermal Breakdown
     const hero = el("section", { className: "telemetry-hero" });
 
     const dots = el("div", { className: "pixel-dots" }, [
@@ -742,15 +1170,20 @@
     ]);
     hero.appendChild(el("div", { className: "telemetry-strip" }, [
       dots,
-      el("span", { text: "CANONICAL REPOSITORY · HARSH MAKWANA" })
+      el("span", { text: "CANONICAL · HARSH MAKWANA" })
     ]));
 
-    const leftHero = el("div", {}, [
+    const leftHero = el("div", { className: "hero-copy" }, [
       el("h1", { className: "hero-title", text: "AGENT SKILLS" }),
       el("p", {
         className: "hero-sub",
         text: "A documentation-first library of 39 portable SKILL.md packages, 680 specialist reference guides, and 82 project templates for Google Antigravity, Claude Code, Cursor, and OpenAI Codex."
-      })
+      }),
+      el("div", { style: "display:flex;flex-wrap:wrap;gap:9px;margin-top:16px" }, [
+        el("button", { type: "button", className: "top-btn accent", text: "Browse 39 Skill Cards →", onClick: () => navigateTo({ type: "all-skills" }) }),
+        el("button", { type: "button", className: "top-btn", text: "Quick Search (⌘K)", onClick: () => openCmdPalette() }),
+        el("button", { type: "button", className: "top-btn", text: "82 Templates", onClick: () => navigateTo({ type: "templates" }) }),
+      ])
     ]);
 
     const rightHero = el("div", { className: "bracket-stats" }, [
@@ -762,7 +1195,6 @@
 
     hero.appendChild(el("div", { className: "hero-grid" }, [leftHero, rightHero]));
 
-    // Interactive Breakdown Chart + Smooth Animated Dropdown Filter
     const breakdown = el("div", { className: "breakdown-box" });
     const dropWrap = el("div", { className: "dropdown-wrap" });
     const activeDomObj = DATA.domains.find(d => d.id === state.domainFilter);
@@ -789,17 +1221,18 @@
         className: `dropdown-opt${state.domainFilter === opt.id ? " selected" : ""}`,
         onClick: () => {
           state.domainFilter = opt.id;
+          state.selectedBarSlug = null;
           renderMain();
         }
       }, [
         el("span", { text: opt.label }),
-        state.domainFilter === opt.id ? el("span", { style: "color:var(--yellow)", text: "✓" }) : null
+        state.domainFilter === opt.id ? el("span", { style: "color:var(--text-yellow)", text: "✓" }) : null
       ]));
     }
     dropWrap.append(dropBtn, dropMenu);
 
     breakdown.appendChild(el("div", { className: "breakdown-head" }, [
-      el("span", { className: "breakdown-title", text: "SKILL COVERAGE BREAKDOWN (CLICK ANY BAR TO INSPECT)" }),
+      el("span", { className: "breakdown-title", text: "SKILL COVERAGE BREAKDOWN (TAP ANY BAR)" }),
       dropWrap
     ]));
 
@@ -811,8 +1244,8 @@
     ]));
 
     const hoverBar = el("div", { className: "chart-hover-bar" }, [
-      el("span", { text: "Hover or click any of the 39 skill bars above to inspect SKILL.md" }),
-      el("span", { style: "color:var(--amber)", text: "680 TOTAL REFS" })
+      el("span", { text: "Hover or tap any of the 39 skill bars above to inspect SKILL.md" }),
+      el("span", { style: "color:var(--text-amber);font-weight:700", text: "680 TOTAL REFS" })
     ]);
 
     const barsCanvas = el("div", { className: "bars-canvas" });
@@ -820,14 +1253,16 @@
     DATA.skills.forEach((sk, idx) => {
       const pct = Math.max(20, Math.round(((sk.refCount || 8) / maxRefs) * 100));
       const dimmed = state.domainFilter !== "all" && sk.domain !== state.domainFilter;
+      const selected = state.selectedBarSlug === sk.slug;
       const btn = el("button", {
         type: "button",
-        className: `tbar${dimmed ? " dimmed" : ""}`,
+        className: `tbar${dimmed ? " dimmed" : ""}${selected ? " selected" : ""}`,
+        style: `--bar-idx:${idx}`,
         title: `${sk.title} (v${sk.version} · ${sk.refCount} refs)`,
         onMouseenter: () => {
           hoverBar.replaceChildren(
-            el("span", {}, ["[ ", el("strong", { text: sk.title }), ` ] · v${sk.version} · ${sk.refCount} reference guides`]),
-            el("span", { style: `color:${sk.color}`, text: "CLICK TO OPEN ↗" })
+            el("span", {}, ["[ ", el("strong", { text: sk.title }), ` ] · v${sk.version} · ${sk.refCount || "CORE"} reference guides`]),
+            el("span", { style: "color:var(--text-yellow);font-weight:700", text: "CLICK TO OPEN ↗" })
           );
         },
         onClick: () => navigateTo({ type: "skill", slug: sk.slug })
@@ -840,22 +1275,105 @@
       barsCanvas.appendChild(btn);
     });
 
-    breakdown.append(barsCanvas, hoverBar);
+    breakdown.append(el("div", { className: "bars-scroll" }, barsCanvas), hoverBar);
     hero.appendChild(breakdown);
     stage.appendChild(hero);
 
-    // 2. What It Does & Comparison Matrix
+    // 2. 5-Domain Architecture Cards
+    const domSec = el("section", { className: "sec-block" }, [
+      el("div", { className: "sec-kicker", text: "[ DOMAIN ARCHITECTURE · 5 SPECIALIST CLUSTERS ]" }),
+      el("h2", { className: "sec-title", text: "Explore 39 Skills by Engineering Domain" })
+    ]);
+    const domGrid = el("div", { className: "domain-cards-grid" });
+    DATA.domains.forEach((dom, idx) => {
+      const domSkills = DATA.skills.filter(s => s.domain === dom.id);
+      const totalDomRefs = domSkills.reduce((a, b) => a + (b.refCount || 0), 0);
+      domGrid.appendChild(el("button", {
+        type: "button",
+        className: "dcard",
+        style: `border-top:2.5px solid ${dom.color};--stagger:${idx}`,
+        onClick: () => {
+          state.allSkillsFilter = dom.id;
+          navigateTo({ type: "all-skills" });
+        }
+      }, [
+        el("div", {}, [
+          el("div", { className: "tcard-top" }, [
+            el("span", { className: "tcard-tag", style: `color:${brightTextColor(dom.color)}`, text: `[ DOMAIN ${dom.num} ]` }),
+            el("span", { className: "tcard-badge", text: `${domSkills.length} SKILLS · ${totalDomRefs} REFS` })
+          ]),
+          el("h3", { className: "tcard-title", text: dom.name }),
+          el("p", { className: "tcard-desc", text: domSkills.map(x => x.cardTitle || x.title).join(" · ") })
+        ]),
+        buildThermalMeter(Math.round(totalDomRefs / 4), 10)
+      ]));
+    });
+    domSec.appendChild(domGrid);
+    stage.appendChild(domSec);
+
+    // 3. Filterable Thermal Skill Cards Showcase
+    const cardsSec = el("section", { className: "sec-block" }, [
+      el("div", { className: "accordion-head" }, [
+        el("div", {}, [
+          el("div", { className: "sec-kicker", text: "[ SKILL CARDS · INTERACTIVE GRID ]" }),
+          el("h2", { className: "sec-title", style: "margin:0", text: "Filter & Launch Skill Packages" })
+        ]),
+        el("button", {
+          type: "button",
+          className: "top-btn accent",
+          text: "Open Full Catalog (39) →",
+          onClick: () => navigateTo({ type: "all-skills" })
+        })
+      ])
+    ]);
+
+    const pillBar = el("div", { className: "filter-pills" });
+    const pillOptions = [{ id: "all", label: "All Domains (39)", color: "#FFFFFF" }, ...DATA.domains.map(d => ({ id: d.id, label: `${d.num} · ${d.short} (${d.skills.length})`, color: d.color }))];
+    for (const po of pillOptions) {
+      pillBar.appendChild(el("button", {
+        type: "button",
+        className: `filter-pill${state.domainFilter === po.id ? " active" : ""}`,
+        onClick: () => {
+          state.domainFilter = po.id;
+          renderMain();
+        }
+      }, [
+        el("i", { style: `background:${po.color}` }),
+        po.label
+      ]));
+    }
+    cardsSec.appendChild(pillBar);
+
+    const visibleSkills = state.domainFilter === "all"
+      ? DATA.skills.slice(0, 8)
+      : DATA.skills.filter(s => s.domain === state.domainFilter);
+    const previewGrid = el("div", { className: "card-grid-2" }, visibleSkills.map((sk, idx) => buildSkillCard(sk, idx)));
+    cardsSec.appendChild(previewGrid);
+    if (state.domainFilter === "all") {
+      cardsSec.appendChild(el("div", { style: "margin-top:14px;text-align:center" }, [
+        el("button", {
+          type: "button",
+          className: "top-btn",
+          text: `Showing 8 of 39 skills - View all 39 skill cards →`,
+          onClick: () => { state.allSkillsFilter = "all"; navigateTo({ type: "all-skills" }); }
+        })
+      ]));
+    }
+    stage.appendChild(cardsSec);
+
+    // 4. What It Does & Comparison Matrix (mobile labeled cards!)
     const cmpSec = el("section", { className: "sec-block" }, [
       el("div", { className: "sec-kicker", text: "[ WHAT IT DOES & COMPARISON ]" }),
       el("h2", { className: "sec-title", text: "Why use Agent Skills instead of ad-hoc prompts?" }),
       el("p", {
-        style: "margin:0 0 14px;font-size:13.5px;color:var(--text-secondary)",
+        style: "margin:0 0 14px;font-size:15px;color:var(--text-secondary)",
         text: "Copy only the skill folders you need into your AI coding tool so agents follow domain rules, stop at human approval gates, and report honest PASS / FAIL / BLOCKED / NOT RUN evidence."
       })
     ]);
 
+    const cmpCols = ["Capability", "Ad-Hoc Prompts", "Single Rules File", "Agent Skills"];
     const cmpRows = [
-      ["Capability", "Ad-Hoc Prompts", "Single Rules File", "Agent Skills Library"],
+      cmpCols,
       ["Domain depth", "Short, lost between chats", "Bloats every conversation", "Modular: 39 skills · 680 reference guides"],
       ["Approval safety", "Jumps straight into code", "Hard to enforce per task", "Explicit owner sign-off gates before edits"],
       ["Portability", "Locked in chat history", "Tied to one IDE or tool", "Google Antigravity · Claude Code · Cursor · Codex"],
@@ -864,25 +1382,29 @@
     ];
     const cmpGrid = el("div", { className: "cmp-table" });
     cmpRows.forEach((r, idx) => {
-      cmpGrid.appendChild(el("div", { className: `cmp-row${idx === 0 ? " head" : ""}` }, r.map(c => el("span", { className: "cmp-cell", text: c }))));
+      cmpGrid.appendChild(el("div", { className: `cmp-row${idx === 0 ? " head" : ""}` }, r.map((c, ci) => el("span", {
+        className: "cmp-cell",
+        "data-col": idx > 0 && ci > 0 ? cmpCols[ci] : null,
+        text: c
+      }))));
     });
     cmpSec.appendChild(cmpGrid);
     stage.appendChild(cmpSec);
 
-    // 3. 4-Step How It Works
+    // 5. 4-Step How It Works
     const howSec = el("section", { className: "sec-block" }, [
       el("div", { className: "sec-kicker", text: "[ HOW IT WORKS ]" }),
       el("h2", { className: "sec-title", text: "4-Step Execution Pipeline" }),
       el("div", { className: "card-grid-4" }, [
-        buildMiniCard("STEP 01", "Select & Install", "Copy only the skill folders needed into .agents/skills/ or .claude/skills/.", "var(--red)"),
-        buildMiniCard("STEP 02", "Load Rules", "Agent reads SKILL.md metadata, exclusions & relevant references/*.md.", "var(--orange)"),
-        buildMiniCard("STEP 03", "Approval Gates", "Asks missing decisions, drafts plan & waits for explicit owner sign-off.", "var(--amber)"),
-        buildMiniCard("STEP 04", "Verified Delivery", "Runs scoped changes and reports honest PASS / FAIL / BLOCKED status.", "var(--yellow)"),
+        buildMiniCard("STEP 01", "Select & Install", "Copy only the skill folders needed into .agents/skills/ or .claude/skills/.", "var(--text-red)"),
+        buildMiniCard("STEP 02", "Load Rules", "Agent reads SKILL.md metadata, exclusions & relevant references/*.md.", "var(--text-orange)"),
+        buildMiniCard("STEP 03", "Approval Gates", "Asks missing decisions, drafts plan & waits for explicit owner sign-off.", "var(--text-amber)"),
+        buildMiniCard("STEP 04", "Verified Delivery", "Runs scoped changes and reports honest PASS / FAIL / BLOCKED status.", "var(--text-yellow)"),
       ])
     ]);
     stage.appendChild(howSec);
 
-    // 4. Interactive Quick Start Switcher
+    // 6. Interactive Quick Start Switcher
     const qsSec = el("section", { className: "sec-block" }, [
       el("div", { className: "sec-kicker", text: "[ QUICK START ]" }),
       el("h2", { className: "sec-title", text: "Install in under 60 seconds" })
@@ -902,7 +1424,7 @@
       toolTabs,
       el("div", { className: "code-block-wrap" }, [
         el("div", { className: "code-block-bar" }, [
-          el("span", { text: `${tp.name.toUpperCase()} · PROJECT: ${tp.proj} · GLOBAL: ${tp.global}` }),
+          el("span", { text: `${tp.name.toUpperCase()} · ${tp.proj}` }),
           el("button", { type: "button", className: "mini-icon-btn", text: "Copy Commands", onClick: () => copyText(cmd, `${tp.name} install commands copied`) })
         ]),
         el("pre", {}, el("code", { text: cmd }))
@@ -910,12 +1432,12 @@
     );
     stage.appendChild(qsSec);
 
-    // 5. Smooth Animated FAQ Section
+    // 7. Smooth Animated FAQ Section
     renderFaqSection(stage);
   }
 
   function buildMiniCard(tag, title, desc, color) {
-    return el("div", { className: "tcard", style: `border-top:2px solid ${color}` }, [
+    return el("div", { className: "tcard", style: `border-top:2.5px solid ${color}` }, [
       el("div", { className: "tcard-top" }, el("span", { className: "tcard-tag", style: `color:${color}`, text: `[ ${tag} ]` })),
       el("h3", { className: "tcard-title", text: title }),
       el("p", { className: "tcard-desc", text: desc })
@@ -925,32 +1447,39 @@
   function renderAllSkills(stage) {
     const head = el("section", { className: "sec-block" }, [
       el("div", { className: "sec-kicker", text: "[ SKILL CATALOG · 39 PACKAGES · 680 REFERENCES ]" }),
-      el("h2", { className: "sec-title", text: "Click any skill to open its SKILL.md, references & install prompt" })
+      el("h2", { className: "sec-title", text: "Thermal Skill Cards - Tap any card to inspect SKILL.md, refs & prompt" })
     ]);
 
-    for (const dom of DATA.domains) {
+    const pillBar = el("div", { className: "filter-pills" });
+    const opts = [{ id: "all", label: "All Domains (39)", color: "#FFFFFF" }, ...DATA.domains.map(d => ({ id: d.id, label: `${d.num} · ${d.short} (${d.skills.length})`, color: d.color }))];
+    for (const po of opts) {
+      pillBar.appendChild(el("button", {
+        type: "button",
+        className: `filter-pill${state.allSkillsFilter === po.id ? " active" : ""}`,
+        onClick: () => {
+          state.allSkillsFilter = po.id;
+          renderMain();
+        }
+      }, [
+        el("i", { style: `background:${po.color}` }),
+        po.label
+      ]));
+    }
+    head.appendChild(pillBar);
+
+    const domainsToShow = state.allSkillsFilter === "all"
+      ? DATA.domains
+      : DATA.domains.filter(d => d.id === state.allSkillsFilter);
+
+    for (const dom of domainsToShow) {
       const domSkills = DATA.skills.filter(s => s.domain === dom.id);
+      const totalRefs = domSkills.reduce((a, b) => a + (b.refCount || 0), 0);
       head.appendChild(el("h3", {
-        style: `margin:20px 0 10px;font-family:var(--font-mono);font-size:13px;color:${dom.color};letter-spacing:0.06em`,
-        text: `[ DOMAIN ${dom.num} ] ${dom.name.toUpperCase()} (${domSkills.length})`
+        style: `margin:22px 0 12px;font-family:var(--font-mono);font-size:14px;color:${brightTextColor(dom.color)};letter-spacing:0.06em`,
+        text: `[ DOMAIN ${dom.num} ] ${dom.name.toUpperCase()} (${domSkills.length} SKILLS · ${totalRefs} REFS)`
       }));
 
-      const grid = el("div", { className: "card-grid-2" });
-      for (const sk of domSkills) {
-        grid.appendChild(el("button", {
-          type: "button",
-          className: "tcard clickable",
-          style: `border-top:2px solid ${sk.color}`,
-          onClick: () => navigateTo({ type: "skill", slug: sk.slug })
-        }, [
-          el("div", { className: "tcard-top" }, [
-            el("span", { className: "tcard-tag", style: `color:${sk.color}`, text: dom.short.toUpperCase() }),
-            el("span", { className: "tcard-badge", text: `v${sk.version} · ${sk.refCount ? `${sk.refCount} REFS` : "CORE"}` })
-          ]),
-          el("h4", { className: "tcard-title", text: sk.title }),
-          el("p", { className: "tcard-desc", text: sk.description })
-        ]));
-      }
+      const grid = el("div", { className: "card-grid-2" }, domSkills.map((sk, idx) => buildSkillCard(sk, idx)));
       head.appendChild(grid);
     }
     stage.appendChild(head);
@@ -962,19 +1491,19 @@
     const dom = DATA.domains.find(d => d.id === sk.domain);
 
     const head = el("section", { className: "inspector-head", style: `border-top:3px solid ${sk.color}` });
-    const promptTxt = `Use ${sk.slug} for this task.\nInspect existing docs and constraints first, ask only missing consequential decisions, propose a scoped plan, and wait for my explicit approval before editing code or running external actions.`;
+    const promptTxt = activationPromptFor(sk);
     const tp = TOOL_PATHS[state.installTool];
     const installCmd = `cp -r agent-skills/skills/${sk.slug} my-project/${tp.proj}`;
 
     head.appendChild(el("div", { className: "inspector-top" }, [
-      el("div", {}, [
-        el("div", { className: "tcard-tag", style: `color:${sk.color}`, text: `[ DOMAIN ${dom.num} · ${dom.short.toUpperCase()} · v${sk.version} · ${sk.refCount || 0} REFS ]` }),
+      el("div", { style: "min-width:0;flex:1 1 320px" }, [
+        el("div", { className: "tcard-tag", style: `color:${brightTextColor(sk.color)}`, text: `[ DOMAIN ${dom.num} · ${dom.short.toUpperCase()} · v${sk.version} · ${sk.refCount || 0} REFS ]` }),
         el("h1", { className: "inspector-title", text: sk.title }),
-        el("p", { style: "margin:0;color:var(--text-secondary);font-size:13.5px;max-width:640px", text: sk.description })
+        el("p", { style: "margin:0;color:var(--text-secondary);font-size:15px;line-height:1.55;max-width:700px", text: sk.description })
       ]),
       el("div", { className: "inspector-actions" }, [
         el("button", { type: "button", className: "top-btn accent", text: "Copy Activation Prompt", onClick: () => copyText(promptTxt, `${sk.title} prompt copied`) }),
-        el("button", { type: "button", className: "top-btn", text: "Copy Install Cmd", onClick: () => copyText(installCmd, `Install command copied`) }),
+        el("button", { type: "button", className: "top-btn", text: "Copy Install Cmd", onClick: () => copyText(installCmd, "Install command copied") }),
         el("a", { className: "top-btn", href: `${REPO_URL}/blob/main/${sk.path}`, target: "_blank", rel: "noopener noreferrer", text: "GitHub ↗" })
       ])
     ]));
@@ -988,7 +1517,7 @@
     stage.appendChild(head);
 
     if (state.skillSubtab === "doc") {
-      stage.appendChild(renderMarkdown(sk.markdown));
+      stage.appendChild(renderMarkdown(sk.markdown, { withToc: true }));
     } else if (state.skillSubtab === "refs") {
       const box = el("section", { className: "sec-block" });
       if (sk.refs.length === 0) {
@@ -1004,35 +1533,35 @@
           }, [
             el("div", { className: "tcard-top" }, [
               el("span", { className: `method-tag ${r.kind.toLowerCase()}`, text: r.kind }),
-              el("span", { className: "count-pill", text: "OPEN ↗" })
+              el("span", { className: "count-pill", style: "color:var(--text-yellow)", text: "OPEN ↗" })
             ]),
-            el("div", { style: "font-weight:700;font-size:14px;color:var(--text-primary);margin-bottom:3px", text: r.title }),
-            el("div", { style: "font-family:var(--font-mono);font-size:11.5px;color:var(--text-muted)", text: r.file })
+            el("div", { style: "font-weight:700;font-size:15.5px;color:var(--text-primary);margin-bottom:4px", text: r.title }),
+            el("div", { style: "font-family:var(--font-mono);font-size:12.5px;color:var(--text-muted)", text: r.file })
           ]));
         }
         box.appendChild(grid);
       }
       stage.appendChild(box);
     } else {
+      const unixCmds = Object.values(TOOL_PATHS).map(t => `# ${t.name}\ncp -r agent-skills/skills/${sk.slug} my-project/${t.proj}`).join("\n\n");
+      const psCmds = Object.values(TOOL_PATHS).map(t => `# ${t.name} (PowerShell)\nCopy-Item -Recurse -Force "agent-skills\\skills\\${sk.slug}" "my-project\\${t.proj.replace(/\//g, "\\")}"`).join("\n\n");
+
       const ins = el("section", { className: "sec-block" }, [
         el("div", { className: "sec-kicker", text: "[ INSTALL & ACTIVATION ]" }),
         el("h2", { className: "sec-title", text: `Use ${sk.title} in your project` }),
         el("div", { className: "code-block-wrap" }, [
           el("div", { className: "code-block-bar" }, [
-            el("span", { text: "SHELL COPY COMMANDS (ALL 4 TOOLS)" }),
-            el("button", {
-              type: "button",
-              className: "mini-icon-btn",
-              text: "Copy",
-              onClick: () => copyText(
-                Object.values(TOOL_PATHS).map(t => `# ${t.name}\ncp -r agent-skills/skills/${sk.slug} my-project/${t.proj}`).join("\n\n"),
-                "Commands copied"
-              )
-            })
+            el("span", { text: "BASH / ZSH COPY COMMANDS (ALL 4 TOOLS)" }),
+            el("button", { type: "button", className: "mini-icon-btn", text: "Copy", onClick: () => copyText(unixCmds, "Bash commands copied") })
           ]),
-          el("pre", {}, el("code", {
-            text: Object.values(TOOL_PATHS).map(t => `# ${t.name}\ncp -r agent-skills/skills/${sk.slug} my-project/${t.proj}`).join("\n\n")
-          }))
+          el("pre", {}, el("code", { text: unixCmds }))
+        ]),
+        el("div", { className: "code-block-wrap" }, [
+          el("div", { className: "code-block-bar" }, [
+            el("span", { text: "WINDOWS POWERSHELL COPY COMMANDS" }),
+            el("button", { type: "button", className: "mini-icon-btn", text: "Copy", onClick: () => copyText(psCmds, "PowerShell commands copied") })
+          ]),
+          el("pre", {}, el("code", { text: psCmds }))
         ]),
         el("div", { className: "code-block-wrap" }, [
           el("div", { className: "code-block-bar" }, [
@@ -1051,12 +1580,12 @@
     const refObj = sk?.refs.find(r => r.file === file);
     const relPath = `skills/${slug}/references/${file}`;
 
-    const head = el("section", { className: "inspector-head" }, [
+    const head = el("section", { className: "inspector-head", style: `border-top:3px solid ${sk?.color || "var(--amber)"}` }, [
       el("div", { className: "inspector-top" }, [
-        el("div", {}, [
-          el("div", { className: "tcard-tag", style: `color:${sk?.color || "var(--amber)"}`, text: `[ ${sk?.title || slug} · ${refObj?.kind || "REF"} ]` }),
+        el("div", { style: "min-width:0;flex:1 1 320px" }, [
+          el("div", { className: "tcard-tag", style: `color:${sk?.color || "var(--text-amber)"}`, text: `[ ${sk?.title || slug} · ${refObj?.kind || "REF"} ]` }),
           el("h1", { className: "inspector-title", text: refObj?.title || file }),
-          el("div", { style: "font-family:var(--font-mono);font-size:12px;color:var(--text-muted)", text: relPath })
+          el("div", { style: "font-family:var(--font-mono);font-size:13px;color:var(--text-muted);overflow-wrap:anywhere", text: relPath })
         ]),
         el("div", { className: "inspector-actions" }, [
           el("button", { type: "button", className: "top-btn", text: "← Back to Skill", onClick: () => navigateTo({ type: "skill", slug }) }),
@@ -1070,7 +1599,7 @@
     stage.appendChild(bodySlot);
 
     if (state.refCache.has(relPath)) {
-      bodySlot.replaceWith(renderMarkdown(state.refCache.get(relPath)));
+      bodySlot.replaceWith(renderMarkdown(state.refCache.get(relPath), { withToc: true }));
       return;
     }
 
@@ -1084,10 +1613,10 @@
 
     if (md !== null) {
       state.refCache.set(relPath, md);
-      bodySlot.replaceWith(renderMarkdown(md));
+      bodySlot.replaceWith(renderMarkdown(md, { withToc: true }));
     } else {
       bodySlot.replaceChildren(
-        el("p", { text: "Direct file preview is unavailable in offline single-file mode." }),
+        el("p", { text: "Direct file preview is unavailable in offline mode." }),
         el("a", { className: "top-btn accent", href: `${REPO_URL}/blob/main/${relPath}`, target: "_blank", rel: "noopener noreferrer", text: `Read ${file} on GitHub ↗` })
       );
     }
@@ -1098,26 +1627,27 @@
     if (!doc) return;
     stage.appendChild(el("section", { className: "inspector-head" }, [
       el("div", { className: "inspector-top" }, [
-        el("div", {}, [
-          el("div", { className: "tcard-tag", style: "color:var(--amber)", text: `[ REPOSITORY DOC · ${doc.path} ]` }),
+        el("div", { style: "min-width:0;flex:1 1 320px" }, [
+          el("div", { className: "tcard-tag", style: "color:var(--text-amber)", text: `[ REPOSITORY DOC · ${doc.path} ]` }),
           el("h1", { className: "inspector-title", text: doc.title })
         ]),
         el("a", { className: "top-btn accent", href: `${REPO_URL}/blob/main/${doc.path}`, target: "_blank", rel: "noopener noreferrer", text: "Open on GitHub ↗" })
       ])
     ]));
-    stage.appendChild(renderMarkdown(doc.markdown));
+    stage.appendChild(renderMarkdown(doc.markdown, { withToc: true }));
   }
 
   function renderTemplates(stage) {
     const sec = el("section", { className: "sec-block" }, [
       el("div", { className: "sec-kicker", text: `[ PROJECT DOCUMENTATION TEMPLATES · v${DATA.templates.version} ]` }),
       el("h2", { className: "sec-title", text: "76 Baseline Worksheets + 6 Supplementary Templates" }),
-      el("p", { style: "margin:0 0 16px;font-size:13.5px;color:var(--text-secondary)", text: "Mapped in templates/project-template/manifest.json. Expand any category below for smooth inspection and direct GitHub links." })
+      el("p", { style: "margin:0 0 16px;font-size:15px;color:var(--text-secondary)", text: "Mapped in templates/project-template/manifest.json. Expand any category below for smooth inspection and direct GitHub links." })
     ]);
 
     const groups = new Map();
     for (const entry of DATA.templates.entries) {
-      const cat = entry.template_path.split("/")[0];
+      const tPath = String(entry.template || "");
+      const cat = entry.category || tPath.split("/")[0] || "other";
       if (!groups.has(cat)) groups.set(cat, []);
       groups.get(cat).push(entry);
     }
@@ -1135,36 +1665,46 @@
     const accGroup = el("div", { className: "accordion-group" });
     let first = true;
     for (const [cat, items] of groups.entries()) {
-      const det = el("details", { className: "smooth-acc", open: first ? "" : null }, [
+      const hasHighlight = state.highlightTemplate && items.some(it => (it.default_project_path || it.canonical_name || it.template) === state.highlightTemplate);
+      const det = el("details", { className: "smooth-acc", open: hasHighlight || (first && !state.highlightTemplate) ? "" : null }, [
         el("summary", { text: `[ ${String(items.length).padStart(2, "0")} ] ${catLabels[cat] || cat}` }),
         el("div", { className: "acc-body" }, [
-          el("ul", { style: "margin:6px 0 0;padding-left:18px" }, items.map(it => el("li", {}, [
-            el("a", {
-              href: `${REPO_URL}/blob/main/templates/project-template/${it.template_path}`,
-              target: "_blank",
-              rel: "noopener noreferrer",
-              text: it.recommended_path
-            }),
-            el("span", { style: "font-family:var(--font-mono);font-size:11.5px;color:var(--text-muted)", text: ` — ${it.template_path}` })
-          ])))
+          el("ul", { style: "margin:6px 0 0;padding-left:18px" }, items.map(it => {
+            const label = it.default_project_path || it.canonical_name || it.template;
+            const isHl = label === state.highlightTemplate;
+            return el("li", { style: isHl ? "background:rgba(250,204,21,0.14);padding:4px 6px;border-left:2px solid var(--yellow)" : null }, [
+              el("a", {
+                href: `${REPO_URL}/blob/main/templates/project-template/${it.template}`,
+                target: "_blank",
+                rel: "noopener noreferrer",
+                text: label
+              }),
+              el("span", { style: "font-family:var(--font-mono);font-size:12.5px;color:var(--text-muted)", text: ` - ${it.template}` })
+            ]);
+          }))
         ])
       ]);
       accGroup.appendChild(det);
       first = false;
     }
 
-    accGroup.appendChild(el("details", { className: "smooth-acc" }, [
+    const hasAddHl = state.highlightTemplate && DATA.templates.additional.some(it => (it.suggested_project_path || it.template) === state.highlightTemplate);
+    accGroup.appendChild(el("details", { className: "smooth-acc", open: hasAddHl ? "" : null }, [
       el("summary", { text: `[ +${DATA.templates.additional.length} ] Supplementary Worksheets` }),
       el("div", { className: "acc-body" }, [
-        el("ul", { style: "margin:6px 0 0;padding-left:18px" }, DATA.templates.additional.map(it => el("li", {}, [
-          el("a", {
-            href: `${REPO_URL}/blob/main/templates/project-template/${it.template_path}`,
-            target: "_blank",
-            rel: "noopener noreferrer",
-            text: it.id
-          }),
-          el("span", { style: "font-family:var(--font-mono);font-size:11.5px;color:var(--text-muted)", text: ` — ${it.template_path}` })
-        ])))
+        el("ul", { style: "margin:6px 0 0;padding-left:18px" }, DATA.templates.additional.map(it => {
+          const label = it.suggested_project_path || it.template;
+          const isHl = label === state.highlightTemplate;
+          return el("li", { style: isHl ? "background:rgba(250,204,21,0.14);padding:4px 6px;border-left:2px solid var(--yellow)" : null }, [
+            el("a", {
+              href: `${REPO_URL}/blob/main/templates/project-template/${it.template}`,
+              target: "_blank",
+              rel: "noopener noreferrer",
+              text: label
+            }),
+            el("span", { style: "font-family:var(--font-mono);font-size:12.5px;color:var(--text-muted)", text: ` - ${it.template}` })
+          ]);
+        }))
       ])
     ]));
 
@@ -1174,13 +1714,13 @@
 
   function renderWorkflow(stage) {
     const stages = [
-      { n: "01", title: "Idea & Discovery", color: "var(--red)", desc: "Project Orchestrator inspects existing docs and asks only missing consequential decisions." },
-      { n: "02", title: "Baseline Docs (76)", color: "var(--orange)", desc: "Populate applicable worksheets from templates/project-template/ without overwriting accepted files." },
-      { n: "GATE 1", title: "Owner Sign-Off Gate", color: "var(--red)", desc: "Execution stops before scaffolding, dependency install, or coding until the owner explicitly approves exact revisions." },
-      { n: "03", title: "Route Specialist Skills", color: "var(--amber)", desc: "Select the smallest useful skill set (frontend, backend, SaaS, Webflow, UI/UX, SEO) for authorized tasks." },
-      { n: "04", title: "Scoped Implementation", color: "var(--orange)", desc: "Build incrementally against approved baseline docs and record material changes via CHANGE-REQUEST.md." },
-      { n: "05", title: "Evidence Verification", color: "var(--yellow)", desc: "Verify against acceptance criteria and report PASS, FAIL, BLOCKED, NOT RUN, and N/A honestly." },
-      { n: "GATE 2", title: "Release Authorization Gate", color: "var(--yellow)", desc: "Git commits, pushes, merges, deployments, and public releases require separate explicit authorization." },
+      { n: "01", title: "Idea & Discovery", color: "var(--text-red)", desc: "Project Orchestrator inspects existing docs and asks only missing consequential decisions." },
+      { n: "02", title: "Baseline Docs (76)", color: "var(--text-orange)", desc: "Populate applicable worksheets from templates/project-template/ without overwriting accepted files." },
+      { n: "GATE 1", title: "Owner Sign-Off Gate", color: "var(--text-red)", desc: "Execution stops before scaffolding, dependency install, or coding until the owner explicitly approves exact revisions." },
+      { n: "03", title: "Route Specialist Skills", color: "var(--text-amber)", desc: "Select the smallest useful skill set (frontend, backend, SaaS, Webflow, UI/UX, SEO) for authorized tasks." },
+      { n: "04", title: "Scoped Implementation", color: "var(--text-orange)", desc: "Build incrementally against approved baseline docs and record material changes via CHANGE-REQUEST.md." },
+      { n: "05", title: "Evidence Verification", color: "var(--text-yellow)", desc: "Verify against acceptance criteria and report PASS, FAIL, BLOCKED, NOT RUN, and N/A honestly." },
+      { n: "GATE 2", title: "Release Authorization Gate", color: "var(--text-yellow)", desc: "Git commits, pushes, merges, deployments, and public releases require separate explicit authorization." },
     ];
 
     const sec = el("section", { className: "sec-block" }, [
@@ -1232,6 +1772,39 @@
     stage.appendChild(sec);
   }
 
+  function resolveHashNavigation() {
+    const hash = location.hash.replace(/^#/, "");
+    if (hash.startsWith("skill/")) {
+      const slug = hash.slice(6);
+      if (DATA.skills.some(s => s.slug === slug)) {
+        navigateTo({ type: "skill", slug }, { fromHash: true });
+        return true;
+      }
+    } else if (hash.startsWith("ref/")) {
+      const rest = hash.slice(4);
+      const slash = rest.indexOf("/");
+      if (slash !== -1) {
+        const slug = rest.slice(0, slash);
+        const file = rest.slice(slash + 1);
+        const sk = DATA.skills.find(s => s.slug === slug);
+        if (sk && sk.refs.some(r => r.file === file)) {
+          navigateTo({ type: "ref", slug, file }, { fromHash: true });
+          return true;
+        }
+      }
+    } else if (hash.startsWith("doc/")) {
+      const id = hash.slice(4);
+      if (DATA.docs.some(d => d.id === id)) {
+        navigateTo({ type: "doc", id }, { fromHash: true });
+        return true;
+      }
+    } else if (["composer", "all-skills", "templates", "workflow", "faq"].includes(hash)) {
+      navigateTo({ type: hash }, { fromHash: true });
+      return true;
+    }
+    return false;
+  }
+
   // ---------- Boot & Event Wiring ----------
   async function boot() {
     if (window.__STUDIO_DATA__) {
@@ -1240,34 +1813,143 @@
       const res = await fetch("./explorer-data.json");
       DATA = await res.json();
     }
+    buildSearchIndex();
 
-    // Search input
     const searchInput = document.getElementById("sidebar-search");
+    const clearSearchBtn = document.getElementById("btn-clear-search");
+    const liveDrop = document.getElementById("live-search-dropdown");
+
     searchInput.addEventListener("input", e => {
       state.query = e.target.value;
+      state.liveIdx = state.query.trim() ? 0 : -1;
+      if (clearSearchBtn) clearSearchBtn.hidden = !state.query;
       renderSidebar();
+      renderLiveDropdown();
     });
 
-    // Cmd/Ctrl+K or '/' focuses search
-    document.addEventListener("keydown", e => {
-      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+    searchInput.addEventListener("focus", () => {
+      if (searchInput.value.trim()) renderLiveDropdown();
+    });
+
+    searchInput.addEventListener("keydown", e => {
+      if (!liveDrop || liveDrop.hidden) return;
+      if (e.key === "ArrowDown") {
         e.preventDefault();
-        searchInput.focus();
-      } else if (e.key === "/" && document.activeElement !== searchInput && !["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName)) {
+        if (state.liveMatches.length) {
+          state.liveIdx = (state.liveIdx + 1) % state.liveMatches.length;
+          liveDrop.querySelectorAll(".cmd-item").forEach((n, j) => n.classList.toggle("selected", j === state.liveIdx));
+        }
+      } else if (e.key === "ArrowUp") {
         e.preventDefault();
-        searchInput.focus();
+        if (state.liveMatches.length) {
+          state.liveIdx = (state.liveIdx - 1 + state.liveMatches.length) % state.liveMatches.length;
+          liveDrop.querySelectorAll(".cmd-item").forEach((n, j) => n.classList.toggle("selected", j === state.liveIdx));
+        }
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        const chosen = state.liveMatches[state.liveIdx] || state.liveMatches[0];
+        if (chosen) {
+          liveDrop.hidden = true;
+          navigateTo(chosen.view);
+        }
+      } else if (e.key === "Escape") {
+        liveDrop.hidden = true;
+        searchInput.blur();
       }
     });
 
-    // Close open custom dropdowns on outside click
-    document.addEventListener("click", () => {
+    clearSearchBtn?.addEventListener("click", () => {
+      searchInput.value = "";
+      state.query = "";
+      clearSearchBtn.hidden = true;
+      renderSidebar();
+      renderLiveDropdown();
+      searchInput.focus();
+    });
+
+    const cmdInput = document.getElementById("cmd-input");
+    cmdInput?.addEventListener("input", () => {
+      state.paletteIdx = 0;
+      renderPaletteResults();
+    });
+
+    document.getElementById("cmd-clear-btn")?.addEventListener("click", () => {
+      if (!cmdInput) return;
+      cmdInput.value = "";
+      state.paletteIdx = 0;
+      renderPaletteResults();
+      cmdInput.focus();
+    });
+
+    document.querySelectorAll(".cmd-scope-btn").forEach(btn => {
+      btn.addEventListener("click", () => {
+        state.paletteScope = btn.dataset.scope || "all";
+        state.paletteIdx = 0;
+        document.querySelectorAll(".cmd-scope-btn").forEach(b => b.classList.toggle("active", b === btn));
+        renderPaletteResults();
+        cmdInput?.focus();
+      });
+    });
+
+    cmdInput?.addEventListener("keydown", e => {
+      if (e.key === "ArrowDown") {
+        e.preventDefault();
+        if (state.paletteMatches.length) {
+          state.paletteIdx = (state.paletteIdx + 1) % state.paletteMatches.length;
+          renderPaletteResults();
+        }
+      } else if (e.key === "ArrowUp") {
+        e.preventDefault();
+        if (state.paletteMatches.length) {
+          state.paletteIdx = (state.paletteIdx - 1 + state.paletteMatches.length) % state.paletteMatches.length;
+          renderPaletteResults();
+        }
+      } else if (e.key === "Enter") {
+        e.preventDefault();
+        const chosen = state.paletteMatches[state.paletteIdx] || state.paletteMatches[0];
+        if (chosen) {
+          closeCmdPalette();
+          navigateTo(chosen.view);
+        }
+      } else if (e.key === "Escape") {
+        e.preventDefault();
+        closeCmdPalette();
+      }
+    });
+
+    document.querySelectorAll("[data-cmd-close]").forEach(n => {
+      n.addEventListener("click", closeCmdPalette);
+    });
+    document.getElementById("btn-open-palette")?.addEventListener("click", () => openCmdPalette(searchInput.value));
+    document.getElementById("mobile-search-trigger")?.addEventListener("click", () => openCmdPalette(searchInput.value));
+    document.getElementById("rail-cmd-btn")?.addEventListener("click", () => openCmdPalette());
+    document.getElementById("btn-home-brand")?.addEventListener("click", () => navigateTo({ type: "overview" }));
+
+    document.addEventListener("keydown", e => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
+        e.preventDefault();
+        if (state.paletteOpen) closeCmdPalette();
+        else openCmdPalette(searchInput.value);
+      } else if (e.key === "/" && !state.paletteOpen && !["INPUT", "TEXTAREA"].includes(document.activeElement?.tagName)) {
+        e.preventDefault();
+        openCmdPalette();
+      } else if (e.key === "Escape" && state.paletteOpen) {
+        e.preventDefault();
+        closeCmdPalette();
+      }
+    });
+
+    document.addEventListener("click", e => {
       document.querySelectorAll(".dropdown-menu.open").forEach(m => {
         m.classList.remove("open");
         m.previousElementSibling?.setAttribute("aria-expanded", "false");
       });
+      const searchWrap = document.getElementById("topbar-search-wrap");
+      if (liveDrop && searchWrap && !searchWrap.contains(e.target)) {
+        liveDrop.hidden = true;
+      }
     });
 
-    // Sidebar Expand/Collapse All Folders
     document.getElementById("btn-expand-folders").addEventListener("click", () => {
       if (state.openDomains.size === DATA.domains.length) {
         state.openDomains.clear();
@@ -1278,8 +1960,7 @@
       renderSidebar();
     });
 
-    // Activity Rail clicks
-    document.querySelectorAll(".rail-btn").forEach(btn => {
+    document.querySelectorAll(".rail-btn[data-rail]").forEach(btn => {
       btn.addEventListener("click", () => {
         const target = btn.dataset.rail;
         if (target === "docs") navigateTo({ type: "doc", id: "installation" });
@@ -1287,32 +1968,47 @@
       });
     });
 
-    // Mobile drawer toggle
-    document.getElementById("mobile-menu-btn").addEventListener("click", () => {
-      document.getElementById("sidebar").classList.toggle("mobile-open");
+    document.querySelectorAll(".mbnav-btn[data-mbnav]").forEach(btn => {
+      btn.addEventListener("click", () => {
+        const target = btn.dataset.mbnav;
+        if (target === "search") openCmdPalette();
+        else navigateTo({ type: target });
+      });
     });
 
-    // Topbar Copy CLI button
+    document.getElementById("mobile-menu-btn").addEventListener("click", () => {
+      const sb = document.getElementById("sidebar");
+      setMobileDrawer(!sb.classList.contains("mobile-open"));
+    });
+    document.getElementById("sidebar-backdrop")?.addEventListener("click", () => setMobileDrawer(false));
+
     document.getElementById("btn-copy-clone").addEventListener("click", () => {
       copyText("npx @harshmakwana17/agent-skills add project-orchestrator vibe-coding", "CLI install command copied");
     });
 
-    // Support URL hash deep linking (#skill/technical-seo)
-    const hash = location.hash.replace(/^#/, "");
-    if (hash.startsWith("skill/")) {
-      const slug = hash.slice(6);
-      if (DATA.skills.some(s => s.slug === slug)) {
-        navigateTo({ type: "skill", slug });
-        return;
-      }
-    } else if (["composer", "all-skills", "templates", "workflow", "faq"].includes(hash)) {
-      navigateTo({ type: hash });
-      return;
+    // Lightweight RAF-throttled specular spotlight for fine-pointer desktop cards
+    if (window.matchMedia("(pointer: fine) and (prefers-reduced-motion: no-preference)").matches) {
+      const mainScroll = document.getElementById("main-scroll");
+      let rafId = 0;
+      mainScroll?.addEventListener("pointermove", e => {
+        const card = e.target.closest?.(".scard");
+        if (!card || rafId) return;
+        rafId = requestAnimationFrame(() => {
+          const rect = card.getBoundingClientRect();
+          card.style.setProperty("--mx", `${Math.round(e.clientX - rect.left)}px`);
+          card.style.setProperty("--my", `${Math.round(e.clientY - rect.top)}px`);
+          rafId = 0;
+        });
+      }, { passive: true });
     }
 
-    renderSidebar();
-    renderTabs();
-    renderMain();
+    window.addEventListener("hashchange", resolveHashNavigation);
+
+    if (!resolveHashNavigation()) {
+      renderSidebar();
+      renderTabs();
+      renderMain();
+    }
   }
 
   document.addEventListener("DOMContentLoaded", boot);

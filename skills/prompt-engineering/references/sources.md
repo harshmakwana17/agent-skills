@@ -26,10 +26,10 @@ Roadmap website: https://roadmap.sh/prompt-engineering
 
 Consult these for current capabilities when needed; the skill is not a substitute for model- or provider-specific documentation. Verified for authoring on 2026-12-08.
 
-- Agent Skills specification: https://agentskills.io/specification — portable skill layout and metadata; use task-specific references.
-- Google Antigravity skills: https://antigravity.google/docs/skills/ — supported installation and loading behavior; keep main skill body below the documented 24,000-byte preloaded limit.
-- OpenAI prompt engineering: https://developers.openai.com/api/docs/guides/prompt-engineering — model-dependent prompting and evaluation.
-- OpenAI reasoning best practices: https://developers.openai.com/api/docs/guides/reasoning-best-practices — prefer direct instructions and do not force reasoning transcripts.
-- Google Cloud prompting strategies: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-design-strategies — task context, output design and evaluation.
+- Agent Skills specification: https://agentskills.io/specification - portable skill layout and metadata; use task-specific references.
+- Google Antigravity skills: https://antigravity.google/docs/skills/ - supported installation and loading behavior; keep main skill body below the documented 24,000-byte preloaded limit.
+- OpenAI prompt engineering: https://developers.openai.com/api/docs/guides/prompt-engineering - model-dependent prompting and evaluation.
+- OpenAI reasoning best practices: https://developers.openai.com/api/docs/guides/reasoning-best-practices - prefer direct instructions and do not force reasoning transcripts.
+- Google Cloud prompting strategies: https://docs.cloud.google.com/gemini-enterprise-agent-platform/models/prompts/prompt-design-strategies - task context, output design and evaluation.
 
 Provider capabilities, prices, model IDs and limits change. Verify rather than hardcoding universal parameter recommendations. The PDF identifies techniques but does not specify a single best model, parameter value, evaluation threshold or production architecture.

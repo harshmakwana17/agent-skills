@@ -1,4 +1,4 @@
-# Page specification — [actual page name]
+# Page specification - [actual page name]
 
 - PAGE-ID: [ID]
 - Route / access: [approved sitemap entry]

@@ -16,22 +16,25 @@ Record meaningful changes to the library and each skill. Skill versions are inde
 - Add interactive Agent Skills Studio (`docs/index.html`, `docs/studio.css`, `docs/studio.js`, `docs/explorer-data.json`, `docs/sitemap.xml`, `docs/robots.txt`) featuring a left-sidebar IDE skill tree, smoothly animated dropdowns/accordions, live search, IDE tabs, safe Markdown inspector, and JSON-LD SEO/AEO/GEO metadata while keeping `README.md` intact.
 - Embed animated `assets/studio-showcase.svg` clickable preview and collapsible Explorer quick-jump tree directly inside `README.md`, linking to the live GitHub Pages Studio while preserving all 64 existing thermal cards and banners.
 - Upgrade `README.md` Skill Catalog into a GitHub-native collapsible IDE Skill Explorer framed by `assets/editor-frame-top.svg` and `assets/editor-frame-bottom.svg`, grouping all 39 thermal skill cards into 5 expandable domain folders with per-skill install command, activation prompt, and reference drawers.
+- Upgrade all 47 thermal SVG cards (`assets/cards/*.svg`), animate all 7 previously static telemetry banners (`categories-overview.svg`, `comparison-matrix.svg`, `inventory-grid.svg`, `templates-showcase.svg`, `repo-layout.svg`, `seo-aeo-geo-pillars.svg`, `editor-frame-bottom.svg`), and expand `README.md` with open 2-column animated card grids and compact per-domain CLI/reference drawers while fixing truncated multi-line YAML descriptions for `skill-creator`, `ai-research`, and `system-design`.
+- Upgrade Agent Skills Studio (`docs/index.html`, `docs/studio.css`, `docs/studio.js`, `docs/explorer-data.json`) with a global `⌘K` Command Palette across all 39 skills, 680 references, and 10 docs, interactive 5-domain and thermal skill cards on Overview, responsive thermal coverage chart scrolling, `SKILL.md` section jump outline, Windows PowerShell install commands, mobile sidebar backdrop, and synced `CHANGELOG.md` + `llms.txt` metadata.
+- Fix mobile Studio horizontal clipping/overflow (`min-width: 0` grid containment, wrapped `.telemetry-strip`, mobile bottom quick-nav, and `16px` search input), upgrade ranked 811-item search with instant live dropdown, scope filter chips (`All`, `Skills`, `Refs`, `Templates`, `Docs`), and keyword highlighting, boost dark-mode text color contrast and medium typography scale, and add compositor-only thermal specular card motion.
 - Adopt the MIT License (`LICENSE`) and update `README.md` license metadata.
 - Upgrade `docs/` (`index.html`, `og-image.png`, `llms.txt`, `sitemap.xml`, `studio.js`) with custom thermal `og:image`/`twitter:image`, pre-rendered semantic HTML for crawlers, `ItemList` + `HowTo` + `SoftwareSourceCode` + 7-question `FAQPage` JSON-LD, and an interactive **Skill Stack Composer** view.
 - Add zero-dependency NPM CLI package (`package.json` + `bin/cli.mjs`) supporting `list`, `add`, `templates`, `--tool`, `--global`, `--dry-run`, and `--force`.
 - Add GitHub Actions CI workflow (`.github/workflows/validate.yml`) to validate skill frontmatter, SVGs, relative links, template manifest, secrets, and CLI dry-run on every push and PR.
 
-### Webflow Development — 1.2.0
+### Webflow Development - 1.2.0
 
 - Require native Style Guide samples and verified shared classes before page construction. Cover heading styles, base buttons, variants, states and responsive values.
 - Add a Style Guide coverage worksheet and 12 scenarios for 60 total evaluation cases.
 
-### Webflow Development — 1.1.0
+### Webflow Development - 1.1.0
 
 - Add Swiper alongside Splide and the native Slider, with per-carousel selection, editable Div Blocks, CMS and slot placement, scoped controls and lifecycle examples.
 - Add a carousel worksheet and 12 evaluation scenarios, bringing the skill to 8 templates and 48 scenarios.
 
-### Webflow Development — 1.0.0
+### Webflow Development - 1.0.0
 
 - Add a Client-First workflow for native Webflow builds and HTML/CSS/JS conversions, including asset handoff, reusable components, slots, rem and clamp() sizing, sliders, motion and visual verification.
 - Include seven working templates and 36 behavioral scenarios for evaluation.
@@ -42,7 +45,7 @@ Record meaningful changes to the library and each skill. Skill versions are inde
 - Add installation, compatibility, skill standards, usage documentation, and a reusable skill template.
 - Add repository ignore rules.
 
-### Vibe Coding — 1.0.0 (existing skill)
+### Vibe Coding - 1.0.0 (existing skill)
 
 - Includes planning, modular development, documentation-first bootstrap, context management, debugging, Git safety, testing, security, and completion reporting.
 - Existing skill is preserved by the repository foundation update.

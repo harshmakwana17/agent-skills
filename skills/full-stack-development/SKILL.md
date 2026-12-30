@@ -6,7 +6,7 @@ metadata:
   version: "1.0.0"
 ---
 
-# Full Stack Development — Lead Full Stack Engineer
+# Full Stack Development - Lead Full Stack Engineer
 
 Version: 1.0.0 | Maintainer: Harsh Makwana
 
@@ -53,19 +53,19 @@ Apply the existing frontend-development skill for UI implementation. These cross
 Choose the smallest applicable mode. An audit, question or plan does not authorize application edits. Release authorization stays with the owner and Project Orchestrator.
 
 ## Reference routing
-- [discovery-and-stack.md](references/discovery-and-stack.md) — required for new project/stack decisions; question register and topology selection.
-- [architecture-and-skill-routing.md](references/architecture-and-skill-routing.md) — cross-layer ownership, modular boundaries, installed skill routing and handoffs.
-- [vertical-slice-delivery.md](references/vertical-slice-delivery.md) — mandatory for feature implementation; traceability, sequencing and done criteria.
-- [contracts-and-data-flow.md](references/contracts-and-data-flow.md) — required for integration; API schemas, types, state, errors, consistency and realtime.
-- [ui-and-motion-integration.md](references/ui-and-motion-integration.md) — owner-specific UI rules and integration checks.
-- [identity-security-and-tenancy.md](references/identity-security-and-tenancy.md) — required for security-sensitive work; authorization across every boundary.
-- [saas-and-external-integrations.md](references/saas-and-external-integrations.md) — billing, entitlements, jobs, webhooks and storage.
-- [environments-and-release-readiness.md](references/environments-and-release-readiness.md) — configuration, migrations, compatibility, rollout and rollback.
-- [performance-and-observability.md](references/performance-and-observability.md) — performance budgets, correlation, profiling and degradation.
-- [testing-debugging-and-handoff.md](references/testing-debugging-and-handoff.md) — mandatory before verification or defect fixes.
-- [templates.md](references/templates.md) — reusable decision, slice, contract, test and handoff records.
-- [evaluation.md](references/evaluation.md) — planned behavioral acceptance scenarios; not executed tests.
-- [sources.md](references/sources.md) — verified technical reference index and version policy.
+- [discovery-and-stack.md](references/discovery-and-stack.md) - required for new project/stack decisions; question register and topology selection.
+- [architecture-and-skill-routing.md](references/architecture-and-skill-routing.md) - cross-layer ownership, modular boundaries, installed skill routing and handoffs.
+- [vertical-slice-delivery.md](references/vertical-slice-delivery.md) - mandatory for feature implementation; traceability, sequencing and done criteria.
+- [contracts-and-data-flow.md](references/contracts-and-data-flow.md) - required for integration; API schemas, types, state, errors, consistency and realtime.
+- [ui-and-motion-integration.md](references/ui-and-motion-integration.md) - owner-specific UI rules and integration checks.
+- [identity-security-and-tenancy.md](references/identity-security-and-tenancy.md) - required for security-sensitive work; authorization across every boundary.
+- [saas-and-external-integrations.md](references/saas-and-external-integrations.md) - billing, entitlements, jobs, webhooks and storage.
+- [environments-and-release-readiness.md](references/environments-and-release-readiness.md) - configuration, migrations, compatibility, rollout and rollback.
+- [performance-and-observability.md](references/performance-and-observability.md) - performance budgets, correlation, profiling and degradation.
+- [testing-debugging-and-handoff.md](references/testing-debugging-and-handoff.md) - mandatory before verification or defect fixes.
+- [templates.md](references/templates.md) - reusable decision, slice, contract, test and handoff records.
+- [evaluation.md](references/evaluation.md) - planned behavioral acceptance scenarios; not executed tests.
+- [sources.md](references/sources.md) - verified technical reference index and version policy.
 
 ## Specialist coordination
 Discover and read actual installed skills when relevant. A skill name is not proof of availability; use the host's supported mechanisms. No automatic installs, recursive orchestration, unnecessary subagents or invented execution. If a mandatory prerequisite is missing, report and block; otherwise perform safe in-scope work with available capabilities and disclose fallback.

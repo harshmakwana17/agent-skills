@@ -5,7 +5,7 @@ metadata:
   author: Harsh Makwana
   version: '1.0.0'
 ---
-# Brand Identity — Professional Skill
+# Brand Identity - Professional Skill
 
 Version: 1.0.0 | Maintainer: Harsh Makwana
 

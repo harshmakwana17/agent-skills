@@ -5,7 +5,7 @@ metadata:
   author: Harsh Makwana
   version: "1.0.0"
 ---
-# Client-First Development — Senior Client-First & Component Architect
+# Client-First Development - Senior Client-First & Component Architect
 
 Version: 1.0.0 | Maintainer: Harsh Makwana
 
@@ -59,17 +59,17 @@ Project Orchestrator owns lifecycle, readiness and approval; Vibe Coding owns th
 | SYNC | Update guide and project records for approved changes |
 
 ## Reference routing
-- [discovery-and-activation.md](references/discovery-and-activation.md) — required for new projects and methodology decisions.
-- [naming-and-layout.md](references/naming-and-layout.md) — semantic class naming, layout and migration.
-- [tailwind-and-css-integration.md](references/tailwind-and-css-integration.md) — required for CSS choice, versions, theme mapping and examples.
-- [style-guide-first.md](references/style-guide-first.md) — required for guide scope, route and approval.
-- [components-and-variants.md](references/components-and-variants.md) — shared components, inventory and production usage.
-- [framework-architecture.md](references/framework-architecture.md) — React, Next.js and portable file structure.
-- [ui-motion-and-accessibility.md](references/ui-motion-and-accessibility.md) — mandatory UI interaction preferences and tests.
-- [verification-and-change-control.md](references/verification-and-change-control.md) — audits, change gates, tests and handoff.
-- [templates.md](references/templates.md) — reusable worksheets to insert into existing canonical files.
-- [evaluation.md](references/evaluation.md) — planned behavioral acceptance cases.
-- [sources.md](references/sources.md) — official references and adaptation boundary.
+- [discovery-and-activation.md](references/discovery-and-activation.md) - required for new projects and methodology decisions.
+- [naming-and-layout.md](references/naming-and-layout.md) - semantic class naming, layout and migration.
+- [tailwind-and-css-integration.md](references/tailwind-and-css-integration.md) - required for CSS choice, versions, theme mapping and examples.
+- [style-guide-first.md](references/style-guide-first.md) - required for guide scope, route and approval.
+- [components-and-variants.md](references/components-and-variants.md) - shared components, inventory and production usage.
+- [framework-architecture.md](references/framework-architecture.md) - React, Next.js and portable file structure.
+- [ui-motion-and-accessibility.md](references/ui-motion-and-accessibility.md) - mandatory UI interaction preferences and tests.
+- [verification-and-change-control.md](references/verification-and-change-control.md) - audits, change gates, tests and handoff.
+- [templates.md](references/templates.md) - reusable worksheets to insert into existing canonical files.
+- [evaluation.md](references/evaluation.md) - planned behavioral acceptance cases.
+- [sources.md](references/sources.md) - official references and adaptation boundary.
 
 ## Canonical documentation contributions
 Resolve real paths from the project index, not assumptions about root paths. Read PRD, REQUIREMENTS, DESIGN, BRAND-KIT, STYLE-GUIDE, COLORS, TYPOGRAPHY, SPACING, COMPONENTS, RESPONSIVE, ANIMATIONS, ACCESSIBILITY, NAMING, CSS-RULES, JS-RULES, ARCHITECTURE, DEPENDENCIES and relevant existing code. Record naming choice and version/profile in NAMING; CSS approach, layers, ownership and token mapping in CSS-RULES; route exposure, examples and review revision in STYLE-GUIDE; actual component APIs and consumers in COMPONENTS and applicable component docs; user answers and approval evidence in DECISIONS/PROJECT-STATE; requirements-to-tests traceability in TESTING/QA-CHECKLIST. Update TASKS, PROGRESS and CHANGELOG from actual evidence. Preserve intended requirements; propose changes rather than silently rewrite them. No duplicate 76-entry baseline or new mandatory documentation files.

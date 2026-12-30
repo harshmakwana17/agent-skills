@@ -9,45 +9,42 @@
   }
 </style></defs>
   <rect width="1200" height="296" fill="#050505" stroke="#222222" stroke-width="1.2"/>
-
   <text x="40" y="38" class="mono" font-size="11" font-weight="700" letter-spacing="1.4" fill="#F05A24">[ QUICK START · COMPATIBILITY ]</text>
   <text x="40" y="66" class="sans" font-size="22" font-weight="700" fill="#F5F5F5">Install only the skills you need in under 60 seconds</text>
 
-  
   <g transform="translate(40, 88)">
     <rect width="348" height="84" fill="#0A0A0A" stroke="#222222" stroke-width="1.2"/>
     <rect x="0" y="0" width="3" height="84" fill="#DC2626"/>
-    <rect x="18" y="20" width="8" height="8" fill="#DC2626"/>
+    <rect x="18" y="20" width="8" height="8" fill="#DC2626"><animate attributeName="opacity" values="0.35;1;0.35" dur="2.1s" repeatCount="indefinite"/></rect>
     <text x="34" y="28" class="mono" font-size="13" font-weight="700" fill="#F5F5F5">GOOGLE ANTIGRAVITY</text>
     <text x="18" y="50" class="mono" font-size="11" fill="#858585">Project: <tspan fill="#F5F5F5">.agents/skills/</tspan></text>
-    <text x="18" y="68" class="mono" font-size="11" fill="#858585">Global:  <tspan fill="#B5B5B5">~/.gemini/config/skills/</tspan></text>
+    <text x="18" y="68" class="mono" font-size="11" fill="#858585">Global:  <tspan fill="#B5B5BE">~/.gemini/config/skills/</tspan></text>
   </g>
   <g transform="translate(408, 88)">
     <rect width="348" height="84" fill="#0A0A0A" stroke="#222222" stroke-width="1.2"/>
     <rect x="0" y="0" width="3" height="84" fill="#F05A24"/>
-    <rect x="18" y="20" width="8" height="8" fill="#F05A24"/>
+    <rect x="18" y="20" width="8" height="8" fill="#F05A24"><animate attributeName="opacity" values="0.35;1;0.35" dur="2.4s" begin="0.3s" repeatCount="indefinite"/></rect>
     <text x="34" y="28" class="mono" font-size="13" font-weight="700" fill="#F5F5F5">CLAUDE CODE</text>
     <text x="18" y="50" class="mono" font-size="11" fill="#858585">Project: <tspan fill="#F5F5F5">.claude/skills/</tspan></text>
-    <text x="18" y="68" class="mono" font-size="11" fill="#858585">Global:  <tspan fill="#B5B5B5">~/.claude/skills/</tspan></text>
+    <text x="18" y="68" class="mono" font-size="11" fill="#858585">Global:  <tspan fill="#B5B5BE">~/.claude/skills/</tspan></text>
   </g>
   <g transform="translate(40, 188)">
     <rect width="348" height="84" fill="#0A0A0A" stroke="#222222" stroke-width="1.2"/>
     <rect x="0" y="0" width="3" height="84" fill="#F59E0B"/>
-    <rect x="18" y="20" width="8" height="8" fill="#F59E0B"/>
+    <rect x="18" y="20" width="8" height="8" fill="#F59E0B"><animate attributeName="opacity" values="0.35;1;0.35" dur="2.7s" begin="0.6s" repeatCount="indefinite"/></rect>
     <text x="34" y="28" class="mono" font-size="13" font-weight="700" fill="#F5F5F5">CURSOR</text>
     <text x="18" y="50" class="mono" font-size="11" fill="#858585">Project: <tspan fill="#F5F5F5">.cursor/skills/</tspan></text>
-    <text x="18" y="68" class="mono" font-size="11" fill="#858585">Global:  <tspan fill="#B5B5B5">~/.cursor/skills/</tspan></text>
+    <text x="18" y="68" class="mono" font-size="11" fill="#858585">Global:  <tspan fill="#B5B5BE">~/.cursor/skills/</tspan></text>
   </g>
   <g transform="translate(408, 188)">
     <rect width="348" height="84" fill="#0A0A0A" stroke="#222222" stroke-width="1.2"/>
     <rect x="0" y="0" width="3" height="84" fill="#FACC15"/>
-    <rect x="18" y="20" width="8" height="8" fill="#FACC15"/>
+    <rect x="18" y="20" width="8" height="8" fill="#FACC15"><animate attributeName="opacity" values="0.35;1;0.35" dur="3.0s" begin="0.9s" repeatCount="indefinite"/></rect>
     <text x="34" y="28" class="mono" font-size="13" font-weight="700" fill="#F5F5F5">OPENAI CODEX</text>
     <text x="18" y="50" class="mono" font-size="11" fill="#858585">Project: <tspan fill="#F5F5F5">.agents/skills/</tspan></text>
-    <text x="18" y="68" class="mono" font-size="11" fill="#858585">Global:  <tspan fill="#B5B5B5">~/.agents/skills/</tspan></text>
+    <text x="18" y="68" class="mono" font-size="11" fill="#858585">Global:  <tspan fill="#B5B5BE">~/.agents/skills/</tspan></text>
   </g>
 
-  <!-- Right terminal panel -->
   <g transform="translate(780, 88)">
     <rect width="380" height="184" fill="#0A0A0A" stroke="#222222" stroke-width="1.2"/>
     <rect width="380" height="28" fill="#0F0F0F" stroke="#222222" stroke-width="1"/>

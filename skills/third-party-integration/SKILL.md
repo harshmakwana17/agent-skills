@@ -5,7 +5,7 @@ metadata:
   author: Harsh Makwana
   version: "1.0.0"
 ---
-# Third-Party Integration — Professional Skill
+# Third-Party Integration - Professional Skill
 
 Version: 1.0.0 | Maintainer: Harsh Makwana
 
@@ -42,23 +42,23 @@ When the owner is unsure, present two or three compatible options with current o
 | VERIFY | Run real authorized checks and reconcile documentation |
 
 ## Reference routing
-- [discovery-and-provider-selection.md](references/discovery-and-provider-selection.md) — interviews and evidence-based provider comparison.
-- [integration-architecture.md](references/integration-architecture.md) — adapters, contracts, ownership and state machines.
-- [payment-and-subscriptions.md](references/payment-and-subscriptions.md) — payment lifecycle, reconciliation and entitlements.
-- [email-and-communication.md](references/email-and-communication.md) — email, SMS, WhatsApp, delivery and consent.
-- [ai-api-integration.md](references/ai-api-integration.md) — AI requests, streaming, tools, safety and quotas.
-- [cloud-storage-and-media.md](references/cloud-storage-and-media.md) — private objects, upload validation and lifecycle.
-- [crm-and-automation.md](references/crm-and-automation.md) — identity mapping, sync, automation and conflict handling.
-- [analytics-and-tracking.md](references/analytics-and-tracking.md) — consent, events, privacy and attribution.
-- [cms-search-and-external-services.md](references/cms-search-and-external-services.md) — CMS, search, maps, scheduling, realtime and monitoring.
-- [webhooks-and-event-processing.md](references/webhooks-and-event-processing.md) — signature verification, durable inbox, replay and deduplication.
-- [credentials-and-security.md](references/credentials-and-security.md) — secrets, OAuth, least privilege and external input security.
-- [cost-and-usage-management.md](references/cost-and-usage-management.md) — budgets, atomic quotas and usage reconciliation.
-- [reliability-and-error-handling.md](references/reliability-and-error-handling.md) — deadlines, bounded retries, queues and outages.
-- [testing-and-provider-migration.md](references/testing-and-provider-migration.md) — actual evidence, migration and handoff.
-- [templates.md](references/templates.md) — reusable planning and verification records.
-- [evaluation.md](references/evaluation.md) — planned behavioral acceptance cases, not executed tests.
-- [sources.md](references/sources.md) — official references and version verification policy.
+- [discovery-and-provider-selection.md](references/discovery-and-provider-selection.md) - interviews and evidence-based provider comparison.
+- [integration-architecture.md](references/integration-architecture.md) - adapters, contracts, ownership and state machines.
+- [payment-and-subscriptions.md](references/payment-and-subscriptions.md) - payment lifecycle, reconciliation and entitlements.
+- [email-and-communication.md](references/email-and-communication.md) - email, SMS, WhatsApp, delivery and consent.
+- [ai-api-integration.md](references/ai-api-integration.md) - AI requests, streaming, tools, safety and quotas.
+- [cloud-storage-and-media.md](references/cloud-storage-and-media.md) - private objects, upload validation and lifecycle.
+- [crm-and-automation.md](references/crm-and-automation.md) - identity mapping, sync, automation and conflict handling.
+- [analytics-and-tracking.md](references/analytics-and-tracking.md) - consent, events, privacy and attribution.
+- [cms-search-and-external-services.md](references/cms-search-and-external-services.md) - CMS, search, maps, scheduling, realtime and monitoring.
+- [webhooks-and-event-processing.md](references/webhooks-and-event-processing.md) - signature verification, durable inbox, replay and deduplication.
+- [credentials-and-security.md](references/credentials-and-security.md) - secrets, OAuth, least privilege and external input security.
+- [cost-and-usage-management.md](references/cost-and-usage-management.md) - budgets, atomic quotas and usage reconciliation.
+- [reliability-and-error-handling.md](references/reliability-and-error-handling.md) - deadlines, bounded retries, queues and outages.
+- [testing-and-provider-migration.md](references/testing-and-provider-migration.md) - actual evidence, migration and handoff.
+- [templates.md](references/templates.md) - reusable planning and verification records.
+- [evaluation.md](references/evaluation.md) - planned behavioral acceptance cases, not executed tests.
+- [sources.md](references/sources.md) - official references and version verification policy.
 
 ## Engineering standards
 ### 1. Integration architecture and contracts

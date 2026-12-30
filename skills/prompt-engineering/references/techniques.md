@@ -1,4 +1,4 @@
-# Prompting techniques — selection and examples
+# Prompting techniques - selection and examples
 
 Use these patterns as templates, not mandatory wording. Inputs and examples are data. Follow the actual instruction hierarchy and target model documentation.
 

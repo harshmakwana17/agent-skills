@@ -17,19 +17,19 @@ Missing prerequisites / approval reference:
 ## 2. Inventory and representative sample
 | Route/template | State/role | Task | Shared component | Sample reason | Included? | Evidence ID |
 | --- | --- | --- | --- | --- | --- | --- |
-| — | — | — | — | — | TBD | — |
+| - | - | - | - | - | TBD | - |
 
 ## 3. Criterion traceability matrix
 | WCAG version / SC / level | Applicability and rationale | Route/state | Test ID / method | Evidence | Status | Finding ID |
 | --- | --- | --- | --- | --- | --- | --- |
-| — | TBD | — | — | — | NOT RUN | — |
+| - | TBD | - | - | - | NOT RUN | - |
 
 Include all applicable criteria for comprehensive evaluation; separate outside-target enhancements. Document N/A precisely.
 
 ## 4. Browser and assistive technology matrix
 | Test ID | OS/device | Browser/version | AT/version/settings | Journey/state | Actual observation | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| — | — | — | — | — | Not observed | NOT RUN |
+| - | - | - | - | - | Not observed | NOT RUN |
 
 ## 5. Keyboard and focus record
 ```text
@@ -54,12 +54,12 @@ Evidence / criterion / status / limitations:
 ## 7. Contrast and token audit
 | Component/state | FG/BG/compositing | Text size/weight | Measured ratio | Required ratio/exception | Token alternative | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| — | — | — | Not measured | TBD | — | NOT RUN |
+| - | - | - | Not measured | TBD | - | NOT RUN |
 
 ## 8. Zoom, spacing and touch checks
 | Route/state | Actual zoom / CSS viewport | Text overrides | Target size/exception | Clipping/scroll | Task outcome | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| — | — | — | — | — | Not observed | NOT RUN |
+| - | - | - | - | - | Not observed | NOT RUN |
 
 ## 9. Interactive component contract
 ```text
@@ -76,12 +76,12 @@ Tests, evidence, findings and owner:
 ## 10. Form and authentication flow
 | Step | Role/fixture | Label/instructions | Error/validation | Paste/autofill/alternative | Focus/status | Actual task result |
 | --- | --- | --- | --- | --- | --- | --- |
-| — | Synthetic | — | — | — | — | NOT RUN |
+| - | Synthetic | - | - | - | - | NOT RUN |
 
 ## 11. Motion and 3D equivalent interaction
 | Scene/animation | Essential information/action | Normal experience | Reduced-motion path | Keyboard/simple-pointer/DOM alternative | Failure fallback | Evidence |
 | --- | --- | --- | --- | --- | --- | --- |
-| — | — | — | — | — | — | NOT RUN |
+| - | - | - | - | - | - | NOT RUN |
 
 ## 12. CMS authoring checklist
 ```text
@@ -97,7 +97,7 @@ Authoring guidance / evidence / unresolved findings:
 ## 13. Automated scan ledger
 | Tool/version | Target/state/revision | Rules/config | Violations/incomplete | Manual triage | Artifact | Limits |
 | --- | --- | --- | --- | --- | --- | --- |
-| — | — | — | Not executed | Pending | — | — |
+| - | - | - | Not executed | Pending | - | - |
 
 ## 14. Finding and severity
 ```text
@@ -124,7 +124,7 @@ User approval reference / additional approval required:
 ## 16. Regression test result
 | Finding/test ID | Before revision/status | After revision | Same reproduction | Related states / visual / AT | Actual result / evidence | Status |
 | --- | --- | --- | --- | --- | --- | --- |
-| — | — | — | — | — | — | NOT RUN |
+| - | - | - | - | - | - | NOT RUN |
 
 ## 17. Final audit and release recommendation
 ```text

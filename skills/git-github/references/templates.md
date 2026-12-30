@@ -2,7 +2,7 @@
 
 These twelve worksheets are examples, not additional required project files. Place populated records in the existing canonical documentation or approved PR/release draft. Replace placeholders with verified facts; leave unresolved items TBD and mark blockers. Never record a hypothetical approval as actual. Never include secrets or raw private transcripts.
 
-## T01 — Repository discovery (GIT-WORKFLOW / DECISIONS)
+## T01 - Repository discovery (GIT-WORKFLOW / DECISIONS)
 ```text
 Repository root / owner / name:
 Local Git version / approved tool:
@@ -14,7 +14,7 @@ CI and hosting triggers:
 Missing decision IDs / blockers:
 ```
 
-## T02 — Preflight and workspace ownership (PROJECT-STATE)
+## T02 - Preflight and workspace ownership (PROJECT-STATE)
 ```text
 Task / approved doc and plan revision:
 Worktree / current branch / HEAD:
@@ -25,7 +25,7 @@ Remote evidence timestamp / freshness:
 Isolation or stop decision:
 ```
 
-## T03 — Branch or worktree proposal (GIT-WORKFLOW)
+## T03 - Branch or worktree proposal (GIT-WORKFLOW)
 ```text
 Purpose / task ID:
 Base branch and verified SHA:
@@ -36,7 +36,7 @@ Preservation and cleanup plan:
 Authorization needed / actual reference:
 ```
 
-## T04 — Scoped commit review (TASKS / PROGRESS)
+## T04 - Scoped commit review (TASKS / PROGRESS)
 ```text
 Repo / branch / current HEAD:
 Approved paths or hunks:
@@ -50,7 +50,7 @@ Requested action: stage/commit exact scope
 Actual approval reference or pending:
 ```
 
-## T05 — Push review (GIT-WORKFLOW / PROJECT-STATE)
+## T05 - Push review (GIT-WORKFLOW / PROJECT-STATE)
 ```text
 Repository / remote / redacted push destination:
 Source SHA / exact remote ref:
@@ -62,7 +62,7 @@ Push authorization / production authorization if applicable:
 Observed remote result / unknown or partial outcomes:
 ```
 
-## T06 — Pull request draft
+## T06 - Pull request draft
 ```markdown
 ## Scope
 - Requirement/task:
@@ -84,7 +84,7 @@ Observed remote result / unknown or partial outcomes:
 - Unresolved findings:
 ```
 
-## T07 — Merge authorization (DECISIONS)
+## T07 - Merge authorization (DECISIONS)
 ```text
 PR / repo / head SHA / base:
 Current required checks / reviews / rules:
@@ -95,7 +95,7 @@ Merge approval evidence / scope:
 Observed result SHA / branch cleanup not authorized by merge alone:
 ```
 
-## T08 — Recovery or conflict plan (GIT-WORKFLOW / KNOWN-ISSUES)
+## T08 - Recovery or conflict plan (GIT-WORKFLOW / KNOWN-ISSUES)
 ```text
 Operation / failure / impacted refs and paths:
 Working/index/untracked ownership:
@@ -107,7 +107,7 @@ Separate approvals:
 Verification and residual risk:
 ```
 
-## T09 — Security incident record (SECURITY)
+## T09 - Security incident record (SECURITY)
 ```text
 Incident ID / redacted secret type and location:
 Affected commits/artifacts / access scope:
@@ -118,7 +118,7 @@ Approved cleanup actions:
 Verification / residual exposure:
 ```
 
-## T10 — CI and protection proposal (GIT-WORKFLOW / SECURITY)
+## T10 - CI and protection proposal (GIT-WORKFLOW / SECURITY)
 ```text
 Target repo/plan/permissions and protected refs:
 Hook scope / existing hooks / shared Git dir:
@@ -130,7 +130,7 @@ Isolated tests / observed results:
 Config diff and opt-in authorization:
 ```
 
-## T11 — Release candidate (CHANGELOG / DEPLOY)
+## T11 - Release candidate (CHANGELOG / DEPLOY)
 ```text
 Current version / proposed version / compatibility rationale:
 Candidate SHA / test evidence / open blockers:
@@ -142,7 +142,7 @@ Rollback and known issues:
 Observed tag/release/deploy identifiers:
 ```
 
-## T12 — Action handoff and authorization ledger (PROJECT-STATE / DECISIONS)
+## T12 - Action handoff and authorization ledger (PROJECT-STATE / DECISIONS)
 | Action | Exact target / revision | Approval evidence | Actual status | Verification |
 |---|---|---|---|---|
 | Implementation | TBD | None | Pending | Not run |
