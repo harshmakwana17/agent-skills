@@ -1,12 +1,11 @@
 /* ==========================================================================
-   Agent Skills — Luxury Cinematic Runtime (Lenis + GSAP 3.13 + SplitText)
-   Follows Harsh Makwana's gsap-motion-animation & ui-ux-design skills
+   Agent Skills — Swiss Architectural Studio Runtime (Lenis + GSAP 3.13)
+   Clean Minimal Motion · Zero Hover Scale/Lift · Zero Gradients
    ========================================================================== */
 (() => {
   "use strict";
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
-  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
@@ -16,8 +15,6 @@
     searchQuery: "",
     composerSkills: new Set(["project-orchestrator", "vibe-coding", "ui-ux-design", "gsap-motion-animation", "technical-seo"]),
     composerAgent: "antigravity",
-    terminalPaused: false,
-    tickerPaused: false,
     lenis: null,
   };
 
@@ -35,9 +32,7 @@
       await navigator.clipboard.writeText(text);
       if (btn) {
         btn.textContent = "Copied!";
-        setTimeout(() => {
-          btn.textContent = originalLabel;
-        }, 1600);
+        setTimeout(() => { btn.textContent = originalLabel; }, 1600);
       }
     } catch {
       if (btn) btn.textContent = "Select & Copy";
@@ -60,7 +55,7 @@
       let s = escHtml(text);
       s = s.replace(/`([^`]+)`/g, "<code>$1</code>");
       s = s.replace(/\*\*([^*]+)\*\*/g, "<strong>$1</strong>");
-      s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" style="color:var(--amber);text-decoration:underline;">$1</a>');
+      s = s.replace(/\[([^\]]+)\]\((https?:\/\/[^)]+)\)/g, '<a href="$2" target="_blank" rel="noopener noreferrer" style="color:var(--orange);text-decoration:underline;">$1</a>');
       return s;
     };
 
@@ -124,10 +119,20 @@
     onScroll();
   }
 
-  /* ---------- Ambient Neural Constellation Canvas ---------- */
-  function initHeroCanvas() {
-    const canvas = $("#hero-canvas");
-    if (!canvas || reducedMotion.matches) return;
+  /* ---------- Row 03: Signal Orange Pixel-Matrix Wave + Active Trace Cycle ---------- */
+  function initPixelMatrix() {
+    const canvas = $("#pixel-canvas");
+    const nodes = $$(".trace-node");
+    if (nodes.length) {
+      let activeIdx = 0;
+      setInterval(() => {
+        if (reducedMotion.matches) return;
+        nodes.forEach((n, i) => n.classList.toggle("is-active", i === activeIdx));
+        activeIdx = (activeIdx + 1) % nodes.length;
+      }, 2200);
+    }
+
+    if (!canvas) return;
     const ctx = canvas.getContext("2d");
     if (!ctx) return;
 
@@ -135,9 +140,7 @@
     let height = 0;
     let rafId = null;
     let isVisible = true;
-    const pointer = { x: 0.5, y: 0.5 };
-    const nodes = [];
-    const COUNT = 52;
+    let phase = 0;
 
     function resize() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -148,161 +151,51 @@
       ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
     }
 
-    function seed() {
-      nodes.length = 0;
-      for (let i = 0; i < COUNT; i++) {
-        nodes.push({
-          x: Math.random() * width,
-          y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.34,
-          vy: (Math.random() - 0.5) * 0.34,
-          r: 1.2 + Math.random() * 1.9,
-          hue: i % 3 === 0 ? "rgba(253, 230, 138, 0.72)" : "rgba(240, 90, 36, 0.62)",
-        });
+    function drawFrame() {
+      ctx.clearRect(0, 0, width, height);
+      const cell = 10;
+      const size = 6;
+      const cols = Math.floor(width / cell);
+      const rows = Math.floor(height / cell);
+      const mid = cols / 2;
+
+      for (let c = 0; c < cols; c++) {
+        const distNorm = Math.abs(c - mid) / Math.max(1, mid);
+        const envelope = Math.max(0.08, 1 - distNorm * 1.15);
+        const wave = Math.sin(c * 0.22 - phase) * 0.25 + 0.75;
+        const maxRows = Math.round(rows * envelope * wave);
+
+        for (let r = 0; r < maxRows; r++) {
+          const y = height - (r + 1) * cell;
+          // Crisp checkerboard fade near top edge (matching reference image)
+          if (r > maxRows - 3 && (c + r) % 2 === 0) continue;
+          ctx.fillStyle = r < 2 ? "#ff4d00" : r < 5 ? "#ff6826" : "#ff9b6e";
+          ctx.fillRect(c * cell + 2, y + 2, size, size);
+        }
       }
     }
 
-    function draw() {
+    function loop() {
       if (!isVisible || document.hidden || reducedMotion.matches) {
         rafId = null;
         return;
       }
-      ctx.clearRect(0, 0, width, height);
-      const px = (pointer.x - 0.5) * 24;
-      const py = (pointer.y - 0.5) * 24;
-
-      for (let i = 0; i < nodes.length; i++) {
-        const a = nodes[i];
-        a.x += a.vx;
-        a.y += a.vy;
-        if (a.x < 0 || a.x > width) a.vx *= -1;
-        if (a.y < 0 || a.y > height) a.vy *= -1;
-
-        for (let j = i + 1; j < nodes.length; j++) {
-          const b = nodes[j];
-          const dist = Math.hypot(a.x - b.x, a.y - b.y);
-          if (dist < 150) {
-            const alpha = (1 - dist / 150) * 0.22;
-            ctx.strokeStyle = `rgba(240, 90, 36, ${alpha.toFixed(3)})`;
-            ctx.lineWidth = 1;
-            ctx.beginPath();
-            ctx.moveTo(a.x + px * 0.4, a.y + py * 0.4);
-            ctx.lineTo(b.x + px * 0.4, b.y + py * 0.4);
-            ctx.stroke();
-          }
-        }
-
-        ctx.fillStyle = a.hue;
-        ctx.beginPath();
-        ctx.arc(a.x + px * 0.65, a.y + py * 0.65, a.r, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      rafId = requestAnimationFrame(draw);
+      phase += 0.035;
+      drawFrame();
+      rafId = requestAnimationFrame(loop);
     }
 
     resize();
-    seed();
-    rafId = requestAnimationFrame(draw);
+    drawFrame();
+    if (!reducedMotion.matches) rafId = requestAnimationFrame(loop);
 
-    window.addEventListener("resize", () => { resize(); seed(); });
-    window.addEventListener("pointermove", (e) => {
-      pointer.x = e.clientX / Math.max(1, window.innerWidth);
-      pointer.y = e.clientY / Math.max(1, window.innerHeight);
-    }, { passive: true });
-
-    const heroEl = $("#hero");
-    if (heroEl && "IntersectionObserver" in window) {
+    window.addEventListener("resize", () => { resize(); drawFrame(); });
+    if ("IntersectionObserver" in window) {
       new IntersectionObserver((entries) => {
         isVisible = entries[0].isIntersecting;
-        if (isVisible && !rafId && !reducedMotion.matches) rafId = requestAnimationFrame(draw);
-      }, { threshold: 0.05 }).observe(heroEl);
+        if (isVisible && !rafId && !reducedMotion.matches) rafId = requestAnimationFrame(loop);
+      }, { threshold: 0.05 }).observe(canvas);
     }
-  }
-
-  /* ---------- Interactive Live Terminal Showcase ---------- */
-  function initTerminalShowcase() {
-    const body = $("#terminal-body");
-    const toggleBtn = $("#terminal-toggle");
-    const copyBtn = $("#terminal-copy");
-    if (!body) return;
-
-    const scenes = [
-      {
-        cmd: "npx @harshmakwana17/agent-skills install gsap-motion-animation ui-ux-design",
-        lines: [
-          { cls: "term-dim", text: "Resolving @harshmakwana17/agent-skills@1.0.0..." },
-          { cls: "term-ok", text: "✓ Found 39 portable skills · 680 reference guides" },
-          { cls: "term-ok", text: "✓ Installed gsap-motion-animation (v1.0.0) → .agent/skills/" },
-          { cls: "term-ok", text: "✓ Installed ui-ux-design (v1.0.0) → .agent/skills/" },
-          { cls: "term-warn", text: "→ Ready for Antigravity, Claude Code, Cursor & Codex." },
-        ],
-      },
-      {
-        cmd: "npx @harshmakwana17/agent-skills init --target claude",
-        lines: [
-          { cls: "term-dim", text: "Bootstrapping documentation-first project workspace..." },
-          { cls: "term-ok", text: "✓ Linked Project Orchestrator (v1.1.0) & Vibe Coding (v1.0.0)" },
-          { cls: "term-ok", text: "✓ Staged 76 baseline entries + 6 supplementary records" },
-          { cls: "term-warn", text: "→ Gate: DISCOVERY mode active. Awaiting owner approval." },
-        ],
-      },
-      {
-        cmd: "npx @harshmakwana17/agent-skills info technical-seo",
-        lines: [
-          { cls: "term-dim", text: "Skill: Technical SEO (v1.0.0) · Domain: 05 Search & Delivery" },
-          { cls: "term-ok", text: "✓ Core Web Vitals, JSON-LD @graph, Crawlability, AEO & GEO" },
-          { cls: "term-ok", text: "✓ 16 specialist reference guides bundled" },
-          { cls: "term-warn", text: "→ Run `install technical-seo` to equip your agent." },
-        ],
-      },
-    ];
-
-    let idx = 0;
-    const renderScene = (i) => {
-      const s = scenes[i];
-      body.innerHTML =
-        `<span class="term-line"><span class="term-prompt">$</span> ${escHtml(s.cmd)}</span>` +
-        s.lines.map((l) => `<span class="term-line ${l.cls}">${escHtml(l.text)}</span>`).join("");
-      if (copyBtn) copyBtn.dataset.cmd = s.cmd;
-    };
-
-    renderScene(0);
-
-    const timer = setInterval(() => {
-      if (state.terminalPaused || reducedMotion.matches) return;
-      idx = (idx + 1) % scenes.length;
-      renderScene(idx);
-    }, 4500);
-
-    if (toggleBtn) {
-      toggleBtn.addEventListener("click", () => {
-        state.terminalPaused = !state.terminalPaused;
-        toggleBtn.textContent = state.terminalPaused ? "Play" : "Pause";
-      });
-    }
-    if (copyBtn) {
-      copyBtn.addEventListener("click", () => {
-        copyText(copyBtn.dataset.cmd || scenes[idx].cmd, copyBtn, "Copy");
-      });
-    }
-    window.addEventListener("beforeunload", () => clearInterval(timer), { once: true });
-  }
-
-  /* ---------- Spotlight Bento (Pure Editorial CSS Hover — No Tilt/Scale) ---------- */
-  function initSpotlightCards() {
-    // Handled via crisp CSS border + top-bar scaleX sweep + underline reveal
-  }
-
-  /* ---------- Accessible Ticker Control ---------- */
-  function initTicker() {
-    const wrap = $("#ticker-wrap");
-    const btn = $("#ticker-toggle");
-    if (!wrap || !btn) return;
-    btn.addEventListener("click", () => {
-      state.tickerPaused = !state.tickerPaused;
-      wrap.classList.toggle("is-paused", state.tickerPaused);
-      btn.textContent = state.tickerPaused ? "Play Ticker" : "Pause Ticker";
-    });
   }
 
   /* ---------- Catalog, Composer & Modals ---------- */
@@ -324,7 +217,7 @@
       );
     });
 
-    if (countEl) countEl.textContent = `Showing ${list.length} of ${state.data.skills.length} skills`;
+    if (countEl) countEl.textContent = `SHOWING ${list.length} OF ${state.data.skills.length} SKILLS`;
 
     if (!list.length) {
       grid.innerHTML = `<div class="tpl-card" style="grid-column:1/-1;text-align:center;"><h3>No matching skills</h3><p>Try clearing your search or switching domain filters.</p></div>`;
@@ -334,7 +227,7 @@
     grid.innerHTML = list
       .map(
         (s) => `
-      <button type="button" class="skill-card" data-slug="${escHtml(s.slug)}" style="--card-accent:${escHtml(s.color || "#f05a24")}">
+      <button type="button" class="skill-card" data-slug="${escHtml(s.slug)}">
         <div>
           <div class="skill-card-head">
             <span class="skill-domain-tag">${escHtml(s.tag || s.domain.toUpperCase())}</span>
@@ -344,7 +237,7 @@
           <p>${escHtml(s.description)}</p>
         </div>
         <div class="skill-card-foot">
-          <span>${s.refCount || 0} reference guides</span>
+          <span>${s.refCount || 0} guides</span>
           <span class="skill-open-cue">Inspect SKILL.md →</span>
         </div>
       </button>`
@@ -373,7 +266,7 @@
     const stackBtn = $("#dialog-toggle-stack");
     const syncStackBtn = () => {
       const inStack = state.composerSkills.has(skill.slug);
-      stackBtn.textContent = inStack ? "✓ In Stack Composer" : "+ Add to Stack";
+      stackBtn.textContent = inStack ? "In Stack Composer" : "+ Add to Stack";
     };
     syncStackBtn();
     stackBtn.onclick = () => {
@@ -499,9 +392,9 @@
         <button type="button" class="cmdk-item" data-slug="${escHtml(s.slug)}">
           <div>
             <strong>${escHtml(s.title)}</strong>
-            <div style="font-size:0.8rem;color:var(--text-2);font-family:var(--font-mono);">${escHtml(s.slug)} · ${s.refCount} guides</div>
+            <div style="font-size:0.78rem;color:var(--ink-soft);font-family:var(--font-mono);">${escHtml(s.slug)} · ${s.refCount} guides</div>
           </div>
-          <span style="font-family:var(--font-mono);font-size:0.76rem;color:var(--amber);">Open ↵</span>
+          <span style="font-family:var(--font-mono);font-size:0.74rem;color:var(--orange);">Open ↵</span>
         </button>`
         )
         .join("");
@@ -547,7 +440,6 @@
       let lenis = null;
       let tick = null;
 
-      // 1. Mount Lenis Smooth Scroll on GSAP single ticker (per scrolltrigger-and-lenis.md)
       if (typeof window.Lenis !== "undefined") {
         lenis = new window.Lenis({
           autoRaf: false,
@@ -560,7 +452,6 @@
         gsap.ticker.add(tick);
         gsap.ticker.lagSmoothing(0);
 
-        // Smooth anchor navigation via Lenis
         $$('a[href^="#"]').forEach((anchor) => {
           anchor.addEventListener("click", (e) => {
             const href = anchor.getAttribute("href");
@@ -568,13 +459,13 @@
             const target = $(href);
             if (target) {
               e.preventDefault();
-              lenis.scrollTo(target, { offset: -74 });
+              lenis.scrollTo(target, { offset: -64 });
             }
           });
         });
       }
 
-      // 2. Signature SplitText Masked Line Reveals (per splittext-and-mask-reveals.md)
+      // Signature SplitText Masked Line Reveals (per splittext-and-mask-reveals.md)
       const heroTitle = $("#hero-title");
       if (heroTitle && hasSplit) {
         window.SplitText.create(heroTitle, {
@@ -583,10 +474,10 @@
           autoSplit: true,
           onSplit(self) {
             return gsap.from(self.lines, {
-              yPercent: 108,
+              yPercent: 105,
               opacity: 0,
-              duration: 1.05,
-              stagger: 0.11,
+              duration: 0.95,
+              stagger: 0.1,
               ease: "power4.out",
               clearProps: "transform,opacity",
             });
@@ -595,17 +486,16 @@
       }
 
       gsap.from(".hero-stagger", {
-        y: 22,
+        y: 16,
         opacity: 0,
-        duration: 0.78,
-        stagger: 0.08,
-        delay: 0.15,
+        duration: 0.65,
+        stagger: 0.07,
+        delay: 0.12,
         ease: "power3.out",
         clearProps: "transform,opacity",
       });
 
       if (hasST) {
-        // Section headings SplitText on scroll
         $$(".split-heading").forEach((heading) => {
           if (hasSplit) {
             window.SplitText.create(heading, {
@@ -616,111 +506,29 @@
                 return gsap.from(self.lines, {
                   yPercent: 105,
                   opacity: 0,
-                  duration: 0.82,
-                  stagger: 0.09,
+                  duration: 0.78,
+                  stagger: 0.08,
                   ease: "power3.out",
                   clearProps: "transform,opacity",
-                  scrollTrigger: { trigger: heading, start: "top 86%", once: true },
+                  scrollTrigger: { trigger: heading, start: "top 88%", once: true },
                 });
               },
-            });
-          } else {
-            gsap.from(heading, {
-              y: 24,
-              opacity: 0,
-              duration: 0.75,
-              ease: "power3.out",
-              clearProps: "transform,opacity",
-              scrollTrigger: { trigger: heading, start: "top 86%", once: true },
             });
           }
         });
 
-        // Hero subtle scrubbed parallax depth on scroll exit
-        const heroStage = $(".hero-stage");
-        if (heroStage) {
-          gsap.to(heroStage, {
-            yPercent: -8,
-            scale: 0.97,
-            opacity: 0.3,
-            ease: "none",
-            scrollTrigger: {
-              trigger: "#hero",
-              start: "top top",
-              end: "bottom top",
-              scrub: true,
-            },
-          });
-        }
-
-        // Scrubbed workflow laser spine
-        const spineFill = $("#workflow-spine-fill");
-        const stepsWrap = $("#workflow-steps");
-        if (spineFill && stepsWrap) {
-          gsap.to(spineFill, {
-            scaleY: 1,
-            ease: "none",
-            scrollTrigger: {
-              trigger: stepsWrap,
-              start: "top 72%",
-              end: "bottom 75%",
-              scrub: true,
-            },
-          });
-        }
-
-        // Animated stat counters
-        $$("[data-count]").forEach((el) => {
-          const target = parseInt(el.dataset.count, 10);
-          const suffix = el.dataset.suffix || "";
-          const obj = { val: 0 };
-          gsap.to(obj, {
-            val: target,
-            duration: 1.3,
-            ease: "power2.out",
-            scrollTrigger: { trigger: el, start: "top 88%", once: true },
-            onUpdate: () => { el.textContent = `${Math.round(obj.val)}${suffix}`; },
-          });
-        });
-
-        // Card group staggers
         $$(".gsap-group").forEach((group) => {
           const items = $$(".gsap-item", group);
           if (!items.length) return;
           gsap.from(items, {
-            y: 28,
+            y: 18,
             opacity: 0,
-            duration: 0.72,
-            stagger: 0.07,
+            duration: 0.6,
+            stagger: 0.05,
             ease: "power3.out",
             clearProps: "transform,opacity",
-            scrollTrigger: { trigger: group, start: "top 86%", once: true },
+            scrollTrigger: { trigger: group, start: "top 88%", once: true },
           });
-        });
-      }
-
-      // 3. Ambient Cursor Halo + Magnetic Buttons (Desktop fine pointer)
-      if (finePointer.matches) {
-        const halo = $("#cursor-halo");
-        if (halo) {
-          const xTo = gsap.quickTo(halo, "x", { duration: 0.55, ease: "power3.out" });
-          const yTo = gsap.quickTo(halo, "y", { duration: 0.55, ease: "power3.out" });
-          window.addEventListener("pointermove", (e) => {
-            halo.classList.add("is-active");
-            xTo(e.clientX);
-            yTo(e.clientY);
-          }, { passive: true });
-        }
-
-        $$(".magnetic").forEach((el) => {
-          const mx = gsap.quickTo(el, "x", { duration: 0.3, ease: "power2.out" });
-          const my = gsap.quickTo(el, "y", { duration: 0.3, ease: "power2.out" });
-          el.addEventListener("pointermove", (e) => {
-            const r = el.getBoundingClientRect();
-            mx((e.clientX - (r.left + r.width / 2)) * 0.22);
-            my((e.clientY - (r.top + r.height / 2)) * 0.22);
-          }, { passive: true });
-          el.addEventListener("pointerleave", () => { mx(0); my(0); });
         });
       }
 
@@ -737,10 +545,7 @@
   /* ---------- Bootstrap ---------- */
   async function boot() {
     initScrollProgressFallback();
-    initHeroCanvas();
-    initTerminalShowcase();
-    initSpotlightCards();
-    initTicker();
+    initPixelMatrix();
     initComposerControls();
     initCommandPalette();
 
@@ -767,7 +572,7 @@
         if (btn.classList.contains("domain-jump")) {
           const cat = $("#catalog");
           if (cat) {
-            if (state.lenis) state.lenis.scrollTo(cat, { offset: -74 });
+            if (state.lenis) state.lenis.scrollTo(cat, { offset: -64 });
             else cat.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth" });
           }
         }
