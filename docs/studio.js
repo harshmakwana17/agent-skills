@@ -448,7 +448,10 @@
         });
         state.lenis = lenis;
         if (hasST) lenis.on("scroll", window.ScrollTrigger.update);
-        tick = (seconds) => lenis.raf(seconds * 1000);
+        tick = (seconds) => {
+          lenis.raf(seconds * 1000);
+          if (state.threeTick) state.threeTick(seconds);
+        };
         gsap.ticker.add(tick);
         gsap.ticker.lagSmoothing(0);
 
@@ -463,6 +466,11 @@
             }
           });
         });
+      } else {
+        tick = (seconds) => {
+          if (state.threeTick) state.threeTick(seconds);
+        };
+        gsap.ticker.add(tick);
       }
 
       // Hero SplitText reveal — auto-reverts on complete so descenders never clip
@@ -530,15 +538,21 @@
           });
         });
 
-        const monumentSvg = $("#footer-monument-svg");
-        if (monumentSvg) {
-          gsap.from(monumentSvg, {
-            yPercent: 35,
+        const monumentWord = $("#footer-monument-word");
+        if (monumentWord) {
+          gsap.from(".monument-text, .monument-square", {
+            yPercent: 32,
+            opacity: 0,
             duration: 0.85,
+            stagger: 0.09,
             ease: "power3.out",
-            clearProps: "transform",
-            scrollTrigger: { trigger: monumentSvg, start: "top 98%", once: true },
+            clearProps: "transform,opacity",
+            scrollTrigger: { trigger: monumentWord, start: "top 96%", once: true },
           });
+        }
+
+        if (state.threeInitScroll) {
+          state.threeInitScroll();
         }
 
         if (document.fonts && document.fonts.ready) {
@@ -551,6 +565,9 @@
         if (lenis) {
           lenis.destroy();
           state.lenis = null;
+        }
+        if (state.threeDispose) {
+          state.threeDispose();
         }
       };
     });
@@ -832,14 +849,573 @@
     });
   }
 
+  /* ---------- Blueprint 82 Templates Interactive Inspector ---------- */
+  function initBlueprintInspector() {
+    const cards = $$("#templates .tpl-card[data-bp-layer]");
+    const layerEl = $("#bp-ins-layer");
+    const pathEl = $("#bp-ins-path");
+    const gateEl = $("#bp-ins-gate");
+    const barEl = $(".blueprint-inspector");
+    if (!cards.length || !layerEl || !pathEl || !gateEl) return;
+
+    const selectCard = (card, index) => {
+      cards.forEach((c) => {
+        const active = c === card;
+        c.classList.toggle("is-selected", active);
+        c.setAttribute("aria-pressed", active ? "true" : "false");
+      });
+      layerEl.textContent = card.dataset.bpLayer || "";
+      pathEl.textContent = card.dataset.bpPaths || "";
+      gateEl.textContent = card.dataset.bpGate || "";
+      state.selectedBlueprintLayer = index;
+
+      if (barEl && typeof window.gsap !== "undefined" && !reducedMotion.matches) {
+        window.gsap.fromTo([layerEl, pathEl, gateEl], { opacity: 0.42, y: 4 }, {
+          opacity: 1,
+          y: 0,
+          duration: 0.28,
+          stagger: 0.03,
+          ease: "power2.out",
+          clearProps: "transform,opacity",
+        });
+      }
+    };
+
+    cards.forEach((card, idx) => {
+      card.addEventListener("click", () => selectCard(card, idx));
+      card.addEventListener("keydown", (e) => {
+        if (e.key === "Enter" || e.key === " ") {
+          e.preventDefault();
+          selectCard(card, idx);
+        }
+      });
+    });
+  }
+
+  /* ---------- Full-Site Scroll-Driven Three.js 3D Control Plane ---------- */
+  function initThreeStage() {
+    const canvas = $("#three-stage");
+    const THREE = window.THREE;
+    if (!canvas || !THREE) return;
+
+    let renderer;
+    try {
+      renderer = new THREE.WebGLRenderer({
+        canvas,
+        alpha: true,
+        antialias: true,
+        powerPreference: "high-performance",
+      });
+    } catch {
+      return;
+    }
+
+    renderer.outputColorSpace = THREE.SRGBColorSpace;
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+    const scene = new THREE.Scene();
+    const camera = new THREE.PerspectiveCamera(34, window.innerWidth / window.innerHeight, 0.1, 100);
+    camera.position.set(0, 0, 10.6);
+    camera.lookAt(0, 0, 0);
+
+    // Architectural studio lighting (Warm key + cool fill + subtle orange rim)
+    const ambient = new THREE.AmbientLight(0xf7f6f2, 1.35);
+    const keyLight = new THREE.DirectionalLight(0xfffdf8, 1.9);
+    keyLight.position.set(6, 8, 7);
+    const rimLight = new THREE.DirectionalLight(0xff4d00, 1.05);
+    rimLight.position.set(-7, -3, 5);
+    const backLight = new THREE.DirectionalLight(0xe5e3dc, 0.85);
+    backLight.position.set(0, -6, -6);
+    scene.add(ambient, keyLight, rimLight, backLight);
+
+    // Strict ownership hierarchy:
+    // stageRoot (scroll screen-anchor x/y & scale)
+    //   -> choreoGroup (scroll macro orientation)
+    //     -> pointerGroup (damped pointer parallax)
+    //       -> idleGroup (ambient drift + structural sub-assemblies)
+    const stageRoot = new THREE.Group();
+    const choreoGroup = new THREE.Group();
+    const pointerGroup = new THREE.Group();
+    const idleGroup = new THREE.Group();
+    scene.add(stageRoot);
+    stageRoot.add(choreoGroup);
+    choreoGroup.add(pointerGroup);
+    pointerGroup.add(idleGroup);
+
+    const coreGroup = new THREE.Group();
+    const orbitalGroup = new THREE.Group();
+    const platesGroup = new THREE.Group();
+    idleGroup.add(coreGroup, orbitalGroup, platesGroup);
+
+    const geometries = [];
+    const materials = [];
+    const trackGeo = (g) => { geometries.push(g); return g; };
+    const trackMat = (m) => { materials.push(m); return m; };
+
+    // 1. Core Control-Plane Architecture (Derived from Swiss Pixel Cross Mark)
+    const orangeMat = trackMat(new THREE.MeshStandardMaterial({
+      color: 0xff4d00,
+      roughness: 0.34,
+      metalness: 0.14,
+      emissive: 0x3b1200,
+      emissiveIntensity: 0.25,
+    }));
+    const inkMat = trackMat(new THREE.MeshStandardMaterial({
+      color: 0x161616,
+      roughness: 0.45,
+      metalness: 0.22,
+    }));
+    const paperMat = trackMat(new THREE.MeshStandardMaterial({
+      color: 0xffffff,
+      roughness: 0.55,
+      metalness: 0.06,
+      transparent: true,
+      opacity: 0.9,
+    }));
+
+    const lineInkColor = new THREE.Color(0x111111);
+    const lineLightColor = new THREE.Color(0xf7f6f2);
+    const lineOrangeColor = new THREE.Color(0xff4d00);
+
+    const inkEdgeMat = trackMat(new THREE.LineBasicMaterial({ color: lineInkColor.clone(), transparent: true, opacity: 0.24 }));
+    const orangeEdgeMat = trackMat(new THREE.LineBasicMaterial({ color: lineOrangeColor.clone(), transparent: true, opacity: 0.72 }));
+
+    const coreGeo = trackGeo(new THREE.BoxGeometry(0.68, 0.68, 0.68));
+    const coreMesh = new THREE.Mesh(coreGeo, orangeMat);
+    const coreEdges = new THREE.LineSegments(trackGeo(new THREE.EdgesGeometry(coreGeo)), inkEdgeMat);
+    coreGroup.add(coreMesh, coreEdges);
+
+    // 4 Cardinal Ink Blocks + 4 Diagonal Orange Nodes
+    const cardinalNodes = [];
+    const cardinalGeo = trackGeo(new THREE.BoxGeometry(0.36, 0.36, 0.36));
+    const cardinalEdgesGeo = trackGeo(new THREE.EdgesGeometry(cardinalGeo));
+    [
+      [0, 0.72, 0],
+      [0, -0.72, 0],
+      [0.72, 0, 0],
+      [-0.72, 0, 0],
+    ].forEach(([bx, by, bz]) => {
+      const node = new THREE.Group();
+      node.add(new THREE.Mesh(cardinalGeo, inkMat));
+      node.add(new THREE.LineSegments(cardinalEdgesGeo, orangeEdgeMat));
+      node.position.set(bx, by, bz);
+      node.userData.basePos = new THREE.Vector3(bx, by, bz);
+      node.userData.dir = new THREE.Vector3(bx, by, bz).normalize();
+      coreGroup.add(node);
+      cardinalNodes.push(node);
+    });
+
+    const diagNodes = [];
+    const diagGeo = trackGeo(new THREE.BoxGeometry(0.22, 0.22, 0.22));
+    [
+      [0.48, 0.48, 0.36],
+      [-0.48, 0.48, -0.36],
+      [0.48, -0.48, -0.36],
+      [-0.48, -0.48, 0.36],
+    ].forEach(([bx, by, bz]) => {
+      const node = new THREE.Mesh(diagGeo, orangeMat);
+      node.position.set(bx, by, bz);
+      node.userData.basePos = new THREE.Vector3(bx, by, bz);
+      node.userData.dir = new THREE.Vector3(bx, by, bz).normalize();
+      coreGroup.add(node);
+      diagNodes.push(node);
+    });
+
+    // 2. Five Domain Architectural Frames (Correspond to 5 Agent Skills Domains)
+    const orbitalRings = [];
+    const ringScales = [1.58, 1.92, 2.26, 2.58, 2.9];
+    const ringNodeGeo = trackGeo(new THREE.BoxGeometry(0.09, 0.09, 0.09));
+    ringScales.forEach((size, idx) => {
+      const ringHolder = new THREE.Group();
+      const box = trackGeo(new THREE.BoxGeometry(size, size, 0.03));
+      const wireMat = trackMat(new THREE.LineBasicMaterial({
+        color: idx % 2 === 0 ? lineInkColor.clone() : lineOrangeColor.clone(),
+        transparent: true,
+        opacity: idx % 2 === 0 ? 0.22 : 0.42,
+      }));
+      const frame = new THREE.LineSegments(trackGeo(new THREE.EdgesGeometry(box)), wireMat);
+      ringHolder.add(frame);
+
+      const pip = new THREE.Mesh(ringNodeGeo, orangeMat);
+      pip.position.set(size * 0.5, size * 0.5, 0);
+      ringHolder.add(pip);
+
+      ringHolder.rotation.set(idx * 0.28, idx * 0.36, idx * 0.19);
+      ringHolder.userData.baseRot = ringHolder.rotation.clone();
+      ringHolder.userData.wireMat = wireMat;
+      ringHolder.userData.isAccent = idx % 2 !== 0;
+      ringHolder.userData.idx = idx;
+      orbitalGroup.add(ringHolder);
+      orbitalRings.push(ringHolder);
+    });
+
+    // 3. Modular Blueprint Architectural Plates (1 InstancedMesh Draw Call = 24 Slabs)
+    const PLATE_COUNT = 24;
+    const plateGeo = trackGeo(new THREE.BoxGeometry(1.15, 0.045, 0.78));
+    const platesMesh = new THREE.InstancedMesh(plateGeo, paperMat, PLATE_COUNT);
+    platesMesh.instanceMatrix.setUsage(THREE.DynamicDrawUsage);
+    platesGroup.add(platesMesh);
+
+    const dummy = new THREE.Object3D();
+    const plateColWhite = new THREE.Color(0xffffff);
+    const plateColSlate = new THREE.Color(0x282828);
+    const plateColOrange = new THREE.Color(0xff4d00);
+
+    // Viewport & Scroll State (Strict Single Writer)
+    const metrics = {
+      width: window.innerWidth,
+      height: window.innerHeight,
+      halfW: 1,
+      halfH: 1,
+      heroNormX: 0.48,
+      heroNormY: 0.05,
+      heroScale: 1,
+      isCompact: window.innerWidth <= 940,
+    };
+
+    const threeState = {
+      normX: 0.48,
+      normY: 0.05,
+      scale: 0.92,
+      rotX: 0.46,
+      rotY: -0.62,
+      rotZ: 0.08,
+      explode: 0.04,
+      ringSpread: 0.0,
+      platesSpread: 0.0,
+      darkBlend: 0.0,
+    };
+
+    const computeMetrics = () => {
+      metrics.width = window.innerWidth;
+      metrics.height = window.innerHeight;
+      metrics.isCompact = metrics.width <= 940;
+      camera.aspect = metrics.width / Math.max(metrics.height, 1);
+      camera.updateProjectionMatrix();
+      renderer.setSize(metrics.width, metrics.height, false);
+      renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+
+      metrics.halfH = Math.tan(THREE.MathUtils.degToRad(camera.fov * 0.5)) * camera.position.z;
+      metrics.halfW = metrics.halfH * camera.aspect;
+
+      const bayEl = $(".hero-3d-bay");
+      if (bayEl) {
+        const rect = bayEl.getBoundingClientRect();
+        const centerX = rect.left + rect.width * 0.5;
+        const absTop = rect.top + window.scrollY;
+        const centerAbsY = absTop + rect.height * 0.5;
+        metrics.heroNormX = (centerX / Math.max(metrics.width, 1)) * 2 - 1;
+        metrics.heroNormY = -((centerAbsY / Math.max(metrics.height, 1)) * 2 - 1);
+        const targetWorldH = (rect.height / Math.max(metrics.height, 1)) * (metrics.halfH * 2);
+        metrics.heroScale = Math.min(0.92, Math.max(0.46, targetWorldH / 4.35));
+      } else {
+        metrics.heroNormX = metrics.isCompact ? 0 : 0.46;
+        metrics.heroNormY = 0.04;
+        metrics.heroScale = metrics.isCompact ? 0.54 : 0.86;
+      }
+
+      if (!window.ScrollTrigger || reducedMotion.matches) {
+        threeState.normX = metrics.heroNormX;
+        threeState.normY = metrics.heroNormY;
+        threeState.scale = metrics.heroScale;
+      }
+    };
+
+    // Subtle damped pointer tracking
+    const pointerTarget = { x: 0, y: 0 };
+    const pointerCurrent = { x: 0, y: 0 };
+    const onPointerMove = (e) => {
+      if (reducedMotion.matches) return;
+      const rect = canvas.getBoundingClientRect();
+      if (!rect.width || !rect.height) return;
+      pointerTarget.x = ((e.clientX - rect.left) / rect.width) * 2 - 1;
+      pointerTarget.y = -((e.clientY - rect.top) / rect.height) * 2 + 1;
+    };
+    const onPointerLeave = () => {
+      pointerTarget.x = 0;
+      pointerTarget.y = 0;
+    };
+
+    window.addEventListener("pointermove", onPointerMove, { passive: true });
+    window.addEventListener("pointerleave", onPointerLeave, { passive: true });
+    window.addEventListener("blur", onPointerLeave);
+
+    let lastBadge = "";
+    let lastFooterTel = "";
+    let lastCamHud = "";
+    const phaseBadgeEl = $("#spatial-phase-badge");
+    const camReadoutEl = $("#spatial-cam-readout");
+    const footerTelEl = $("#footer-scroll-telemetry");
+
+    let contextLost = false;
+    const onContextLost = (e) => {
+      e.preventDefault();
+      contextLost = true;
+    };
+    const onContextRestored = () => {
+      contextLost = false;
+    };
+    canvas.addEventListener("webglcontextlost", onContextLost);
+    canvas.addEventListener("webglcontextrestored", onContextRestored);
+
+    let prevSec = 0;
+    let firstFrameDrawn = false;
+    const tmpColor = new THREE.Color();
+
+    const applySceneTransforms = (elapsedSec, dt) => {
+      // Root position & scale anchored smoothly to viewport normalized metrics
+      stageRoot.position.x = threeState.normX * metrics.halfW;
+      stageRoot.position.y = threeState.normY * metrics.halfH;
+      stageRoot.scale.setScalar(threeState.scale);
+
+      // Scroll-driven orientation
+      choreoGroup.rotation.set(threeState.rotX, threeState.rotY, threeState.rotZ);
+
+      // Smooth frame-rate independent pointer damping
+      const alpha = 1 - Math.exp(-5.5 * dt);
+      pointerCurrent.x += (pointerTarget.x - pointerCurrent.x) * alpha;
+      pointerCurrent.y += (pointerTarget.y - pointerCurrent.y) * alpha;
+      pointerGroup.rotation.y = pointerCurrent.x * 0.24;
+      pointerGroup.rotation.x = -pointerCurrent.y * 0.18;
+
+      // Ambient harmonic motion when active
+      if (!reducedMotion.matches) {
+        idleGroup.rotation.y = Math.sin(elapsedSec * 0.38) * 0.14 + elapsedSec * 0.11;
+        idleGroup.position.y = Math.sin(elapsedSec * 0.72) * 0.045;
+      }
+
+      // Explode Core Cardinal & Diagonal nodes cleanly
+      const ex = threeState.explode;
+      cardinalNodes.forEach((node) => {
+        node.position.copy(node.userData.basePos).addScaledVector(node.userData.dir, ex * 0.75);
+        node.rotation.z = ex * 0.45;
+      });
+      diagNodes.forEach((node) => {
+        node.position.copy(node.userData.basePos).addScaledVector(node.userData.dir, ex * 0.95);
+        node.rotation.y = ex * 0.8;
+      });
+
+      // Five Domain Architectural Rings + Dark/Light Material Adaptation
+      const darkB = threeState.darkBlend;
+      const spread = threeState.ringSpread;
+      orbitalRings.forEach((ring) => {
+        const idx = ring.userData.idx;
+        const bRot = ring.userData.baseRot;
+        ring.rotation.x = bRot.x + spread * (idx - 2) * 0.22;
+        ring.rotation.y = bRot.y + (reducedMotion.matches ? 0 : elapsedSec * 0.06 * (idx % 2 === 0 ? 1 : -1));
+        ring.rotation.z = bRot.z + spread * 0.35;
+        ring.scale.setScalar(1 + spread * idx * 0.055);
+        if (!ring.userData.isAccent) {
+          ring.userData.wireMat.color.lerpColors(lineInkColor, lineLightColor, darkB);
+          ring.userData.wireMat.opacity = 0.22 + darkB * 0.12;
+        }
+      });
+
+      // Instanced Blueprint Plates Stack (0 when collapsed in hero -> stacked architectural tower in #templates)
+      const pSpread = threeState.platesSpread;
+      const pulseBoost = state.selectedBlueprintLayer !== undefined ? (state.selectedBlueprintLayer / 5) * 0.25 : 0;
+      platesGroup.visible = pSpread > 0.02;
+      if (platesGroup.visible) {
+        const pAlpha = THREE.MathUtils.clamp(pSpread * 1.4, 0, 1);
+        paperMat.opacity = 0.86 * pAlpha;
+        for (let i = 0; i < PLATE_COUNT; i++) {
+          const tNorm = i / (PLATE_COUNT - 1) - 0.5;
+          const isOrangeLayer = i === Math.floor((state.selectedBlueprintLayer || 0) * 4) || i === 0 || i === PLATE_COUNT - 1;
+          dummy.position.set(
+            Math.sin(tNorm * Math.PI * 1.5) * 0.22 * pSpread,
+            tNorm * (1.85 + pSpread * 1.65),
+            Math.cos(tNorm * Math.PI) * 0.18 * pSpread
+          );
+          dummy.rotation.set(0.18 * pSpread, tNorm * (0.65 + pulseBoost), 0);
+          const s = (0.72 + Math.sin((i / PLATE_COUNT) * Math.PI) * 0.28) * pAlpha;
+          dummy.scale.set(s, s, s);
+          dummy.updateMatrix();
+          platesMesh.setMatrixAt(i, dummy.matrix);
+
+          if (isOrangeLayer) {
+            platesMesh.setColorAt(i, plateColOrange);
+          } else {
+            tmpColor.lerpColors(plateColWhite, plateColSlate, darkB * 0.72);
+            platesMesh.setColorAt(i, tmpColor);
+          }
+        }
+        platesMesh.instanceMatrix.needsUpdate = true;
+        if (platesMesh.instanceColor) platesMesh.instanceColor.needsUpdate = true;
+      }
+
+      // Live Telemetry HUD updates (only when strings change)
+      const az = Math.round((((threeState.rotY + idleGroup.rotation.y) * 180) / Math.PI) % 360);
+      const azDeg = String((az + 360) % 360).padStart(3, "0");
+      const elev = Math.round((threeState.rotX * 180) / Math.PI);
+      const telStr = `CAM AZIMUTH ${azDeg}° · ELEV ${elev}°`;
+      if (footerTelEl && telStr !== lastFooterTel) {
+        footerTelEl.textContent = telStr;
+        lastFooterTel = telStr;
+      }
+      if (camReadoutEl && telStr !== lastCamHud) {
+        camReadoutEl.textContent = `ELEV ${elev}° · AZIMUTH ${azDeg}°`;
+        lastCamHud = telStr;
+      }
+    };
+
+    const renderFrame = (elapsedSec) => {
+      if (contextLost || document.hidden) return;
+      const dt = prevSec ? Math.min(Math.max(elapsedSec - prevSec, 0.001), 0.05) : 0.016;
+      prevSec = elapsedSec;
+
+      applySceneTransforms(elapsedSec, dt);
+      renderer.render(scene, camera);
+
+      if (!firstFrameDrawn) {
+        firstFrameDrawn = true;
+        document.body.classList.add("has-webgl");
+      }
+    };
+
+    computeMetrics();
+    renderFrame(0);
+
+    const onResize = () => {
+      computeMetrics();
+      if (window.ScrollTrigger && !reducedMotion.matches) {
+        window.ScrollTrigger.refresh();
+      } else {
+        renderFrame(prevSec);
+      }
+    };
+    window.addEventListener("resize", onResize, { passive: true });
+
+    state.threeTick = (seconds) => {
+      renderFrame(seconds);
+    };
+
+    state.threeInitScroll = () => {
+      if (!window.gsap || !window.ScrollTrigger || reducedMotion.matches) return;
+      const gsap = window.gsap;
+
+      const tl = gsap.timeline({
+        paused: true,
+        defaults: { ease: "none" },
+      });
+
+      // Keyframe choreography mapped across document scroll (0 -> 1)
+      tl.set(threeState, {
+        normX: () => metrics.heroNormX,
+        normY: () => metrics.heroNormY,
+        scale: () => metrics.heroScale,
+        rotX: 0.46,
+        rotY: -0.62,
+        rotZ: 0.08,
+        explode: 0.04,
+        ringSpread: 0.0,
+        platesSpread: 0.0,
+        darkBlend: 0.0,
+      })
+      // Phase 1 -> 2: Hero into Row 05 Dark Core (open right void above metric grid)
+      .to(threeState, {
+        normX: () => (metrics.isCompact ? 0 : 0.48),
+        normY: 0.24,
+        scale: () => (metrics.isCompact ? 0.54 : 0.88),
+        rotX: 0.62,
+        rotY: 0.85,
+        rotZ: -0.14,
+        explode: 0.56,
+        ringSpread: 0.72,
+        platesSpread: 0.0,
+        darkBlend: 1.0,
+        duration: 0.14,
+      })
+      // Phase 2 -> 3: Row 05 -> Domains & 39-Skill Catalog
+      .to(threeState, {
+        normX: () => (metrics.isCompact ? 0 : 0.68),
+        normY: 0.04,
+        scale: () => (metrics.isCompact ? 0.52 : 0.84),
+        rotX: 0.34,
+        rotY: 2.55,
+        rotZ: 0.16,
+        explode: 0.82,
+        ringSpread: 1.0,
+        platesSpread: 0.18,
+        darkBlend: 0.0,
+        duration: 0.44,
+      })
+      // Phase 3 -> 4: Composer & Blueprint 82 Templates Stack (upper-right architectural void)
+      .to(threeState, {
+        normX: () => (metrics.isCompact ? 0 : 0.54),
+        normY: 0.26,
+        scale: () => (metrics.isCompact ? 0.56 : 0.9),
+        rotX: 0.54,
+        rotY: 4.15,
+        rotZ: -0.08,
+        explode: 0.32,
+        ringSpread: 0.42,
+        platesSpread: 1.0,
+        darkBlend: 0.0,
+        duration: 0.24,
+      })
+      // Phase 4 -> 5: FAQ -> Monumental Dark Horizon in Mega-Footer (below footer-cols)
+      .to(threeState, {
+        normX: () => (metrics.isCompact ? 0 : 0.48),
+        normY: -0.42,
+        scale: () => (metrics.isCompact ? 0.58 : 0.86),
+        rotX: 0.42,
+        rotY: 5.66,
+        rotZ: 0.06,
+        explode: 0.08,
+        ringSpread: 0.18,
+        platesSpread: 0.12,
+        darkBlend: 1.0,
+        duration: 0.18,
+      });
+
+      window.ScrollTrigger.create({
+        trigger: document.documentElement,
+        start: "top top",
+        end: "bottom bottom",
+        scrub: 0.65,
+        animation: tl,
+        invalidateOnRefresh: true,
+        onUpdate: (self) => {
+          const p = self.progress;
+          let badge = "01 · ASSEMBLED";
+          if (p >= 0.84) badge = "05 · HORIZON";
+          else if (p >= 0.58) badge = "04 · BLUEPRINT STACK";
+          else if (p >= 0.24) badge = "03 · 5 DOMAINS";
+          else if (p >= 0.06) badge = "02 · DARK CORE";
+
+          if (phaseBadgeEl && badge !== lastBadge) {
+            phaseBadgeEl.textContent = badge;
+            lastBadge = badge;
+          }
+        },
+      });
+    };
+
+    state.threeDispose = () => {
+      window.removeEventListener("pointermove", onPointerMove);
+      window.removeEventListener("pointerleave", onPointerLeave);
+      window.removeEventListener("blur", onPointerLeave);
+      window.removeEventListener("resize", onResize);
+      canvas.removeEventListener("webglcontextlost", onContextLost);
+      canvas.removeEventListener("webglcontextrestored", onContextRestored);
+      geometries.forEach((g) => g.dispose());
+      materials.forEach((m) => m.dispose());
+      if (platesMesh && typeof platesMesh.dispose === "function") platesMesh.dispose();
+      renderer.dispose();
+      document.body.classList.remove("has-webgl");
+    };
+  }
+
   /* ---------- Bootstrap ---------- */
   async function boot() {
     initScrollProgressFallback();
     initPixelMatrix();
     initComposerControls();
+    initBlueprintInspector();
     initCommandPalette();
     initSmoothFAQ();
     initLottieOrchestrator();
+    initThreeStage();
 
     $$("dialog").forEach((dlg) => {
       dlg.addEventListener("close", () => {

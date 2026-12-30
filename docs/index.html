@@ -418,6 +418,7 @@
   </script>
 </head>
 <body>
+  <canvas id="three-stage" aria-hidden="true"></canvas>
   <div class="scroll-progress" aria-hidden="true"></div>
 
   <!-- Clean Swiss Header -->
@@ -463,42 +464,66 @@
       </div>
     </div>
 
-    <!-- ROW 02: Clean Swiss Architectural Hero -->
+    <!-- ROW 02: Clean Swiss Architectural Hero + Open 3D Spatial Viewport -->
     <section class="band" aria-label="Introduction">
       <div class="rail-cell">02</div>
       <div class="band-content hero-inner">
-        <h1 id="hero-title" class="hero-title">
-          <svg class="hero-pixel-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
-            <rect x="10" y="2" width="4" height="4" fill="#111111"/>
-            <rect x="10" y="18" width="4" height="4" fill="#111111"/>
-            <rect x="2" y="10" width="4" height="4" fill="#111111"/>
-            <rect x="18" y="10" width="4" height="4" fill="#111111"/>
-            <rect x="5" y="5" width="3" height="3" fill="#ff4d00"/>
-            <rect x="16" y="5" width="3" height="3" fill="#ff4d00"/>
-            <rect x="5" y="16" width="3" height="3" fill="#ff4d00"/>
-            <rect x="16" y="16" width="3" height="3" fill="#ff4d00"/>
-            <rect x="10" y="10" width="4" height="4" fill="#111111"/>
-          </svg>Every skill.<br />
-          One <span class="mono-accent">control plane.</span>
-        </h1>
+        <div class="hero-stage-grid">
+          <div class="hero-copy-col">
+            <h1 id="hero-title" class="hero-title">
+              <svg class="hero-pixel-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+                <rect x="10" y="2" width="4" height="4" fill="#111111"/>
+                <rect x="10" y="18" width="4" height="4" fill="#111111"/>
+                <rect x="2" y="10" width="4" height="4" fill="#111111"/>
+                <rect x="18" y="10" width="4" height="4" fill="#111111"/>
+                <rect x="5" y="5" width="3" height="3" fill="#ff4d00"/>
+                <rect x="16" y="5" width="3" height="3" fill="#ff4d00"/>
+                <rect x="5" y="16" width="3" height="3" fill="#ff4d00"/>
+                <rect x="16" y="16" width="3" height="3" fill="#ff4d00"/>
+                <rect x="10" y="10" width="4" height="4" fill="#111111"/>
+              </svg>Every skill.<br />
+              One <span class="mono-accent">control plane.</span>
+            </h1>
 
-        <div class="hero-split hero-stagger">
-          <p class="hero-sub">
-            Discover, gate, and ship production software with AI agents from one structured library.
-            No ad-hoc prompt drift, no unverified edits, no guessing what your coding agent built.
-          </p>
+            <p class="hero-sub hero-stagger">
+              Discover, gate, and ship production software with AI agents from one structured library.
+              No ad-hoc prompt drift, no unverified edits, no guessing what your coding agent built.
+            </p>
 
-          <div class="hero-cta-block">
-            <div class="hero-cta-row">
-              <a href="#catalog" class="btn-primary-dark">Explore 39 Skills →</a>
-              <a href="./studio.html" class="link-editorial">Open IDE Studio ↗</a>
+            <div class="hero-cta-block hero-stagger">
+              <div class="hero-cta-row">
+                <a href="#catalog" class="btn-primary-dark">Explore 39 Skills →</a>
+                <a href="./studio.html" class="link-editorial">Open IDE Studio ↗</a>
+              </div>
+              <button type="button" id="hero-copy-npx" class="cli-copy-inline" title="Copy npm CLI command">
+                <span>$ npx @harshmakwana17/agent-skills</span>
+                <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                  <rect x="9" y="9" width="13" height="13"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+                </svg>
+              </button>
             </div>
-            <button type="button" id="hero-copy-npx" class="cli-copy-inline" title="Copy npm CLI command">
-              <span>$ npx @harshmakwana17/agent-skills</span>
-              <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
-                <rect x="9" y="9" width="13" height="13"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/>
+          </div>
+
+          <div class="hero-3d-bay hero-stagger" aria-hidden="true">
+            <div class="bay-hud-top">
+              <span>SPATIAL CORE // AXONOMETRIC</span>
+              <span id="spatial-phase-badge">01 · ASSEMBLED</span>
+            </div>
+            <div class="bay-crosshair">
+              <span class="bay-reticle tl"></span>
+              <span class="bay-reticle tr"></span>
+              <span class="bay-reticle bl"></span>
+              <span class="bay-reticle br"></span>
+              <svg class="bay-fallback-mark" viewBox="0 0 120 120" fill="none">
+                <polygon points="60,14 106,40 106,80 60,106 14,80 14,40" stroke="#d2cfc5" stroke-width="1"/>
+                <polygon points="60,30 88,46 88,74 60,90 32,74 32,46" stroke="#ff4d00" stroke-width="1.2"/>
+                <rect x="53" y="53" width="14" height="14" fill="#ff4d00"/>
               </svg>
-            </button>
+            </div>
+            <div class="bay-hud-bottom">
+              <span id="spatial-cam-readout">ELEV 22° · ORBIT SCROLL-LINKED</span>
+              <span>3D CONTROL PLANE</span>
+            </div>
           </div>
         </div>
       </div>
@@ -798,30 +823,39 @@
                 <div class="bp-stat-num">76</div>
                 <div class="bp-stat-label">Mandatory Baseline Docs</div>
               </div>
-              <span style="font-family:var(--font-mono);font-size:0.68rem;color:var(--orange);">SECTIONS 7.1–7.7</span>
+              <span class="bp-tag">SECTIONS 7.1–7.7</span>
             </div>
             <div class="bp-stat">
               <div>
                 <div class="bp-stat-num">06</div>
                 <div class="bp-stat-label">Governance &amp; State Records</div>
               </div>
-              <span style="font-family:var(--font-mono);font-size:0.68rem;color:var(--ink-soft);">GATE LOCK</span>
+              <span class="bp-tag muted">GATE LOCK</span>
             </div>
-            <div class="bp-stat">
-              <div>
-                <div class="bp-stat-num" style="font-size:0.86rem;">npx @harshmakwana17/agent-skills init</div>
+            <div class="bp-stat bp-stat-cli">
+              <div class="bp-cli-meta">
                 <div class="bp-stat-label">One-Command Workspace Scaffold</div>
+                <code class="bp-cli-cmd">$ npx @harshmakwana17/agent-skills init</code>
               </div>
               <button type="button" id="bp-copy-init" class="bp-init-btn">Copy init CLI</button>
             </div>
           </div>
 
+          <div class="blueprint-inspector" aria-live="polite">
+            <div class="bp-ins-head">
+              <span class="bp-ins-dot" aria-hidden="true"></span>
+              <span id="bp-ins-layer">LAYER 01 / 06 · ROOT CONTEXT (08 FILES)</span>
+            </div>
+            <div id="bp-ins-path" class="bp-ins-path">./CLAUDE.md · ./AGENTS.md · ./TASKS.md · ./PROGRESS.md · ./CHANGELOG.md</div>
+            <div id="bp-ins-gate" class="bp-ins-gate">Bootstraps repository rules before coding</div>
+          </div>
+
           <div class="templates-grid gsap-group">
-            <article class="tpl-card gsap-item">
+            <article class="tpl-card is-selected gsap-item" tabindex="0" role="button" aria-pressed="true" data-bp-layer="LAYER 01 / 06 · ROOT CONTEXT (08 FILES)" data-bp-paths="./CLAUDE.md · ./AGENTS.md · ./README.md · ./TASKS.md · ./PROGRESS.md · ./CHANGELOG.md" data-bp-gate="Locks repository rules &amp; session handoff state">
               <div>
                 <div class="tpl-top">
                   <span class="tpl-count">01 · ROOT CONTEXT</span>
-                  <span class="tpl-share">08 FILES</span>
+                  <span class="tpl-share">08 FILES · LAYER 01</span>
                 </div>
                 <h3>Project &amp; Agent Entry Points</h3>
                 <div class="tpl-chips">
@@ -834,11 +868,11 @@
               </div>
             </article>
 
-            <article class="tpl-card gsap-item">
+            <article class="tpl-card gsap-item" tabindex="0" role="button" aria-pressed="false" data-bp-layer="LAYER 02 / 06 · PLANNING (12 FILES)" data-bp-paths="docs/planning/PRD.md · docs/planning/ARCHITECTURE.md · docs/planning/SCOPE.md · docs/planning/DECISIONS.md" data-bp-gate="Freezes requirements, ADRs &amp; bounded scope">
               <div>
                 <div class="tpl-top">
                   <span class="tpl-count">02 · PLANNING</span>
-                  <span class="tpl-share">12 FILES</span>
+                  <span class="tpl-share">12 FILES · LAYER 02</span>
                 </div>
                 <h3>Product &amp; Architecture</h3>
                 <div class="tpl-chips">
@@ -851,11 +885,11 @@
               </div>
             </article>
 
-            <article class="tpl-card gsap-item">
+            <article class="tpl-card gsap-item" tabindex="0" role="button" aria-pressed="false" data-bp-layer="LAYER 03 / 06 · DESIGN SYSTEM (11 FILES)" data-bp-paths="docs/design/DESIGN.md · docs/design/COLORS.md · docs/design/TYPOGRAPHY.md · docs/design/ANIMATIONS.md · docs/design/ACCESSIBILITY.md" data-bp-gate="Enforces Swiss tokens, motion budgets &amp; WCAG AA">
               <div>
                 <div class="tpl-top">
                   <span class="tpl-count">03 · DESIGN SYSTEM</span>
-                  <span class="tpl-share">11 FILES</span>
+                  <span class="tpl-share">11 FILES · LAYER 03</span>
                 </div>
                 <h3>Design, Motion &amp; Accessibility</h3>
                 <div class="tpl-chips">
@@ -868,11 +902,11 @@
               </div>
             </article>
 
-            <article class="tpl-card gsap-item">
+            <article class="tpl-card gsap-item" tabindex="0" role="button" aria-pressed="false" data-bp-layer="LAYER 04 / 06 · SEARCH &amp; COPY (11 FILES)" data-bp-paths="docs/seo/SEO.md · docs/seo/SCHEMA.md · docs/seo/META-TAGS.md · docs/content/COPY-GUIDELINES.md · docs/seo/KEYWORDS.md" data-bp-gate="Pre-validates JSON-LD schema, metadata &amp; AEO coverage">
               <div>
                 <div class="tpl-top">
                   <span class="tpl-count">04 · SEARCH &amp; COPY</span>
-                  <span class="tpl-share">11 FILES</span>
+                  <span class="tpl-share">11 FILES · LAYER 04</span>
                 </div>
                 <h3>SEO, Schema &amp; Content</h3>
                 <div class="tpl-chips">
@@ -885,11 +919,11 @@
               </div>
             </article>
 
-            <article class="tpl-card gsap-item">
+            <article class="tpl-card gsap-item" tabindex="0" role="button" aria-pressed="false" data-bp-layer="LAYER 05 / 06 · ENGINEERING (11 FILES)" data-bp-paths="docs/engineering/CONVENTIONS.md · docs/engineering/API.md · docs/engineering/DATABASE.md · docs/engineering/ENV.md · docs/engineering/GIT-WORKFLOW.md" data-bp-gate="Defines strict schemas, env contracts &amp; branch discipline">
               <div>
                 <div class="tpl-top">
                   <span class="tpl-count">05 · ENGINEERING</span>
-                  <span class="tpl-share">11 FILES</span>
+                  <span class="tpl-share">11 FILES · LAYER 05</span>
                 </div>
                 <h3>Coding &amp; Data Contracts</h3>
                 <div class="tpl-chips">
@@ -902,11 +936,11 @@
               </div>
             </article>
 
-            <article class="tpl-card gsap-item">
+            <article class="tpl-card gsap-item" tabindex="0" role="button" aria-pressed="false" data-bp-layer="LAYER 06 / 06 · QA &amp; GOVERNANCE (29 FILES)" data-bp-paths="docs/qa/TESTING.md · docs/qa/SECURITY.md · docs/governance/PROJECT-STATE.md · docs/governance/APPROVAL-RECORD.md · .claude/*" data-bp-gate="Requires proof-of-test &amp; explicit release sign-off">
               <div>
                 <div class="tpl-top">
                   <span class="tpl-count">06 · QA &amp; AGENTS</span>
-                  <span class="tpl-share">29 FILES</span>
+                  <span class="tpl-share">29 FILES · LAYER 06</span>
                 </div>
                 <h3>Testing, Security &amp; Governance</h3>
                 <div class="tpl-chips">
@@ -1100,15 +1134,27 @@
     </div>
 
     <div class="footer-monument" aria-hidden="true">
-      <svg id="footer-monument-svg" viewBox="0 0 1200 132" fill="none">
-        <text x="0" y="114" font-family="'Plus Jakarta Sans', 'Space Grotesk', sans-serif" font-weight="800" font-size="130" letter-spacing="-6" fill="#181818" stroke="#282828" stroke-width="1.2">AGENT SKILLS</text>
-        <rect x="1166" y="88" width="26" height="26" fill="#ff4d00"/>
-      </svg>
+      <div class="footer-monument-grid">
+        <div class="monument-meta-row">
+          <span>SYSTEM // 001 CONTROL PLANE</span>
+          <span>PORTABLE OPEN SPECIFICATION · v1.0.0</span>
+          <span>39 SPECIALISTS · 82 TEMPLATES</span>
+        </div>
+        <div id="footer-monument-word" class="monument-word">
+          <span class="monument-text">AGENT</span>
+          <span class="monument-text outline">SKILLS</span>
+          <span class="monument-square"></span>
+        </div>
+      </div>
     </div>
 
     <div class="footer-bottom">
       <div>© 2026 <a href="https://github.com/harshmakwana17" target="_blank" rel="noopener noreferrer" style="color:var(--white);text-decoration:underline;">Harsh Makwana</a> · MIT License</div>
-      <div>ZERO RUNTIME DEPS · LENIS + GSAP + LOTTIE · WCAG 2.2 AA</div>
+      <div class="footer-telemetry">
+        <span class="footer-signal"><i></i> OPEN AGENT SPECIFICATION</span>
+        <span class="footer-tel-sep" aria-hidden="true">·</span>
+        <span id="footer-scroll-telemetry">CAM AZIMUTH 000° · ELEV 22°</span>
+      </div>
       <button type="button" id="back-to-top" class="back-to-top">↑ BACK TO TOP</button>
     </div>
   </footer>
@@ -1143,6 +1189,7 @@
     </div>
   </dialog>
 
+  <script src="https://cdn.jsdelivr.net/npm/three@0.160.0/build/three.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.18/dist/lenis.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/gsap.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/gsap@3.13.0/dist/ScrollTrigger.min.js" defer></script>
