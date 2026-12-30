@@ -468,7 +468,7 @@
       <div class="rail-cell">02</div>
       <div class="band-content hero-inner">
         <h1 id="hero-title" class="hero-title">
-          <svg class="hero-pixel-mark" width="34" height="34" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+          <svg class="hero-pixel-mark" viewBox="0 0 24 24" fill="none" aria-hidden="true">
             <rect x="10" y="2" width="4" height="4" fill="#111111"/>
             <rect x="10" y="18" width="4" height="4" fill="#111111"/>
             <rect x="2" y="10" width="4" height="4" fill="#111111"/>
@@ -558,7 +558,7 @@
       </div>
     </section>
 
-    <!-- ROW 05: Dark Contrast Section (Exact Architectural Flip) -->
+    <!-- ROW 05: Dark Contrast Section + Multi-Layer Lottie Stage -->
     <section id="problem" class="band band-dark" aria-label="Why Agent Skills">
       <div class="rail-cell">05</div>
       <div class="band-content dark-section-pad">
@@ -602,17 +602,25 @@
             <h3 class="dark-h2" style="font-size:clamp(1.6rem,2.8vw,2.25rem);margin-bottom:1.25rem;">
               Routed, gated, and verified in <span style="color:var(--orange);">one workflow.</span>
             </h3>
+            <p style="color:var(--dark-muted);font-size:0.94rem;margin:0 0 1.4rem;max-width:44ch;">
+              Every task passes through discovery, documentation gating, specialist execution, and real runtime verification before shipping.
+            </p>
             <a href="#composer" class="btn-swiss" style="background:var(--white);color:var(--ink);border-color:var(--white);">Compose Your Stack →</a>
           </div>
-          <div style="display:flex;flex-direction:column;align-items:center;gap:0.4rem;">
-            <div id="lottie-orchestrator" style="width:280px;height:160px;" aria-hidden="true">
-              <svg width="280" height="160" viewBox="0 0 280 160" fill="none" aria-hidden="true">
-                <polygon points="140,24 218,68 140,112 62,68" stroke="#383838" stroke-width="1.2" fill="#171717"/>
-                <polygon points="140,44 184,68 140,92 96,68" stroke="#ff4d00" stroke-width="1.5" fill="#2a140c"/>
-                <rect x="131" y="59" width="18" height="18" fill="#ff4d00"/>
-              </svg>
+          <div style="display:flex;justify-content:center;">
+            <div class="lottie-stage">
+              <div id="lottie-orchestrator" style="width:340px;max-width:100%;height:210px;" aria-hidden="true">
+                <svg width="340" height="210" viewBox="0 0 340 210" fill="none" aria-hidden="true">
+                  <polygon points="170,26 302,105 170,184 38,105" stroke="#454545" stroke-width="1.4" fill="#171717"/>
+                  <polygon points="170,61 244,105 170,149 96,105" stroke="#ff4d00" stroke-width="1.8" fill="#2a140c"/>
+                  <rect x="159" y="94" width="22" height="22" fill="#ff4d00"/>
+                </svg>
+              </div>
+              <div class="lottie-telemetry">
+                <span class="lottie-live-dot"><i></i>ORCHESTRATOR CORE</span>
+                <span>39 SPECIALISTS · 60 FPS VECTOR</span>
+              </div>
             </div>
-            <div style="font-family:var(--font-mono);font-size:0.68rem;color:#8e8d89;letter-spacing:0.06em;">ORCHESTRATOR CORE · 39 SPECIALISTS</div>
           </div>
         </div>
       </div>
@@ -630,43 +638,73 @@
 
         <div class="domains-grid gsap-group">
           <article class="domain-cell span-3 gsap-item">
-            <div class="domain-meta"><span>DOMAIN 01</span><span>7 SKILLS</span></div>
+            <div class="domain-meta">
+              <span class="domain-badge"><i></i>DOMAIN 01</span>
+              <span>7 SKILLS</span>
+            </div>
             <h3>AI &amp; Project Orchestration</h3>
             <p>Discovery interviews, 76-entry documentation gates, prompt engineering, context memory, and multi-agent coordination.</p>
             <div class="tag-row"><span>project-orchestrator</span><span>vibe-coding</span><span>prompt-engineering</span><span>agent-engineering</span></div>
-            <button type="button" class="domain-jump" data-domain-filter="ai">Filter AI &amp; Orchestration →</button>
+            <button type="button" class="domain-jump" data-domain-filter="ai">
+              <span>Filter AI &amp; Orchestration</span>
+              <span class="action-arrow-chip" aria-hidden="true">→</span>
+            </button>
           </article>
 
           <article class="domain-cell span-3 gsap-item">
-            <div class="domain-meta"><span>DOMAIN 02</span><span>10 SKILLS</span></div>
+            <div class="domain-meta">
+              <span class="domain-badge"><i></i>DOMAIN 02</span>
+              <span>10 SKILLS</span>
+            </div>
             <h3>Product, Architecture &amp; Engineering</h3>
             <p>PRDs, system design, multi-tenant SaaS, frontend/backend APIs, database engineering, auth, and integrations.</p>
             <div class="tag-row"><span>system-design</span><span>saas-development</span><span>full-stack</span><span>database-engineering</span></div>
-            <button type="button" class="domain-jump" data-domain-filter="engineering">Filter Engineering →</button>
+            <button type="button" class="domain-jump" data-domain-filter="engineering">
+              <span>Filter Engineering</span>
+              <span class="action-arrow-chip" aria-hidden="true">→</span>
+            </button>
           </article>
 
           <article class="domain-cell span-2 gsap-item">
-            <div class="domain-meta"><span>DOMAIN 03</span><span>8 SKILLS</span></div>
+            <div class="domain-meta">
+              <span class="domain-badge"><i></i>DOMAIN 03</span>
+              <span>8 SKILLS</span>
+            </div>
             <h3>Design, Motion &amp; 3D</h3>
             <p>UI/UX wireframes, brand identity, design tokens, Webflow Client-First, GSAP SplitText, and Three.js.</p>
             <div class="tag-row"><span>ui-ux-design</span><span>gsap-motion-animation</span></div>
-            <button type="button" class="domain-jump" data-domain-filter="design">Filter Design →</button>
+            <button type="button" class="domain-jump" data-domain-filter="design">
+              <span>Filter Design</span>
+              <span class="action-arrow-chip" aria-hidden="true">→</span>
+            </button>
           </article>
 
           <article class="domain-cell span-2 gsap-item">
-            <div class="domain-meta"><span>DOMAIN 04</span><span>9 SKILLS</span></div>
+            <div class="domain-meta">
+              <span class="domain-badge"><i></i>DOMAIN 04</span>
+              <span>9 SKILLS</span>
+            </div>
             <h3>Quality, Security &amp; DevOps</h3>
             <p>Code reviews, root-cause debugging, test pyramids, OWASP security audits, WCAG 2.2 AA, and CI/CD.</p>
             <div class="tag-row"><span>security-audit</span><span>accessibility-audit</span></div>
-            <button type="button" class="domain-jump" data-domain-filter="quality">Filter Quality →</button>
+            <button type="button" class="domain-jump" data-domain-filter="quality">
+              <span>Filter Quality</span>
+              <span class="action-arrow-chip" aria-hidden="true">→</span>
+            </button>
           </article>
 
-          <article class="domain-cell span-2 gsap-item" style="border-right:none;">
-            <div class="domain-meta"><span>DOMAIN 05</span><span>5 SKILLS</span></div>
+          <article class="domain-cell span-2 gsap-item">
+            <div class="domain-meta">
+              <span class="domain-badge"><i></i>DOMAIN 05</span>
+              <span>5 SKILLS</span>
+            </div>
             <h3>Search, Content &amp; Delivery</h3>
             <p>Technical SEO, AEO/GEO structured data, copywriting, technical docs, and client delivery.</p>
             <div class="tag-row"><span>technical-seo</span><span>content-copywriting</span></div>
-            <button type="button" class="domain-jump" data-domain-filter="seo">Filter Search &amp; Delivery →</button>
+            <button type="button" class="domain-jump" data-domain-filter="seo">
+              <span>Filter Search &amp; Delivery</span>
+              <span class="action-arrow-chip" aria-hidden="true">→</span>
+            </button>
           </article>
         </div>
       </div>
@@ -705,7 +743,7 @@
       </div>
     </section>
 
-    <!-- ROW 08: Stack Composer & 82 Templates -->
+    <!-- ROW 08: Stack Composer & Upgraded BLUEPRINT · 82 TEMPLATES -->
     <section id="composer" class="band">
       <div class="rail-cell">08</div>
       <div class="band-content light-section-pad">
@@ -715,7 +753,7 @@
           <p class="section-p">Select a preset or toggle individual skills to generate your exact <code>npx @harshmakwana17/agent-skills</code> command.</p>
         </div>
 
-        <div class="composer-shell" style="margin-bottom:4rem;">
+        <div class="composer-shell">
           <div>
             <div class="preset-row">
               <button type="button" class="filter-btn" data-preset="saas">Full-Stack SaaS</button>
@@ -746,89 +784,332 @@
           </div>
         </div>
 
+        <!-- Balanced 3x2 Architectural Blueprint Grid -->
         <div id="templates">
           <div class="section-head" style="margin-bottom:2rem;">
             <div class="kicker-square" style="color:var(--ink-soft);">BLUEPRINT · 82 TEMPLATES</div>
             <h2 class="section-h2 split-heading">Documentation-First Project Structure.</h2>
+            <p class="section-p">A 76-entry mandatory documentation baseline plus 6 governance records so AI agents always operate from verified project specs.</p>
+          </div>
+
+          <div class="blueprint-summary">
+            <div class="bp-stat">
+              <div>
+                <div class="bp-stat-num">76</div>
+                <div class="bp-stat-label">Mandatory Baseline Docs</div>
+              </div>
+              <span style="font-family:var(--font-mono);font-size:0.68rem;color:var(--orange);">SECTIONS 7.1–7.7</span>
+            </div>
+            <div class="bp-stat">
+              <div>
+                <div class="bp-stat-num">06</div>
+                <div class="bp-stat-label">Governance &amp; State Records</div>
+              </div>
+              <span style="font-family:var(--font-mono);font-size:0.68rem;color:var(--ink-soft);">GATE LOCK</span>
+            </div>
+            <div class="bp-stat">
+              <div>
+                <div class="bp-stat-num" style="font-size:0.86rem;">npx @harshmakwana17/agent-skills init</div>
+                <div class="bp-stat-label">One-Command Workspace Scaffold</div>
+              </div>
+              <button type="button" id="bp-copy-init" class="bp-init-btn">Copy init CLI</button>
+            </div>
           </div>
 
           <div class="templates-grid gsap-group">
-            <div class="tpl-card gsap-item">
-              <div class="tpl-count">08 · ROOT</div>
-              <h3>Project &amp; Agent Context</h3>
-              <p><code>CLAUDE.md</code>, <code>AGENTS.md</code>, <code>README.md</code>, <code>TASKS.md</code>, <code>PROGRESS.md</code>, <code>CHANGELOG.md</code>.</p>
-            </div>
-            <div class="tpl-card gsap-item">
-              <div class="tpl-count">12 · PLANNING</div>
-              <h3>Product &amp; Architecture</h3>
-              <p><code>PRD.md</code>, <code>ARCHITECTURE.md</code>, <code>SITEMAP.md</code>, <code>SCOPE.md</code>, <code>DECISIONS.md</code>, <code>REQUIREMENTS.md</code>.</p>
-            </div>
-            <div class="tpl-card gsap-item">
-              <div class="tpl-count">11 · DESIGN</div>
-              <h3>Design &amp; Motion System</h3>
-              <p><code>DESIGN.md</code>, <code>STYLE-GUIDE.md</code>, <code>COLORS.md</code>, <code>TYPOGRAPHY.md</code>, <code>ANIMATIONS.md</code>, <code>ACCESSIBILITY.md</code>.</p>
-            </div>
-            <div class="tpl-card gsap-item">
-              <div class="tpl-count">11 · CONTENT &amp; SEO</div>
-              <h3>Search, Schema &amp; Copy</h3>
-              <p><code>SEO.md</code>, <code>KEYWORDS.md</code>, <code>SCHEMA.md</code>, <code>META-TAGS.md</code>, <code>INTERNAL-LINKING.md</code>.</p>
-            </div>
-            <div class="tpl-card gsap-item">
-              <div class="tpl-count">11 · CODING</div>
-              <h3>Engineering Standards</h3>
-              <p><code>CONVENTIONS.md</code>, <code>CSS-RULES.md</code>, <code>JS-RULES.md</code>, <code>API.md</code>, <code>DATABASE.md</code>, <code>ENV.md</code>.</p>
-            </div>
-            <div class="tpl-card gsap-item">
-              <div class="tpl-count">29 · QA &amp; AGENTS</div>
-              <h3>Testing, Launch &amp; Agents</h3>
-              <p>10 QA/Launch/Security docs, 13 native Claude/Cursor agent configs, plus 6 governance records.</p>
-            </div>
+            <article class="tpl-card gsap-item">
+              <div>
+                <div class="tpl-top">
+                  <span class="tpl-count">01 · ROOT CONTEXT</span>
+                  <span class="tpl-share">08 FILES</span>
+                </div>
+                <h3>Project &amp; Agent Entry Points</h3>
+                <div class="tpl-chips">
+                  <code>CLAUDE.md</code><code>AGENTS.md</code><code>README.md</code><code>TASKS.md</code><code>PROGRESS.md</code><code>CHANGELOG.md</code><code>TODO.md</code><code>CONTRIBUTING.md</code>
+                </div>
+              </div>
+              <div class="tpl-meter-row">
+                <div class="tpl-bar"><span style="width:10%;"></span></div>
+                <span>8 / 82</span>
+              </div>
+            </article>
+
+            <article class="tpl-card gsap-item">
+              <div>
+                <div class="tpl-top">
+                  <span class="tpl-count">02 · PLANNING</span>
+                  <span class="tpl-share">12 FILES</span>
+                </div>
+                <h3>Product &amp; Architecture</h3>
+                <div class="tpl-chips">
+                  <code>PRD.md</code><code>ARCHITECTURE.md</code><code>SITEMAP.md</code><code>USER-FLOW.md</code><code>SCOPE.md</code><code>DECISIONS.md</code><code>REQUIREMENTS.md</code><code>+5 more</code>
+                </div>
+              </div>
+              <div class="tpl-meter-row">
+                <div class="tpl-bar"><span style="width:15%;"></span></div>
+                <span>12 / 82</span>
+              </div>
+            </article>
+
+            <article class="tpl-card gsap-item">
+              <div>
+                <div class="tpl-top">
+                  <span class="tpl-count">03 · DESIGN SYSTEM</span>
+                  <span class="tpl-share">11 FILES</span>
+                </div>
+                <h3>Design, Motion &amp; Accessibility</h3>
+                <div class="tpl-chips">
+                  <code>DESIGN.md</code><code>STYLE-GUIDE.md</code><code>BRAND-KIT.md</code><code>COLORS.md</code><code>TYPOGRAPHY.md</code><code>ANIMATIONS.md</code><code>ACCESSIBILITY.md</code><code>+4 more</code>
+                </div>
+              </div>
+              <div class="tpl-meter-row">
+                <div class="tpl-bar"><span style="width:13%;"></span></div>
+                <span>11 / 82</span>
+              </div>
+            </article>
+
+            <article class="tpl-card gsap-item">
+              <div>
+                <div class="tpl-top">
+                  <span class="tpl-count">04 · SEARCH &amp; COPY</span>
+                  <span class="tpl-share">11 FILES</span>
+                </div>
+                <h3>SEO, Schema &amp; Content</h3>
+                <div class="tpl-chips">
+                  <code>SEO.md</code><code>KEYWORDS.md</code><code>SCHEMA.md</code><code>META-TAGS.md</code><code>INTERNAL-LINKING.md</code><code>COPY-GUIDELINES.md</code><code>TONE-OF-VOICE.md</code><code>+4 more</code>
+                </div>
+              </div>
+              <div class="tpl-meter-row">
+                <div class="tpl-bar"><span style="width:13%;"></span></div>
+                <span>11 / 82</span>
+              </div>
+            </article>
+
+            <article class="tpl-card gsap-item">
+              <div>
+                <div class="tpl-top">
+                  <span class="tpl-count">05 · ENGINEERING</span>
+                  <span class="tpl-share">11 FILES</span>
+                </div>
+                <h3>Coding &amp; Data Contracts</h3>
+                <div class="tpl-chips">
+                  <code>CONVENTIONS.md</code><code>CSS-RULES.md</code><code>JS-RULES.md</code><code>API.md</code><code>DATABASE.md</code><code>ENV.md</code><code>GIT-WORKFLOW.md</code><code>+4 more</code>
+                </div>
+              </div>
+              <div class="tpl-meter-row">
+                <div class="tpl-bar"><span style="width:13%;"></span></div>
+                <span>11 / 82</span>
+              </div>
+            </article>
+
+            <article class="tpl-card gsap-item">
+              <div>
+                <div class="tpl-top">
+                  <span class="tpl-count">06 · QA &amp; AGENTS</span>
+                  <span class="tpl-share">29 FILES</span>
+                </div>
+                <h3>Testing, Security &amp; Governance</h3>
+                <div class="tpl-chips">
+                  <code>TESTING.md</code><code>QA-CHECKLIST.md</code><code>SECURITY.md</code><code>DEPLOY.md</code><code>PROJECT-STATE.md</code><code>APPROVAL-RECORD.md</code><code>.claude/*</code><code>+22 more</code>
+                </div>
+              </div>
+              <div class="tpl-meter-row">
+                <div class="tpl-bar"><span style="width:36%;"></span></div>
+                <span>29 / 82</span>
+              </div>
+            </article>
           </div>
         </div>
       </div>
     </section>
 
-    <!-- ROW 09: FAQ -->
+    <!-- ROW 09: Unique Split-Index Console FAQ -->
     <section id="faq" class="band">
       <div class="rail-cell">09</div>
       <div class="band-content light-section-pad">
         <div class="section-head" style="margin-bottom:2rem;">
-          <div class="kicker-square" style="color:var(--ink-soft);">FAQ</div>
+          <div class="kicker-square" style="color:var(--ink-soft);">FAQ // SPEC CONSOLE</div>
           <h2 class="section-h2 split-heading">Frequently Asked Questions.</h2>
+          <p class="section-p">Select any indexed entry to reveal its architectural specification and setup commands.</p>
         </div>
 
         <div class="faq-list">
           <details class="faq-item" open>
-            <summary>What is Agent Skills by Harsh Makwana?</summary>
-            <div class="faq-body"><p>Agent Skills is an open-source, MIT-licensed library of 39 portable <code>SKILL.md</code> packages, 680 specialist reference guides, and 82 project templates built to make AI coding agents follow real engineering, design, security, and SEO workflows.</p></div>
+            <summary>
+              <span class="faq-num">01</span>
+              <span class="faq-q">What is Agent Skills by Harsh Makwana?</span>
+              <span class="faq-tag">OVERVIEW</span>
+              <span class="faq-toggle-box" aria-hidden="true"><span></span><span></span></span>
+            </summary>
+            <div class="faq-body">
+              <div class="faq-answer-tray">
+                <div class="faq-scan-rule" aria-hidden="true"></div>
+                <div class="faq-answer-meta">SPEC // LIBRARY OVERVIEW</div>
+                <p>Agent Skills is an open-source, MIT-licensed library of 39 portable <code>SKILL.md</code> packages, 680 specialist reference guides, and 82 project templates engineered to replace fragile ad-hoc prompts with repeatable engineering, UI/UX, motion, security, and SEO workflows.</p>
+              </div>
+            </div>
           </details>
+
           <details class="faq-item">
-            <summary>How do I install Agent Skills with npx?</summary>
-            <div class="faq-body"><p>Run <code>npx @harshmakwana17/agent-skills list</code> to browse skills or <code>npx @harshmakwana17/agent-skills install project-orchestrator vibe-coding</code> to install directly into your project.</p></div>
+            <summary>
+              <span class="faq-num">02</span>
+              <span class="faq-q">How do I install Agent Skills with npx?</span>
+              <span class="faq-tag">CLI</span>
+              <span class="faq-toggle-box" aria-hidden="true"><span></span><span></span></span>
+            </summary>
+            <div class="faq-body">
+              <div class="faq-answer-tray">
+                <div class="faq-scan-rule" aria-hidden="true"></div>
+                <div class="faq-answer-meta">SPEC // ZERO-DEP NPM CLI</div>
+                <p>Run <code>npx @harshmakwana17/agent-skills list</code> to browse skills, <code>npx @harshmakwana17/agent-skills install project-orchestrator vibe-coding</code> to add individual specialists, or <code>npx @harshmakwana17/agent-skills install-all</code> for the entire library.</p>
+              </div>
+            </div>
           </details>
+
           <details class="faq-item">
-            <summary>Which AI coding agents are supported?</summary>
-            <div class="faq-body"><p>All skills follow the open Agent Skills specification and work out of the box with Google Antigravity, Claude Code, Cursor, and OpenAI Codex.</p></div>
+            <summary>
+              <span class="faq-num">03</span>
+              <span class="faq-q">Which AI coding agents are supported?</span>
+              <span class="faq-tag">PLATFORMS</span>
+              <span class="faq-toggle-box" aria-hidden="true"><span></span><span></span></span>
+            </summary>
+            <div class="faq-body">
+              <div class="faq-answer-tray">
+                <div class="faq-scan-rule" aria-hidden="true"></div>
+                <div class="faq-answer-meta">SPEC // PORTABLE STANDARD</div>
+                <p>All 39 skills follow the open Agent Skills specification and run natively inside <strong>Google Antigravity</strong>, <strong>Claude Code</strong>, <strong>Cursor</strong>, and <strong>OpenAI Codex</strong> with zero vendor lock-in.</p>
+              </div>
+            </div>
           </details>
+
           <details class="faq-item">
-            <summary>Does it require runtime dependencies or API keys?</summary>
-            <div class="faq-body"><p>No. Both the skill library and the <code>@harshmakwana17/agent-skills</code> CLI have zero third-party runtime dependencies and require no external API keys.</p></div>
+            <summary>
+              <span class="faq-num">04</span>
+              <span class="faq-q">Why does it include 82 project documentation templates?</span>
+              <span class="faq-tag">TEMPLATES</span>
+              <span class="faq-toggle-box" aria-hidden="true"><span></span><span></span></span>
+            </summary>
+            <div class="faq-body">
+              <div class="faq-answer-tray">
+                <div class="faq-scan-rule" aria-hidden="true"></div>
+                <div class="faq-answer-meta">SPEC // CONTEXT INTEGRITY</div>
+                <p>AI coding agents lose architectural memory between sessions. The 76 baseline templates plus 6 governance records lock requirements, design tokens, SEO schema, and approval gates inside your repo before coding starts.</p>
+              </div>
+            </div>
+          </details>
+
+          <details class="faq-item">
+            <summary>
+              <span class="faq-num">05</span>
+              <span class="faq-q">Does it require runtime dependencies or API keys?</span>
+              <span class="faq-tag">SECURITY</span>
+              <span class="faq-toggle-box" aria-hidden="true"><span></span><span></span></span>
+            </summary>
+            <div class="faq-body">
+              <div class="faq-answer-tray">
+                <div class="faq-scan-rule" aria-hidden="true"></div>
+                <div class="faq-answer-meta">SPEC // ZERO DEPENDENCIES</div>
+                <p>No. Both the Markdown skill packages and the <code>@harshmakwana17/agent-skills</code> Node CLI have zero third-party runtime dependencies and require zero external API keys.</p>
+              </div>
+            </div>
           </details>
         </div>
       </div>
     </section>
   </main>
 
-  <footer class="site-footer">
-    <div>
-      <strong>Agent Skills</strong> · Created by <a href="https://github.com/harshmakwana17" target="_blank" rel="noopener noreferrer" style="text-decoration:underline;color:var(--ink);">Harsh Makwana</a> · MIT License
+  <!-- Awwwards-Level Swiss Dark Architectural Mega-Footer -->
+  <footer class="mega-footer">
+    <div class="footer-cta-band">
+      <div class="rail-cell" style="border-right-color:var(--dark-line);color:var(--dark-muted);">10</div>
+      <div class="footer-cta-inner">
+        <div>
+          <div class="kicker-square">READY TO DEPLOY</div>
+          <h2 class="footer-cta-title">Equip your coding agent<br /><span>in one command.</span></h2>
+        </div>
+
+        <div class="footer-cta-actions">
+          <div class="footer-cli-bar">
+            <span>$ npx @harshmakwana17/agent-skills install-all</span>
+            <button type="button" id="footer-copy-cli">COPY</button>
+          </div>
+          <div style="display:flex;flex-wrap:wrap;gap:0.75rem;">
+            <a href="./studio.html" class="btn-swiss" style="background:var(--white);color:var(--ink);border-color:var(--white);">Open IDE Studio ↗</a>
+            <a href="https://github.com/harshmakwana17/agent-skills" target="_blank" rel="noopener noreferrer" class="btn-swiss" style="background:var(--dark-surface);color:var(--white);border-color:var(--dark-line);">Star on GitHub ★</a>
+          </div>
+        </div>
+      </div>
     </div>
-    <div class="footer-links">
-      <a href="./studio.html">IDE Studio</a>
-      <a href="https://github.com/harshmakwana17/agent-skills" target="_blank" rel="noopener noreferrer">GitHub</a>
-      <a href="https://www.npmjs.com/package/@harshmakwana17/agent-skills" target="_blank" rel="noopener noreferrer">npm</a>
-      <a href="./llms.txt">llms.txt</a>
-      <a href="./sitemap.xml">sitemap.xml</a>
+
+    <div class="footer-cols">
+      <div class="footer-col">
+        <div class="brand" style="color:var(--white);">
+          <svg width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <rect x="2" y="2" width="16" height="16" stroke="#ffffff" stroke-width="1.5"/>
+            <rect x="8" y="4" width="4" height="4" fill="#ff4d00"/>
+            <rect x="4" y="8" width="4" height="4" fill="#ffffff"/>
+            <rect x="12" y="8" width="4" height="4" fill="#ffffff"/>
+            <rect x="8" y="12" width="4" height="4" fill="#ff4d00"/>
+          </svg>
+          <span>Agent Skills</span>
+        </div>
+        <p class="footer-brand-desc">
+          Documentation-first engineering playbooks for AI coding agents. Built and maintained by Harsh Makwana.
+        </p>
+        <div class="footer-badges">
+          <span>v1.0.0</span>
+          <span>MIT LICENSE</span>
+          <span>39 SKILLS</span>
+          <span>82 TEMPLATES</span>
+        </div>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-col-title">Navigation</h3>
+        <ul class="footer-nav-list">
+          <li><a href="#domains">Five Domains</a></li>
+          <li><a href="#problem">Architecture</a></li>
+          <li><a href="#catalog">39 Skill Catalog</a></li>
+          <li><a href="#composer">Stack Composer</a></li>
+          <li><a href="#templates">82 Templates</a></li>
+          <li><a href="#faq">FAQ Spec Console</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-col-title">Ecosystem &amp; Packages</h3>
+        <ul class="footer-nav-list">
+          <li><a href="./studio.html">IDE Studio Explorer</a></li>
+          <li><a href="https://www.npmjs.com/package/@harshmakwana17/agent-skills" target="_blank" rel="noopener noreferrer">npm Package (@harshmakwana17)</a></li>
+          <li><a href="https://github.com/harshmakwana17/agent-skills/pkgs/npm/agent-skills" target="_blank" rel="noopener noreferrer">GitHub Packages</a></li>
+          <li><a href="https://github.com/harshmakwana17/agent-skills/releases/tag/v1.0.0" target="_blank" rel="noopener noreferrer">Release v1.0.0</a></li>
+          <li><a href="https://github.com/harshmakwana17/agent-skills" target="_blank" rel="noopener noreferrer">Source Repository</a></li>
+        </ul>
+      </div>
+
+      <div class="footer-col">
+        <h3 class="footer-col-title">AI Discovery &amp; Docs</h3>
+        <ul class="footer-nav-list">
+          <li><a href="./llms.txt">llms.txt (AI Index)</a></li>
+          <li><a href="./sitemap.xml">sitemap.xml</a></li>
+          <li><a href="./SKILL-STANDARDS.md">Skill Standards</a></li>
+          <li><a href="./COMPATIBILITY.md">Agent Compatibility</a></li>
+          <li><a href="https://github.com/harshmakwana17" target="_blank" rel="noopener noreferrer">@harshmakwana17</a></li>
+        </ul>
+      </div>
+    </div>
+
+    <div class="footer-monument" aria-hidden="true">
+      <svg id="footer-monument-svg" viewBox="0 0 1200 132" fill="none">
+        <text x="0" y="114" font-family="'Plus Jakarta Sans', 'Space Grotesk', sans-serif" font-weight="800" font-size="130" letter-spacing="-6" fill="#181818" stroke="#282828" stroke-width="1.2">AGENT SKILLS</text>
+        <rect x="1166" y="88" width="26" height="26" fill="#ff4d00"/>
+      </svg>
+    </div>
+
+    <div class="footer-bottom">
+      <div>© 2026 <a href="https://github.com/harshmakwana17" target="_blank" rel="noopener noreferrer" style="color:var(--white);text-decoration:underline;">Harsh Makwana</a> · MIT License</div>
+      <div>ZERO RUNTIME DEPS · LENIS + GSAP + LOTTIE · WCAG 2.2 AA</div>
+      <button type="button" id="back-to-top" class="back-to-top">↑ BACK TO TOP</button>
     </div>
   </footer>
 

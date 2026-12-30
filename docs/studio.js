@@ -1,6 +1,7 @@
 /* ==========================================================================
-   Agent Skills — Swiss Architectural Studio Runtime (Lenis + GSAP 3.13)
-   Clean Minimal Motion · Zero Hover Scale/Lift · Zero Gradients
+   Agent Skills — Swiss Architectural Studio Runtime
+   Lenis Smooth Scroll + GSAP 3.13 SplitText + Lottie Control-Plane Vector
+   Zero Hover Scale/Lift · Zero Gradients · WCAG Reduced-Motion Safe
    ========================================================================== */
 (() => {
   "use strict";
@@ -167,7 +168,6 @@
 
         for (let r = 0; r < maxRows; r++) {
           const y = height - (r + 1) * cell;
-          // Crisp checkerboard fade near top edge (matching reference image)
           if (r > maxRows - 3 && (c + r) % 2 === 0) continue;
           ctx.fillStyle = r < 2 ? "#ff4d00" : r < 5 ? "#ff6826" : "#ff9b6e";
           ctx.fillRect(c * cell + 2, y + 2, size, size);
@@ -220,7 +220,7 @@
     if (countEl) countEl.textContent = `SHOWING ${list.length} OF ${state.data.skills.length} SKILLS`;
 
     if (!list.length) {
-      grid.innerHTML = `<div class="tpl-card" style="grid-column:1/-1;text-align:center;"><h3>No matching skills</h3><p>Try clearing your search or switching domain filters.</p></div>`;
+      grid.innerHTML = `<div class="tpl-card" style="grid-column:1/-1;text-align:center;"><h3>No matching skills</h3><p style="font-size:0.9rem;color:var(--ink-muted);">Try clearing your search or switching domain filters.</p></div>`;
       return;
     }
 
@@ -238,7 +238,7 @@
         </div>
         <div class="skill-card-foot">
           <span>${s.refCount || 0} guides</span>
-          <span class="skill-open-cue">Inspect SKILL.md →</span>
+          <span class="skill-open-cue">Inspect SKILL.md <span class="action-arrow-chip" aria-hidden="true">→</span></span>
         </div>
       </button>`
       )
@@ -465,7 +465,7 @@
         });
       }
 
-      // Signature SplitText Masked Line Reveals (per splittext-and-mask-reveals.md)
+      // Hero SplitText reveal — auto-reverts on complete so descenders never clip
       const heroTitle = $("#hero-title");
       if (heroTitle && hasSplit) {
         window.SplitText.create(heroTitle, {
@@ -475,22 +475,22 @@
           onSplit(self) {
             return gsap.from(self.lines, {
               yPercent: 105,
-              opacity: 0,
-              duration: 0.95,
+              duration: 0.9,
               stagger: 0.1,
               ease: "power4.out",
-              clearProps: "transform,opacity",
+              clearProps: "transform",
+              onComplete: () => self.revert(),
             });
           },
         });
       }
 
       gsap.from(".hero-stagger", {
-        y: 16,
+        y: 14,
         opacity: 0,
-        duration: 0.65,
+        duration: 0.62,
         stagger: 0.07,
-        delay: 0.12,
+        delay: 0.1,
         ease: "power3.out",
         clearProps: "transform,opacity",
       });
@@ -510,6 +510,7 @@
                   ease: "power3.out",
                   clearProps: "transform",
                   scrollTrigger: { trigger: heading, start: "top 94%", once: true },
+                  onComplete: () => self.revert(),
                 });
               },
             });
@@ -529,6 +530,17 @@
           });
         });
 
+        const monumentSvg = $("#footer-monument-svg");
+        if (monumentSvg) {
+          gsap.from(monumentSvg, {
+            yPercent: 35,
+            duration: 0.85,
+            ease: "power3.out",
+            clearProps: "transform",
+            scrollTrigger: { trigger: monumentSvg, start: "top 98%", once: true },
+          });
+        }
+
         if (document.fonts && document.fonts.ready) {
           document.fonts.ready.then(() => window.ScrollTrigger.refresh());
         }
@@ -544,146 +556,266 @@
     });
   }
 
-  /* ---------- Smooth GSAP FAQ Accordion ---------- */
+  /* ---------- Unique Split-Index Console FAQ Choreography ---------- */
   function initSmoothFAQ() {
-    $$(".faq-item").forEach((details) => {
-      const summary = $("summary", details);
-      const body = $(".faq-body", details);
-      if (!summary || !body) return;
+    const items = $$(".faq-item");
+    if (!items.length) return;
 
-      let anim = null;
+    const closeItem = (details) => {
+      if (!details.open) return;
+      const body = $(".faq-body", details);
+      if (!body || typeof window.gsap === "undefined" || reducedMotion.matches) {
+        details.open = false;
+        return;
+      }
+      const gsap = window.gsap;
+      gsap.killTweensOf(body);
+      gsap.set(body, { height: body.offsetHeight });
+      gsap.to(body, {
+        height: 0,
+        opacity: 0,
+        duration: 0.28,
+        ease: "power2.inOut",
+        onComplete: () => {
+          details.open = false;
+          gsap.set(body, { clearProps: "height,opacity" });
+        },
+      });
+    };
+
+    const openItem = (details) => {
+      const body = $(".faq-body", details);
+      const scanRule = $(".faq-scan-rule", details);
+      const meta = $(".faq-answer-meta", details);
+      const para = $("p", details);
+      if (!body) { details.open = true; return; }
+
+      if (typeof window.gsap === "undefined" || reducedMotion.matches) {
+        details.open = true;
+        return;
+      }
+
+      const gsap = window.gsap;
+      gsap.killTweensOf([body, scanRule, meta, para].filter(Boolean));
+      details.open = true;
+      const targetH = body.scrollHeight;
+
+      const tl = gsap.timeline();
+      tl.fromTo(body, { height: 0, opacity: 0 }, {
+        height: targetH,
+        opacity: 1,
+        duration: 0.38,
+        ease: "power3.out",
+        clearProps: "height,opacity",
+      });
+      if (scanRule) {
+        tl.fromTo(scanRule, { scaleX: 0 }, {
+          scaleX: 1,
+          duration: 0.44,
+          ease: "power3.out",
+          clearProps: "transform",
+        }, 0.05);
+      }
+      if (meta || para) {
+        tl.from([meta, para].filter(Boolean), {
+          y: 10,
+          opacity: 0,
+          duration: 0.32,
+          stagger: 0.06,
+          ease: "power2.out",
+          clearProps: "transform,opacity",
+        }, 0.12);
+      }
+    };
+
+    items.forEach((details) => {
+      const summary = $("summary", details);
+      if (!summary) return;
       summary.addEventListener("click", (e) => {
         if (typeof window.gsap === "undefined" || reducedMotion.matches) return;
         e.preventDefault();
-        const gsap = window.gsap;
-        if (anim) anim.kill();
-
-        if (!details.open) {
-          details.open = true;
-          const targetH = body.scrollHeight;
-          gsap.set(body, { height: 0, opacity: 0 });
-          anim = gsap.to(body, {
-            height: targetH,
-            opacity: 1,
-            duration: 0.36,
-            ease: "power2.out",
-            clearProps: "height,opacity",
-          });
+        if (details.open) {
+          closeItem(details);
         } else {
-          gsap.set(body, { height: body.offsetHeight });
-          anim = gsap.to(body, {
-            height: 0,
-            opacity: 0,
-            duration: 0.28,
-            ease: "power2.inOut",
-            onComplete: () => {
-              details.open = false;
-              gsap.set(body, { clearProps: "height,opacity" });
-            },
-          });
+          items.forEach((other) => { if (other !== details && other.open) closeItem(other); });
+          openItem(details);
         }
       });
     });
   }
 
-  /* ---------- Custom Lottie Vector Animation (Row 05 Orchestrator Core) ---------- */
+  /* ---------- Rich Multi-Layer Lottie Vector Control Plane (Row 05) ---------- */
   function initLottieOrchestrator() {
     const container = $("#lottie-orchestrator");
     if (!container || typeof window.lottie === "undefined") return;
+
+    const ease1 = { i: { x: [0.42], y: [1] }, o: { x: [0.58], y: [0] } };
+    const linear1 = { i: { x: [0.833], y: [0.833] }, o: { x: [0.167], y: [0.167] } };
+    const ease3 = { i: { x: [0.42, 0.42, 0.42], y: [1, 1, 1] }, o: { x: [0.58, 0.58, 0.58], y: [0, 0, 0] } };
+    const linear3 = { i: { x: [0.833, 0.833, 0.833], y: [0.833, 0.833, 0.833] }, o: { x: [0.167, 0.167, 0.167], y: [0.167, 0.167, 0.167] } };
 
     const animData = {
       v: "5.7.4",
       fr: 60,
       ip: 0,
       op: 180,
-      w: 280,
-      h: 160,
-      nm: "OrchestratorCore",
+      w: 340,
+      h: 210,
+      nm: "OrchestratorControlPlane",
       ddd: 0,
       assets: [],
       layers: [
+        // 1. Signal-Orange Packet Orbiting Outer Isometric Perimeter
         {
-          ddd: 0, ind: 1, ty: 4, nm: "OrbitDot", sr: 1,
+          ddd: 0, ind: 1, ty: 4, nm: "OrbitPacketOrange", sr: 1,
           ks: {
             o: { a: 0, k: 100 },
             r: { a: 0, k: 0 },
             p: {
               a: 1,
               k: [
-                { t: 0, s: [140, 26, 0], to: [25, 13, 0], ti: [-25, -13, 0] },
-                { t: 45, s: [216, 68, 0], to: [-25, 13, 0], ti: [25, -13, 0] },
-                { t: 90, s: [140, 110, 0], to: [-25, -13, 0], ti: [25, 13, 0] },
-                { t: 135, s: [64, 68, 0], to: [25, -13, 0], ti: [-25, 13, 0] },
-                { t: 180, s: [140, 26, 0] }
+                { t: 0, s: [170, 26, 0], to: [0, 0, 0], ti: [0, 0, 0], ...linear1 },
+                { t: 45, s: [302, 105, 0], to: [0, 0, 0], ti: [0, 0, 0], ...linear1 },
+                { t: 90, s: [170, 184, 0], to: [0, 0, 0], ti: [0, 0, 0], ...linear1 },
+                { t: 135, s: [38, 105, 0], to: [0, 0, 0], ti: [0, 0, 0], ...linear1 },
+                { t: 180, s: [170, 26, 0] }
               ]
             },
             a: { a: 0, k: [0, 0, 0] },
             s: { a: 0, k: [100, 100, 100] }
           },
           shapes: [
-            { ty: "rc", d: 1, s: { a: 0, k: [7, 7] }, p: { a: 0, k: [0, 0] }, r: { a: 0, k: 0 }, nm: "Dot" },
-            { ty: "fl", c: { a: 0, k: [1, 0.302, 0, 1] }, o: { a: 0, k: 100 }, r: 1, nm: "Fill" }
+            { ty: "rc", d: 1, s: { a: 0, k: [10, 10] }, p: { a: 0, k: [0, 0] }, r: { a: 0, k: 0 }, nm: "Pkt1" },
+            { ty: "fl", c: { a: 0, k: [1, 0.302, 0, 1] }, o: { a: 0, k: 100 }, r: 1, nm: "Fill1" }
           ],
           ip: 0, op: 180, st: 0
         },
+        // 2. Counter-Phase Crisp White Packet on Outer Isometric Perimeter
         {
-          ddd: 0, ind: 2, ty: 4, nm: "CoreCube", sr: 1,
+          ddd: 0, ind: 2, ty: 4, nm: "OrbitPacketWhite", sr: 1,
           ks: {
             o: { a: 0, k: 100 },
-            r: { a: 1, k: [{ t: 0, s: [0] }, { t: 90, s: [45] }, { t: 180, s: [90] }] },
+            r: { a: 0, k: 0 },
             p: {
               a: 1,
               k: [
-                { t: 0, s: [140, 68, 0], i: { x: [0.42], y: [1] }, o: { x: [0.58], y: [0] } },
-                { t: 90, s: [140, 60, 0], i: { x: [0.42], y: [1] }, o: { x: [0.58], y: [0] } },
-                { t: 180, s: [140, 68, 0] }
+                { t: 0, s: [170, 184, 0], to: [0, 0, 0], ti: [0, 0, 0], ...linear1 },
+                { t: 45, s: [38, 105, 0], to: [0, 0, 0], ti: [0, 0, 0], ...linear1 },
+                { t: 90, s: [170, 26, 0], to: [0, 0, 0], ti: [0, 0, 0], ...linear1 },
+                { t: 135, s: [302, 105, 0], to: [0, 0, 0], ti: [0, 0, 0], ...linear1 },
+                { t: 180, s: [170, 184, 0] }
               ]
             },
             a: { a: 0, k: [0, 0, 0] },
             s: { a: 0, k: [100, 100, 100] }
           },
           shapes: [
-            { ty: "rc", d: 1, s: { a: 0, k: [18, 18] }, p: { a: 0, k: [0, 0] }, r: { a: 0, k: 0 }, nm: "Cube" },
-            { ty: "fl", c: { a: 0, k: [1, 0.302, 0, 1] }, o: { a: 0, k: 100 }, r: 1, nm: "Fill" }
+            { ty: "rc", d: 1, s: { a: 0, k: [8, 8] }, p: { a: 0, k: [0, 0] }, r: { a: 0, k: 0 }, nm: "Pkt2" },
+            { ty: "fl", c: { a: 0, k: [0.97, 0.965, 0.95, 1] }, o: { a: 0, k: 100 }, r: 1, nm: "Fill2" }
           ],
           ip: 0, op: 180, st: 0
         },
+        // 3. Inner Cutout Square on Center Core
         {
-          ddd: 0, ind: 3, ty: 4, nm: "InnerDiamond", sr: 1,
+          ddd: 0, ind: 3, ty: 4, nm: "CoreInnerCutout", sr: 1,
           ks: {
-            o: { a: 1, k: [{ t: 0, s: [95] }, { t: 90, s: [45] }, { t: 180, s: [95] }] },
-            r: { a: 0, k: 0 },
-            p: { a: 0, k: [140, 68, 0] },
+            o: { a: 0, k: 100 },
+            r: { a: 1, k: [{ t: 0, s: [0], ...linear1 }, { t: 90, s: [45], ...linear1 }, { t: 180, s: [90] }] },
+            p: { a: 1, k: [{ t: 0, s: [170, 105, 0], ...ease1 }, { t: 90, s: [170, 96, 0], ...ease1 }, { t: 180, s: [170, 105, 0] }] },
             a: { a: 0, k: [0, 0, 0] },
-            s: {
-              a: 1,
-              k: [
-                { t: 0, s: [100, 100, 100] },
-                { t: 90, s: [110, 110, 100] },
-                { t: 180, s: [100, 100, 100] }
-              ]
-            }
+            s: { a: 0, k: [100, 100, 100] }
+          },
+          shapes: [
+            { ty: "rc", d: 1, s: { a: 0, k: [8, 8] }, p: { a: 0, k: [0, 0] }, r: { a: 0, k: 0 }, nm: "Hole" },
+            { ty: "fl", c: { a: 0, k: [0.067, 0.067, 0.067, 1] }, o: { a: 0, k: 100 }, r: 1, nm: "HoleFill" }
+          ],
+          ip: 0, op: 180, st: 0
+        },
+        // 4. Rotating Signal Orange Core Cube
+        {
+          ddd: 0, ind: 4, ty: 4, nm: "CoreCube", sr: 1,
+          ks: {
+            o: { a: 0, k: 100 },
+            r: { a: 1, k: [{ t: 0, s: [0], ...linear1 }, { t: 90, s: [45], ...linear1 }, { t: 180, s: [90] }] },
+            p: { a: 1, k: [{ t: 0, s: [170, 105, 0], ...ease1 }, { t: 90, s: [170, 96, 0], ...ease1 }, { t: 180, s: [170, 105, 0] }] },
+            a: { a: 0, k: [0, 0, 0] },
+            s: { a: 1, k: [{ t: 0, s: [100, 100, 100], ...ease3 }, { t: 90, s: [115, 115, 100], ...ease3 }, { t: 180, s: [100, 100, 100] }] }
+          },
+          shapes: [
+            { ty: "rc", d: 1, s: { a: 0, k: [22, 22] }, p: { a: 0, k: [0, 0] }, r: { a: 0, k: 0 }, nm: "Cube" },
+            { ty: "fl", c: { a: 0, k: [1, 0.302, 0, 1] }, o: { a: 0, k: 100 }, r: 1, nm: "CubeFill" }
+          ],
+          ip: 0, op: 180, st: 0
+        },
+        // 5. Radar Scan Pulse Diamond Expanding Outward
+        {
+          ddd: 0, ind: 5, ty: 4, nm: "RadarPulse", sr: 1,
+          ks: {
+            o: { a: 1, k: [{ t: 0, s: [88], ...ease1 }, { t: 120, s: [0], ...linear1 }, { t: 180, s: [0] }] },
+            r: { a: 0, k: 0 },
+            p: { a: 0, k: [170, 105, 0] },
+            a: { a: 0, k: [0, 0, 0] },
+            s: { a: 1, k: [{ t: 0, s: [55, 55, 100], ...ease3 }, { t: 120, s: [130, 130, 100], ...linear3 }, { t: 180, s: [130, 130, 100] }] }
           },
           shapes: [
             {
-              ty: "sh", d: 1, nm: "Diamond",
-              ks: { a: 0, k: { i: [[0,0],[0,0],[0,0],[0,0]], o: [[0,0],[0,0],[0,0],[0,0]], v: [[0,-24],[44,0],[0,24],[-44,0]], c: true } }
+              ty: "sh", d: 1, nm: "PulsePath",
+              ks: { a: 0, k: { i: [[0,0],[0,0],[0,0],[0,0]], o: [[0,0],[0,0],[0,0],[0,0]], v: [[0,-48],[80,0],[0,48],[-80,0]], c: true } }
             },
-            { ty: "st", c: { a: 0, k: [1, 0.302, 0, 1] }, o: { a: 0, k: 100 }, w: { a: 0, k: 1.8 }, lc: 2, lj: 2, nm: "Stroke" },
-            { ty: "fl", c: { a: 0, k: [1, 0.302, 0, 1] }, o: { a: 0, k: 12 }, r: 1, nm: "Fill" }
+            { ty: "st", c: { a: 0, k: [1, 0.302, 0, 1] }, o: { a: 0, k: 100 }, w: { a: 0, k: 1.6 }, lc: 2, lj: 2, nm: "PulseStroke" }
+          ],
+          ip: 0, op: 180, st: 0
+        },
+        // 6. Floating Mid Execution Wireframe Plane
+        {
+          ddd: 0, ind: 6, ty: 4, nm: "MidExecutionPlane", sr: 1,
+          ks: {
+            o: { a: 0, k: 100 },
+            r: { a: 0, k: 0 },
+            p: { a: 1, k: [{ t: 0, s: [170, 105, 0], ...ease1 }, { t: 90, s: [170, 96, 0], ...ease1 }, { t: 180, s: [170, 105, 0] }] },
+            a: { a: 0, k: [0, 0, 0] },
+            s: { a: 0, k: [100, 100, 100] }
+          },
+          shapes: [
+            {
+              ty: "sh", d: 1, nm: "MidDiamond",
+              ks: { a: 0, k: { i: [[0,0],[0,0],[0,0],[0,0]], o: [[0,0],[0,0],[0,0],[0,0]], v: [[0,-44],[74,0],[0,44],[-74,0]], c: true } }
+            },
+            { ty: "st", c: { a: 0, k: [1, 0.302, 0, 1] }, o: { a: 0, k: 100 }, w: { a: 0, k: 1.8 }, lc: 2, lj: 2, nm: "MidStroke" },
+            { ty: "fl", c: { a: 0, k: [1, 0.302, 0, 1] }, o: { a: 0, k: 14 }, r: 1, nm: "MidFill" }
+          ],
+          ip: 0, op: 180, st: 0
+        },
+        // 7. Cross Axis Lines
+        {
+          ddd: 0, ind: 7, ty: 4, nm: "AxisHLine", sr: 1,
+          ks: { o: { a: 0, k: 100 }, r: { a: 0, k: 0 }, p: { a: 0, k: [170, 105, 0] }, a: { a: 0, k: [0, 0, 0] }, s: { a: 0, k: [100, 100, 100] } },
+          shapes: [
+            { ty: "sh", d: 1, nm: "AxisH", ks: { a: 0, k: { i: [[0,0],[0,0]], o: [[0,0],[0,0]], v: [[-132,0],[132,0]], c: false } } },
+            { ty: "st", c: { a: 0, k: [0.22, 0.22, 0.22, 1] }, o: { a: 0, k: 100 }, w: { a: 0, k: 1 }, lc: 1, lj: 1, nm: "AxisHStroke" }
           ],
           ip: 0, op: 180, st: 0
         },
         {
-          ddd: 0, ind: 4, ty: 4, nm: "OuterDiamond", sr: 1,
-          ks: { o: { a: 0, k: 100 }, r: { a: 0, k: 0 }, p: { a: 0, k: [140, 68, 0] }, a: { a: 0, k: [0, 0, 0] }, s: { a: 0, k: [100, 100, 100] } },
+          ddd: 0, ind: 8, ty: 4, nm: "AxisVLine", sr: 1,
+          ks: { o: { a: 0, k: 100 }, r: { a: 0, k: 0 }, p: { a: 0, k: [170, 105, 0] }, a: { a: 0, k: [0, 0, 0] }, s: { a: 0, k: [100, 100, 100] } },
+          shapes: [
+            { ty: "sh", d: 1, nm: "AxisV", ks: { a: 0, k: { i: [[0,0],[0,0]], o: [[0,0],[0,0]], v: [[0,-79],[0,79]], c: false } } },
+            { ty: "st", c: { a: 0, k: [0.22, 0.22, 0.22, 1] }, o: { a: 0, k: 100 }, w: { a: 0, k: 1 }, lc: 1, lj: 1, nm: "AxisVStroke" }
+          ],
+          ip: 0, op: 180, st: 0
+        },
+        // 8. Base Architectural Plane
+        {
+          ddd: 0, ind: 9, ty: 4, nm: "BaseGridPlane", sr: 1,
+          ks: { o: { a: 0, k: 100 }, r: { a: 0, k: 0 }, p: { a: 0, k: [170, 105, 0] }, a: { a: 0, k: [0, 0, 0] }, s: { a: 0, k: [100, 100, 100] } },
           shapes: [
             {
-              ty: "sh", d: 1, nm: "OuterFrame",
-              ks: { a: 0, k: { i: [[0,0],[0,0],[0,0],[0,0]], o: [[0,0],[0,0],[0,0],[0,0]], v: [[0,-44],[78,0],[0,44],[-78,0]], c: true } }
+              ty: "sh", d: 1, nm: "OuterDiamond",
+              ks: { a: 0, k: { i: [[0,0],[0,0],[0,0],[0,0]], o: [[0,0],[0,0],[0,0],[0,0]], v: [[0,-79],[132,0],[0,79],[-132,0]], c: true } }
             },
-            { ty: "st", c: { a: 0, k: [0.22, 0.22, 0.22, 1] }, o: { a: 0, k: 100 }, w: { a: 0, k: 1.2 }, lc: 2, lj: 2, nm: "Stroke" },
-            { ty: "fl", c: { a: 0, k: [0.09, 0.09, 0.09, 1] }, o: { a: 0, k: 100 }, r: 1, nm: "Fill" }
+            { ty: "st", c: { a: 0, k: [0.3, 0.3, 0.3, 1] }, o: { a: 0, k: 100 }, w: { a: 0, k: 1.5 }, lc: 2, lj: 2, nm: "OuterStroke" },
+            { ty: "fl", c: { a: 0, k: [0.09, 0.09, 0.09, 1] }, o: { a: 0, k: 100 }, r: 1, nm: "OuterFill" }
           ],
           ip: 0, op: 180, st: 0
         }
@@ -754,6 +886,28 @@
       });
     }
 
+    const bpCopy = $("#bp-copy-init");
+    if (bpCopy) {
+      bpCopy.addEventListener("click", () => {
+        copyText("npx @harshmakwana17/agent-skills init", bpCopy, "Copy init CLI");
+      });
+    }
+
+    const footerCopy = $("#footer-copy-cli");
+    if (footerCopy) {
+      footerCopy.addEventListener("click", () => {
+        copyText("npx @harshmakwana17/agent-skills install-all", footerCopy, "COPY");
+      });
+    }
+
+    const backTop = $("#back-to-top");
+    if (backTop) {
+      backTop.addEventListener("click", () => {
+        if (state.lenis) state.lenis.scrollTo(0);
+        else window.scrollTo({ top: 0, behavior: reducedMotion.matches ? "auto" : "smooth" });
+      });
+    }
+
     try {
       const res = await fetch("./explorer-data.json");
       if (res.ok) {
@@ -764,7 +918,7 @@
     } catch {
       const grid = $("#skills-grid");
       if (grid) {
-        grid.innerHTML = `<div class="tpl-card" style="grid-column:1/-1;"><h3>Catalog offline fallback</h3><p>Run <code>npx @harshmakwana17/agent-skills list</code> in your terminal or browse <code>skills/</code> on GitHub.</p></div>`;
+        grid.innerHTML = `<div class="tpl-card" style="grid-column:1/-1;"><h3>Catalog offline fallback</h3><p style="font-size:0.9rem;color:var(--ink-muted);">Run <code>npx @harshmakwana17/agent-skills list</code> in your terminal or browse <code>skills/</code> on GitHub.</p></div>`;
       }
     }
 
