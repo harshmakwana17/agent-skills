@@ -505,12 +505,11 @@
               onSplit(self) {
                 return gsap.from(self.lines, {
                   yPercent: 105,
-                  opacity: 0,
-                  duration: 0.78,
-                  stagger: 0.08,
+                  duration: 0.72,
+                  stagger: 0.07,
                   ease: "power3.out",
-                  clearProps: "transform,opacity",
-                  scrollTrigger: { trigger: heading, start: "top 88%", once: true },
+                  clearProps: "transform",
+                  scrollTrigger: { trigger: heading, start: "top 94%", once: true },
                 });
               },
             });
@@ -521,15 +520,18 @@
           const items = $$(".gsap-item", group);
           if (!items.length) return;
           gsap.from(items, {
-            y: 18,
-            opacity: 0,
-            duration: 0.6,
-            stagger: 0.05,
+            y: 16,
+            duration: 0.55,
+            stagger: 0.04,
             ease: "power3.out",
-            clearProps: "transform,opacity",
-            scrollTrigger: { trigger: group, start: "top 88%", once: true },
+            clearProps: "transform",
+            scrollTrigger: { trigger: group, start: "top 94%", once: true },
           });
         });
+
+        if (document.fonts && document.fonts.ready) {
+          document.fonts.ready.then(() => window.ScrollTrigger.refresh());
+        }
       }
 
       return () => {
