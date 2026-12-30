@@ -542,12 +542,170 @@
     });
   }
 
+  /* ---------- Smooth GSAP FAQ Accordion ---------- */
+  function initSmoothFAQ() {
+    $$(".faq-item").forEach((details) => {
+      const summary = $("summary", details);
+      const body = $(".faq-body", details);
+      if (!summary || !body) return;
+
+      let anim = null;
+      summary.addEventListener("click", (e) => {
+        if (typeof window.gsap === "undefined" || reducedMotion.matches) return;
+        e.preventDefault();
+        const gsap = window.gsap;
+        if (anim) anim.kill();
+
+        if (!details.open) {
+          details.open = true;
+          const targetH = body.scrollHeight;
+          gsap.set(body, { height: 0, opacity: 0 });
+          anim = gsap.to(body, {
+            height: targetH,
+            opacity: 1,
+            duration: 0.36,
+            ease: "power2.out",
+            clearProps: "height,opacity",
+          });
+        } else {
+          gsap.set(body, { height: body.offsetHeight });
+          anim = gsap.to(body, {
+            height: 0,
+            opacity: 0,
+            duration: 0.28,
+            ease: "power2.inOut",
+            onComplete: () => {
+              details.open = false;
+              gsap.set(body, { clearProps: "height,opacity" });
+            },
+          });
+        }
+      });
+    });
+  }
+
+  /* ---------- Custom Lottie Vector Animation (Row 05 Orchestrator Core) ---------- */
+  function initLottieOrchestrator() {
+    const container = $("#lottie-orchestrator");
+    if (!container || typeof window.lottie === "undefined") return;
+
+    const animData = {
+      v: "5.7.4",
+      fr: 60,
+      ip: 0,
+      op: 180,
+      w: 280,
+      h: 160,
+      nm: "OrchestratorCore",
+      ddd: 0,
+      assets: [],
+      layers: [
+        {
+          ddd: 0, ind: 1, ty: 4, nm: "OrbitDot", sr: 1,
+          ks: {
+            o: { a: 0, k: 100 },
+            r: { a: 0, k: 0 },
+            p: {
+              a: 1,
+              k: [
+                { t: 0, s: [140, 26, 0], to: [25, 13, 0], ti: [-25, -13, 0] },
+                { t: 45, s: [216, 68, 0], to: [-25, 13, 0], ti: [25, -13, 0] },
+                { t: 90, s: [140, 110, 0], to: [-25, -13, 0], ti: [25, 13, 0] },
+                { t: 135, s: [64, 68, 0], to: [25, -13, 0], ti: [-25, 13, 0] },
+                { t: 180, s: [140, 26, 0] }
+              ]
+            },
+            a: { a: 0, k: [0, 0, 0] },
+            s: { a: 0, k: [100, 100, 100] }
+          },
+          shapes: [
+            { ty: "rc", d: 1, s: { a: 0, k: [7, 7] }, p: { a: 0, k: [0, 0] }, r: { a: 0, k: 0 }, nm: "Dot" },
+            { ty: "fl", c: { a: 0, k: [1, 0.302, 0, 1] }, o: { a: 0, k: 100 }, r: 1, nm: "Fill" }
+          ],
+          ip: 0, op: 180, st: 0
+        },
+        {
+          ddd: 0, ind: 2, ty: 4, nm: "CoreCube", sr: 1,
+          ks: {
+            o: { a: 0, k: 100 },
+            r: { a: 1, k: [{ t: 0, s: [0] }, { t: 90, s: [45] }, { t: 180, s: [90] }] },
+            p: {
+              a: 1,
+              k: [
+                { t: 0, s: [140, 68, 0], i: { x: [0.42], y: [1] }, o: { x: [0.58], y: [0] } },
+                { t: 90, s: [140, 60, 0], i: { x: [0.42], y: [1] }, o: { x: [0.58], y: [0] } },
+                { t: 180, s: [140, 68, 0] }
+              ]
+            },
+            a: { a: 0, k: [0, 0, 0] },
+            s: { a: 0, k: [100, 100, 100] }
+          },
+          shapes: [
+            { ty: "rc", d: 1, s: { a: 0, k: [18, 18] }, p: { a: 0, k: [0, 0] }, r: { a: 0, k: 0 }, nm: "Cube" },
+            { ty: "fl", c: { a: 0, k: [1, 0.302, 0, 1] }, o: { a: 0, k: 100 }, r: 1, nm: "Fill" }
+          ],
+          ip: 0, op: 180, st: 0
+        },
+        {
+          ddd: 0, ind: 3, ty: 4, nm: "InnerDiamond", sr: 1,
+          ks: {
+            o: { a: 1, k: [{ t: 0, s: [95] }, { t: 90, s: [45] }, { t: 180, s: [95] }] },
+            r: { a: 0, k: 0 },
+            p: { a: 0, k: [140, 68, 0] },
+            a: { a: 0, k: [0, 0, 0] },
+            s: {
+              a: 1,
+              k: [
+                { t: 0, s: [100, 100, 100] },
+                { t: 90, s: [110, 110, 100] },
+                { t: 180, s: [100, 100, 100] }
+              ]
+            }
+          },
+          shapes: [
+            {
+              ty: "sh", d: 1, nm: "Diamond",
+              ks: { a: 0, k: { i: [[0,0],[0,0],[0,0],[0,0]], o: [[0,0],[0,0],[0,0],[0,0]], v: [[0,-24],[44,0],[0,24],[-44,0]], c: true } }
+            },
+            { ty: "st", c: { a: 0, k: [1, 0.302, 0, 1] }, o: { a: 0, k: 100 }, w: { a: 0, k: 1.8 }, lc: 2, lj: 2, nm: "Stroke" },
+            { ty: "fl", c: { a: 0, k: [1, 0.302, 0, 1] }, o: { a: 0, k: 12 }, r: 1, nm: "Fill" }
+          ],
+          ip: 0, op: 180, st: 0
+        },
+        {
+          ddd: 0, ind: 4, ty: 4, nm: "OuterDiamond", sr: 1,
+          ks: { o: { a: 0, k: 100 }, r: { a: 0, k: 0 }, p: { a: 0, k: [140, 68, 0] }, a: { a: 0, k: [0, 0, 0] }, s: { a: 0, k: [100, 100, 100] } },
+          shapes: [
+            {
+              ty: "sh", d: 1, nm: "OuterFrame",
+              ks: { a: 0, k: { i: [[0,0],[0,0],[0,0],[0,0]], o: [[0,0],[0,0],[0,0],[0,0]], v: [[0,-44],[78,0],[0,44],[-78,0]], c: true } }
+            },
+            { ty: "st", c: { a: 0, k: [0.22, 0.22, 0.22, 1] }, o: { a: 0, k: 100 }, w: { a: 0, k: 1.2 }, lc: 2, lj: 2, nm: "Stroke" },
+            { ty: "fl", c: { a: 0, k: [0.09, 0.09, 0.09, 1] }, o: { a: 0, k: 100 }, r: 1, nm: "Fill" }
+          ],
+          ip: 0, op: 180, st: 0
+        }
+      ]
+    };
+
+    container.innerHTML = "";
+    window.lottie.loadAnimation({
+      container,
+      renderer: "svg",
+      loop: true,
+      autoplay: !reducedMotion.matches,
+      animationData: animData,
+    });
+  }
+
   /* ---------- Bootstrap ---------- */
   async function boot() {
     initScrollProgressFallback();
     initPixelMatrix();
     initComposerControls();
     initCommandPalette();
+    initSmoothFAQ();
+    initLottieOrchestrator();
 
     $$("dialog").forEach((dlg) => {
       dlg.addEventListener("close", () => {
