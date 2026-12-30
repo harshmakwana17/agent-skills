@@ -1,0 +1,94 @@
+name: Validate Agent Skills Library
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+    branches: [main]
+
+permissions:
+  contents: read
+
+jobs:
+  validate:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+
+      - name: Validate skills frontmatter, links, SVGs, manifest, and secrets
+        run: |
+          python3 - << 'EOF'
+          import json, os, pathlib, re
+          import xml.etree.ElementTree as ET
+
+          # 1. Validate canonical skill directories & SKILL.md frontmatter
+          skills_dir = pathlib.Path("skills")
+          skills = sorted(d for d in skills_dir.iterdir() if d.is_dir())
+          assert len(skills) > 0, "No skills found"
+          for sd in skills:
+              sm = sd / "SKILL.md"
+              assert sm.is_file(), f"Missing SKILL.md in {sd}"
+              txt = sm.read_text(encoding="utf-8")
+              m = re.match(r"^---\n(.*?)\n---", txt, re.S)
+              assert m, f"Missing YAML frontmatter in {sm}"
+              fm = m.group(1)
+              nm = re.search(r"^name:\s*(.+)$", fm, re.M)
+              dm = re.search(r"^description:\s*(.+)$", fm, re.M)
+              assert nm and nm.group(1).strip() == sd.name, f"Folder/name mismatch in {sm}"
+              assert dm and len(dm.group(1).strip()) > 0, f"Empty description in {sm}"
+              assert re.fullmatch(r"[a-z0-9]+(-[a-z0-9]+)*", sd.name), f"Invalid skill slug: {sd.name}"
+
+          # 2. Validate all SVGs in assets/
+          svgs = sorted(pathlib.Path("assets").rglob("*.svg"))
+          for p in svgs:
+              raw = p.read_text(encoding="utf-8")
+              ET.fromstring(raw)
+              assert "<title" in raw and "<desc" in raw, f"Missing title/desc in {p}"
+
+          # 3. Validate relative links in README.md and llms.txt
+          for doc_name in ["README.md", "llms.txt"]:
+              raw = pathlib.Path(doc_name).read_text(encoding="utf-8")
+              targets = re.findall(r'\[[^\]]*\]\(([^)]+)\)', raw) + re.findall(r'<img[^>]+src="([^"]+)"', raw) + re.findall(r'<a[^>]+href="([^"]+)"', raw)
+              for t in targets:
+                  if t.startswith(("http://", "https://", "mailto:", "#")):
+                      continue
+                  fp = t.split("#")[0]
+                  assert os.path.exists(fp), f"{doc_name} broken link: {t}"
+
+          # 4. Validate templates manifest
+          manifest = json.loads(pathlib.Path("templates/project-template/manifest.json").read_text(encoding="utf-8"))
+          assert len(manifest["entries"]) == manifest["baseline_count"]
+          for entry in manifest["entries"] + manifest["additional_templates"]:
+              tp = pathlib.Path("templates/project-template") / entry["template_path"]
+              assert tp.is_file(), f"Missing template: {tp}"
+
+          # 5. Basic secret pattern scan
+          secret_re = re.compile(r"(AKIA[0-9A-Z]{16}|ghp_[A-Za-z0-9]{36}|sk-[A-Za-z0-9]{32,}|-----BEGIN (RSA |EC |OPENSSH )?PRIVATE KEY-----)")
+          for p in pathlib.Path(".").rglob("*"):
+              if not p.is_file() or ".git" in p.parts:
+                  continue
+              if p.suffix.lower() in {".png", ".jpg", ".jpeg", ".gif", ".webp", ".ico"}:
+                  continue
+              content = p.read_text(encoding="utf-8", errors="ignore")
+              assert not secret_re.search(content), f"Potential secret pattern found in {p}"
+
+          print(f"CI VALIDATION PASSED: {len(skills)} skills, {len(svgs)} SVGs, manifest & links OK!")
+          EOF
+
+      - name: Test CLI package dry-run
+        run: |
+          node bin/cli.mjs --version
+          node bin/cli.mjs list
+          node bin/cli.mjs add project-orchestrator technical-seo --tool antigravity --dry-run
+          npm pack --dry-run

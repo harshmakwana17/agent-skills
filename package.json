@@ -1,0 +1,47 @@
+{
+  "name": "@harshmakwana17/agent-skills",
+  "version": "1.0.0",
+  "description": "39 reusable AI agent skills, 680 reference guides, and 82 project documentation templates for Google Antigravity, Claude Code, Cursor, and OpenAI Codex.",
+  "license": "MIT",
+  "author": "Harsh Makwana <harshmakwana1704@gmail.com> (https://github.com/harshmakwana17)",
+  "type": "module",
+  "bin": {
+    "agent-skills": "./bin/cli.mjs"
+  },
+  "files": [
+    "bin/",
+    "skills/",
+    "templates/",
+    "docs/COMPATIBILITY.md",
+    "docs/INSTALLATION.md",
+    "docs/USAGE.md",
+    "docs/SKILL-STANDARDS.md",
+    "README.md",
+    "LICENSE"
+  ],
+  "keywords": [
+    "agent-skills",
+    "ai-agents",
+    "antigravity",
+    "claude-code",
+    "cursor",
+    "codex",
+    "vibe-coding",
+    "technical-seo",
+    "aeo",
+    "geo",
+    "prompt-engineering",
+    "project-templates"
+  ],
+  "homepage": "https://harshmakwana17.github.io/agent-skills/",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/harshmakwana17/agent-skills.git"
+  },
+  "bugs": {
+    "url": "https://github.com/harshmakwana17/agent-skills/issues"
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
