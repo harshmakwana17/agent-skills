@@ -1,11 +1,12 @@
 /* ==========================================================================
-   Agent Skills — Cinematic Studio Runtime
+   Agent Skills — Luxury Cinematic Runtime (Lenis + GSAP 3.13 + SplitText)
    Follows Harsh Makwana's gsap-motion-animation & ui-ux-design skills
    ========================================================================== */
 (() => {
   "use strict";
 
   const reducedMotion = window.matchMedia("(prefers-reduced-motion: reduce)");
+  const finePointer = window.matchMedia("(hover: hover) and (pointer: fine)");
   const $ = (sel, root = document) => root.querySelector(sel);
   const $$ = (sel, root = document) => Array.from(root.querySelectorAll(sel));
 
@@ -17,6 +18,7 @@
     composerAgent: "antigravity",
     terminalPaused: false,
     tickerPaused: false,
+    lenis: null,
   };
 
   /* ---------- Utilities ---------- */
@@ -38,13 +40,10 @@
         }, 1600);
       }
     } catch {
-      if (btn) {
-        btn.textContent = "Select & Copy";
-      }
+      if (btn) btn.textContent = "Select & Copy";
     }
   }
 
-  /*Lightweight, XSS-safe Markdown renderer for SKILL.md & reference docs*/
   function renderMarkdown(md) {
     if (!md) return "<p>No content available.</p>";
     const lines = md.replace(/\r\n/g, "\n").split("\n");
@@ -54,18 +53,8 @@
     let inList = false;
     let inTable = false;
 
-    const closeList = () => {
-      if (inList) {
-        out.push("</ul>");
-        inList = false;
-      }
-    };
-    const closeTable = () => {
-      if (inTable) {
-        out.push("</tbody></table>");
-        inTable = false;
-      }
-    };
+    const closeList = () => { if (inList) { out.push("</ul>"); inList = false; } };
+    const closeTable = () => { if (inTable) { out.push("</tbody></table>"); inTable = false; } };
 
     const inlineFormat = (text) => {
       let s = escHtml(text);
@@ -78,28 +67,15 @@
     for (let i = 0; i < lines.length; i++) {
       const line = lines[i];
       if (line.startsWith("```")) {
-        closeList();
-        closeTable();
-        if (!inCode) {
-          inCode = true;
-          codeBuf = [];
-        } else {
-          out.push(`<pre><code>${escHtml(codeBuf.join("\n"))}</code></pre>`);
-          inCode = false;
-        }
+        closeList(); closeTable();
+        if (!inCode) { inCode = true; codeBuf = []; }
+        else { out.push(`<pre><code>${escHtml(codeBuf.join("\n"))}</code></pre>`); inCode = false; }
         continue;
       }
-      if (inCode) {
-        codeBuf.push(line);
-        continue;
-      }
+      if (inCode) { codeBuf.push(line); continue; }
 
       const trimmed = line.trim();
-      if (!trimmed) {
-        closeList();
-        closeTable();
-        continue;
-      }
+      if (!trimmed) { closeList(); closeTable(); continue; }
 
       if (trimmed.startsWith("|") && trimmed.endsWith("|")) {
         closeList();
@@ -124,10 +100,7 @@
       }
 
       if (/^[-*]\s+/.test(trimmed)) {
-        if (!inList) {
-          out.push("<ul>");
-          inList = true;
-        }
+        if (!inList) { out.push("<ul>"); inList = true; }
         out.push(`<li>${inlineFormat(trimmed.replace(/^[-*]\s+/, ""))}</li>`);
         continue;
       }
@@ -135,12 +108,11 @@
       closeList();
       out.push(`<p>${inlineFormat(trimmed)}</p>`);
     }
-    closeList();
-    closeTable();
+    closeList(); closeTable();
     return out.join("\n");
   }
 
-  /* ---------- Scroll Progress Fallback (for browsers without animation-timeline) ---------- */
+  /* ---------- Scroll Progress Fallback ---------- */
   function initScrollProgressFallback() {
     if (CSS.supports && CSS.supports("animation-timeline", "scroll()")) return;
     const onScroll = () => {
@@ -165,7 +137,7 @@
     let isVisible = true;
     const pointer = { x: 0.5, y: 0.5 };
     const nodes = [];
-    const COUNT = 46;
+    const COUNT = 52;
 
     function resize() {
       const dpr = Math.min(window.devicePixelRatio || 1, 2);
@@ -182,10 +154,10 @@
         nodes.push({
           x: Math.random() * width,
           y: Math.random() * height,
-          vx: (Math.random() - 0.5) * 0.35,
-          vy: (Math.random() - 0.5) * 0.35,
-          r: 1.2 + Math.random() * 1.8,
-          hue: i % 3 === 0 ? "rgba(245,158,11,0.75)" : "rgba(240,90,36,0.6)",
+          vx: (Math.random() - 0.5) * 0.34,
+          vy: (Math.random() - 0.5) * 0.34,
+          r: 1.2 + Math.random() * 1.9,
+          hue: i % 3 === 0 ? "rgba(253, 230, 138, 0.72)" : "rgba(240, 90, 36, 0.62)",
         });
       }
     }
@@ -196,8 +168,8 @@
         return;
       }
       ctx.clearRect(0, 0, width, height);
-      const px = (pointer.x - 0.5) * 18;
-      const py = (pointer.y - 0.5) * 18;
+      const px = (pointer.x - 0.5) * 24;
+      const py = (pointer.y - 0.5) * 24;
 
       for (let i = 0; i < nodes.length; i++) {
         const a = nodes[i];
@@ -208,11 +180,9 @@
 
         for (let j = i + 1; j < nodes.length; j++) {
           const b = nodes[j];
-          const dx = a.x - b.x;
-          const dy = a.y - b.y;
-          const dist = Math.hypot(dx, dy);
-          if (dist < 145) {
-            const alpha = (1 - dist / 145) * 0.22;
+          const dist = Math.hypot(a.x - b.x, a.y - b.y);
+          if (dist < 150) {
+            const alpha = (1 - dist / 150) * 0.22;
             ctx.strokeStyle = `rgba(240, 90, 36, ${alpha.toFixed(3)})`;
             ctx.lineWidth = 1;
             ctx.beginPath();
@@ -224,7 +194,7 @@
 
         ctx.fillStyle = a.hue;
         ctx.beginPath();
-        ctx.arc(a.x + px * 0.6, a.y + py * 0.6, a.r, 0, Math.PI * 2);
+        ctx.arc(a.x + px * 0.65, a.y + py * 0.65, a.r, 0, Math.PI * 2);
         ctx.fill();
       }
       rafId = requestAnimationFrame(draw);
@@ -234,10 +204,7 @@
     seed();
     rafId = requestAnimationFrame(draw);
 
-    window.addEventListener("resize", () => {
-      resize();
-      seed();
-    });
+    window.addEventListener("resize", () => { resize(); seed(); });
     window.addEventListener("pointermove", (e) => {
       pointer.x = e.clientX / Math.max(1, window.innerWidth);
       pointer.y = e.clientY / Math.max(1, window.innerHeight);
@@ -247,9 +214,7 @@
     if (heroEl && "IntersectionObserver" in window) {
       new IntersectionObserver((entries) => {
         isVisible = entries[0].isIntersecting;
-        if (isVisible && !rafId && !reducedMotion.matches) {
-          rafId = requestAnimationFrame(draw);
-        }
+        if (isVisible && !rafId && !reducedMotion.matches) rafId = requestAnimationFrame(draw);
       }, { threshold: 0.05 }).observe(heroEl);
     }
   }
@@ -323,14 +288,28 @@
     window.addEventListener("beforeunload", () => clearInterval(timer), { once: true });
   }
 
-  /* ---------- Spotlight Bento Mouse Tracking ---------- */
+  /* ---------- Spotlight Bento Glow + 3D Perspective Tilt ---------- */
   function initSpotlightCards() {
+    const canTilt = finePointer.matches && !reducedMotion.matches;
     $$(".spotlight-card").forEach((card) => {
       card.addEventListener("pointermove", (e) => {
         const rect = card.getBoundingClientRect();
-        card.style.setProperty("--mx", `${e.clientX - rect.left}px`);
-        card.style.setProperty("--my", `${e.clientY - rect.top}px`);
+        const x = e.clientX - rect.left;
+        const y = e.clientY - rect.top;
+        card.style.setProperty("--mx", `${x}px`);
+        card.style.setProperty("--my", `${y}px`);
+        if (canTilt && typeof window.gsap !== "undefined") {
+          const rx = ((y / rect.height) - 0.5) * -5;
+          const ry = ((x / rect.width) - 0.5) * 5;
+          window.gsap.to(card, { rotateX: rx, rotateY: ry, duration: 0.35, ease: "power2.out", transformPerspective: 900 });
+        }
       }, { passive: true });
+
+      card.addEventListener("pointerleave", () => {
+        if (canTilt && typeof window.gsap !== "undefined") {
+          window.gsap.to(card, { rotateX: 0, rotateY: 0, duration: 0.45, ease: "power3.out" });
+        }
+      });
     });
   }
 
@@ -455,6 +434,7 @@
     });
 
     showDoc("SKILL.md", skill.markdown);
+    if (state.lenis) state.lenis.stop();
     dialog.showModal();
   }
 
@@ -481,10 +461,9 @@
 
     const selected = Array.from(state.composerSkills);
     const targetFlag = state.composerAgent === "antigravity" ? "" : ` --target ${state.composerAgent}`;
-    const cmd = selected.length
+    outEl.textContent = selected.length
       ? `npx @harshmakwana17/agent-skills install ${selected.join(" ")}${targetFlag}`
       : `npx @harshmakwana17/agent-skills install-all${targetFlag}`;
-    outEl.textContent = cmd;
   }
 
   function initComposerControls() {
@@ -498,10 +477,7 @@
     $$("[data-preset]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const p = presets[btn.dataset.preset];
-        if (p) {
-          state.composerSkills = new Set(p);
-          renderComposer();
-        }
+        if (p) { state.composerSkills = new Set(p); renderComposer(); }
       });
     });
 
@@ -558,63 +534,161 @@
       });
     };
 
-    if (trigger) {
-      trigger.addEventListener("click", () => {
-        dialog.showModal();
-        renderResults(input.value);
-        input.focus();
-      });
-    }
+    const openPalette = () => {
+      if (state.lenis) state.lenis.stop();
+      dialog.showModal();
+      renderResults(input.value);
+      input.focus();
+    };
 
+    if (trigger) trigger.addEventListener("click", openPalette);
     input.addEventListener("input", () => renderResults(input.value));
 
     window.addEventListener("keydown", (e) => {
       if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
         e.preventDefault();
         if (dialog.open) dialog.close();
-        else {
-          dialog.showModal();
-          renderResults(input.value);
-          input.focus();
-        }
+        else openPalette();
       }
     });
   }
 
-  /* ---------- GSAP Choreography (per gsap-motion-animation/SKILL.md) ---------- */
-  function initGSAPMotion() {
+  /* ---------- Lenis + GSAP 3.13 + SplitText Choreography ---------- */
+  function initCinematicMotion() {
     if (typeof window.gsap === "undefined") return;
     const gsap = window.gsap;
-    if (typeof window.ScrollTrigger !== "undefined") {
-      gsap.registerPlugin(window.ScrollTrigger);
-    }
+    const hasST = typeof window.ScrollTrigger !== "undefined";
+    const hasSplit = typeof window.SplitText !== "undefined";
+    if (hasST) gsap.registerPlugin(window.ScrollTrigger);
+    if (hasSplit) gsap.registerPlugin(window.SplitText);
 
     const mm = gsap.matchMedia();
     mm.add("(prefers-reduced-motion: no-preference)", () => {
-      // Hero masked line reveal (0.95s, 0.11s stagger, power4.out)
-      const heroLines = $$(".hero .line-inner");
-      if (heroLines.length) {
-        gsap.from(heroLines, {
-          yPercent: 105,
-          opacity: 0,
-          duration: 1.0,
-          stagger: 0.11,
-          ease: "power4.out",
-          clearProps: "transform,opacity",
+      let lenis = null;
+      let tick = null;
+
+      // 1. Mount Lenis Smooth Scroll on GSAP single ticker (per scrolltrigger-and-lenis.md)
+      if (typeof window.Lenis !== "undefined") {
+        lenis = new window.Lenis({
+          autoRaf: false,
+          lerp: 0.085,
+          smoothWheel: true,
+        });
+        state.lenis = lenis;
+        if (hasST) lenis.on("scroll", window.ScrollTrigger.update);
+        tick = (seconds) => lenis.raf(seconds * 1000);
+        gsap.ticker.add(tick);
+        gsap.ticker.lagSmoothing(0);
+
+        // Smooth anchor navigation via Lenis
+        $$('a[href^="#"]').forEach((anchor) => {
+          anchor.addEventListener("click", (e) => {
+            const href = anchor.getAttribute("href");
+            if (!href || href === "#") return;
+            const target = $(href);
+            if (target) {
+              e.preventDefault();
+              lenis.scrollTo(target, { offset: -74 });
+            }
+          });
+        });
+      }
+
+      // 2. Signature SplitText Masked Line Reveals (per splittext-and-mask-reveals.md)
+      const heroTitle = $("#hero-title");
+      if (heroTitle && hasSplit) {
+        window.SplitText.create(heroTitle, {
+          type: "lines",
+          mask: "lines",
+          autoSplit: true,
+          onSplit(self) {
+            return gsap.from(self.lines, {
+              yPercent: 108,
+              opacity: 0,
+              duration: 1.05,
+              stagger: 0.11,
+              ease: "power4.out",
+              clearProps: "transform,opacity",
+            });
+          },
         });
       }
 
       gsap.from(".hero-stagger", {
-        y: 18,
+        y: 22,
         opacity: 0,
-        duration: 0.7,
+        duration: 0.78,
         stagger: 0.08,
-        delay: 0.18,
+        delay: 0.15,
         ease: "power3.out",
         clearProps: "transform,opacity",
       });
 
-      if (typeof window.ScrollTrigger !== "undefined") {
+      if (hasST) {
+        // Section headings SplitText on scroll
+        $$(".split-heading").forEach((heading) => {
+          if (hasSplit) {
+            window.SplitText.create(heading, {
+              type: "lines",
+              mask: "lines",
+              autoSplit: true,
+              onSplit(self) {
+                return gsap.from(self.lines, {
+                  yPercent: 105,
+                  opacity: 0,
+                  duration: 0.82,
+                  stagger: 0.09,
+                  ease: "power3.out",
+                  clearProps: "transform,opacity",
+                  scrollTrigger: { trigger: heading, start: "top 86%", once: true },
+                });
+              },
+            });
+          } else {
+            gsap.from(heading, {
+              y: 24,
+              opacity: 0,
+              duration: 0.75,
+              ease: "power3.out",
+              clearProps: "transform,opacity",
+              scrollTrigger: { trigger: heading, start: "top 86%", once: true },
+            });
+          }
+        });
+
+        // Hero subtle scrubbed parallax depth on scroll exit
+        const heroStage = $(".hero-stage");
+        if (heroStage) {
+          gsap.to(heroStage, {
+            yPercent: -8,
+            scale: 0.97,
+            opacity: 0.3,
+            ease: "none",
+            scrollTrigger: {
+              trigger: "#hero",
+              start: "top top",
+              end: "bottom top",
+              scrub: true,
+            },
+          });
+        }
+
+        // Scrubbed workflow laser spine
+        const spineFill = $("#workflow-spine-fill");
+        const stepsWrap = $("#workflow-steps");
+        if (spineFill && stepsWrap) {
+          gsap.to(spineFill, {
+            scaleY: 1,
+            ease: "none",
+            scrollTrigger: {
+              trigger: stepsWrap,
+              start: "top 72%",
+              end: "bottom 75%",
+              scrub: true,
+            },
+          });
+        }
+
         // Animated stat counters
         $$("[data-count]").forEach((el) => {
           const target = parseInt(el.dataset.count, 10);
@@ -622,38 +696,61 @@
           const obj = { val: 0 };
           gsap.to(obj, {
             val: target,
-            duration: 1.25,
+            duration: 1.3,
             ease: "power2.out",
-            scrollTrigger: {
-              trigger: el,
-              start: "top 88%",
-              once: true,
-            },
-            onUpdate: () => {
-              el.textContent = `${Math.round(obj.val)}${suffix}`;
-            },
+            scrollTrigger: { trigger: el, start: "top 88%", once: true },
+            onUpdate: () => { el.textContent = `${Math.round(obj.val)}${suffix}`; },
           });
         });
 
-        // Bento & workflow group staggers
+        // Card group staggers
         $$(".gsap-group").forEach((group) => {
           const items = $$(".gsap-item", group);
           if (!items.length) return;
           gsap.from(items, {
-            y: 26,
+            y: 28,
             opacity: 0,
-            duration: 0.7,
+            duration: 0.72,
             stagger: 0.07,
             ease: "power3.out",
             clearProps: "transform,opacity",
-            scrollTrigger: {
-              trigger: group,
-              start: "top 86%",
-              once: true,
-            },
+            scrollTrigger: { trigger: group, start: "top 86%", once: true },
           });
         });
       }
+
+      // 3. Ambient Cursor Halo + Magnetic Buttons (Desktop fine pointer)
+      if (finePointer.matches) {
+        const halo = $("#cursor-halo");
+        if (halo) {
+          const xTo = gsap.quickTo(halo, "x", { duration: 0.55, ease: "power3.out" });
+          const yTo = gsap.quickTo(halo, "y", { duration: 0.55, ease: "power3.out" });
+          window.addEventListener("pointermove", (e) => {
+            halo.classList.add("is-active");
+            xTo(e.clientX);
+            yTo(e.clientY);
+          }, { passive: true });
+        }
+
+        $$(".magnetic").forEach((el) => {
+          const mx = gsap.quickTo(el, "x", { duration: 0.3, ease: "power2.out" });
+          const my = gsap.quickTo(el, "y", { duration: 0.3, ease: "power2.out" });
+          el.addEventListener("pointermove", (e) => {
+            const r = el.getBoundingClientRect();
+            mx((e.clientX - (r.left + r.width / 2)) * 0.22);
+            my((e.clientY - (r.top + r.height / 2)) * 0.22);
+          }, { passive: true });
+          el.addEventListener("pointerleave", () => { mx(0); my(0); });
+        });
+      }
+
+      return () => {
+        if (tick) gsap.ticker.remove(tick);
+        if (lenis) {
+          lenis.destroy();
+          state.lenis = null;
+        }
+      };
     });
   }
 
@@ -667,7 +764,12 @@
     initComposerControls();
     initCommandPalette();
 
-    // Wire close buttons on native <dialog> elements
+    $$("dialog").forEach((dlg) => {
+      dlg.addEventListener("close", () => {
+        if (state.lenis) state.lenis.start();
+      });
+    });
+
     $$("[data-close-dialog]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const dlg = btn.closest("dialog");
@@ -675,7 +777,6 @@
       });
     });
 
-    // Domain filter buttons & bento jump buttons
     $$("[data-domain-filter]").forEach((btn) => {
       btn.addEventListener("click", () => {
         state.activeDomain = btn.dataset.domainFilter;
@@ -684,7 +785,11 @@
         );
         renderCatalog();
         if (btn.classList.contains("domain-jump")) {
-          $("#catalog")?.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth" });
+          const cat = $("#catalog");
+          if (cat) {
+            if (state.lenis) state.lenis.scrollTo(cat, { offset: -74 });
+            else cat.scrollIntoView({ behavior: reducedMotion.matches ? "auto" : "smooth" });
+          }
         }
       });
     });
@@ -718,7 +823,7 @@
       }
     }
 
-    initGSAPMotion();
+    initCinematicMotion();
   }
 
   if (document.readyState === "loading") {

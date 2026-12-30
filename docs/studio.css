@@ -1,32 +1,50 @@
 /* ==========================================================================
-   Agent Skills — Cinematic Studio Stylesheet
-   Palette: Obsidian (#070709) + Electric Ember (#F05A24) + Amber (#F59E0B)
+   Agent Skills — Luxury Cinematic Studio Stylesheet (Lenis + GSAP 3.13)
+   Palette: Deep Obsidian (#050507) + Electric Ember (#F05A24) + Gold (#F59E0B)
    ========================================================================== */
 
 :root {
-  --bg-0: #070709;
-  --bg-1: #0c0d12;
-  --bg-2: #12141c;
-  --surface: rgba(18, 20, 28, 0.72);
-  --surface-solid: #13151e;
+  --bg-0: #050507;
+  --bg-1: #090a0f;
+  --bg-2: #0f1119;
+  --surface: rgba(15, 17, 25, 0.72);
   --border: rgba(255, 255, 255, 0.08);
   --border-strong: rgba(255, 255, 255, 0.16);
-  --text-0: #f6f4f0;
-  --text-1: #c4c7d0;
-  --text-2: #8c92a4;
+  --text-0: #f7f4ee;
+  --text-1: #c5c8d2;
+  --text-2: #878d9f;
   --ember: #f05a24;
   --crimson: #dc2626;
   --amber: #f59e0b;
-  --gold: #facc15;
+  --gold: #fde68a;
   --emerald: #10b981;
   --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
+  --font-serif: "Instrument Serif", Georgia, serif;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --radius-sm: 10px;
-  --radius-md: 16px;
-  --radius-lg: 24px;
-  --max-w: 1240px;
-  --nav-h: 72px;
+  --radius-md: 18px;
+  --radius-lg: 26px;
+  --max-w: 1260px;
+  --nav-h: 74px;
+}
+
+/* Official Lenis Smooth Scroll CSS */
+html.lenis,
+html.lenis body {
+  height: auto;
+}
+
+.lenis.lenis-smooth {
+  scroll-behavior: auto !important;
+}
+
+.lenis.lenis-smooth [data-lenis-prevent] {
+  overscroll-behavior: contain;
+}
+
+.lenis.lenis-stopped {
+  overflow: clip;
 }
 
 *, *::before, *::after {
@@ -34,18 +52,11 @@
 }
 
 html {
-  scroll-behavior: smooth;
   background: var(--bg-0);
   color: var(--text-0);
   font-family: var(--font-sans);
   -webkit-font-smoothing: antialiased;
   text-rendering: optimizeLegibility;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  html {
-    scroll-behavior: auto;
-  }
 }
 
 body {
@@ -89,14 +100,45 @@ button, input {
   margin-inline: auto;
 }
 
+.serif-italic {
+  font-family: var(--font-serif);
+  font-style: italic;
+  font-weight: 400;
+  letter-spacing: -0.01em;
+}
+
+/* ---------- Custom Ambient Cursor Halo (Desktop Fine Pointer) ---------- */
+.cursor-halo {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 420px;
+  height: 420px;
+  margin-left: -210px;
+  margin-top: -210px;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(240, 90, 36, 0.13) 0%, rgba(245, 158, 11, 0.05) 38%, transparent 70%);
+  pointer-events: none;
+  z-index: 2;
+  opacity: 0;
+  transition: opacity 0.4s ease;
+  will-change: transform;
+}
+
+@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
+  .cursor-halo.is-active {
+    opacity: 1;
+  }
+}
+
 /* ---------- Ambient Film Grain & Top Progress ---------- */
 .grain-overlay {
   position: fixed;
   inset: 0;
   pointer-events: none;
   z-index: 90;
-  opacity: 0.035;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.7) 0.5px, transparent 0.5px);
+  opacity: 0.032;
+  background-image: radial-gradient(rgba(255, 255, 255, 0.75) 0.5px, transparent 0.5px);
   background-size: 3px 3px;
 }
 
@@ -135,11 +177,10 @@ button, input {
   right: 0;
   height: var(--nav-h);
   z-index: 100;
-  backdrop-filter: blur(16px);
-  -webkit-backdrop-filter: blur(16px);
-  background: rgba(7, 7, 9, 0.72);
+  backdrop-filter: blur(18px);
+  -webkit-backdrop-filter: blur(18px);
+  background: rgba(5, 5, 7, 0.72);
   border-bottom: 1px solid var(--border);
-  transition: background 0.25s ease, border-color 0.25s ease;
 }
 
 .header-inner {
@@ -167,11 +208,11 @@ button, input {
   display: grid;
   place-items: center;
   background: linear-gradient(135deg, var(--crimson), var(--ember), var(--amber));
-  color: #070709;
+  color: #050507;
   font-family: var(--font-mono);
   font-weight: 800;
   font-size: 0.85rem;
-  box-shadow: 0 0 24px rgba(240, 90, 36, 0.35);
+  box-shadow: 0 0 26px rgba(240, 90, 36, 0.38);
 }
 
 .brand-tag {
@@ -187,7 +228,7 @@ button, input {
 .nav-links {
   display: flex;
   align-items: center;
-  gap: 1.4rem;
+  gap: 1.5rem;
   font-size: 0.9rem;
   color: var(--text-1);
 }
@@ -249,19 +290,18 @@ button, input {
   border: 1px solid var(--border-strong);
   background: rgba(255, 255, 255, 0.04);
   cursor: pointer;
-  transition: transform 0.2s ease, border-color 0.2s ease, background 0.2s ease;
+  transition: transform 0.2s ease, border-color 0.2s ease;
 }
 
 .btn-pill:hover {
-  transform: translateY(-1px);
   border-color: var(--amber);
 }
 
 .btn-pill.primary {
   background: linear-gradient(135deg, var(--crimson), var(--ember), var(--amber));
-  color: #070709;
+  color: #050507;
   border-color: transparent;
-  box-shadow: 0 8px 28px rgba(240, 90, 36, 0.28);
+  box-shadow: 0 8px 28px rgba(240, 90, 36, 0.3);
 }
 
 @media (max-width: 960px) {
@@ -275,14 +315,14 @@ button, input {
   position: relative;
   min-height: 100svh;
   padding-top: calc(var(--nav-h) + 3.5rem);
-  padding-bottom: 5rem;
+  padding-bottom: 5.5rem;
   display: flex;
   align-items: center;
   overflow: hidden;
   background:
-    radial-gradient(60% 55% at 20% 20%, rgba(220, 38, 38, 0.16), transparent 65%),
-    radial-gradient(50% 50% at 85% 30%, rgba(245, 158, 11, 0.14), transparent 65%),
-    radial-gradient(55% 60% at 50% 100%, rgba(240, 90, 36, 0.12), transparent 70%),
+    radial-gradient(60% 55% at 18% 18%, rgba(220, 38, 38, 0.18), transparent 65%),
+    radial-gradient(50% 50% at 86% 28%, rgba(245, 158, 11, 0.14), transparent 65%),
+    radial-gradient(60% 55% at 50% 100%, rgba(240, 90, 36, 0.14), transparent 70%),
     var(--bg-0);
 }
 
@@ -295,12 +335,16 @@ button, input {
   z-index: 1;
 }
 
-.hero-grid {
+.hero-stage {
   position: relative;
-  z-index: 2;
+  z-index: 3;
+  will-change: transform, opacity;
+}
+
+.hero-grid {
   display: grid;
-  grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
-  gap: 3rem;
+  grid-template-columns: minmax(0, 1.18fr) minmax(0, 0.82fr);
+  gap: 3.25rem;
   align-items: center;
 }
 
@@ -308,14 +352,14 @@ button, input {
   display: inline-flex;
   align-items: center;
   gap: 0.6rem;
-  padding: 0.35rem 0.9rem;
+  padding: 0.38rem 0.95rem;
   border-radius: 999px;
-  background: rgba(240, 90, 36, 0.12);
+  background: rgba(240, 90, 36, 0.1);
   border: 1px solid rgba(240, 90, 36, 0.35);
-  color: #ffb088;
+  color: #ffc29f;
   font-family: var(--font-mono);
-  font-size: 0.78rem;
-  letter-spacing: 0.04em;
+  font-size: 0.76rem;
+  letter-spacing: 0.06em;
   text-transform: uppercase;
   margin-bottom: 1.5rem;
 }
@@ -341,109 +385,97 @@ button, input {
 
 .hero-title {
   font-family: var(--font-display);
-  font-size: clamp(2.6rem, 5.4vw, 4.8rem);
-  line-height: 1.04;
-  letter-spacing: -0.035em;
+  font-size: clamp(2.85rem, 5.8vw, 5.25rem);
+  line-height: 1.02;
+  letter-spacing: -0.04em;
   font-weight: 700;
-  margin: 0 0 1.4rem;
+  margin: 0 0 1.45rem;
 }
 
-/* Masked line container for signature SplitText-style GSAP reveal */
-.line-mask {
-  display: block;
-  overflow: hidden;
-  padding-bottom: 0.08em;
-}
-
-.line-inner {
-  display: block;
-}
-
-.gradient-text {
-  background: linear-gradient(110deg, #ffffff 10%, #ffd28f 48%, #f05a24 82%, #dc2626 100%);
+.hero-title .serif-italic {
+  font-size: 1.08em;
+  background: linear-gradient(110deg, #fff7ed 5%, #fbbf24 45%, #f05a24 85%, #dc2626 100%);
   -webkit-background-clip: text;
   background-clip: text;
   color: transparent;
+  padding-right: 0.08em;
+}
+
+.split-heading {
+  overflow-wrap: break-word;
 }
 
 .hero-sub {
   font-size: clamp(1.02rem, 1.35vw, 1.2rem);
   color: var(--text-1);
-  max-width: 58ch;
-  margin: 0 0 2rem;
+  max-width: 56ch;
+  margin: 0 0 2.1rem;
 }
 
 .hero-cta-row {
   display: flex;
   flex-wrap: wrap;
   align-items: center;
-  gap: 0.9rem;
-  margin-bottom: 2rem;
+  gap: 0.95rem;
+  margin-bottom: 2.1rem;
 }
 
 .btn-hero {
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
-  padding: 0.9rem 1.45rem;
+  padding: 0.95rem 1.55rem;
   border-radius: 14px;
   font-weight: 600;
   font-size: 0.95rem;
   cursor: pointer;
   border: 1px solid var(--border-strong);
   background: rgba(255, 255, 255, 0.04);
-  transition: transform 0.22s ease, box-shadow 0.22s ease, border-color 0.22s ease, background 0.22s ease;
+  transition: border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
 }
 
 .btn-hero:hover {
-  transform: translateY(-2px);
   border-color: var(--amber);
 }
 
 .btn-hero.primary {
   background: linear-gradient(135deg, var(--crimson), var(--ember), var(--amber));
-  color: #070709;
+  color: #050507;
   border-color: transparent;
-  box-shadow: 0 14px 36px rgba(240, 90, 36, 0.34);
+  box-shadow: 0 16px 40px rgba(240, 90, 36, 0.36);
 }
 
 .btn-hero.mono-cmd {
   font-family: var(--font-mono);
-  font-size: 0.86rem;
-  background: rgba(15, 17, 24, 0.9);
+  font-size: 0.85rem;
+  background: rgba(12, 14, 20, 0.9);
 }
 
 .hero-trust-row {
   display: flex;
   flex-wrap: wrap;
-  gap: 1.2rem;
+  gap: 1.3rem;
   font-size: 0.84rem;
   color: var(--text-2);
 }
 
-.hero-trust-row span {
-  display: inline-flex;
-  align-items: center;
-  gap: 0.4rem;
-}
-
 /* Live Cinematic Terminal Window */
 .cinema-terminal {
-  background: rgba(13, 15, 22, 0.88);
+  background: rgba(11, 13, 20, 0.88);
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
   box-shadow:
-    0 32px 80px rgba(0, 0, 0, 0.65),
-    0 0 0 1px rgba(240, 90, 36, 0.14) inset;
+    0 36px 90px rgba(0, 0, 0, 0.72),
+    0 0 0 1px rgba(245, 158, 11, 0.14) inset;
   overflow: hidden;
-  backdrop-filter: blur(20px);
+  backdrop-filter: blur(22px);
 }
 
 .terminal-bar {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  padding: 0.85rem 1.1rem;
+  padding: 0.85rem 1.15rem;
   border-bottom: 1px solid var(--border);
   background: rgba(255, 255, 255, 0.02);
 }
@@ -475,7 +507,7 @@ button, input {
 }
 
 .mini-btn {
-  padding: 0.25rem 0.6rem;
+  padding: 0.25rem 0.65rem;
   border-radius: 7px;
   border: 1px solid var(--border);
   background: rgba(255, 255, 255, 0.04);
@@ -492,17 +524,17 @@ button, input {
 }
 
 .terminal-body {
-  padding: 1.25rem;
+  padding: 1.3rem;
   font-family: var(--font-mono);
   font-size: 0.82rem;
-  line-height: 1.7;
-  min-height: 315px;
+  line-height: 1.72;
+  min-height: 320px;
   color: #e4e7ef;
 }
 
 .term-line {
   display: block;
-  margin-bottom: 0.2rem;
+  margin-bottom: 0.22rem;
 }
 
 .term-prompt { color: var(--ember); }
@@ -518,10 +550,12 @@ button, input {
 
 /* ---------- Act II: Stats Strip & Accessible Marquee ---------- */
 .ecosystem-band {
+  position: relative;
+  z-index: 4;
   border-top: 1px solid var(--border);
   border-bottom: 1px solid var(--border);
   background: var(--bg-1);
-  padding-block: 3.5rem;
+  padding-block: 4rem;
 }
 
 .stats-grid {
@@ -532,9 +566,9 @@ button, input {
 }
 
 .stat-card {
-  padding: 1.5rem;
+  padding: 1.6rem;
   border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.02);
+  background: rgba(255, 255, 255, 0.022);
   border: 1px solid var(--border);
   position: relative;
   overflow: hidden;
@@ -542,7 +576,7 @@ button, input {
 
 .stat-num {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 3.2vw, 2.9rem);
+  font-size: clamp(2.1rem, 3.4vw, 3.1rem);
   font-weight: 700;
   letter-spacing: -0.03em;
   background: linear-gradient(120deg, #fff, #fbbf24);
@@ -569,15 +603,15 @@ button, input {
   overflow: hidden;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
-  background: rgba(7, 7, 9, 0.65);
-  padding: 0.9rem 1rem;
+  background: rgba(5, 5, 7, 0.72);
+  padding: 0.95rem 1.1rem;
 }
 
 .ticker-head {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.8rem;
   font-size: 0.8rem;
   color: var(--text-2);
   font-family: var(--font-mono);
@@ -597,7 +631,7 @@ button, input {
 
 @media (prefers-reduced-motion: no-preference) {
   .ticker-track.is-running {
-    animation: ticker-scroll 42s linear infinite;
+    animation: ticker-scroll 40s linear infinite;
   }
 }
 
@@ -614,7 +648,7 @@ button, input {
   display: inline-flex;
   align-items: center;
   gap: 0.45rem;
-  padding: 0.4rem 0.85rem;
+  padding: 0.42rem 0.9rem;
   border-radius: 999px;
   border: 1px solid var(--border);
   background: rgba(255, 255, 255, 0.03);
@@ -639,8 +673,9 @@ button, input {
 
 /* ---------- Shared Section Styling ---------- */
 .section {
-  padding-block: clamp(4.5rem, 8vw, 7.5rem);
+  padding-block: clamp(5rem, 9vw, 8.5rem);
   position: relative;
+  z-index: 3;
 }
 
 .section-alt {
@@ -650,8 +685,8 @@ button, input {
 }
 
 .section-head {
-  max-width: 72ch;
-  margin-bottom: 3rem;
+  max-width: 74ch;
+  margin-bottom: 3.25rem;
 }
 
 .section-kicker {
@@ -660,31 +695,32 @@ button, input {
   gap: 0.5rem;
   font-family: var(--font-mono);
   font-size: 0.78rem;
-  letter-spacing: 0.08em;
+  letter-spacing: 0.09em;
   text-transform: uppercase;
   color: var(--amber);
-  margin-bottom: 0.75rem;
+  margin-bottom: 0.85rem;
 }
 
 .section-title {
   font-family: var(--font-display);
-  font-size: clamp(2rem, 3.8vw, 3.2rem);
-  line-height: 1.08;
-  letter-spacing: -0.03em;
-  margin: 0 0 1rem;
+  font-size: clamp(2.1rem, 4.1vw, 3.5rem);
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  margin: 0 0 1.05rem;
 }
 
 .section-desc {
   color: var(--text-1);
-  font-size: 1.05rem;
+  font-size: 1.06rem;
   margin: 0;
 }
 
-/* ---------- Act III: 5 Domain Spotlight Bento ---------- */
+/* ---------- Act III: 5 Domain Spotlight & 3D Tilt Bento ---------- */
 .bento-grid {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 1.25rem;
+  perspective: 1200px;
 }
 
 .spotlight-card {
@@ -692,27 +728,27 @@ button, input {
   border-radius: var(--radius-lg);
   background: var(--surface);
   border: 1px solid var(--border);
-  padding: 1.75rem;
+  padding: 1.85rem;
   overflow: hidden;
-  transition: transform 0.28s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.28s ease;
+  transition: border-color 0.28s ease, box-shadow 0.28s ease;
+  transform-style: preserve-3d;
   --mx: 50%;
   --my: 50%;
-  --accent: var(--ember);
 }
 
 .spotlight-card::before {
   content: "";
   position: absolute;
   inset: 0;
-  background: radial-gradient(360px circle at var(--mx) var(--my), rgba(240, 90, 36, 0.16), transparent 60%);
+  background: radial-gradient(380px circle at var(--mx) var(--my), rgba(240, 90, 36, 0.18), transparent 60%);
   opacity: 0;
   transition: opacity 0.3s ease;
   pointer-events: none;
 }
 
 .spotlight-card:hover {
-  transform: translateY(-4px);
   border-color: rgba(245, 158, 11, 0.45);
+  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
 }
 
 .spotlight-card:hover::before {
@@ -726,7 +762,7 @@ button, input {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  margin-bottom: 1.1rem;
+  margin-bottom: 1.15rem;
 }
 
 .domain-num {
@@ -746,7 +782,7 @@ button, input {
 
 .spotlight-card h3 {
   font-family: var(--font-display);
-  font-size: 1.38rem;
+  font-size: 1.42rem;
   margin: 0 0 0.6rem;
   letter-spacing: -0.02em;
 }
@@ -793,10 +829,10 @@ button, input {
   }
 }
 
-/* ---------- Act IV: Scrollytelling Workflow ---------- */
+/* ---------- Act IV: Scrubbed Scrollytelling Workflow with Laser Spine ---------- */
 .workflow-layout {
   display: grid;
-  grid-template-columns: minmax(0, 0.88fr) minmax(0, 1.12fr);
+  grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
   gap: 3.5rem;
   align-items: start;
 }
@@ -806,21 +842,59 @@ button, input {
   top: calc(var(--nav-h) + 2.5rem);
 }
 
+.workflow-timeline {
+  position: relative;
+  padding-left: 2.25rem;
+}
+
+.workflow-spine {
+  position: absolute;
+  left: 0.45rem;
+  top: 0.5rem;
+  bottom: 0.5rem;
+  width: 2px;
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 999px;
+  overflow: hidden;
+}
+
+.workflow-spine-fill {
+  width: 100%;
+  height: 100%;
+  background: linear-gradient(180deg, var(--crimson), var(--ember), var(--amber), var(--gold));
+  transform-origin: 50% 0%;
+  transform: scaleY(0);
+}
+
 .workflow-steps {
   display: grid;
-  gap: 1.25rem;
+  gap: 1.4rem;
 }
 
 .step-card {
-  padding: 1.6rem;
+  position: relative;
+  padding: 1.7rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
   background: rgba(255, 255, 255, 0.025);
   transition: border-color 0.25s ease, background 0.25s ease;
 }
 
+.step-card::before {
+  content: "";
+  position: absolute;
+  left: -2.05rem;
+  top: 1.9rem;
+  width: 10px;
+  height: 10px;
+  border-radius: 50%;
+  background: var(--bg-1);
+  border: 2px solid var(--ember);
+  box-shadow: 0 0 12px rgba(240, 90, 36, 0.5);
+}
+
 .step-card:hover {
-  border-color: rgba(240, 90, 36, 0.45);
+  border-color: rgba(240, 90, 36, 0.48);
   background: rgba(240, 90, 36, 0.05);
 }
 
@@ -834,7 +908,7 @@ button, input {
 
 .step-card h3 {
   font-family: var(--font-display);
-  font-size: 1.22rem;
+  font-size: 1.24rem;
   margin: 0 0 0.45rem;
 }
 
@@ -895,15 +969,15 @@ button, input {
 
 .search-box {
   position: relative;
-  min-width: min(100%, 300px);
+  min-width: min(100%, 310px);
 }
 
 .search-box input {
   width: 100%;
-  padding: 0.6rem 1rem;
+  padding: 0.65rem 1rem;
   border-radius: 12px;
   border: 1px solid var(--border-strong);
-  background: rgba(15, 17, 24, 0.9);
+  background: rgba(12, 14, 20, 0.92);
   color: var(--text-0);
   font-size: 0.9rem;
 }
@@ -922,13 +996,13 @@ button, input {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 1.35rem;
+  padding: 1.4rem;
   border-radius: var(--radius-md);
   background: var(--surface);
   border: 1px solid var(--border);
   cursor: pointer;
   text-align: left;
-  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.24s ease, box-shadow 0.24s ease;
+  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
   position: relative;
   overflow: hidden;
 }
@@ -941,13 +1015,13 @@ button, input {
   right: 0;
   height: 2px;
   background: var(--card-accent, var(--ember));
-  opacity: 0.7;
+  opacity: 0.72;
 }
 
 .skill-card:hover {
   transform: translateY(-4px);
   border-color: rgba(245, 158, 11, 0.45);
-  box-shadow: 0 18px 40px rgba(0, 0, 0, 0.45);
+  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5);
 }
 
 .skill-card-head {
@@ -1011,7 +1085,7 @@ button, input {
 .composer-shell {
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-strong);
-  background: linear-gradient(160deg, rgba(18, 20, 28, 0.92), rgba(10, 11, 16, 0.96));
+  background: linear-gradient(160deg, rgba(15, 17, 25, 0.92), rgba(7, 8, 12, 0.96));
   padding: 2rem;
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
@@ -1053,7 +1127,7 @@ button, input {
 }
 
 .composer-output {
-  background: #07080c;
+  background: #05060a;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-md);
   padding: 1.35rem;
@@ -1087,7 +1161,7 @@ button, input {
   }
 }
 
-/* ---------- Act VII: 82 Templates Architecture ---------- */
+/* ---------- Act VII: 82 Project Templates ---------- */
 .templates-grid {
   display: grid;
   grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
@@ -1095,7 +1169,7 @@ button, input {
 }
 
 .tpl-card {
-  padding: 1.5rem;
+  padding: 1.55rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
   background: rgba(255, 255, 255, 0.025);
@@ -1165,11 +1239,11 @@ button, input {
 
 .cta-finale {
   text-align: center;
-  padding: 4rem 2rem;
+  padding: 4.5rem 2rem;
   border-radius: var(--radius-lg);
   border: 1px solid rgba(240, 90, 36, 0.35);
   background:
-    radial-gradient(80% 90% at 50% 0%, rgba(240, 90, 36, 0.18), transparent 70%),
+    radial-gradient(80% 90% at 50% 0%, rgba(240, 90, 36, 0.2), transparent 70%),
     var(--bg-2);
 }
 
@@ -1202,12 +1276,12 @@ button, input {
 dialog.cinema-dialog {
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
-  background: #0d0f16;
+  background: #0b0d14;
   color: var(--text-0);
   width: min(94vw, 920px);
   max-height: 88vh;
   padding: 0;
-  box-shadow: 0 36px 90px rgba(0, 0, 0, 0.8);
+  box-shadow: 0 36px 90px rgba(0, 0, 0, 0.82);
   opacity: 0;
   transform: translateY(12px) scale(0.98);
   transition: opacity 0.22s ease, transform 0.22s ease, display 0.22s allow-discrete, overlay 0.22s allow-discrete;
@@ -1226,8 +1300,8 @@ dialog.cinema-dialog[open] {
 }
 
 dialog.cinema-dialog::backdrop {
-  background: rgba(3, 4, 7, 0.78);
-  backdrop-filter: blur(8px);
+  background: rgba(3, 4, 7, 0.8);
+  backdrop-filter: blur(10px);
 }
 
 .dialog-head {
@@ -1239,7 +1313,7 @@ dialog.cinema-dialog::backdrop {
   border-bottom: 1px solid var(--border);
   position: sticky;
   top: 0;
-  background: #0d0f16;
+  background: #0b0d14;
   z-index: 5;
 }
 
@@ -1272,7 +1346,7 @@ dialog.cinema-dialog::backdrop {
 }
 
 .md-body pre {
-  background: #07080c;
+  background: #05060a;
   border: 1px solid var(--border);
   border-radius: 12px;
   padding: 1rem;
@@ -1331,25 +1405,4 @@ dialog.cinema-dialog::backdrop {
 .cmdk-item:hover {
   border-color: var(--ember);
   background: rgba(240, 90, 36, 0.08);
-}
-
-/* Scroll-driven subtle CSS reveal fallback for browsers supporting view() */
-@media (prefers-reduced-motion: no-preference) {
-  @supports ((animation-timeline: view()) and (animation-range: entry)) {
-    @keyframes css-entry-rise {
-      from {
-        opacity: 0.2;
-        transform: translateY(22px);
-      }
-      to {
-        opacity: 1;
-        transform: translateY(0);
-      }
-    }
-    .css-scroll-reveal {
-      animation: css-entry-rise auto ease-out both;
-      animation-timeline: view();
-      animation-range: entry 0% entry 32%;
-    }
-  }
 }
