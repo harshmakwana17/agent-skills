@@ -1,30 +1,32 @@
 /* ==========================================================================
-   Agent Skills — Luxury Cinematic Studio Stylesheet (Lenis + GSAP 3.13)
-   Palette: Deep Obsidian (#050507) + Electric Ember (#F05A24) + Gold (#F59E0B)
+   Agent Skills — Editorial Studio Stylesheet (Lenis + GSAP 3.13 + UI/UX Pro Max)
+   Palette: Deep Obsidian (#050507) + Electric Ember (#F05A24) + Amber (#F59E0B)
+   Zero Gradients · Zero Hover Scale/Lift · Compositor-Only Motion
    ========================================================================== */
 
 :root {
   --bg-0: #050507;
   --bg-1: #090a0f;
   --bg-2: #0f1119;
-  --surface: rgba(15, 17, 25, 0.72);
-  --border: rgba(255, 255, 255, 0.08);
-  --border-strong: rgba(255, 255, 255, 0.16);
+  --bg-elevated: #121520;
+  --surface: #0c0e14;
+  --border: rgba(255, 255, 255, 0.09);
+  --border-strong: rgba(255, 255, 255, 0.18);
   --text-0: #f7f4ee;
   --text-1: #c5c8d2;
-  --text-2: #878d9f;
+  --text-2: #8a90a2;
   --ember: #f05a24;
+  --ember-hover: #d94b18;
   --crimson: #dc2626;
   --amber: #f59e0b;
-  --gold: #fde68a;
   --emerald: #10b981;
   --font-display: "Space Grotesk", system-ui, -apple-system, sans-serif;
   --font-serif: "Instrument Serif", Georgia, serif;
   --font-sans: "Inter", system-ui, -apple-system, sans-serif;
   --font-mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, monospace;
   --radius-sm: 10px;
-  --radius-md: 18px;
-  --radius-lg: 26px;
+  --radius-md: 16px;
+  --radius-lg: 22px;
   --max-w: 1260px;
   --nav-h: 74px;
 }
@@ -105,43 +107,10 @@ button, input {
   font-style: italic;
   font-weight: 400;
   letter-spacing: -0.01em;
+  color: var(--ember);
 }
 
-/* ---------- Custom Ambient Cursor Halo (Desktop Fine Pointer) ---------- */
-.cursor-halo {
-  position: fixed;
-  top: 0;
-  left: 0;
-  width: 420px;
-  height: 420px;
-  margin-left: -210px;
-  margin-top: -210px;
-  border-radius: 50%;
-  background: radial-gradient(circle, rgba(240, 90, 36, 0.13) 0%, rgba(245, 158, 11, 0.05) 38%, transparent 70%);
-  pointer-events: none;
-  z-index: 2;
-  opacity: 0;
-  transition: opacity 0.4s ease;
-  will-change: transform;
-}
-
-@media (hover: hover) and (pointer: fine) and (prefers-reduced-motion: no-preference) {
-  .cursor-halo.is-active {
-    opacity: 1;
-  }
-}
-
-/* ---------- Ambient Film Grain & Top Progress ---------- */
-.grain-overlay {
-  position: fixed;
-  inset: 0;
-  pointer-events: none;
-  z-index: 90;
-  opacity: 0.032;
-  background-image: radial-gradient(rgba(255, 255, 255, 0.75) 0.5px, transparent 0.5px);
-  background-size: 3px 3px;
-}
-
+/* ---------- Top Progress Bar (Solid Ember) ---------- */
 .scroll-progress {
   position: fixed;
   top: 0;
@@ -149,7 +118,7 @@ button, input {
   width: 100%;
   height: 3px;
   z-index: 120;
-  background: linear-gradient(90deg, var(--crimson), var(--ember), var(--amber), var(--gold));
+  background: var(--ember);
   transform-origin: 0 50%;
   transform: scaleX(var(--scroll-p, 0));
   pointer-events: none;
@@ -179,7 +148,7 @@ button, input {
   z-index: 100;
   backdrop-filter: blur(18px);
   -webkit-backdrop-filter: blur(18px);
-  background: rgba(5, 5, 7, 0.72);
+  background: rgba(5, 5, 7, 0.84);
   border-bottom: 1px solid var(--border);
 }
 
@@ -204,15 +173,14 @@ button, input {
 .brand-mark {
   width: 34px;
   height: 34px;
-  border-radius: 10px;
+  border-radius: 9px;
   display: grid;
   place-items: center;
-  background: linear-gradient(135deg, var(--crimson), var(--ember), var(--amber));
+  background: var(--ember);
   color: #050507;
   font-family: var(--font-mono);
   font-weight: 800;
   font-size: 0.85rem;
-  box-shadow: 0 0 26px rgba(240, 90, 36, 0.38);
 }
 
 .brand-tag {
@@ -220,7 +188,7 @@ button, input {
   font-size: 0.7rem;
   color: var(--amber);
   background: rgba(245, 158, 11, 0.12);
-  border: 1px solid rgba(245, 158, 11, 0.25);
+  border: 1px solid rgba(245, 158, 11, 0.28);
   padding: 0.15rem 0.5rem;
   border-radius: 999px;
 }
@@ -235,12 +203,29 @@ button, input {
 
 .nav-links a {
   position: relative;
-  padding-block: 0.25rem;
+  padding-block: 0.3rem;
   transition: color 0.2s ease;
+}
+
+.nav-links a::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1.5px;
+  background: var(--ember);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .nav-links a:hover {
   color: var(--text-0);
+}
+
+.nav-links a:hover::after {
+  transform: scaleX(1);
 }
 
 .header-actions {
@@ -256,11 +241,11 @@ button, input {
   padding: 0.45rem 0.85rem;
   border-radius: 999px;
   border: 1px solid var(--border-strong);
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.03);
   color: var(--text-1);
   font-size: 0.84rem;
   cursor: pointer;
-  transition: border-color 0.2s ease, background 0.2s ease, color 0.2s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
 .cmd-trigger:hover {
@@ -288,20 +273,25 @@ button, input {
   font-size: 0.85rem;
   font-weight: 600;
   border: 1px solid var(--border-strong);
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.03);
   cursor: pointer;
-  transition: transform 0.2s ease, border-color 0.2s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
 .btn-pill:hover {
-  border-color: var(--amber);
+  border-color: var(--ember);
+  background: rgba(240, 90, 36, 0.1);
 }
 
 .btn-pill.primary {
-  background: linear-gradient(135deg, var(--crimson), var(--ember), var(--amber));
+  background: var(--ember);
   color: #050507;
-  border-color: transparent;
-  box-shadow: 0 8px 28px rgba(240, 90, 36, 0.3);
+  border-color: var(--ember);
+}
+
+.btn-pill.primary:hover {
+  background: var(--ember-hover);
+  border-color: var(--ember-hover);
 }
 
 @media (max-width: 960px) {
@@ -319,11 +309,7 @@ button, input {
   display: flex;
   align-items: center;
   overflow: hidden;
-  background:
-    radial-gradient(60% 55% at 18% 18%, rgba(220, 38, 38, 0.18), transparent 65%),
-    radial-gradient(50% 50% at 86% 28%, rgba(245, 158, 11, 0.14), transparent 65%),
-    radial-gradient(60% 55% at 50% 100%, rgba(240, 90, 36, 0.14), transparent 70%),
-    var(--bg-0);
+  background: var(--bg-0);
 }
 
 #hero-canvas {
@@ -355,8 +341,8 @@ button, input {
   padding: 0.38rem 0.95rem;
   border-radius: 999px;
   background: rgba(240, 90, 36, 0.1);
-  border: 1px solid rgba(240, 90, 36, 0.35);
-  color: #ffc29f;
+  border: 1px solid rgba(240, 90, 36, 0.38);
+  color: #ffb997;
   font-family: var(--font-mono);
   font-size: 0.76rem;
   letter-spacing: 0.06em;
@@ -369,7 +355,6 @@ button, input {
   height: 8px;
   border-radius: 50%;
   background: var(--ember);
-  box-shadow: 0 0 12px var(--ember);
 }
 
 @media (prefers-reduced-motion: no-preference) {
@@ -379,8 +364,8 @@ button, input {
 }
 
 @keyframes pulse-glow {
-  0%, 100% { opacity: 1; transform: scale(1); }
-  50% { opacity: 0.45; transform: scale(0.8); }
+  0%, 100% { opacity: 1; }
+  50% { opacity: 0.35; }
 }
 
 .hero-title {
@@ -394,10 +379,7 @@ button, input {
 
 .hero-title .serif-italic {
   font-size: 1.08em;
-  background: linear-gradient(110deg, #fff7ed 5%, #fbbf24 45%, #f05a24 85%, #dc2626 100%);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--ember);
   padding-right: 0.08em;
 }
 
@@ -421,34 +403,40 @@ button, input {
 }
 
 .btn-hero {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.65rem;
   padding: 0.95rem 1.55rem;
-  border-radius: 14px;
+  border-radius: 12px;
   font-weight: 600;
   font-size: 0.95rem;
   cursor: pointer;
   border: 1px solid var(--border-strong);
-  background: rgba(255, 255, 255, 0.04);
-  transition: border-color 0.22s ease, box-shadow 0.22s ease, background 0.22s ease;
+  background: var(--surface);
+  transition: border-color 0.22s ease, background-color 0.22s ease, color 0.22s ease;
 }
 
 .btn-hero:hover {
-  border-color: var(--amber);
+  border-color: var(--ember);
+  background: var(--bg-elevated);
 }
 
 .btn-hero.primary {
-  background: linear-gradient(135deg, var(--crimson), var(--ember), var(--amber));
+  background: var(--ember);
   color: #050507;
-  border-color: transparent;
-  box-shadow: 0 16px 40px rgba(240, 90, 36, 0.36);
+  border-color: var(--ember);
+}
+
+.btn-hero.primary:hover {
+  background: var(--ember-hover);
+  border-color: var(--ember-hover);
 }
 
 .btn-hero.mono-cmd {
   font-family: var(--font-mono);
   font-size: 0.85rem;
-  background: rgba(12, 14, 20, 0.9);
+  background: #0a0c12;
 }
 
 .hero-trust-row {
@@ -461,14 +449,11 @@ button, input {
 
 /* Live Cinematic Terminal Window */
 .cinema-terminal {
-  background: rgba(11, 13, 20, 0.88);
+  background: #0a0c12;
   border: 1px solid var(--border-strong);
   border-radius: var(--radius-lg);
-  box-shadow:
-    0 36px 90px rgba(0, 0, 0, 0.72),
-    0 0 0 1px rgba(245, 158, 11, 0.14) inset;
+  box-shadow: 0 28px 70px rgba(0, 0, 0, 0.72);
   overflow: hidden;
-  backdrop-filter: blur(22px);
 }
 
 .terminal-bar {
@@ -477,7 +462,7 @@ button, input {
   justify-content: space-between;
   padding: 0.85rem 1.15rem;
   border-bottom: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.02);
+  background: #0e1018;
 }
 
 .terminal-dots {
@@ -510,7 +495,7 @@ button, input {
   padding: 0.25rem 0.65rem;
   border-radius: 7px;
   border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.03);
   font-family: var(--font-mono);
   font-size: 0.72rem;
   color: var(--text-1);
@@ -519,7 +504,7 @@ button, input {
 }
 
 .mini-btn:hover {
-  border-color: var(--amber);
+  border-color: var(--ember);
   color: var(--text-0);
 }
 
@@ -568,10 +553,13 @@ button, input {
 .stat-card {
   padding: 1.6rem;
   border-radius: var(--radius-md);
-  background: rgba(255, 255, 255, 0.022);
+  background: var(--surface);
   border: 1px solid var(--border);
-  position: relative;
-  overflow: hidden;
+  transition: border-color 0.24s ease;
+}
+
+.stat-card:hover {
+  border-color: var(--ember);
 }
 
 .stat-num {
@@ -579,17 +567,14 @@ button, input {
   font-size: clamp(2.1rem, 3.4vw, 3.1rem);
   font-weight: 700;
   letter-spacing: -0.03em;
-  background: linear-gradient(120deg, #fff, #fbbf24);
-  -webkit-background-clip: text;
-  background-clip: text;
-  color: transparent;
+  color: var(--text-0);
   line-height: 1.1;
 }
 
 .stat-label {
   font-weight: 600;
   margin-top: 0.35rem;
-  color: var(--text-0);
+  color: var(--amber);
 }
 
 .stat-sub {
@@ -603,7 +588,7 @@ button, input {
   overflow: hidden;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
-  background: rgba(5, 5, 7, 0.72);
+  background: var(--bg-0);
   padding: 0.95rem 1.1rem;
 }
 
@@ -651,7 +636,7 @@ button, input {
   padding: 0.42rem 0.9rem;
   border-radius: 999px;
   border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--surface);
   font-family: var(--font-mono);
   font-size: 0.78rem;
   color: var(--text-1);
@@ -715,12 +700,11 @@ button, input {
   margin: 0;
 }
 
-/* ---------- Act III: 5 Domain Spotlight & 3D Tilt Bento ---------- */
+/* ---------- Act III: 5 Domain Bento (Editorial Hover — No Lift/Scale) ---------- */
 .bento-grid {
   display: grid;
   grid-template-columns: repeat(6, minmax(0, 1fr));
   gap: 1.25rem;
-  perspective: 1200px;
 }
 
 .spotlight-card {
@@ -730,29 +714,29 @@ button, input {
   border: 1px solid var(--border);
   padding: 1.85rem;
   overflow: hidden;
-  transition: border-color 0.28s ease, box-shadow 0.28s ease;
-  transform-style: preserve-3d;
-  --mx: 50%;
-  --my: 50%;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
 }
 
-.spotlight-card::before {
+.spotlight-card::after {
   content: "";
   position: absolute;
-  inset: 0;
-  background: radial-gradient(380px circle at var(--mx) var(--my), rgba(240, 90, 36, 0.18), transparent 60%);
-  opacity: 0;
-  transition: opacity 0.3s ease;
-  pointer-events: none;
+  left: 0;
+  right: 0;
+  top: 0;
+  height: 2px;
+  background: var(--ember);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .spotlight-card:hover {
-  border-color: rgba(245, 158, 11, 0.45);
-  box-shadow: 0 24px 60px rgba(0, 0, 0, 0.55);
+  border-color: rgba(240, 90, 36, 0.55);
+  background: var(--bg-elevated);
 }
 
-.spotlight-card:hover::before {
-  opacity: 1;
+.spotlight-card:hover::after {
+  transform: scaleX(1);
 }
 
 .bento-span-3 { grid-column: span 3; }
@@ -805,12 +789,13 @@ button, input {
   font-size: 0.74rem;
   padding: 0.22rem 0.55rem;
   border-radius: 6px;
-  background: rgba(255, 255, 255, 0.04);
+  background: rgba(255, 255, 255, 0.03);
   border: 1px solid var(--border);
   color: var(--text-1);
 }
 
 .domain-jump {
+  position: relative;
   display: inline-flex;
   align-items: center;
   gap: 0.4rem;
@@ -819,8 +804,26 @@ button, input {
   color: var(--amber);
   background: none;
   border: none;
-  padding: 0;
+  padding: 0 0 0.2rem;
   cursor: pointer;
+}
+
+.domain-jump::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 1px;
+  background: var(--amber);
+  transform: scaleX(0);
+  transform-origin: left center;
+  transition: transform 0.24s cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+.spotlight-card:hover .domain-jump::after,
+.domain-jump:hover::after {
+  transform: scaleX(1);
 }
 
 @media (max-width: 960px) {
@@ -829,7 +832,7 @@ button, input {
   }
 }
 
-/* ---------- Act IV: Scrubbed Scrollytelling Workflow with Laser Spine ---------- */
+/* ---------- Act IV: Scrubbed Scrollytelling Workflow ---------- */
 .workflow-layout {
   display: grid;
   grid-template-columns: minmax(0, 0.86fr) minmax(0, 1.14fr);
@@ -861,7 +864,7 @@ button, input {
 .workflow-spine-fill {
   width: 100%;
   height: 100%;
-  background: linear-gradient(180deg, var(--crimson), var(--ember), var(--amber), var(--gold));
+  background: var(--ember);
   transform-origin: 50% 0%;
   transform: scaleY(0);
 }
@@ -876,8 +879,8 @@ button, input {
   padding: 1.7rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.025);
-  transition: border-color 0.25s ease, background 0.25s ease;
+  background: var(--surface);
+  transition: border-color 0.25s ease, background-color 0.25s ease;
 }
 
 .step-card::before {
@@ -890,12 +893,11 @@ button, input {
   border-radius: 50%;
   background: var(--bg-1);
   border: 2px solid var(--ember);
-  box-shadow: 0 0 12px rgba(240, 90, 36, 0.5);
 }
 
 .step-card:hover {
-  border-color: rgba(240, 90, 36, 0.48);
-  background: rgba(240, 90, 36, 0.05);
+  border-color: var(--ember);
+  background: var(--bg-elevated);
 }
 
 .step-badge {
@@ -927,7 +929,7 @@ button, input {
   }
 }
 
-/* ---------- Act V: Interactive 39-Skill Catalog ---------- */
+/* ---------- Act V: Interactive 39-Skill Catalog (Crisp Editorial Hover) ---------- */
 .catalog-controls {
   display: flex;
   flex-wrap: wrap;
@@ -947,24 +949,24 @@ button, input {
   padding: 0.5rem 0.95rem;
   border-radius: 999px;
   border: 1px solid var(--border-strong);
-  background: rgba(255, 255, 255, 0.03);
+  background: var(--surface);
   color: var(--text-1);
   font-size: 0.84rem;
   font-weight: 500;
   cursor: pointer;
-  transition: all 0.2s ease;
+  transition: border-color 0.2s ease, background-color 0.2s ease, color 0.2s ease;
 }
 
 .filter-btn:hover {
-  border-color: var(--amber);
+  border-color: var(--ember);
   color: var(--text-0);
 }
 
 .filter-btn.active {
-  background: linear-gradient(135deg, var(--crimson), var(--ember));
-  border-color: transparent;
-  color: #fff;
-  box-shadow: 0 6px 20px rgba(240, 90, 36, 0.3);
+  background: var(--ember);
+  border-color: var(--ember);
+  color: #050507;
+  font-weight: 600;
 }
 
 .search-box {
@@ -977,7 +979,7 @@ button, input {
   padding: 0.65rem 1rem;
   border-radius: 12px;
   border: 1px solid var(--border-strong);
-  background: rgba(12, 14, 20, 0.92);
+  background: #0a0c12;
   color: var(--text-0);
   font-size: 0.9rem;
 }
@@ -996,17 +998,18 @@ button, input {
   display: flex;
   flex-direction: column;
   justify-content: space-between;
-  padding: 1.4rem;
+  padding: 1.45rem;
   border-radius: var(--radius-md);
   background: var(--surface);
   border: 1px solid var(--border);
   cursor: pointer;
   text-align: left;
-  transition: transform 0.25s cubic-bezier(0.22, 1, 0.36, 1), border-color 0.25s ease, box-shadow 0.25s ease;
   position: relative;
   overflow: hidden;
+  transition: border-color 0.25s ease, background-color 0.25s ease;
 }
 
+/* Editorial accent sweep line instead of hover scale/lift */
 .skill-card::after {
   content: "";
   position: absolute;
@@ -1015,13 +1018,18 @@ button, input {
   right: 0;
   height: 2px;
   background: var(--card-accent, var(--ember));
-  opacity: 0.72;
+  transform: scaleX(0.18);
+  transform-origin: left center;
+  transition: transform 0.32s cubic-bezier(0.22, 1, 0.36, 1);
 }
 
 .skill-card:hover {
-  transform: translateY(-4px);
-  border-color: rgba(245, 158, 11, 0.45);
-  box-shadow: 0 18px 42px rgba(0, 0, 0, 0.5);
+  border-color: var(--card-accent, var(--ember));
+  background: var(--bg-elevated);
+}
+
+.skill-card:hover::after {
+  transform: scaleX(1);
 }
 
 .skill-card-head {
@@ -1053,6 +1061,11 @@ button, input {
   font-size: 1.15rem;
   margin: 0 0 0.45rem;
   color: var(--text-0);
+  transition: color 0.2s ease;
+}
+
+.skill-card:hover h3 {
+  color: #ffffff;
 }
 
 .skill-card p {
@@ -1079,13 +1092,20 @@ button, input {
 .skill-open-cue {
   color: var(--amber);
   font-weight: 600;
+  display: inline-block;
+  transition: transform 0.26s cubic-bezier(0.22, 1, 0.36, 1), color 0.2s ease;
+}
+
+.skill-card:hover .skill-open-cue {
+  transform: translateX(4px);
+  color: var(--ember);
 }
 
 /* ---------- Act VI: Interactive Stack Composer ---------- */
 .composer-shell {
   border-radius: var(--radius-lg);
   border: 1px solid var(--border-strong);
-  background: linear-gradient(160deg, rgba(15, 17, 25, 0.92), rgba(7, 8, 12, 0.96));
+  background: var(--bg-2);
   padding: 2rem;
   display: grid;
   grid-template-columns: minmax(0, 1.15fr) minmax(0, 0.85fr);
@@ -1117,7 +1137,11 @@ button, input {
   font-size: 0.76rem;
   color: var(--text-1);
   cursor: pointer;
-  transition: all 0.18s ease;
+  transition: border-color 0.18s ease, background-color 0.18s ease, color 0.18s ease;
+}
+
+.chip-toggle:hover {
+  border-color: var(--amber);
 }
 
 .chip-toggle.selected {
@@ -1172,7 +1196,13 @@ button, input {
   padding: 1.55rem;
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.025);
+  background: var(--surface);
+  transition: border-color 0.24s ease, background-color 0.24s ease;
+}
+
+.tpl-card:hover {
+  border-color: var(--ember);
+  background: var(--bg-elevated);
 }
 
 .tpl-count {
@@ -1194,7 +1224,7 @@ button, input {
   margin: 0;
 }
 
-/* ---------- Act VIII: FAQ Accordion & Footer ---------- */
+/* ---------- Act VIII: FAQ Accordion & Footer (Solid Dark — No Gradients) ---------- */
 .faq-list {
   display: grid;
   gap: 0.85rem;
@@ -1204,8 +1234,13 @@ button, input {
 .faq-item {
   border-radius: var(--radius-md);
   border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--surface);
   padding: 1.15rem 1.35rem;
+  transition: border-color 0.2s ease;
+}
+
+.faq-item:hover {
+  border-color: var(--border-strong);
 }
 
 .faq-item summary {
@@ -1241,10 +1276,8 @@ button, input {
   text-align: center;
   padding: 4.5rem 2rem;
   border-radius: var(--radius-lg);
-  border: 1px solid rgba(240, 90, 36, 0.35);
-  background:
-    radial-gradient(80% 90% at 50% 0%, rgba(240, 90, 36, 0.2), transparent 70%),
-    var(--bg-2);
+  border: 1px solid rgba(240, 90, 36, 0.42);
+  background: var(--bg-2);
 }
 
 .site-footer {
@@ -1281,26 +1314,26 @@ dialog.cinema-dialog {
   width: min(94vw, 920px);
   max-height: 88vh;
   padding: 0;
-  box-shadow: 0 36px 90px rgba(0, 0, 0, 0.82);
+  box-shadow: 0 36px 90px rgba(0, 0, 0, 0.85);
   opacity: 0;
-  transform: translateY(12px) scale(0.98);
+  transform: translateY(12px);
   transition: opacity 0.22s ease, transform 0.22s ease, display 0.22s allow-discrete, overlay 0.22s allow-discrete;
 }
 
 dialog.cinema-dialog[open] {
   opacity: 1;
-  transform: translateY(0) scale(1);
+  transform: translateY(0);
 }
 
 @starting-style {
   dialog.cinema-dialog[open] {
     opacity: 0;
-    transform: translateY(14px) scale(0.97);
+    transform: translateY(14px);
   }
 }
 
 dialog.cinema-dialog::backdrop {
-  background: rgba(3, 4, 7, 0.8);
+  background: rgba(3, 4, 7, 0.82);
   backdrop-filter: blur(10px);
 }
 
@@ -1397,9 +1430,10 @@ dialog.cinema-dialog::backdrop {
   padding: 0.75rem 1rem;
   border-radius: 12px;
   border: 1px solid var(--border);
-  background: rgba(255, 255, 255, 0.02);
+  background: var(--surface);
   cursor: pointer;
   text-align: left;
+  transition: border-color 0.18s ease, background-color 0.18s ease;
 }
 
 .cmdk-item:hover {

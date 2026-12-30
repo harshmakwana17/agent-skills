@@ -288,29 +288,9 @@
     window.addEventListener("beforeunload", () => clearInterval(timer), { once: true });
   }
 
-  /* ---------- Spotlight Bento Glow + 3D Perspective Tilt ---------- */
+  /* ---------- Spotlight Bento (Pure Editorial CSS Hover — No Tilt/Scale) ---------- */
   function initSpotlightCards() {
-    const canTilt = finePointer.matches && !reducedMotion.matches;
-    $$(".spotlight-card").forEach((card) => {
-      card.addEventListener("pointermove", (e) => {
-        const rect = card.getBoundingClientRect();
-        const x = e.clientX - rect.left;
-        const y = e.clientY - rect.top;
-        card.style.setProperty("--mx", `${x}px`);
-        card.style.setProperty("--my", `${y}px`);
-        if (canTilt && typeof window.gsap !== "undefined") {
-          const rx = ((y / rect.height) - 0.5) * -5;
-          const ry = ((x / rect.width) - 0.5) * 5;
-          window.gsap.to(card, { rotateX: rx, rotateY: ry, duration: 0.35, ease: "power2.out", transformPerspective: 900 });
-        }
-      }, { passive: true });
-
-      card.addEventListener("pointerleave", () => {
-        if (canTilt && typeof window.gsap !== "undefined") {
-          window.gsap.to(card, { rotateX: 0, rotateY: 0, duration: 0.45, ease: "power3.out" });
-        }
-      });
-    });
+    // Handled via crisp CSS border + top-bar scaleX sweep + underline reveal
   }
 
   /* ---------- Accessible Ticker Control ---------- */
