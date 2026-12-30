@@ -70,7 +70,7 @@ jobs:
           manifest = json.loads(pathlib.Path("templates/project-template/manifest.json").read_text(encoding="utf-8"))
           assert len(manifest["entries"]) == manifest["baseline_count"]
           for entry in manifest["entries"] + manifest["additional_templates"]:
-              tp = pathlib.Path("templates/project-template") / entry["template_path"]
+              tp = pathlib.Path("templates/project-template") / entry["template"]
               assert tp.is_file(), f"Missing template: {tp}"
 
           # 5. Basic secret pattern scan
