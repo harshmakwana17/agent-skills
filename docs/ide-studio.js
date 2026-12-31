@@ -1603,8 +1603,10 @@
       return;
     }
 
+    const studioBase = document.documentElement.dataset.studioBase || "./";
+    const repoPrefix = studioBase === "../" ? "../../" : "../";
     let md = null;
-    for (const url of [`../${relPath}`, `${RAW_BASE}${relPath}`]) {
+    for (const url of [`${repoPrefix}${relPath}`, `${RAW_BASE}${relPath}`]) {
       try {
         const res = await fetch(url);
         if (res.ok) { md = await res.text(); break; }
@@ -1810,7 +1812,8 @@
     if (window.__STUDIO_DATA__) {
       DATA = window.__STUDIO_DATA__;
     } else {
-      const res = await fetch("./explorer-data.json");
+      const studioBase = document.documentElement.dataset.studioBase || "./";
+      const res = await fetch(`${studioBase}explorer-data.json`);
       DATA = await res.json();
     }
     buildSearchIndex();
