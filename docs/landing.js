@@ -1,6 +1,38 @@
 (() => {
   "use strict";
 
+  const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  let lenis = null;
+
+  if (!prefersReducedMotion && typeof window.Lenis === "function") {
+    lenis = new window.Lenis({
+      duration: 1.1,
+      easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
+      smoothWheel: true
+    });
+    function raf(time) {
+      lenis.raf(time);
+      requestAnimationFrame(raf);
+    }
+    requestAnimationFrame(raf);
+  }
+
+  // Smooth anchor scrolling via Lenis
+  document.querySelectorAll('a[href^="#"]').forEach((anchor) => {
+    anchor.addEventListener("click", (e) => {
+      const id = anchor.getAttribute("href");
+      if (!id || id === "#") return;
+      const target = document.querySelector(id);
+      if (!target) return;
+      e.preventDefault();
+      if (lenis) {
+        lenis.scrollTo(target, { offset: -84 });
+      } else {
+        target.scrollIntoView({ behavior: prefersReducedMotion ? "auto" : "smooth" });
+      }
+    });
+  });
+
   const CLI_COMMANDS = {
     all: "npx @harshmakwana17/agent-skills",
     antigravity: "npx @harshmakwana17/agent-skills --ai antigravity",
@@ -59,12 +91,8 @@
     });
   });
 
-  const heroCopyBtn = document.getElementById("btn-hero-copy");
-  if (heroCopyBtn) {
-    heroCopyBtn.addEventListener("click", () => copyText(currentCli, "CLI command copied"));
-  }
+  document.getElementById("btn-hero-copy")?.addEventListener("click", () => copyText(currentCli, "CLI command copied"));
 
-  // Generic copy buttons
   document.querySelectorAll("[data-copy]").forEach((btn) => {
     btn.addEventListener("click", () => copyText(btn.dataset.copy, "Command copied"));
   });
@@ -118,17 +146,19 @@
   });
   renderTemplates("all");
 
-  // FAQ Accordion
+  // FAQ Accordion (100% full width with active item highlight)
   document.querySelectorAll(".faq-q").forEach((btn) => {
     btn.addEventListener("click", () => {
       const expanded = btn.getAttribute("aria-expanded") === "true";
       const panel = document.getElementById(btn.getAttribute("aria-controls"));
+      const item = btn.closest(".faq-item");
       btn.setAttribute("aria-expanded", String(!expanded));
       if (panel) panel.classList.toggle("open", !expanded);
+      if (item) item.dataset.open = String(!expanded);
     });
   });
 
-  // Search Modal (⌘K) reading ./explorer-data.json
+  // Search Modal (⌘K)
   const dlg = document.getElementById("search-dialog");
   const dlgInput = document.getElementById("dlg-input");
   const dlgResults = document.getElementById("dlg-results");
@@ -200,7 +230,7 @@
       strong.textContent = m.title;
       const sub = document.createElement("div");
       sub.style.fontSize = "12px";
-      sub.style.color = "var(--ink-3)";
+      sub.style.color = "var(--text-muted)";
       sub.textContent = m.sub;
       left.append(strong, sub);
 
@@ -215,26 +245,32 @@
 
   async function openSearch() {
     if (!dlg) return;
+    if (lenis) lenis.stop();
     if (typeof dlg.showModal === "function") dlg.showModal();
     await ensureIndex();
     renderSearchResults(dlgInput ? dlgInput.value : "");
     if (dlgInput) dlgInput.focus();
   }
 
-  document.getElementById("btn-open-search")?.addEventListener("click", openSearch);
-  document.getElementById("btn-close-search")?.addEventListener("click", () => dlg?.close());
+  function closeSearch() {
+    dlg?.close();
+    if (lenis) lenis.start();
+  }
 
+  dlg?.addEventListener("close", () => { if (lenis) lenis.start(); });
+  document.getElementById("btn-open-search")?.addEventListener("click", openSearch);
+  document.getElementById("btn-close-search")?.addEventListener("click", closeSearch);
   dlgInput?.addEventListener("input", () => renderSearchResults(dlgInput.value));
 
   document.addEventListener("keydown", (e) => {
     if (e.key === "Escape" && dlg?.open) {
       e.preventDefault();
-      dlg.close();
+      closeSearch();
       return;
     }
     if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === "k") {
       e.preventDefault();
-      if (dlg?.open) dlg.close();
+      if (dlg?.open) closeSearch();
       else openSearch();
     }
   });
