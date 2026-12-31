@@ -500,6 +500,96 @@
       </div>
     </section>
 
+    <!-- Interactive Animated Skill Graph Explorer -->
+    <section id="skill-graph" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Live Architecture Graph</span>
+          <h2>Interactive Skill Knowledge Tree</h2>
+          <p>Select any domain cluster or skill leaf node to trace live dependencies, reference coverage, and launch directly into Studio.</p>
+        </div>
+
+        <div class="graph-shell" role="region" aria-label="Interactive Skill Knowledge Graph">
+          <div class="graph-topbar">
+            <div class="graph-tb-left">
+              <span class="graph-live-dot" aria-hidden="true"></span>
+              <span>AGENT SKILLS TOPOLOGY · 39 NODES · 680 REFS</span>
+            </div>
+            <div class="graph-tb-right">
+              <span>CLICK DOMAIN OR SKILL NODE TO INSPECT</span>
+            </div>
+          </div>
+
+          <div class="graph-workspace">
+            <div id="graph-canvas" class="graph-canvas-wrap">
+              <svg id="graph-svg" class="graph-svg" aria-hidden="true"></svg>
+
+              <!-- Col 1: Core Hub -->
+              <div class="graph-col">
+                <div id="g-core-hub" class="core-hub">
+                  <div class="core-orb-wrap">
+                    <div class="core-ring" aria-hidden="true"></div>
+                    <div class="core-inner">39</div>
+                  </div>
+                  <div class="core-title">Agent Skills Core</div>
+                  <div class="core-sub">5 DOMAINS · MIT</div>
+                </div>
+              </div>
+
+              <!-- Col 2: 5 Domain Nodes -->
+              <div id="g-domains" class="graph-col" role="tablist" aria-label="Skill Domains"></div>
+
+              <!-- Col 3: Active Domain Leaf Skills -->
+              <div id="g-leaves" class="graph-col" role="tablist" aria-label="Domain Skills"></div>
+            </div>
+
+            <!-- Col 4: Live Inspector Card -->
+            <aside class="graph-inspector" aria-live="polite">
+              <div>
+                <div class="gi-head-tag">
+                  <span id="gi-domain-tag">DOMAIN 01 · AI &amp; ORCHESTRATION</span>
+                  <span class="gi-status">ACTIVE</span>
+                </div>
+                <h3 id="gi-title" class="gi-title">Project Orchestrator</h3>
+                <p id="gi-desc" class="gi-desc">Coordinates multi-agent phases, specialist handoffs, and deterministic quality gates from PRD to release.</p>
+              </div>
+
+              <div class="gi-spark-box">
+                <div class="gi-spark-top">
+                  <span id="gi-coverage" class="gi-spark-val">96%</span>
+                  <span class="gi-spark-lbl">REFERENCE COVERAGE</span>
+                </div>
+                <div id="gi-bars" class="gi-bars" aria-hidden="true"></div>
+              </div>
+
+              <div class="gi-kpis">
+                <div class="gi-kpi">
+                  <span id="gi-refs" class="gi-kpi-v">8</span>
+                  <span class="gi-kpi-l">Reference Guides</span>
+                </div>
+                <div class="gi-kpi">
+                  <span id="gi-version" class="gi-kpi-v">v1.1.0</span>
+                  <span class="gi-kpi-l">Skill Version</span>
+                </div>
+                <div class="gi-kpi">
+                  <span class="gi-kpi-v">8</span>
+                  <span class="gi-kpi-l">Quality Gates</span>
+                </div>
+                <div class="gi-kpi">
+                  <span class="gi-kpi-v">0</span>
+                  <span class="gi-kpi-l">Runtime Deps</span>
+                </div>
+              </div>
+
+              <div class="gi-actions">
+                <a id="gi-open-link" class="btn-primary" href="./studio/#skill/project-orchestrator">Explore in Studio →</a>
+              </div>
+            </aside>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- Quick Start -->
     <section id="quick-start" class="section alt">
       <div class="container">
