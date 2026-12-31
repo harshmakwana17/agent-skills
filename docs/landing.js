@@ -4,17 +4,66 @@
   const prefersReducedMotion = window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches;
   let lenis = null;
 
+  // Scroll Progress Hairline
+  const progressEl = document.getElementById("scroll-progress");
+  function updateProgress() {
+    if (!progressEl) return;
+    const max = document.documentElement.scrollHeight - window.innerHeight;
+    const ratio = max > 0 ? Math.min(1, Math.max(0, window.scrollY / max)) : 0;
+    progressEl.style.transform = `scaleX(${ratio})`;
+  }
+  window.addEventListener("scroll", updateProgress, { passive: true });
+  updateProgress();
+
+  // Lenis + GSAP ScrollTrigger Sync
   if (!prefersReducedMotion && typeof window.Lenis === "function") {
     lenis = new window.Lenis({
-      duration: 1.1,
+      duration: 1.08,
       easing: (t) => Math.min(1, 1.001 - Math.pow(2, -10 * t)),
       smoothWheel: true
     });
+    if (window.gsap && window.ScrollTrigger) {
+      window.gsap.registerPlugin(window.ScrollTrigger);
+      lenis.on("scroll", window.ScrollTrigger.update);
+    }
     function raf(time) {
       lenis.raf(time);
       requestAnimationFrame(raf);
     }
     requestAnimationFrame(raf);
+  }
+
+  // Subtle Choreography (never hides content if GSAP isn't loaded)
+  if (!prefersReducedMotion && window.gsap) {
+    const g = window.gsap;
+    g.from(".hero .tool-pills, .hero h1, .hero .hero-sub, .hero .cli-box, .hero .hero-ctas", {
+      opacity: 0,
+      y: 16,
+      duration: 0.55,
+      stagger: 0.06,
+      ease: "power3.out",
+      clearProps: "transform,opacity"
+    });
+
+    if (window.ScrollTrigger) {
+      g.utils.toArray(".section").forEach((sec) => {
+        const targets = sec.querySelectorAll(".card, .compare-card, .wf-card, .gate-card, .faq-item, .eco-shell");
+        if (!targets.length) return;
+        g.from(targets, {
+          opacity: 0,
+          y: 16,
+          duration: 0.5,
+          stagger: 0.05,
+          ease: "power2.out",
+          clearProps: "transform,opacity",
+          scrollTrigger: {
+            trigger: sec,
+            start: "top 82%",
+            once: true
+          }
+        });
+      });
+    }
   }
 
   // Smooth anchor scrolling via Lenis
@@ -39,6 +88,44 @@
     claude: "npx @harshmakwana17/agent-skills --ai claude",
     cursor: "npx @harshmakwana17/agent-skills --ai cursor",
     codex: "npx @harshmakwana17/agent-skills --ai codex"
+  };
+
+  const ECOSYSTEM_TOOLS = {
+    antigravity: {
+      title: "Google Antigravity",
+      badge: "AUTO-DISCOVERED · WORKSPACE & GLOBAL",
+      desc: "Antigravity reads SKILL.md frontmatter and triggers automatically from .agents/skills/ or global ~/.agents/skills/.",
+      cmd: "npx @harshmakwana17/agent-skills --ai antigravity",
+      tree: `.agents/skills/\n├── project-orchestrator/\n│   ├── SKILL.md          # Triggers & 8-point gates\n│   ├── evaluation.md     # Quality rubric\n│   └── references/       # Loaded on demand\n├── ui-ux-design/\n└── system-design/`
+    },
+    claude: {
+      title: "Claude Code",
+      badge: "NATIVE SKILL PACKAGES · .claude/skills/",
+      desc: "Claude Code discovers modular skills directly inside .claude/skills/ with zero runtime wrappers or custom plugins.",
+      cmd: "npx @harshmakwana17/agent-skills --ai claude",
+      tree: `.claude/skills/\n├── project-orchestrator/\n│   ├── SKILL.md          # Portable instructions\n│   ├── templates.md      # 82-template hooks\n│   └── references/       # Domain guides\n├── backend-development/\n└── security-engineering/`
+    },
+    cursor: {
+      title: "Cursor",
+      badge: "PROJECT RULES & SKILLS · .cursor/skills/",
+      desc: "Drop skills into .cursor/skills/ so Composer and Agent modes follow deterministic architecture and UI checklists.",
+      cmd: "npx @harshmakwana17/agent-skills --ai cursor",
+      tree: `.cursor/skills/\n├── frontend-development/\n│   ├── SKILL.md\n│   └── references/\n├── design-system/\n└── testing-qa/`
+    },
+    codex: {
+      title: "OpenAI Codex",
+      badge: "PORTABLE MARKDOWN · .codex/skills/",
+      desc: "Codex CLI and cloud tasks read structured SKILL.md files and reference docs cleanly from .codex/skills/.",
+      cmd: "npx @harshmakwana17/agent-skills --ai codex",
+      tree: `.codex/skills/\n├── api-development/\n│   ├── SKILL.md\n│   └── references/\n├── database-engineering/\n└── devops-cicd/`
+    },
+    vscode: {
+      title: "VS Code & Copilot",
+      badge: "WORKSPACE CONTEXT · .github/skills/",
+      desc: "Share versioned engineering skills across your entire repository under .github/skills/ for consistent team reviews.",
+      cmd: "npx @harshmakwana17/agent-skills --ai all",
+      tree: `.github/skills/\n├── code-review/\n│   ├── SKILL.md\n│   └── evaluation.md\n├── technical-seo/\n└── release-management/`
+    }
   };
 
   const TEMPLATES_BY_LAYER = [
@@ -92,9 +179,35 @@
   });
 
   document.getElementById("btn-hero-copy")?.addEventListener("click", () => copyText(currentCli, "CLI command copied"));
-
   document.querySelectorAll("[data-copy]").forEach((btn) => {
     btn.addEventListener("click", () => copyText(btn.dataset.copy, "Command copied"));
+  });
+
+  // Interactive Cross-Tool Portability Inspector
+  const ecoTabs = document.querySelectorAll(".eco-tab");
+  const ecoTitle = document.getElementById("eco-title");
+  const ecoBadge = document.getElementById("eco-badge");
+  const ecoDesc = document.getElementById("eco-desc");
+  const ecoTree = document.getElementById("eco-tree");
+  const ecoCmd = document.getElementById("eco-cmd");
+  const ecoCopyBtn = document.getElementById("eco-copy-btn");
+
+  function renderEcosystem(key) {
+    const info = ECOSYSTEM_TOOLS[key] || ECOSYSTEM_TOOLS.antigravity;
+    if (ecoTitle) ecoTitle.textContent = info.title;
+    if (ecoBadge) ecoBadge.textContent = info.badge;
+    if (ecoDesc) ecoDesc.textContent = info.desc;
+    if (ecoTree) ecoTree.textContent = info.tree;
+    if (ecoCmd) ecoCmd.textContent = info.cmd;
+    if (ecoCopyBtn) ecoCopyBtn.dataset.copy = info.cmd;
+  }
+
+  ecoTabs.forEach((tab) => {
+    tab.addEventListener("click", () => {
+      ecoTabs.forEach((t) => t.setAttribute("aria-selected", "false"));
+      tab.setAttribute("aria-selected", "true");
+      renderEcosystem(tab.dataset.tool || "antigravity");
+    });
   });
 
   // Template Layer Filter
@@ -146,7 +259,7 @@
   });
   renderTemplates("all");
 
-  // FAQ Accordion (100% full width with active item highlight)
+  // FAQ Accordion
   document.querySelectorAll(".faq-q").forEach((btn) => {
     btn.addEventListener("click", () => {
       const expanded = btn.getAttribute("aria-expanded") === "true";

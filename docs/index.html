@@ -419,6 +419,7 @@
   <link rel="stylesheet" href="./landing.css" />
 </head>
 <body>
+  <div id="scroll-progress" class="scroll-progress" aria-hidden="true"></div>
   <a class="skip-link" href="#main">Skip to content</a>
 
   <div class="announce-bar">
@@ -729,46 +730,67 @@
           <p>Zero vendor lock-in. Plain Markdown skill folders install cleanly into your preferred editor or CLI agent.</p>
         </div>
 
-        <div class="eco-grid">
-          <article class="eco-card">
-            <div>
-              <h3 class="eco-name">Google Antigravity</h3>
-              <p class="eco-note">Auto-discovered workspace &amp; global skills.</p>
-            </div>
-            <div class="eco-path">.agents/skills/</div>
-          </article>
+        <div class="eco-shell" role="region" aria-label="Cross-Tool Directory Inspector">
+          <div class="eco-list" role="tablist" aria-label="AI Tools">
+            <button class="eco-tab" role="tab" aria-selected="true" data-tool="antigravity" type="button">
+              <span>
+                <span class="eco-tab-name">Google Antigravity</span>
+                <span class="eco-tab-sub">.agents/skills/</span>
+              </span>
+              <span class="eco-dot" aria-hidden="true"></span>
+            </button>
+            <button class="eco-tab" role="tab" aria-selected="false" data-tool="claude" type="button">
+              <span>
+                <span class="eco-tab-name">Claude Code</span>
+                <span class="eco-tab-sub">.claude/skills/</span>
+              </span>
+              <span class="eco-dot" aria-hidden="true"></span>
+            </button>
+            <button class="eco-tab" role="tab" aria-selected="false" data-tool="cursor" type="button">
+              <span>
+                <span class="eco-tab-name">Cursor</span>
+                <span class="eco-tab-sub">.cursor/skills/</span>
+              </span>
+              <span class="eco-dot" aria-hidden="true"></span>
+            </button>
+            <button class="eco-tab" role="tab" aria-selected="false" data-tool="codex" type="button">
+              <span>
+                <span class="eco-tab-name">OpenAI Codex</span>
+                <span class="eco-tab-sub">.codex/skills/</span>
+              </span>
+              <span class="eco-dot" aria-hidden="true"></span>
+            </button>
+            <button class="eco-tab" role="tab" aria-selected="false" data-tool="vscode" type="button">
+              <span>
+                <span class="eco-tab-name">VS Code / Copilot</span>
+                <span class="eco-tab-sub">.github/skills/</span>
+              </span>
+              <span class="eco-dot" aria-hidden="true"></span>
+            </button>
+          </div>
 
-          <article class="eco-card">
+          <div class="eco-detail" role="tabpanel">
             <div>
-              <h3 class="eco-name">Claude Code</h3>
-              <p class="eco-note">Native skill directory &amp; slash triggers.</p>
+              <div class="eco-detail-head">
+                <h3 id="eco-title">Google Antigravity</h3>
+                <span id="eco-badge" class="eco-status">AUTO-DISCOVERED · WORKSPACE &amp; GLOBAL</span>
+              </div>
+              <p id="eco-desc" class="eco-desc" style="margin-top: 10px;">Antigravity reads SKILL.md frontmatter and triggers automatically from .agents/skills/ or global ~/.agents/skills/.</p>
             </div>
-            <div class="eco-path">.claude/skills/</div>
-          </article>
 
-          <article class="eco-card">
-            <div>
-              <h3 class="eco-name">Cursor</h3>
-              <p class="eco-note">Project rules &amp; modular skill packs.</p>
-            </div>
-            <div class="eco-path">.cursor/skills/</div>
-          </article>
+            <pre id="eco-tree" class="eco-tree">.agents/skills/
+├── project-orchestrator/
+│   ├── SKILL.md          # Triggers &amp; 8-point gates
+│   ├── evaluation.md     # Quality rubric
+│   └── references/       # Loaded on demand
+├── ui-ux-design/
+└── system-design/</pre>
 
-          <article class="eco-card">
-            <div>
-              <h3 class="eco-name">OpenAI Codex</h3>
-              <p class="eco-note">Portable Markdown skill discovery.</p>
+            <div class="code-line">
+              <code id="eco-cmd">npx @harshmakwana17/agent-skills --ai antigravity</code>
+              <button id="eco-copy-btn" class="btn-copy" type="button" data-copy="npx @harshmakwana17/agent-skills --ai antigravity">Copy</button>
             </div>
-            <div class="eco-path">.codex/skills/</div>
-          </article>
-
-          <article class="eco-card">
-            <div>
-              <h3 class="eco-name">VS Code / Copilot</h3>
-              <p class="eco-note">Shared instructions &amp; workspace context.</p>
-            </div>
-            <div class="eco-path">.github/skills/</div>
-          </article>
+          </div>
         </div>
       </div>
     </section>
@@ -1028,6 +1050,8 @@
   </dialog>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/gsap.min.js" defer></script>
+  <script src="https://cdn.jsdelivr.net/npm/gsap@3.12.5/dist/ScrollTrigger.min.js" defer></script>
   <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
   <script src="./landing.js" defer></script>
 </body>
