@@ -33,32 +33,106 @@
     requestAnimationFrame(raf);
   }
 
-  // Subtle Choreography (never hides content if GSAP isn't loaded)
+  // Split-Mask Text + Clip-Path Choreography (never hides content if GSAP isn't loaded)
+  function splitHeadingIntoMaskWords(el) {
+    if (!el || el.dataset.splitDone) return [];
+    const text = el.textContent.trim();
+    if (!text) return [];
+    el.dataset.splitDone = "true";
+    const words = text.split(/\s+/);
+    el.textContent = "";
+    const innerSpans = [];
+    words.forEach((word, i) => {
+      const wrap = document.createElement("span");
+      wrap.className = "split-mask-wrap";
+      const inner = document.createElement("span");
+      inner.className = "split-mask-word";
+      inner.textContent = word;
+      wrap.appendChild(inner);
+      el.appendChild(wrap);
+      if (i < words.length - 1) el.appendChild(document.createTextNode(" "));
+      innerSpans.push(inner);
+    });
+    return innerSpans;
+  }
+
   if (!prefersReducedMotion && window.gsap) {
     const g = window.gsap;
-    g.from(".hero .tool-pills, .hero h1, .hero .hero-sub, .hero .cli-box, .hero .hero-ctas", {
-      opacity: 0,
+    const heroWords = splitHeadingIntoMaskWords(document.querySelector(".hero h1"));
+
+    if (heroWords.length) {
+      g.from(heroWords, {
+        yPercent: 115,
+        opacity: 0,
+        duration: 0.72,
+        stagger: 0.045,
+        ease: "power4.out",
+        clearProps: "transform,opacity"
+      });
+    }
+
+    g.from(".hero .tool-pills, .hero .hero-sub, .hero .cli-box, .hero .hero-ctas, .hero .kpi-strip", {
+      clipPath: "inset(0 0 100% 0)",
       y: 16,
-      duration: 0.55,
-      stagger: 0.06,
+      opacity: 0,
+      duration: 0.65,
+      stagger: 0.07,
       ease: "power3.out",
-      clearProps: "transform,opacity"
+      clearProps: "clipPath,transform,opacity"
     });
 
     if (window.ScrollTrigger) {
       g.utils.toArray(".section").forEach((sec) => {
-        const targets = sec.querySelectorAll(".card, .compare-card, .wf-card, .gate-card, .faq-item, .eco-shell");
+        const heading = sec.querySelector(".section-head h2");
+        const eyebrow = sec.querySelector(".section-head .eyebrow");
+        const sub = sec.querySelector(".section-head p");
+        const words = splitHeadingIntoMaskWords(heading);
+
+        if (words.length) {
+          g.from(words, {
+            yPercent: 115,
+            opacity: 0,
+            duration: 0.65,
+            stagger: 0.04,
+            ease: "power4.out",
+            clearProps: "transform,opacity",
+            scrollTrigger: {
+              trigger: sec,
+              start: "top 84%",
+              once: true
+            }
+          });
+        }
+
+        if (eyebrow || sub) {
+          g.from([eyebrow, sub].filter(Boolean), {
+            opacity: 0,
+            y: 12,
+            duration: 0.5,
+            stagger: 0.06,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+            scrollTrigger: {
+              trigger: sec,
+              start: "top 84%",
+              once: true
+            }
+          });
+        }
+
+        const targets = sec.querySelectorAll(".card, .compare-card, .wf-card, .gate-card, .faq-item, .eco-shell, .graph-shell, .tpl-card");
         if (!targets.length) return;
         g.from(targets, {
+          clipPath: "inset(0 0 20% 0)",
           opacity: 0,
-          y: 16,
-          duration: 0.5,
-          stagger: 0.05,
-          ease: "power2.out",
-          clearProps: "transform,opacity",
+          y: 18,
+          duration: 0.58,
+          stagger: 0.045,
+          ease: "power3.out",
+          clearProps: "clipPath,transform,opacity",
           scrollTrigger: {
             trigger: sec,
-            start: "top 82%",
+            start: "top 80%",
             once: true
           }
         });
