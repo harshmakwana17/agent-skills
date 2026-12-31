@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <meta name="color-scheme" content="light" />
-  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'><rect width='16' height='16' rx='3' fill='%23ea580c'/></svg>" />
+  <meta name="color-scheme" content="dark" />
+  <link rel="icon" type="image/svg+xml" href="./favicon.svg" />
   <title>Agent Skills — 39 Reusable AI Agent Skills &amp; 82 Templates | Harsh Makwana</title>
   <meta name="description" content="Open-source library of 39 portable SKILL.md packages, 680 reference guides, and 82 project documentation templates for Google Antigravity, Claude Code, Cursor, and OpenAI Codex." />
   <link rel="canonical" href="https://harshmakwana17.github.io/agent-skills/" />
@@ -438,6 +438,7 @@
         <a href="./studio/">Editor / Studio</a>
         <a href="#domains">Domains</a>
         <a href="#templates">Templates</a>
+        <a href="#quality">Quality Gates</a>
         <a href="#faq">FAQ</a>
       </nav>
 
@@ -499,7 +500,7 @@
     </section>
 
     <!-- Quick Start -->
-    <section id="quick-start" class="section">
+    <section id="quick-start" class="section alt">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">Quick Start</span>
@@ -530,14 +531,49 @@
         </div>
 
         <div class="qs-tip">
-          <div><strong>Why Skills over ad-hoc prompts?</strong> Each skill pairs deterministic checklists, failure modes, and reference guides so agents produce consistent engineering output across every session.</div>
-          <a class="btn-secondary" href="./studio/">Browse in Editor →</a>
+          <div><strong>Interactive IDE Mode:</strong> Prefer browsing every <code>SKILL.md</code>, evaluation rubric, and template side-by-side? Launch the full left-sidebar Studio.</div>
+          <a class="btn-secondary" href="./studio/">Launch Editor →</a>
+        </div>
+      </div>
+    </section>
+
+    <!-- New Section: Why Agent Skills vs Ad-Hoc Prompts -->
+    <section id="comparison" class="section">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Why Agent Skills</span>
+          <h2>Deterministic engineering vs. ad-hoc prompting</h2>
+          <p>Replace brittle one-off chat instructions with versioned, testable skill specifications your entire team can share.</p>
+        </div>
+
+        <div class="compare-grid">
+          <article class="compare-card">
+            <span class="compare-tag">AD-HOC PROMPTS</span>
+            <h3>Inconsistent &amp; session-bound</h3>
+            <ul class="compare-list">
+              <li><span class="dot-bad">[×]</span><span>Architecture, security, and accessibility rules get forgotten mid-session.</span></li>
+              <li><span class="dot-bad">[×]</span><span>Zero standardized PRD, ADR, or QA runbook structure across projects.</span></li>
+              <li><span class="dot-bad">[×]</span><span>Prompts drift across developers and different AI coding tools.</span></li>
+              <li><span class="dot-bad">[×]</span><span>No automated link checks, frontmatter validation, or versioned releases.</span></li>
+            </ul>
+          </article>
+
+          <article class="compare-card featured">
+            <span class="compare-tag">AGENT SKILLS LIBRARY</span>
+            <h3>Portable, versioned &amp; verifiable</h3>
+            <ul class="compare-list">
+              <li><span class="dot-good">[✓]</span><span>39 specialist <code>SKILL.md</code> packages with explicit triggers and failure-mode guardrails.</span></li>
+              <li><span class="dot-good">[✓]</span><span>680 curated reference guides loaded on demand without bloating context windows.</span></li>
+              <li><span class="dot-good">[✓]</span><span>82 production templates covering strategy, system design, UI/UX, and DevOps.</span></li>
+              <li><span class="dot-good">[✓]</span><span>Works identically in Antigravity, Claude Code, Cursor, Codex, and VS Code.</span></li>
+            </ul>
+          </article>
         </div>
       </div>
     </section>
 
     <!-- 5 Domains -->
-    <section id="domains" class="section">
+    <section id="domains" class="section alt">
       <div class="container">
         <div class="section-head">
           <span class="eyebrow">5 Specialist Domains</span>
@@ -684,6 +720,59 @@
       </div>
     </section>
 
+    <!-- New Section: Supported Ecosystem Matrix -->
+    <section id="ecosystem" class="section alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Cross-Tool Portability</span>
+          <h2>Drop-in paths for every AI coding assistant</h2>
+          <p>Zero vendor lock-in. Plain Markdown skill folders install cleanly into your preferred editor or CLI agent.</p>
+        </div>
+
+        <div class="eco-grid">
+          <article class="eco-card">
+            <div>
+              <h3 class="eco-name">Google Antigravity</h3>
+              <p class="eco-note">Auto-discovered workspace &amp; global skills.</p>
+            </div>
+            <div class="eco-path">.agents/skills/</div>
+          </article>
+
+          <article class="eco-card">
+            <div>
+              <h3 class="eco-name">Claude Code</h3>
+              <p class="eco-note">Native skill directory &amp; slash triggers.</p>
+            </div>
+            <div class="eco-path">.claude/skills/</div>
+          </article>
+
+          <article class="eco-card">
+            <div>
+              <h3 class="eco-name">Cursor</h3>
+              <p class="eco-note">Project rules &amp; modular skill packs.</p>
+            </div>
+            <div class="eco-path">.cursor/skills/</div>
+          </article>
+
+          <article class="eco-card">
+            <div>
+              <h3 class="eco-name">OpenAI Codex</h3>
+              <p class="eco-note">Portable Markdown skill discovery.</p>
+            </div>
+            <div class="eco-path">.codex/skills/</div>
+          </article>
+
+          <article class="eco-card">
+            <div>
+              <h3 class="eco-name">VS Code / Copilot</h3>
+              <p class="eco-note">Shared instructions &amp; workspace context.</p>
+            </div>
+            <div class="eco-path">.github/skills/</div>
+          </article>
+        </div>
+      </div>
+    </section>
+
     <!-- Blueprint 82 Templates -->
     <section id="templates" class="section">
       <div class="container">
@@ -705,60 +794,174 @@
       </div>
     </section>
 
-    <!-- FAQ -->
+    <!-- New Section: 8-Point Quality Gates -->
+    <section id="quality" class="section alt">
+      <div class="container">
+        <div class="section-head">
+          <span class="eyebrow">Automated CI Verification</span>
+          <h2>8-Point quality gates on every release</h2>
+          <p>Every pull request is validated automatically by GitHub Actions before reaching npm or GitHub Pages.</p>
+        </div>
+
+        <div class="gates-grid">
+          <article class="gate-card">
+            <div class="gate-status"><span class="gate-dot"></span>PASS · GATE 01</div>
+            <h3>Frontmatter Schema</h3>
+            <p>Verifies valid YAML metadata, skill names, descriptions, and semver tags.</p>
+          </article>
+          <article class="gate-card">
+            <div class="gate-status"><span class="gate-dot"></span>PASS · GATE 02</div>
+            <h3>Canonical Paths</h3>
+            <p>Enforces one clean directory per skill under <code>skills/&lt;slug&gt;/</code>.</p>
+          </article>
+          <article class="gate-card">
+            <div class="gate-status"><span class="gate-dot"></span>PASS · GATE 03</div>
+            <h3>Link Integrity</h3>
+            <p>Checks all 680+ relative Markdown links across skills and references.</p>
+          </article>
+          <article class="gate-card">
+            <div class="gate-status"><span class="gate-dot"></span>PASS · GATE 04</div>
+            <h3>Zero Runtime Deps</h3>
+            <p>Ensures pure portable Markdown with zero required runtime packages.</p>
+          </article>
+          <article class="gate-card">
+            <div class="gate-status"><span class="gate-dot"></span>PASS · GATE 05</div>
+            <h3>82 Template Sync</h3>
+            <p>Validates 76 baseline plus 6 supplementary project documentation templates.</p>
+          </article>
+          <article class="gate-card">
+            <div class="gate-status"><span class="gate-dot"></span>PASS · GATE 06</div>
+            <h3>Eval Rubrics</h3>
+            <p>Every skill ships with explicit evaluation criteria and edge-case tests.</p>
+          </article>
+          <article class="gate-card">
+            <div class="gate-status"><span class="gate-dot"></span>PASS · GATE 07</div>
+            <h3>WCAG 2.2 AA UI</h3>
+            <p>High-contrast dark surfaces, keyboard navigation, and reduced-motion support.</p>
+          </article>
+          <article class="gate-card">
+            <div class="gate-status"><span class="gate-dot"></span>PASS · GATE 08</div>
+            <h3>SEO, AEO &amp; GEO</h3>
+            <p>Structured JSON-LD graphs, <code>llms.txt</code>, and sitemap coverage built in.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ — 100% Full Width -->
     <section id="faq" class="section">
       <div class="container">
         <div class="section-head">
-          <span class="eyebrow">FAQ</span>
-          <h2>Common questions</h2>
+          <span class="eyebrow">FAQ · 100% Full-Width</span>
+          <h2>Frequently asked questions</h2>
           <p>Everything you need to know about installing, customizing, and running Agent Skills.</p>
         </div>
 
         <div class="faq-list">
-          <div class="faq-item">
+          <div class="faq-item" data-open="false">
             <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-p1">
-              <span>What is Agent Skills and how is it different from normal prompts?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
+              <span class="faq-q-left">
+                <span class="faq-num">01</span>
+                <span>What is Agent Skills and how is it different from normal prompts?</span>
+              </span>
+              <span class="faq-q-right">
+                <span class="faq-cat">Architecture</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </span>
             </button>
             <div id="faq-p1" class="faq-panel">
               <div class="faq-inner">
-                <p>Agent Skills is an open-source library of 39 versioned <code>SKILL.md</code> packages, 680 reference guides, and 82 templates. Unlike one-off prompts, each skill defines strict workflows, failure-mode checks, and reusable templates that work consistently across sessions.</p>
+                <p>Agent Skills is an open-source library of 39 versioned <code>SKILL.md</code> packages, 680 reference guides, and 82 templates. Unlike one-off prompts, each skill defines deterministic workflows, failure-mode checks, and reusable templates that work consistently across sessions.</p>
               </div>
             </div>
           </div>
 
-          <div class="faq-item">
+          <div class="faq-item" data-open="false">
             <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-p2">
-              <span>Which AI coding assistants are supported?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
+              <span class="faq-q-left">
+                <span class="faq-num">02</span>
+                <span>Which AI coding assistants are supported out of the box?</span>
+              </span>
+              <span class="faq-q-right">
+                <span class="faq-cat">Compatibility</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </span>
             </button>
             <div id="faq-p2" class="faq-panel">
               <div class="faq-inner">
-                <p>Because every skill is 100% portable Markdown with zero runtime dependencies, it works out of the box with Google Antigravity, Claude Code, Cursor, OpenAI Codex, Windsurf, and VS Code.</p>
+                <p>Because every skill is 100% portable Markdown with zero runtime dependencies, it works seamlessly with Google Antigravity, Claude Code, Cursor, OpenAI Codex, Windsurf, and VS Code.</p>
               </div>
             </div>
           </div>
 
-          <div class="faq-item">
+          <div class="faq-item" data-open="false">
             <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-p3">
-              <span>How do I open the Interactive Editor / Studio?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
+              <span class="faq-q-left">
+                <span class="faq-num">03</span>
+                <span>How do I open and use the Interactive Editor / Studio?</span>
+              </span>
+              <span class="faq-q-right">
+                <span class="faq-cat">Studio</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </span>
             </button>
             <div id="faq-p3" class="faq-panel">
               <div class="faq-inner">
-                <p>Click <strong>Open Studio →</strong> in the top bar or visit the clean <code>/studio/</code> route. You get a left-sidebar file tree for all 39 skills, ⌘K instant search, and live Markdown previews.</p>
+                <p>Click <strong>Open Studio →</strong> in the navbar or visit the clean <code>/studio/</code> route. You get a left-sidebar file tree for all 39 skills, ⌘K instant search across 811 indexed items, 1-click prompt copying, and multi-tab Markdown previews.</p>
               </div>
             </div>
           </div>
 
-          <div class="faq-item">
+          <div class="faq-item" data-open="false">
             <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-p4">
-              <span>Is it free for commercial and team projects?</span>
-              <span class="faq-icon" aria-hidden="true">+</span>
+              <span class="faq-q-left">
+                <span class="faq-num">04</span>
+                <span>How does the 82-template documentation scaffold work?</span>
+              </span>
+              <span class="faq-q-right">
+                <span class="faq-cat">Templates</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </span>
             </button>
             <div id="faq-p4" class="faq-panel">
               <div class="faq-inner">
-                <p>Yes. The entire repository and CLI package are released under the permissive MIT License by Harsh Makwana.</p>
+                <p>Running <code>npx @harshmakwana17/agent-skills init</code> scaffolds structured PRDs, architecture decision records (ADRs), API contracts, threat models, and QA runbooks so agents document and verify work before shipping.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-open="false">
+            <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-p5">
+              <span class="faq-q-left">
+                <span class="faq-num">05</span>
+                <span>Can I customize or add my own skills to a project?</span>
+              </span>
+              <span class="faq-q-right">
+                <span class="faq-cat">Customization</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </span>
+            </button>
+            <div id="faq-p5" class="faq-panel">
+              <div class="faq-inner">
+                <p>Yes. Use the included <code>skill-creator</code> skill or copy any <code>SKILL.md</code> directory into your workspace, adjust its rules and references, and validate it with the repository standards.</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="faq-item" data-open="false">
+            <button class="faq-q" type="button" aria-expanded="false" aria-controls="faq-p6">
+              <span class="faq-q-left">
+                <span class="faq-num">06</span>
+                <span>Is Agent Skills free for commercial and team projects?</span>
+              </span>
+              <span class="faq-q-right">
+                <span class="faq-cat">Licensing</span>
+                <span class="faq-icon" aria-hidden="true">+</span>
+              </span>
+            </button>
+            <div id="faq-p6" class="faq-panel">
+              <div class="faq-inner">
+                <p>Yes. The entire repository, all 39 skill packages, 82 templates, and the npm CLI are released under the permissive MIT License by Harsh Makwana.</p>
               </div>
             </div>
           </div>
@@ -775,7 +978,7 @@
             <span class="brand-dot" aria-hidden="true"></span>
             <span>Agent Skills</span>
           </a>
-          <p style="margin: 12px 0 0; font-size: 14px; color: var(--ink-2); max-width: 340px;">
+          <p style="margin: 12px 0 0; font-size: 14px; color: var(--text-muted); max-width: 340px;">
             39 portable AI engineering skills, 680 specialist references, and 82 project templates maintained by Harsh Makwana.
           </p>
         </div>
@@ -785,8 +988,10 @@
           <ul class="footer-links">
             <li><a href="./studio/">Interactive Editor / Studio</a></li>
             <li><a href="#quick-start">Quick Start</a></li>
+            <li><a href="#comparison">Why Agent Skills</a></li>
             <li><a href="#domains">5 Specialist Domains</a></li>
             <li><a href="#templates">82 Templates</a></li>
+            <li><a href="#quality">Quality Gates</a></li>
             <li><a href="#faq">FAQ</a></li>
           </ul>
         </div>
@@ -823,6 +1028,7 @@
   </dialog>
 
   <div id="toast" class="toast" role="status" aria-live="polite"></div>
+  <script src="https://cdn.jsdelivr.net/npm/lenis@1.1.20/dist/lenis.min.js" defer></script>
   <script src="./landing.js" defer></script>
 </body>
 </html>
