@@ -387,4 +387,266 @@
       else openSearch();
     }
   });
+
+  // Interactive Animated Skill Graph Explorer
+  const gCanvas = document.getElementById("graph-canvas");
+  const gSvg = document.getElementById("graph-svg");
+  const gCore = document.getElementById("g-core-hub");
+  const gDomainsEl = document.getElementById("g-domains");
+  const gLeavesEl = document.getElementById("g-leaves");
+
+  const giDomainTag = document.getElementById("gi-domain-tag");
+  const giTitle = document.getElementById("gi-title");
+  const giDesc = document.getElementById("gi-desc");
+  const giCoverage = document.getElementById("gi-coverage");
+  const giBars = document.getElementById("gi-bars");
+  const giRefs = document.getElementById("gi-refs");
+  const giVersion = document.getElementById("gi-version");
+  const giOpenLink = document.getElementById("gi-open-link");
+
+  const GRAPH_FALLBACK = [
+    {
+      id: "ai", num: "01", short: "AI & Orchestration", count: 7,
+      skills: [
+        { slug: "project-orchestrator", title: "Project Orchestrator", version: "1.1.0", refCount: 8, description: "Coordinates multi-agent phases, specialist handoffs, and deterministic quality gates." },
+        { slug: "vibe-coding", title: "Vibe Coding", version: "1.0.0", refCount: 6, description: "Rapid structured prototyping with clean architecture and documentation baselines." },
+        { slug: "skill-creator", title: "Skill Creator", version: "1.0.0", refCount: 5, description: "Author, validate, and package portable SKILL.md modules with eval rubrics." },
+        { slug: "prompt-engineering", title: "Prompt Engineering", version: "1.0.0", refCount: 7, description: "Structured system prompts, few-shot rubrics, and deterministic output schemas." },
+        { slug: "context-engineering", title: "Context Engineering", version: "1.0.0", refCount: 6, description: "Token budgeting, progressive reference loading, and memory compaction." },
+        { slug: "agent-engineering", title: "Agent Engineering", version: "1.0.0", refCount: 5, description: "Tool design, multi-agent delegation, and guardrail verification loops." },
+        { slug: "ai-research", title: "AI Research", version: "1.0.0", refCount: 3, description: "Source verification, benchmark synthesis, and technical literature review." }
+      ]
+    },
+    {
+      id: "product", num: "02", short: "Product & Engineering", count: 10,
+      skills: [
+        { slug: "product-management", title: "Product Management", version: "1.0.0", refCount: 18, description: "PRDs, user journeys, prioritization matrices, and acceptance criteria." },
+        { slug: "system-design", title: "System Design", version: "1.0.0", refCount: 22, description: "Service boundaries, caching, queues, and fault-tolerant scaling." },
+        { slug: "saas-development", title: "SaaS Development", version: "1.0.0", refCount: 19, description: "Multi-tenant isolation, RBAC, billing webhooks, and onboarding." },
+        { slug: "full-stack-development", title: "Full Stack Development", version: "1.0.0", refCount: 20, description: "End-to-end TypeScript, Next.js, API routes, and typed data layers." },
+        { slug: "backend-development", title: "Backend Development", version: "1.0.0", refCount: 18, description: "Clean service architecture, background jobs, and structured logging." },
+        { slug: "api-development", title: "API Development", version: "1.0.0", refCount: 16, description: "REST/GraphQL contracts, idempotency, rate limits, and error envelopes." }
+      ]
+    },
+    {
+      id: "design", num: "03", short: "Design & Frontend", count: 8,
+      skills: [
+        { slug: "ui-ux-design", title: "UI/UX Design", version: "1.0.0", refCount: 12, description: "Visual hierarchy, accessible contrast, flows, and interaction feedback." },
+        { slug: "brand-identity", title: "Brand Identity", version: "1.0.0", refCount: 9, description: "Typography systems, color tokens, and consistent voice guidelines." },
+        { slug: "design-system", title: "Design System", version: "1.0.0", refCount: 11, description: "Three-layer design tokens, component specs, and spacing scales." },
+        { slug: "responsive-design", title: "Responsive Design", version: "1.0.0", refCount: 10, description: "Fluid grids, container queries, and mobile-first touch targets." },
+        { slug: "webflow-development", title: "Webflow Development", version: "1.2.0", refCount: 14, description: "Client-First class naming, CMS architecture, and clean interactions." },
+        { slug: "gsap-motion-animation", title: "GSAP & Motion", version: "1.0.0", refCount: 11, description: "Reduced-motion safe scroll choreography and GPU-composited easing." }
+      ]
+    },
+    {
+      id: "quality", num: "04", short: "Quality, Security & Ops", count: 7,
+      skills: [
+        { slug: "testing-qa", title: "Testing & QA", version: "1.0.0", refCount: 16, description: "Unit, integration, E2E Playwright suites, and release sign-off." },
+        { slug: "security-engineering", title: "Security Engineering", version: "1.0.0", refCount: 18, description: "OWASP hardening, threat modeling, secrets hygiene, and auth audits." },
+        { slug: "performance-optimization", title: "Performance Optimization", version: "1.0.0", refCount: 14, description: "Core Web Vitals, bundle trimming, caching, and query tuning." },
+        { slug: "devops-cicd", title: "DevOps & CI/CD", version: "1.0.0", refCount: 15, description: "Automated pipelines, zero-downtime deploys, and rollback runbooks." },
+        { slug: "cloud-infrastructure", title: "Cloud Infrastructure", version: "1.0.0", refCount: 13, description: "IaC modules, least-privilege IAM, and resilient networking." }
+      ]
+    },
+    {
+      id: "growth", num: "05", short: "Growth & Delivery", count: 7,
+      skills: [
+        { slug: "technical-seo", title: "Technical SEO", version: "1.0.0", refCount: 12, description: "JSON-LD schemas, canonicals, sitemaps, and AEO/GEO discoverability." },
+        { slug: "technical-writing", title: "Technical Writing", version: "1.0.0", refCount: 10, description: "Developer docs, changelogs, API guides, and clear onboarding." },
+        { slug: "analytics-telemetry", title: "Analytics & Telemetry", version: "1.0.0", refCount: 9, description: "Event taxonomies, funnels, and privacy-safe instrumentation." },
+        { slug: "release-management", title: "Release Management", version: "1.0.0", refCount: 8, description: "Semver releases, migration notes, and launch checklists." },
+        { slug: "code-review", title: "Code Review", version: "1.0.0", refCount: 11, description: "Risk-focused PR audits, maintainability checks, and test coverage." }
+      ]
+    }
+  ];
+
+  let graphDomains = GRAPH_FALLBACK;
+  let activeDomainIdx = 0;
+  let activeSkillIdx = 0;
+
+  function drawGraphEdges() {
+    if (!gCanvas || !gSvg || !gCore || !gDomainsEl || !gLeavesEl) return;
+    const cRect = gCanvas.getBoundingClientRect();
+    if (!cRect.width || !cRect.height) return;
+
+    const svgNS = "http://www.w3.org/2000/svg";
+    gSvg.innerHTML = "";
+    gSvg.setAttribute("viewBox", `0 0 ${cRect.width} ${cRect.height}`);
+
+    const coreOrb = gCore.querySelector(".core-orb-wrap") || gCore;
+    const orbRect = coreOrb.getBoundingClientRect();
+    const x0 = orbRect.right - cRect.left;
+    const y0 = orbRect.top + orbRect.height / 2 - cRect.top;
+
+    const domBtns = gDomainsEl.querySelectorAll(".g-domain-btn");
+    const activeDomBtn = domBtns[activeDomainIdx];
+
+    domBtns.forEach((btn, idx) => {
+      const r = btn.getBoundingClientRect();
+      const x1 = r.left - cRect.left;
+      const y1 = r.top + r.height / 2 - cRect.top;
+      const mx = (x0 + x1) / 2;
+      const d = `M ${x0} ${y0} C ${mx} ${y0}, ${mx} ${y1}, ${x1} ${y1}`;
+
+      const path = document.createElementNS(svgNS, "path");
+      path.setAttribute("d", d);
+      path.setAttribute("class", idx === activeDomainIdx ? "graph-edge active" : "graph-edge");
+      gSvg.appendChild(path);
+
+      if (idx === activeDomainIdx) {
+        const pulse = document.createElementNS(svgNS, "path");
+        pulse.setAttribute("d", d);
+        pulse.setAttribute("class", "graph-edge-pulse");
+        gSvg.appendChild(pulse);
+      }
+    });
+
+    if (activeDomBtn) {
+      const dr = activeDomBtn.getBoundingClientRect();
+      const sx = dr.right - cRect.left;
+      const sy = dr.top + dr.height / 2 - cRect.top;
+
+      const leafBtns = gLeavesEl.querySelectorAll(".g-leaf-btn");
+      leafBtns.forEach((leaf, idx) => {
+        const lr = leaf.getBoundingClientRect();
+        const lx = lr.left - cRect.left;
+        const ly = lr.top + lr.height / 2 - cRect.top;
+        const mx = (sx + lx) / 2;
+        const d = `M ${sx} ${sy} C ${mx} ${sy}, ${mx} ${ly}, ${lx} ${ly}`;
+
+        const path = document.createElementNS(svgNS, "path");
+        path.setAttribute("d", d);
+        path.setAttribute("class", idx === activeSkillIdx ? "graph-edge active" : "graph-edge");
+        gSvg.appendChild(path);
+
+        if (idx === activeSkillIdx) {
+          const pulse = document.createElementNS(svgNS, "path");
+          pulse.setAttribute("d", d);
+          pulse.setAttribute("class", "graph-edge-pulse");
+          gSvg.appendChild(pulse);
+        }
+      });
+    }
+  }
+
+  function updateInspector(domain, skill) {
+    if (!domain || !skill) return;
+    if (giDomainTag) giDomainTag.textContent = `DOMAIN ${domain.num} · ${domain.short.toUpperCase()}`;
+    if (giTitle) giTitle.textContent = skill.title || skill.slug;
+    if (giDesc) giDesc.textContent = skill.description || "Portable SKILL.md workflow with verified quality gates.";
+    const refs = skill.refCount || (skill.refs ? skill.refs.length : 8);
+    if (giRefs) giRefs.textContent = String(refs);
+    if (giVersion) giVersion.textContent = skill.version ? `v${skill.version.replace(/^v/, "")}` : "v1.0.0";
+    const pct = Math.min(99, Math.max(78, 72 + refs * 2));
+    if (giCoverage) giCoverage.textContent = `${pct}%`;
+    if (giOpenLink) giOpenLink.href = `./studio/#skill/${skill.slug}`;
+
+    if (giBars) {
+      giBars.innerHTML = "";
+      const seed = (skill.slug || "skill").split("").reduce((acc, ch) => acc + ch.charCodeAt(0), 0);
+      for (let i = 0; i < 18; i++) {
+        const bar = document.createElement("span");
+        const h = 24 + ((seed * (i + 3) + i * 17) % 74);
+        bar.className = h > 72 ? "gi-bar hot" : h > 48 ? "gi-bar mid" : "gi-bar";
+        bar.style.height = `${h}%`;
+        giBars.appendChild(bar);
+      }
+    }
+  }
+
+  function renderGraph() {
+    if (!gDomainsEl || !gLeavesEl) return;
+    const domain = graphDomains[activeDomainIdx] || graphDomains[0];
+    const skills = (domain.skills || []).slice(0, 7);
+    if (activeSkillIdx >= skills.length) activeSkillIdx = 0;
+
+    gDomainsEl.innerHTML = "";
+    graphDomains.forEach((d, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "g-domain-btn";
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", String(idx === activeDomainIdx));
+
+      const left = document.createElement("span");
+      const num = document.createElement("span");
+      num.className = "g-domain-num";
+      num.textContent = String(d.count || (d.skills || []).length);
+      const lbl = document.createElement("span");
+      lbl.className = "g-domain-lbl";
+      lbl.textContent = d.short;
+      left.append(num, lbl);
+
+      const code = document.createElement("span");
+      code.className = "g-leaf-meta";
+      code.textContent = d.num;
+
+      btn.append(left, code);
+      btn.addEventListener("click", () => {
+        activeDomainIdx = idx;
+        activeSkillIdx = 0;
+        renderGraph();
+      });
+      gDomainsEl.appendChild(btn);
+    });
+
+    gLeavesEl.innerHTML = "";
+    skills.forEach((s, idx) => {
+      const btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "g-leaf-btn";
+      btn.setAttribute("role", "tab");
+      btn.setAttribute("aria-selected", String(idx === activeSkillIdx));
+
+      const name = document.createElement("span");
+      name.textContent = s.title || s.slug;
+      const meta = document.createElement("span");
+      meta.className = "g-leaf-meta";
+      meta.textContent = `${s.refCount || 6} refs`;
+
+      btn.append(name, meta);
+      btn.addEventListener("click", () => {
+        activeSkillIdx = idx;
+        renderGraph();
+      });
+      gLeavesEl.appendChild(btn);
+    });
+
+    updateInspector(domain, skills[activeSkillIdx]);
+    requestAnimationFrame(drawGraphEdges);
+  }
+
+  async function initGraphFromData() {
+    renderGraph();
+    try {
+      const res = await fetch("./explorer-data.json");
+      if (!res.ok) return;
+      const data = await res.json();
+      if (!Array.isArray(data.domains) || !Array.isArray(data.skills)) return;
+      const byDomain = {};
+      data.skills.forEach((s) => {
+        if (!byDomain[s.domain]) byDomain[s.domain] = [];
+        byDomain[s.domain].push(s);
+      });
+      const mapped = data.domains.map((d) => ({
+        id: d.id,
+        num: d.num || "01",
+        short: d.short || d.name,
+        count: (byDomain[d.id] || []).length,
+        skills: byDomain[d.id] || []
+      })).filter((d) => d.skills.length);
+      if (mapped.length) {
+        graphDomains = mapped;
+        renderGraph();
+      }
+    } catch {
+      /* keep fallback graph */
+    }
+  }
+
+  if (gCanvas && gDomainsEl && gLeavesEl) {
+    initGraphFromData();
+    window.addEventListener("resize", () => requestAnimationFrame(drawGraphEdges));
+  }
 })();
