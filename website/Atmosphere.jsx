@@ -16,16 +16,19 @@ export default function Atmosphere({ paused, studio = false }) {
     const narrow = matchMedia("(max-width:900px)");
     let visible = false,
       ready = false,
-      last = 0;
+      last = 0,
+      nextFrame = 0;
     // Render at a modest resolution. Screen blending keeps the surface dark.
     function render() {
       const w = canvas.width,
-        h = canvas.height,
+        h = canvas.height / 0.625,
         t = elapsed.current;
       const scale = !studio && narrow.matches ? 1.3 : 1;
       const surface = (x) => h * rim(0.5 + (x - 0.5) / scale);
       ctx.clearRect(0, 0, w, h);
       ctx.save();
+      // The visible canvas covers only the horizon band, from 25% to 87.5%.
+      ctx.translate(0, -h * 0.25);
       ctx.beginPath();
       ctx.moveTo(0, 0);
       ctx.lineTo(w, 0);
@@ -39,10 +42,11 @@ export default function Atmosphere({ paused, studio = false }) {
       ctx.clip();
       ctx.globalCompositeOperation = "lighter";
       // Stagger overlapping plumes with different lifetimes, spin and wind.
-      for (let i = 0; i < 36; i++) {
+      const plumes = narrow.matches ? 20 : 28;
+      for (let i = 0; i < plumes; i++) {
         const seed = i * 0.618034;
         const age = (t / (8 + (i % 7)) + seed) % 1;
-        const x = (i + 0.5) / 36;
+        const x = (i + 0.5) / plumes;
         const wind = Math.sin(seed * 19 + age * 3) * age * 0.036;
         const size = (0.13 + 0.17 * age) * Math.min(w * 1.42, h * 1.9);
         ctx.save();
@@ -54,6 +58,7 @@ export default function Atmosphere({ paused, studio = false }) {
         ctx.globalAlpha =
           Math.sin(age * Math.PI) ** 1.6 *
           (studio ? 0.21 : 0.32) *
+          (36 / plumes) *
           (0.6 + Math.abs(x - 0.5));
         ctx.drawImage(
           atlas,
@@ -93,7 +98,9 @@ export default function Atmosphere({ paused, studio = false }) {
       ctx.restore();
     }
     function tick(time) {
-      if (time - last < 1 / 30) return;
+      // Keep a stable cadence even if a display frame arrives slightly early.
+      if (time < nextFrame) return;
+      nextFrame = Math.max(nextFrame + 1 / 30, time + 1 / 60);
       elapsed.current += Math.min(time - last, 0.07);
       last = time;
       render();
@@ -101,14 +108,16 @@ export default function Atmosphere({ paused, studio = false }) {
     function sync() {
       gsap.ticker.remove(tick);
       if (!visible || !ready) return;
+      last = gsap.ticker.time;
+      nextFrame = last + 1 / 30;
       render();
       if (!paused) gsap.ticker.add(tick);
     }
     const resize = new ResizeObserver(() => {
-      canvas.width = Math.min(1200, canvas.clientWidth);
-      canvas.height =
-        Math.round((canvas.clientHeight * canvas.width) / canvas.clientWidth) ||
-        1;
+      const { clientWidth: w, clientHeight: h } = canvas;
+      const scale = Math.min(1, 840 / w, 375 / h);
+      canvas.width = Math.max(1, Math.round(w * scale));
+      canvas.height = Math.max(1, Math.round(h * scale));
       sync();
     });
     const observer = new IntersectionObserver(([entry]) => {

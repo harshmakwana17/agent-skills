@@ -1,10 +1,10 @@
 import { build } from "esbuild";
-import { cpSync, copyFileSync } from "node:fs";
+import { cpSync, readFileSync, writeFileSync } from "node:fs";
 
 const out = process.argv[2] || "dist";
 cpSync("public", out, { recursive: true });
-copyFileSync("index.html", out + "/index.html");
-await build({
+const { outputFiles } = await build({
+  write: false,
   entryPoints: ["main.jsx"],
   external: ["*.webp", "*.woff2"],
   bundle: true,
@@ -20,3 +20,15 @@ await build({
     ),
   },
 });
+
+// Give cached Pages assets a new URL whenever their compiled bytes change.
+let html = readFileSync("index.html", "utf8");
+for (const file of outputFiles) {
+  const name = file.path.split(/[/\\]/).pop();
+  writeFileSync(file.path, file.contents);
+  html = html.replace(
+    `./${name}"`,
+    `./${name}?v=${encodeURIComponent(file.hash)}"`,
+  );
+}
+writeFileSync(out + "/index.html", html);

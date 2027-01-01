@@ -97,6 +97,7 @@ const mobileItems = [
   ["Overview", "#overview"],
   ["Skill in action", "#inside"],
   ["Skill library", "#domains"],
+  ["Skill map", "#skill-graph"],
   ["Workflow", "#workflow"],
   ["Skill kits", "#kits"],
   ["Installation", "#quick-start"],
@@ -199,7 +200,7 @@ function MobileMenu({ Brand, repo, paused }) {
         <div className="mobile-list" role="navigation" aria-label="Explore">
           {mobileItems.map(([title, href], i) => (
             <RollingLink href={href} key={href}>
-              <span aria-hidden="true">0{i + 1}</span>
+              <span aria-hidden="true">{String(i + 1).padStart(2, "0")}</span>
               <RollLine>{title}</RollLine>
               <ArrowUpRight size={18} />
             </RollingLink>
@@ -232,16 +233,17 @@ export function Header({ Brand, repo, paused }) {
       ),
     );
     function refresh() {
-      root.classList.toggle("compact", scrollY > 55);
       const marker = innerHeight * 0.35;
       const selected = sections.findIndex((section) => {
         const { top, bottom } = section.getBoundingClientRect();
         return top <= marker && bottom > marker;
       });
+      root.classList.toggle("compact", scrollY > 55);
       links.forEach((link, i) => {
         if (i === selected && !link.hasAttribute("aria-current"))
           link.setAttribute("aria-current", "location");
-        else if (i !== selected) link.removeAttribute("aria-current");
+        else if (i !== selected && link.hasAttribute("aria-current"))
+          link.removeAttribute("aria-current");
       });
     }
     refresh();
@@ -314,6 +316,7 @@ export function Footer({ Brand, repo, paused }) {
         <div className="directory">
           <small>Explore</small>
           <RollingLink href="#domains">All skills</RollingLink>
+          <RollingLink href="#skill-graph">Skill map</RollingLink>
           <RollingLink href="#kits">Build a kit</RollingLink>
           <RollingLink href="#guides">Field guides</RollingLink>
           <RollingLink href="#templates">Templates</RollingLink>

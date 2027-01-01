@@ -34,7 +34,7 @@ export function Kit({ select }) {
   const [chosen, pick] = useState(kits[0][1]);
   return (
     <section className="panel" id="kits">
-      <Eyebrow number="04">Skill kits</Eyebrow>
+      <Eyebrow number="05">Skill kits</Eyebrow>
       <h2>Build your toolkit</h2>
       <p>
         Pick a task and keep the skills you need. Install them together with one
@@ -115,7 +115,7 @@ export function Guides() {
   );
   return (
     <section id="guides" className="panel">
-      <Eyebrow number="06">Reference index</Eyebrow>
+      <Eyebrow number="07">Reference index</Eyebrow>
       <div className="row">
         <h2>Field guides</h2>
         <label>
@@ -195,6 +195,7 @@ const sections = [
   ["home", "Back to top"],
   ["inside", "Debug with AI"],
   ["domains", "Explore skills"],
+  ["skill-graph", "Skill map"],
   ["workflow", "Workflow"],
   ["kits", "Build your toolkit"],
   ["quick-start", "Quick install"],
@@ -233,8 +234,8 @@ export function SectionMenu() {
             cx="22"
             cy="22"
             r="21"
-            pathLength="9"
-            strokeDasharray={active + " 9"}
+            pathLength={sections.length - 1}
+            strokeDasharray={active + " " + (sections.length - 1)}
           />
         </svg>
       </button>
@@ -252,7 +253,7 @@ export function SectionMenu() {
             href={"#" + id}
             onClick={() => menu.current.hidePopover()}
           >
-            <span>0{i}</span>
+            <span>{String(i).padStart(2, "0")}</span>
             {title}
           </RollingLink>
         ))}

@@ -14,7 +14,7 @@ export function Templates({ repo }) {
   return (
     <section id="templates" className="panel split">
       <div>
-        <Eyebrow number="07">Templates</Eyebrow>
+        <Eyebrow number="08">Templates</Eyebrow>
         <h2>82 project templates</h2>
         <p>
           Give your agent a place to record decisions, requirements and test
@@ -109,7 +109,7 @@ export function End() {
     <>
       <section className="panel split" id="faq">
         <div>
-          <Eyebrow number="08">FAQ</Eyebrow>
+          <Eyebrow number="09">FAQ</Eyebrow>
           <h2>Common questions</h2>
           <RollingLink className="deep" href={STUDIO + "#doc/usage"}>
             See the usage guide <ArrowUpRight size={16} />

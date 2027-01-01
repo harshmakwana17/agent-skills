@@ -84,16 +84,38 @@ canvas {
   transform-origin: center 69%;
 }
 .flare {
-  background: radial-gradient(
-    ellipse 23% 3% at 50% 69.25%,
-    #ffce88a8,
-    transparent 75%
-  );
+  inset: 66.25% auto auto 27%;
+  width: 46%;
+  height: 6%;
+  background: radial-gradient(ellipse 50% 50%, #ffce88a8, transparent 75%);
   mix-blend-mode: screen;
   animation: shine 6s ease-in-out infinite alternate;
 }
-canvas {
-  height: 69%;
+.sky {
+  position: absolute;
+  inset: 0 0 31%;
+  overflow: hidden;
+  pointer-events: none;
+  z-index: -1;
+}
+.sky canvas {
+  width: 104%;
+  left: -4%;
+  animation: starlight 8s ease-in-out infinite alternate;
+  animation-play-state: paused;
+}
+.sky.visible[data-paused="false"] canvas {
+  animation-play-state: running;
+}
+@keyframes starlight {
+  from {
+    transform: translate3d(0, 0, 0);
+    opacity: 0.62;
+  }
+  to {
+    transform: translate3d(2%, 0, 0);
+    opacity: 1;
+  }
 }
 header,
 footer,
@@ -249,7 +271,6 @@ p {
   from {
     opacity: 0;
     transform: translateY(24px);
-    filter: blur(7px);
   }
 }
 @keyframes orbit {
@@ -595,7 +616,8 @@ article:is(:hover, :focus-within) > svg {
 }
 .atmosphere {
   z-index: auto;
-  height: 100%;
+  top: 25%;
+  height: 62.5%;
   mix-blend-mode: screen;
 }
 .finale {
@@ -665,9 +687,7 @@ header {
 }
 header.compact {
   padding-block: 10px;
-  background: #08080bea;
-  backdrop-filter: blur(18px);
-  box-shadow: 0 1px #ffffff17;
+  background: #08080bf7;
 }
 header nav {
   gap: clamp(16px, 2vw, 36px);
@@ -894,28 +914,8 @@ footer small {
     opacity: 0.2;
   }
 }
-@keyframes trace {
-  from {
-    scale: 0 1;
-  }
-  to {
-    scale: 1 1;
-  }
-}
 @supports (animation-timeline: scroll()) {
   @media (prefers-reduced-motion: no-preference) {
-    header::after {
-      content: "";
-      height: 2px;
-      position: absolute;
-      bottom: 0;
-      left: 0;
-      width: 100%;
-      background: linear-gradient(90deg, #9d2f09, #ff9152);
-      transform-origin: left;
-      animation: trace linear both;
-      animation-timeline: scroll();
-    }
     #home:not(.paused) .hero {
       animation: depart linear both;
       animation-timeline: scroll();
@@ -969,22 +969,6 @@ label svg {
 header {
   padding-block: 19px;
   background: linear-gradient(#060608cf, transparent);
-}
-header:before {
-  content: "";
-  position: absolute;
-  bottom: 0;
-  left: 5%;
-  width: 90%;
-  height: 1px;
-  background: linear-gradient(
-    90deg,
-    #ffffff22,
-    transparent 23%,
-    #ffffff33,
-    transparent 77%,
-    #ffffff22
-  );
 }
 header .links {
   gap: 18px;

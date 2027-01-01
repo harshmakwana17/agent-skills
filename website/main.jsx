@@ -1,3 +1,4 @@
+import SkillMap from "./SkillMap";
 import Picker from "./Picker";
 import Eyebrow from "./Eyebrow";
 import { Anatomy, Workflow } from "./Scenes";
@@ -33,64 +34,63 @@ import { Overview, agents } from "./Bento";
 
 const repo = "https://github.com/harshmakwana17/agent-skills";
 const icons = [Orbit, CodeXml, PenTool, ShieldCheck, Layers];
+// Paint the star field once per size. CSS animates its drift and
+// brightness without redrawing thousands of paths on the scroll thread.
 function Sky({ paused }) {
-  const ref = useRef(null);
+  const sky = useRef(null);
   useEffect(() => {
-    const canvas = ref.current,
-      ctx = canvas.getContext("2d");
-    let frame,
-      visible = true;
+    const root = sky.current;
     const stars = Array.from({ length: 1000 }, () => [
       Math.random(),
       Math.random(),
       Math.random() ** 4,
       Math.random() * 10,
     ]);
-    function resize() {
-      canvas.width = canvas.clientWidth * 2;
-      canvas.height = canvas.clientHeight * 2;
-      draw();
-    }
-    function draw() {
-      cancelAnimationFrame(frame);
-      const t = performance.now() / 1000,
-        w = canvas.width,
-        h = canvas.height;
-      ctx.clearRect(0, 0, w, h);
-      for (const [u, v, z, p] of stars.slice(
-        0,
-        Math.min(stars.length, w * 0.35),
-      )) {
-        const x = ((u + t * 0.0006 * (1 + z)) % 1) * w,
-          y = v * h;
-        ctx.globalAlpha =
-          (0.24 + 0.5 * z + 0.17 * Math.sin(t + p)) * Math.min(1, (1 - v) * 5);
+    function paint() {
+      const width = root.clientWidth;
+      const height = root.clientHeight;
+      const density = Math.min(devicePixelRatio, 1.5, 2048 / width);
+      const canvas = root.firstElementChild;
+      const w = Math.round(width * density);
+      const h = Math.round(height * density);
+      if (canvas.width === w && canvas.height === h) return;
+      canvas.width = w;
+      canvas.height = h;
+      const ctx = canvas.getContext("2d");
+      ctx.scale(density, density);
+      for (let i = 0; i < Math.min(stars.length, width * 0.7); i++) {
+        const [u, v, z, p] = stars[i];
+        const x = u * width,
+          y = v * height;
+        ctx.globalAlpha = (0.34 + 0.61 * z) * Math.min(1, (1 - v) * 5);
         ctx.fillStyle = p > 7 ? "#ffad72" : "#fff";
         ctx.beginPath();
-        ctx.arc(x, y, 0.55 + z * 1.65, 0, Math.PI * 2);
+        ctx.arc(x, y, 0.32 + z * 0.85, 0, Math.PI * 2);
         ctx.fill();
         if (z > 0.96) {
           ctx.globalAlpha *= 0.24;
-          ctx.fillRect(x - 8, y, 16, 1);
-          ctx.fillRect(x, y - 8, 1, 16);
+          ctx.fillRect(x - 4, y, 8, 0.6);
+          ctx.fillRect(x, y - 4, 0.6, 8);
         }
       }
-      if (!paused && visible) frame = requestAnimationFrame(draw);
     }
-    const observer = new IntersectionObserver(([e]) => {
-      visible = e.isIntersecting;
-      draw();
+    const resize = new ResizeObserver(paint);
+    const visibility = new IntersectionObserver(([entry]) => {
+      root.classList.toggle("visible", entry.isIntersecting);
+      if (entry.isIntersecting) resize.observe(root);
+      else resize.disconnect();
     });
-    observer.observe(canvas);
-    resize();
-    window.addEventListener("resize", resize);
+    visibility.observe(root);
     return () => {
-      observer.disconnect();
-      cancelAnimationFrame(frame);
-      window.removeEventListener("resize", resize);
+      visibility.disconnect();
+      resize.disconnect();
     };
-  }, [paused]);
-  return <canvas ref={ref} aria-hidden="true" />;
+  }, []);
+  return (
+    <div className="sky" data-paused={paused} ref={sky} aria-hidden="true">
+      <canvas />
+    </div>
+  );
 }
 function Brand() {
   return (
@@ -274,7 +274,7 @@ function Install({ skill, select, tool, change, paused }) {
   }
   return (
     <section className="panel" id="quick-start">
-      <Eyebrow number="05">Installation</Eyebrow>
+      <Eyebrow number="06">Installation</Eyebrow>
       <h2>Quick install</h2>
       <p>
         Choose a skill or use your toolkit, then select a coding agent. Run the
@@ -322,14 +322,11 @@ function App() {
   useEffect(() => {
     document.getElementById(location.hash.slice(1))?.scrollIntoView();
   }, []);
+  // The animation button only controls visual effects. Lenis honors
+  // the system's reduced-motion preference independently.
+  useEffect(smoothScroll, []);
   useEffect(() => {
-    if (paused) return;
-    const stopScrolling = smoothScroll();
-    const stopReveals = reveals();
-    return () => {
-      stopScrolling();
-      stopReveals();
-    };
+    if (!paused) return reveals();
   }, [paused]);
   return (
     <>
@@ -339,6 +336,7 @@ function App() {
         <Overview paused={paused} tool={tool} change={change} />
         <Anatomy select={select} paused={paused} />
         <Catalog select={select} />
+        <SkillMap paused={paused} select={select} />
         <Workflow paused={paused} />
         <Kit select={select} />
         <Install

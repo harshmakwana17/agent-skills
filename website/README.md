@@ -6,17 +6,21 @@ The standalone page links to the original hosted Studio. The searchable catalog 
 
 To refresh the original agent-skills repository's docs site, run `node build.mjs ../docs` from website in that repository. This uses local Studio links. The previous homepage remains at docs/landing-backup.html alongside its original CSS and JS.
 
+The build appends a content version to the JavaScript and CSS URLs. Deploy the generated index.html together with both bundles.
+
 ## Motion and content
 
-Lenis smooths wheel scrolling using the GSAP ticker. Touch and keyboard scrolling stay native. Pausing motion turns Lenis off. Each walkthrough has one progress line tied to the selected step. Both install menus use Radix Select and share the styling in interactions.css.
+Lenis smooths wheel scrolling using the GSAP ticker. Touch and keyboard scrolling stay native. The play/pause control changes visual effects independently of Lenis. System reduced motion keeps native scrolling. Each walkthrough has one progress line tied to the selected step. Both install menus use Radix Select and share the styling in interactions.css.
 
 GSAP animates section headings, the library wave, mobile navigation and rolling link text. RollingLink.jsx keeps the full accessible name on the link. Search fields show focus on the outer label. The hero pause control also disables GSAP entrances. Reduced motion skips automatic animation.
 
 The template search uses templates.json, a snapshot of the entries and additional files from the library's explorer-data.json. Keep the paths relative to templates/project-template when refreshing it.
 
-Atmosphere.jsx draws the rising vapor, embers and moving light along the rim of horizon.webp. The GSAP ticker updates visible scenes at up to 30 frames per second. The four 384px texture tiles in public/vapor.webp are arranged horizontally. Keep the Studio image at its natural aspect ratio so the effects stay aligned.
+Atmosphere.jsx draws the rising vapor, embers and moving light along the rim of horizon.webp. The GSAP ticker updates the visible horizon band at up to 30 frames per second. The star field is painted once per size and animated with CSS. The four 384px texture tiles in public/vapor.webp are arranged horizontally. Keep the Studio image at its natural aspect ratio so the effects stay aligned.
 
 ## Discovery sections
+
+The interactive skill map at `#skill-graph` groups the skills in catalog.json by domain. Keep each skill’s version and slug in sync with explorer-data.json. Each bar represents the number of entries in guides.json for one skill, in catalog order. The map links directly to the selected skill and its guides in Studio. On narrow screens a domain picker replaces the branching graph.
 
 The walkthrough uses the Debugging skill’s reproduction, root cause and verification guides. Replay simulates two local responses, with no backend or AI call. The steps follow scroll when the scene fits the viewport. The controls also work independently on smaller screens and with motion paused.
 

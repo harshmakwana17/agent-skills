@@ -149,7 +149,7 @@
   font-size: clamp(21px, 3.4svh, 34px);
   font-weight: 520;
   letter-spacing: -0.045em;
-  min-height: clamp(44px, 7.15svh, 80px);
+  min-height: clamp(44px, 6.35svh, 80px);
   border-top: 1px solid #ffffff1c;
 }
 .mobile-list a > span:first-child {

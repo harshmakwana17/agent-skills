@@ -399,7 +399,7 @@ export function Workflow({ paused }) {
     <section className="scene" id="workflow" ref={track}>
       <div className="scene-body" ref={story}>
         <div className="scene-mark">
-          <Eyebrow number="03">Workflow</Eyebrow>
+          <Eyebrow number="04">Workflow</Eyebrow>
         </div>
         <h2>
           One feature. Four skills<span>.</span>
