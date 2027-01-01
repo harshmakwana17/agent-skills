@@ -1,8 +1,8 @@
-# Agent Skills
+# CoreKit
 
-> Documentation-first library of 39 reusable AI agent skills, 680 specialist reference guides, and 82 project documentation templates for Google Antigravity, Claude Code, Cursor, and OpenAI Codex. Created and maintained by Harsh Makwana.
+> Documentation-first library of 39 reusable skills for AI agents, 680 specialist reference guides, and 82 project documentation templates for Google Antigravity, Claude Code, Cursor, and OpenAI Codex. Created and maintained by Harsh Makwana.
 
-Note: This file is an optional, experimental machine-readable index mirroring public canonical content in `https://github.com/harshmakwana17/agent-skills`. It is not a verified Google ranking requirement and grants no redistribution license or permissions.
+Note: This file is an optional, experimental machine-readable index mirroring public canonical content in `https://github.com/harshmakwana17/corekit`. It is not a verified Google ranking requirement and grants no redistribution license or permissions.
 
 ## Core Documentation
 
@@ -20,7 +20,7 @@ Note: This file is an optional, experimental machine-readable index mirroring pu
 
 - [Project Orchestrator v1.1.0](skills/project-orchestrator/SKILL.md): Discovery, documentation baseline, approval gates and specialist routing.
 - [Vibe Coding v1.0.0](skills/vibe-coding/SKILL.md): Documentation-first software development, Git safety and verified delivery.
-- [Skill Creator v1.0.0](skills/skill-creator/SKILL.md): Create, maintain, package and evaluate reusable agent skills.
+- [Skill Creator v1.0.0](skills/skill-creator/SKILL.md): Create, maintain, package and evaluate reusable skills.
 - [Prompt Engineering v1.0.0](skills/prompt-engineering/SKILL.md): Design, optimize and evaluate reliable reusable prompts.
 - [Context Engineering v1.0.0](skills/context-engineering/SKILL.md): Manage project memory, retrieval, context and handoffs.
 - [Agent Engineering v1.0.0](skills/agent-engineering/SKILL.md): Design bounded agents, tool contracts and multi-agent workflows.

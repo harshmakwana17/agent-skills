@@ -13,7 +13,7 @@ Existing equivalent DATABASE document exists; map it rather than creating a comp
 README index, revisioned gate report and specialist task packet. Record actual evidence, environment, owner, unresolved decisions and PASS/FAIL/BLOCKED/NOT RUN/N/A for applicable checks. Never convert a proposed control into a claim of implementation.
 
 ## Canonical integration verified 2026-12-15
-Read-only inspection of `harshmakwana17/agent-skills` included `skills/vibe-coding/SKILL.md`, `skills/project-orchestrator/SKILL.md`, `references/baseline-snapshot.md`, `references/documentation-gate.md` within Project Orchestrator, and `docs/SKILL-STANDARDS.md`. Vibe Coding inspected version is 1.0.0 (baseline in section 7); Orchestrator 1.1.0 references its pinned Vibe Coding 1.1.0 snapshot. Resolve the actual approved installed version first; disclose snapshot fallback and reconcile conflicts before coding.
+Read-only inspection of the CoreKit repository (`harshmakwana17/corekit`) included `skills/vibe-coding/SKILL.md`, `skills/project-orchestrator/SKILL.md`, `references/baseline-snapshot.md`, `references/documentation-gate.md` within Project Orchestrator, and `docs/SKILL-STANDARDS.md`. Vibe Coding inspected version is 1.0.0 (baseline in section 7); Orchestrator 1.1.0 references its pinned Vibe Coding 1.1.0 snapshot. Resolve the actual approved installed version first; disclose snapshot fallback and reconcile conflicts before coding.
 
 | Baseline IDs | Canonical area | SaaS additions to existing records |
 | --- | --- | --- |

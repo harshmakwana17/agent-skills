@@ -1,6 +1,6 @@
-# Compatibility
+# CoreKit compatibility
 
-Skills are authored as portable Markdown instructions with YAML frontmatter, following the [Agent Skills specification](https://agentskills.io/specification). Format support does not guarantee identical activation, tools, permissions, or behavior.
+Skills are authored as portable Markdown instructions with YAML frontmatter, following the [SKILL.md specification](https://agentskills.io/specification). Format support does not guarantee identical activation, tools, permissions, or behavior.
 
 ## Installation targets
 
@@ -12,7 +12,7 @@ The following locations are relative to the target project or user home. Place t
 | Claude Code | `.claude/skills/` | `~/.claude/skills/` | [Official docs](https://code.claude.com/docs/en/skills) |
 | Cursor | `.cursor/skills/` | `~/.cursor/skills/` | [Official docs](https://cursor.com/docs/skills) |
 | OpenAI Codex | `.agents/skills/` | `~/.agents/skills/` | [Official docs](https://developers.openai.com/codex/skills) |
-| Other agents | Consult the installed tool's documentation | Consult the installed tool's documentation | [Agent Skills specification](https://agentskills.io/specification) |
+| Other agents | Consult the installed tool's documentation | Consult the installed tool's documentation | [SKILL.md specification](https://agentskills.io/specification) |
 
 Some versions support additional or legacy locations. Confirm discovery paths and configuration conventions against the installed version before relying on them. The source repository remains `skills/<skill-name>/SKILL.md` regardless of installation target.
 

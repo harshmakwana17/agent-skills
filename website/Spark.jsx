@@ -1,5 +1,5 @@
 import React, { useRef, useEffect } from "react";
-import lottie from "lottie-web/build/player/lottie_light";
+import { usePlayer } from "./player";
 
 // A small radial burst drawn from eight rounded Lottie shape layers.
 function burst() {
@@ -49,8 +49,10 @@ export default function Spark({ index, paused }) {
   const el = useRef(null),
     animation = useRef(null),
     last = useRef(index);
+  const lottie = usePlayer(el);
   useEffect(() => {
     if (paused) return;
+    if (!lottie) return;
     const player = lottie.loadAnimation({
       container: el.current,
       renderer: "svg",
@@ -64,7 +66,7 @@ export default function Spark({ index, paused }) {
       player.destroy();
       animation.current = null;
     };
-  }, [paused]);
+  }, [paused, lottie]);
   useEffect(() => {
     if (last.current !== index) animation.current?.goToAndPlay(0, true);
     last.current = index;

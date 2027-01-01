@@ -3,6 +3,7 @@ name: authentication-authorization
 description: Design, implement, integrate, audit and test approved identity and access systems for websites, APIs, dashboards and SaaS products. Use for registration, login, recovery, OAuth/OIDC, passkeys, MFA, sessions, RBAC, resource permissions, tenant isolation, account administration and subscription entitlements. Preserve existing providers and require documented user decisions, server-side authorization and real security verification before claiming completion.
 metadata:
   author: Harsh Makwana
+  library: CoreKit
   version: "1.0.0"
 ---
 # Authentication & Authorization - Professional Skill

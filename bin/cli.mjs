@@ -39,13 +39,13 @@ function getAllSkills() {
 
 function printHelp() {
   console.log(`
-@harshmakwana17/agent-skills v${readPkgVersion()}
-Install reusable AI agent skills & 82 project documentation templates.
+CoreKit · @harshmakwana17/corekit v${readPkgVersion()}
+Install CoreKit skills and project templates.
 
 USAGE:
-  npx @harshmakwana17/agent-skills list
-  npx @harshmakwana17/agent-skills add <skill...> [--tool antigravity|claude|cursor|codex] [--global] [--dry-run] [--force]
-  npx @harshmakwana17/agent-skills templates [--out <dir>] [--dry-run] [--force]
+  corekit list
+  corekit add <skill...> [--tool antigravity|claude|cursor|codex] [--global] [--dry-run] [--force]
+  corekit templates [--out <dir>] [--dry-run] [--force]
 
 OPTIONS:
   --tool <name>   Target AI tool (antigravity, claude, cursor, codex). Default: antigravity
@@ -101,11 +101,11 @@ function main() {
   const skills = getAllSkills();
 
   if (cmd === "list") {
-    console.log(`\nAvailable skills (${skills.length}):\n`);
+    console.log(`\nCoreKit Skills (${skills.length}):\n`);
     for (const s of skills) {
       console.log(`  ${s.slug.padEnd(32)} v${s.version.padEnd(8)} (${s.refs} refs)`);
     }
-    console.log(`\nInstall example:\n  npx @harshmakwana17/agent-skills add project-orchestrator vibe-coding --tool antigravity\n`);
+    console.log(`\nInstall example:\n  corekit add project-orchestrator vibe-coding --tool antigravity\n`);
     return;
   }
 
@@ -142,7 +142,7 @@ function main() {
   if (cmd === "templates") {
     const dest = path.resolve(process.cwd(), flags.out);
     const res = copyDir(TEMPLATES_DIR, dest, flags);
-    console.log(`${res.status.toUpperCase().padEnd(10)} project-template -> ${dest}${res.reason ? ` (${res.reason})` : ""}`);
+    console.log(`${res.status.toUpperCase().padEnd(10)} CoreKit Templates -> ${dest}${res.reason ? ` (${res.reason})` : ""}`);
     return;
   }
 

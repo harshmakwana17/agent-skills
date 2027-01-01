@@ -3,6 +3,7 @@ name: gsap-motion-animation
 description: Act as a senior frontend animator and motion engineer for premium web experiences. Use for GSAP, SplitText masked line and word reveals, smooth heading staggers, timelines, ScrollTrigger, Lenis, Motion for React, image reveals, hover interactions, SVG motion, page transitions and animation debugging. Discover missing motion requirements, maintain canonical Markdown specifications, respect project-orchestrator approval gates, implement scoped responsive animations and verify accessibility, cleanup and real performance. Not a substitute for full frontend, brand or 3D engineering.
 metadata:
   author: Harsh Makwana
+  library: CoreKit
   version: '1.0.0'
 ---
 # GSAP & Motion Animation - Senior Frontend Animator

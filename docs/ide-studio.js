@@ -1,8 +1,8 @@
 (() => {
   "use strict";
 
-  const REPO_URL = "https://github.com/harshmakwana17/agent-skills";
-  const RAW_BASE = "https://raw.githubusercontent.com/harshmakwana17/agent-skills/main/";
+  const REPO_URL = "https://github.com/harshmakwana17/corekit";
+  const RAW_BASE = "https://raw.githubusercontent.com/harshmakwana17/corekit/main/";
   const THERMAL_COLORS = [
     "#DC2626", "#DC2626", "#DC2626",
     "#F05A24", "#F05A24", "#F05A24",
@@ -47,11 +47,11 @@
 
   const FAQ_ITEMS = [
     {
-      q: "What is an AI agent skill?",
-      a: "An AI agent skill is a self-contained folder containing a SKILL.md file (with YAML frontmatter name, description, and metadata) plus optional references/ guides. Following the Agent Skills specification, compatible AI coding tools read these instructions to execute repeatable, domain-specific workflows safely."
+      q: "What is a CoreKit skill?",
+      a: "A CoreKit skill is a self-contained folder containing a SKILL.md file (with YAML frontmatter name, description, and metadata) plus optional references/ guides. Following the SKILL.md specification, compatible AI coding tools read these instructions to execute repeatable, domain-specific workflows safely."
     },
     {
-      q: "How do you install Agent Skills in Google Antigravity, Claude Code, Cursor, or OpenAI Codex?",
+      q: "How do you install skills from CoreKit in Google Antigravity, Claude Code, Cursor, or OpenAI Codex?",
       a: "Clone or download the repository, then copy only the individual <skill-name>/ folders you need (including references/) into .agents/skills/ for Google Antigravity and OpenAI Codex, .claude/skills/ for Claude Code, or .cursor/skills/ for Cursor."
     },
     {
@@ -59,8 +59,8 @@
       a: "Yes. Every skill under skills/ is packaged independently. Selecting only the smallest skill set needed for your task avoids cluttering the agent's context window."
     },
     {
-      q: "How is Agent Skills different from a single system prompt?",
-      a: "A single system prompt must either stay vague or stuff every engineering discipline into every conversation. Agent Skills splits knowledge into 39 modular packages with 680 focused reference guides, explicit approval gates, 82 documentation templates, and honest evidence reporting (PASS, FAIL, BLOCKED, NOT RUN, N/A)."
+      q: "How is CoreKit different from a single system prompt?",
+      a: "A single system prompt must either stay vague or stuff every engineering discipline into every conversation. CoreKit splits knowledge into 39 modular packages with 680 focused reference guides, explicit approval gates, 82 documentation templates, and honest evidence reporting (PASS, FAIL, BLOCKED, NOT RUN, N/A)."
     },
     {
       q: "Does installing a skill grant permissions or run scripts automatically?",
@@ -71,8 +71,8 @@
       a: "SEO covers technical crawlability, indexing, metadata, and Core Web Vitals; AEO covers direct factual answers and structured comparisons; GEO covers consistent entity identity, verifiable facts, and optional llms.txt indexing. None guarantees rankings or AI citations."
     },
     {
-      q: "Who maintains Agent Skills and is there a distribution license?",
-      a: "Agent Skills is created and maintained by Harsh Makwana at github.com/harshmakwana17/agent-skills. No distribution license has been selected yet; repository access does not grant redistribution rights without maintainer approval."
+      q: "Who maintains CoreKit and what is the license?",
+      a: "Harsh Makwana maintains CoreKit. The library is available under the MIT License."
     }
   ];
 
@@ -731,6 +731,8 @@
     if (view.type === "skill") {
       const sk = DATA.skills.find(s => s.slug === view.slug);
       if (sk) {
+        saved.recent = [sk.slug,...saved.recent.filter(id=>id!==sk.slug)].slice(0,8);
+        persistWorkspace();
         state.openDomains.add(sk.domain);
         state.expandedSkills.add(sk.slug);
       }
@@ -757,8 +759,8 @@
 
     const lbl = labelForView(view);
     document.title = view.type === "overview"
-      ? "Agent Skills Studio - 39 Reusable AI Agent Skills & 82 Templates | Harsh Makwana"
-      : `${lbl} - Agent Skills Studio`;
+      ? "CoreKit Studio - 39 Skills for AI Coding Agents & 82 Templates | Harsh Makwana"
+      : `${lbl} - CoreKit Studio`;
 
     const targetHash = hashForView(view);
     if (!opts.fromHash && location.hash !== targetHash) {
@@ -799,7 +801,7 @@
     scroll.appendChild(el("div", { className: "sidebar-section-label", text: "WORKSPACE" }));
     const quickItems = [
       { id: "overview", label: "Overview", count: "LIVE", color: "#DC2626" },
-      { id: "composer", label: "Skill Stack Composer", count: "NEW", color: "#F05A24" },
+      { id: "composer", label: "Workspace & Composer", count: "NEW", color: "#F05A24" },
       { id: "all-skills", label: "All Skills", count: String(DATA.meta.skillCount), color: "#F59E0B" },
       { id: "templates", label: "Project Templates", count: "82", color: "#FACC15" },
       { id: "workflow", label: "Workflow & Gates", count: "02", color: "#DC2626" },
@@ -1067,6 +1069,111 @@
     container.replaceChildren(stage);
   }
 
+  // A device-local library. Never put briefs or prompt text in storage or URLs.
+  const workspaceKey = "corekit.studio.v1";
+  let saved = { favorites: [], recent: [], collections: [] };
+  function cleanIds(ids) {
+    if (!Array.isArray(ids)) return [];
+    const valid = new Set(DATA.skills.map(s => s.slug));
+    return [...new Set(ids.filter(id => valid.has(id)))];
+  }
+  function readWorkspace() {
+    try {
+      const data = JSON.parse(localStorage.getItem(workspaceKey));
+      if (!data) return;
+      saved = {
+        favorites: cleanIds(data.favorites),
+        recent: cleanIds(data.recent).slice(0, 8),
+        collections: (Array.isArray(data.collections) ? data.collections : [])
+          .filter(c => typeof c?.name === "string" && cleanIds(c.ids).length)
+          .map(c => ({ name: c.name.slice(0, 48), ids: cleanIds(c.ids) }))
+      };
+    } catch { /* Private or restricted storage. Keep an in-memory workspace. */ }
+  }
+
+  function persistWorkspace() {
+    try { localStorage.setItem(workspaceKey, JSON.stringify(saved)); }
+    catch { showToast("Storage unavailable. Changes last until you reload."); }
+  }
+
+  function personalLibrary(picked) {
+    const root = el("div", {className:"personal-library"});
+    const selected=el("div",{className:"saved-set"},[el("strong",{text:"Selected ("+picked.length+")"})]);
+    for(const sk of picked){
+      selected.append(el("button",{className:"top-btn",text:sk.title+" ×","aria-label":"Remove "+sk.title+" from selection",onClick:()=>{
+        state.composerSelected.delete(sk.slug);renderMain();
+      }}));
+    }
+    if(picked.length)selected.append(el("button",{className:"mini-icon-btn",text:"Clear selection",onClick:()=>{
+      state.composerSelected.clear();renderMain();
+    }}));
+    const save = el("form", {className:"save-stack"});
+    const input = el("input", {placeholder:"Collection name", "aria-label":"Collection name", maxlength:48, required:""});
+    input.value = state.collectionDraft || "";
+    input.addEventListener("input",()=>{state.collectionDraft=input.value});
+    save.append(input, el("button", {type:"submit",className:"top-btn accent",text:"Save selection"}));
+    save.addEventListener("submit", e => {
+      e.preventDefault();
+      const name = input.value.trim();
+      if (!name || !picked.length) return showToast("Choose skills and give the collection a name.");
+      if (saved.collections.some(c=>c.name.toLowerCase()===name.toLowerCase())) return showToast("Choose a different name for this collection.");
+      state.collectionDraft="";
+      saved.collections.push({name,ids:picked.map(s=>s.slug)});
+      persistWorkspace();
+      renderMain();
+    });
+    root.append(el("strong",{text:"Your workspace"}), el("p",{text:"Saved in this browser. Open a collection to replace your current selection."}),selected,save);
+    for (const collection of saved.collections) {
+      root.append(el("div",{className:"saved-set"},[
+        el("button",{className:"top-btn",text:collection.name+" ("+collection.ids.length+")",onClick:()=>{
+          state.composerSelected=new Set(collection.ids);renderMain();
+        }}),
+        el("button",{className:"top-btn",text:"Remove","aria-label":"Remove "+collection.name,onClick:()=>{
+          saved.collections=saved.collections.filter(c=>c!==collection);
+          persistWorkspace();renderMain();
+        }})
+      ]));
+    }
+    for(const [title,ids] of [["Favorites",saved.favorites],["Recently viewed",saved.recent]]){
+      const line = el("div",{className:"saved-set"},[el("strong",{text:title})]);
+      if (!ids.length) line.append(el("span",{text:title==="Favorites"?"Star a skill in its inspector.":"Open a skill to see it here."}));
+      for (const slug of ids) {
+        const skill=DATA.skills.find(s=>s.slug===slug);
+        line.append(el("button",{className:"top-btn",text:skill.title,onClick:()=>navigateTo({type:"skill",slug})}));
+      }
+      if (ids.length && title==="Recently viewed") line.append(el("button",{className:"mini-icon-btn",text:"Clear history",onClick:()=>{
+        saved.recent=[];persistWorkspace();renderMain();
+      }}));
+      root.append(line);
+    }
+    return root;
+  }
+
+  function skillActions(sk) {
+    const star=el("button",{type:"button",className:"top-btn"});
+    function reflect(){
+      const on = saved.favorites.includes(sk.slug);
+      star.setAttribute("aria-pressed",String(on));
+      star.textContent=on ? "★ Favorited":"☆ Favorite";
+    }
+    reflect();
+    star.addEventListener("click",()=>{
+      saved.favorites=saved.favorites.includes(sk.slug)?saved.favorites.filter(s=>s!==sk.slug):[sk.slug,...saved.favorites];
+      persistWorkspace();reflect();
+    });
+    const link=new URL(location.href);
+    link.hash="skill/"+sk.slug;
+    return el("div",{className:"saved-set"},[
+      star,
+      el("button",{className:"top-btn",text:"Copy link",onClick:()=>copyText(link.href,"Skill link copied")}),
+      el("a",{className:"top-btn",text:"Download ZIP",href:(document.documentElement.dataset.studioBase||"./")+"downloads/"+sk.slug+".zip",download:sk.slug+".zip"}),
+      el("button",{className:"top-btn",text:"Add to workspace",onClick:()=>{
+        state.composerSelected.add(sk.slug);
+        navigateTo({type:"composer"});
+      }})
+    ]);
+  }
+
   function renderComposer(stage) {
     const PRESETS = {
       saas: ["project-orchestrator", "saas-development", "authentication-authorization", "software-testing", "security-audit"],
@@ -1076,8 +1183,8 @@
     };
 
     const sec = el("section", { className: "sec-block" }, [
-      el("div", { className: "sec-kicker", text: "[ SKILL STACK COMPOSER · LIVE LOADOUT BUILDER ]" }),
-      el("h1", { className: "sec-title", text: "Compose your custom skill bundle & auto-generate CLI + Prompt" }),
+      el("div", { className: "sec-kicker", text: "[ WORKSPACE · STACK COMPOSER ]" }),
+      el("h1", { className: "sec-title", text: "Build a skill collection" }),
     ]);
 
     const presetRow = el("div", { className: "subtabs", style: "border-top:none;padding-top:0;margin-bottom:14px" });
@@ -1109,10 +1216,10 @@
       }));
     }
 
-    const picked = DATA.skills.filter(s => state.composerSelected.has(s.slug));
+    const picked = Array.from(state.composerSelected, slug => DATA.skills.find(s => s.slug === slug));
     const totalRefs = picked.reduce((a, b) => a + (b.refCount || 0), 0);
-    const slugs = picked.length ? picked.map(s => s.slug) : ["project-orchestrator"];
-    const cliCmd = `npx @harshmakwana17/agent-skills add ${slugs.join(" ")} --tool ${state.composerTool}`;
+    const slugs = picked.map(s => s.slug);
+    const cliCmd = `npx https://api.github.com/repositories/1486967048/tarball/main add ${slugs.join(" ")} --tool ${state.composerTool}`;
     const masterPrompt = `Use ${slugs.join(", ")} for this task.\nInspect existing docs first, ask only missing consequential decisions, populate applicable baseline worksheets, and wait for my explicit approval before writing code or running Git/external actions.\nReport verification checks as PASS, FAIL, BLOCKED, NOT RUN, or N/A.`;
 
     const stats = el("div", { className: "card-grid-3", style: "margin-bottom:14px" }, [
@@ -1137,7 +1244,7 @@
       el("pre", {}, el("code", { text: masterPrompt }))
     ]);
 
-    const pickerGrid = el("div", { className: "card-grid-2", style: "margin-top:16px" });
+    const pickerGrid = el("div", { className: "card-grid-2 composer-picker", style: "margin-top:16px" });
     for (const sk of DATA.skills) {
       const on = state.composerSelected.has(sk.slug);
       pickerGrid.appendChild(el("button", {
@@ -1147,7 +1254,10 @@
         onClick: () => {
           if (state.composerSelected.has(sk.slug)) state.composerSelected.delete(sk.slug);
           else state.composerSelected.add(sk.slug);
+          const index = DATA.skills.indexOf(sk);
           renderMain();
+          document.querySelectorAll(".composer-picker button")[index]?.focus();
+
         }
       }, [
         el("div", { className: "tcard-top" }, [
@@ -1158,7 +1268,28 @@
       ]));
     }
 
-    sec.append(presetRow, toolTabs, stats, cliBox, promptBox, pickerGrid);
+    sec.append(personalLibrary(picked),presetRow,toolTabs,stats);
+    if (picked.length) {
+      const archive=el("button",{
+        className:"top-btn accent",text:"Download skill pack (.zip)",
+        onClick:async()=>{
+          archive.disabled=true;
+          archive.textContent="Packing "+slugs.length+" skills…";
+          try {
+            const {downloadPack}=await import("./pack.mjs");
+            await downloadPack(slugs);
+          } catch {
+            showToast("Download failed. Check your connection and try again.");
+          } finally {
+            archive.disabled=false;
+            archive.textContent="Download skill pack (.zip)";
+          }
+        }
+      });
+      sec.append(archive,cliBox,promptBox);
+    }
+    else sec.append(el("p",{text:"Select a skill to generate the command and prompt."}));
+    sec.append(pickerGrid);
     stage.appendChild(sec);
   }
 
@@ -1177,7 +1308,7 @@
     ]));
 
     const leftHero = el("div", { className: "hero-copy" }, [
-      el("h1", { className: "hero-title", text: "AGENT SKILLS" }),
+      el("h1", { className: "hero-title", text: "COREKIT" }),
       el("p", {
         className: "hero-sub",
         text: "A documentation-first library of 39 portable SKILL.md packages, 680 specialist reference guides, and 82 project templates for Google Antigravity, Claude Code, Cursor, and OpenAI Codex."
@@ -1185,7 +1316,8 @@
       el("div", { style: "display:flex;flex-wrap:wrap;gap:9px;margin-top:16px" }, [
         el("button", { type: "button", className: "top-btn accent", text: "Browse 39 Skill Cards →", onClick: () => navigateTo({ type: "all-skills" }) }),
         el("button", { type: "button", className: "top-btn", text: "Quick Search (⌘K)", onClick: () => openCmdPalette() }),
-        el("button", { type: "button", className: "top-btn", text: "82 Templates", onClick: () => navigateTo({ type: "templates" }) }),
+        el("button", { type: "button", className: "top-btn", text: "My workspace", onClick: () => navigateTo({type:"composer"}) }),
+        el("button", {type:"button",className:"top-btn",text: "82 Templates", onClick: () => navigateTo({ type: "templates" }) }),
       ])
     ]);
 
@@ -1367,14 +1499,14 @@
     // 4. What It Does & Comparison Matrix (mobile labeled cards!)
     const cmpSec = el("section", { className: "sec-block" }, [
       el("div", { className: "sec-kicker", text: "[ WHAT IT DOES & COMPARISON ]" }),
-      el("h2", { className: "sec-title", text: "Why use Agent Skills instead of ad-hoc prompts?" }),
+      el("h2", { className: "sec-title", text: "Why use CoreKit instead of ad-hoc prompts?" }),
       el("p", {
         style: "margin:0 0 14px;font-size:15px;color:var(--text-secondary)",
         text: "Copy only the skill folders you need into your AI coding tool so agents follow domain rules, stop at human approval gates, and report honest PASS / FAIL / BLOCKED / NOT RUN evidence."
       })
     ]);
 
-    const cmpCols = ["Capability", "Ad-Hoc Prompts", "Single Rules File", "Agent Skills"];
+    const cmpCols = ["Capability", "Ad-Hoc Prompts", "Single Rules File", "CoreKit"];
     const cmpRows = [
       cmpCols,
       ["Domain depth", "Short, lost between chats", "Bloats every conversation", "Modular: 39 skills · 680 reference guides"],
@@ -1422,7 +1554,7 @@
       }));
     }
     const tp = TOOL_PATHS[state.installTool];
-    const cmd = `git clone ${REPO_URL}.git\nmkdir -p my-project/${tp.proj}\ncp -r agent-skills/skills/project-orchestrator agent-skills/skills/vibe-coding my-project/${tp.proj}`;
+    const cmd = `git clone ${REPO_URL}.git corekit\nmkdir -p my-project/${tp.proj}\ncp -r corekit/skills/project-orchestrator corekit/skills/vibe-coding my-project/${tp.proj}`;
     qsSec.append(
       toolTabs,
       el("div", { className: "code-block-wrap" }, [
@@ -1496,7 +1628,7 @@
     const head = el("section", { className: "inspector-head", style: `border-top:3px solid ${sk.color}` });
     const promptTxt = activationPromptFor(sk);
     const tp = TOOL_PATHS[state.installTool];
-    const installCmd = `cp -r agent-skills/skills/${sk.slug} my-project/${tp.proj}`;
+    const installCmd = `cp -r corekit/skills/${sk.slug} my-project/${tp.proj}`;
 
     head.appendChild(el("div", { className: "inspector-top" }, [
       el("div", { style: "min-width:0;flex:1 1 320px" }, [
@@ -1513,14 +1645,21 @@
 
     const subtabs = el("div", { className: "subtabs" }, [
       el("button", { type: "button", className: `subtab${state.skillSubtab === "doc" ? " active" : ""}`, text: "SKILL.md", onClick: () => { state.skillSubtab = "doc"; renderMain(); } }),
+      el("button",{ type:"button",className:"subtab"+(state.skillSubtab==="raw"?" active":""),text:"Raw Markdown",onClick:()=>{state.skillSubtab="raw";renderMain();}}),
       el("button", { type: "button", className: `subtab${state.skillSubtab === "refs" ? " active" : ""}`, text: `References (${sk.refCount})`, onClick: () => { state.skillSubtab = "refs"; renderMain(); } }),
       el("button", { type: "button", className: `subtab${state.skillSubtab === "install" ? " active" : ""}`, text: "Install & Prompt", onClick: () => { state.skillSubtab = "install"; renderMain(); } }),
     ]);
-    head.appendChild(subtabs);
+    head.append(skillActions(sk),subtabs);
     stage.appendChild(head);
 
     if (state.skillSubtab === "doc") {
       stage.appendChild(renderMarkdown(sk.markdown, { withToc: true }));
+    } else if (state.skillSubtab === "raw") {
+      const raw = sk.frontmatter + sk.markdown;
+      stage.append(el("div",{className:"code-block-wrap"},[
+        el("div",{className:"code-block-bar"},[el("span",{text:sk.path}),el("button",{className:"mini-icon-btn",text:"Copy raw",onClick:()=>copyText(raw)})]),
+        el("pre",{},el("code",{text:raw}))
+      ]));
     } else if (state.skillSubtab === "refs") {
       const box = el("section", { className: "sec-block" });
       if (sk.refs.length === 0) {
@@ -1546,8 +1685,8 @@
       }
       stage.appendChild(box);
     } else {
-      const unixCmds = Object.values(TOOL_PATHS).map(t => `# ${t.name}\ncp -r agent-skills/skills/${sk.slug} my-project/${t.proj}`).join("\n\n");
-      const psCmds = Object.values(TOOL_PATHS).map(t => `# ${t.name} (PowerShell)\nCopy-Item -Recurse -Force "agent-skills\\skills\\${sk.slug}" "my-project\\${t.proj.replace(/\//g, "\\")}"`).join("\n\n");
+      const unixCmds = Object.values(TOOL_PATHS).map(t => `# ${t.name}\ncp -r corekit/skills/${sk.slug} my-project/${t.proj}`).join("\n\n");
+      const psCmds = Object.values(TOOL_PATHS).map(t => `# ${t.name} (PowerShell)\nCopy-Item -Recurse -Force "corekit\\skills\\${sk.slug}" "my-project\\${t.proj.replace(/\//g, "\\")}"`).join("\n\n");
 
       const ins = el("section", { className: "sec-block" }, [
         el("div", { className: "sec-kicker", text: "[ INSTALL & ACTIVATION ]" }),
@@ -1609,7 +1748,13 @@
     const studioBase = document.documentElement.dataset.studioBase || "./";
     const repoPrefix = studioBase === "../" ? "../../" : "../";
     let md = null;
-    for (const url of [`${repoPrefix}${relPath}`, `${RAW_BASE}${relPath}`]) {
+    if (refObj) {
+      try {
+        const { readGuide } = await import("./pack.mjs");
+        md = await readGuide(slug, file);
+      } catch { /* fall back to the local checkout or GitHub */ }
+    }
+    if (md === null) for (const url of [`${repoPrefix}${relPath}`, `${RAW_BASE}${relPath}`]) {
       try {
         const res = await fetch(url);
         if (res.ok) { md = await res.text(); break; }
@@ -1645,7 +1790,7 @@
   function renderTemplates(stage) {
     const sec = el("section", { className: "sec-block" }, [
       el("div", { className: "sec-kicker", text: `[ PROJECT DOCUMENTATION TEMPLATES · v${DATA.templates.version} ]` }),
-      el("h2", { className: "sec-title", text: "76 Baseline Worksheets + 6 Supplementary Templates" }),
+      el("h2", { className: "sec-title", text: "CoreKit Templates · 76 baseline + 6 supplementary" }),
       el("p", { style: "margin:0 0 16px;font-size:15px;color:var(--text-secondary)", text: "Mapped in templates/project-template/manifest.json. Expand any category below for smooth inspection and direct GitHub links." })
     ]);
 
@@ -1779,6 +1924,17 @@
 
   function resolveHashNavigation() {
     const hash = location.hash.replace(/^#/, "");
+    if (hash.startsWith("composer/")) {
+      const [,tool,list=""] = hash.split("/");
+      const ids = cleanIds(list.split(","));
+      if (ids.length && Object.hasOwn(TOOL_PATHS,tool)) {
+        state.composerTool=tool;
+        state.composerSelected=new Set(ids);
+        history.replaceState(null,"","#composer");
+        navigateTo({type:"composer"},{fromHash:true});
+        return true;
+      }
+    }
     if (hash.startsWith("skill/")) {
       const slug = hash.slice(6);
       if (DATA.skills.some(s => s.slug === slug)) {
@@ -1817,7 +1973,7 @@
     } else {
       const studioBase = document.documentElement.dataset.studioBase || "./";
       try {
-        const res = await fetch(`${studioBase}explorer-data.json`);
+        const res = await fetch(`${studioBase}explorer-data.json?v=corekit3`);
         if (!res.ok) throw new Error(`Catalog request failed (${res.status})`);
         DATA = await res.json();
       } catch (error) {
@@ -1829,6 +1985,7 @@
         return;
       }
     }
+    readWorkspace();
     buildSearchIndex();
 
     const searchInput = document.getElementById("sidebar-search");
@@ -1999,7 +2156,7 @@
     document.getElementById("sidebar-backdrop")?.addEventListener("click", () => setMobileDrawer(false));
 
     document.getElementById("btn-copy-clone").addEventListener("click", () => {
-      copyText("npx @harshmakwana17/agent-skills add project-orchestrator vibe-coding", "CLI install command copied");
+      copyText("npx https://api.github.com/repositories/1486967048/tarball/main add project-orchestrator vibe-coding", "CLI install command copied");
     });
 
     // Lightweight RAF-throttled specular spotlight for fine-pointer desktop cards

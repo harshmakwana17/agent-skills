@@ -4,7 +4,7 @@ Official pages retrieved or surfaced with relevant excerpts on 2026-12-15. Guida
 
 | Source | URL | Relevance |
 | --- | --- | --- |
-| Agent Skills specification | https://agentskills.io/specification | Portable structure and frontmatter |
+| SKILL.md specification | https://agentskills.io/specification | Portable structure and frontmatter |
 | OWASP ASVS | https://owasp.org/projects/asvs/ | Security control selection |
 | OWASP tenant security | https://cheatsheetseries.owasp.org/cheatsheets/Multi_Tenant_Security_Cheat_Sheet.html | Tenant boundaries |
 | OWASP authorization | https://cheatsheetseries.owasp.org/cheatsheets/Authorization_Cheat_Sheet.html | Resource access |

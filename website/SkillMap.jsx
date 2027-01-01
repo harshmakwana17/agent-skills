@@ -1,3 +1,5 @@
+import { tabMotion } from "./tabs";
+import { Inventory } from "./Lab";
 import React, { useLayoutEffect, useRef, useState } from "react";
 import {
   ArrowUpRight,
@@ -10,6 +12,7 @@ import {
   ShieldCheck,
   Terminal,
 } from "lucide-react";
+import Galaxy from "./Galaxy";
 import Eyebrow from "./Eyebrow";
 import Picker from "./Picker";
 import RollingLink from "./RollingLink";
@@ -177,8 +180,9 @@ function Inspector({ skill, select, group, details }) {
   );
 }
 
-export default function SkillMap({ paused, select }) {
+export default function SkillMap({ paused, select, load }) {
   const [skill, choose] = useState(skills[0]);
+  const [view, changeView] = useState("3D Galaxy");
   const board = useRef(null);
   const details = useRef(null);
   useLayoutEffect(() => {
@@ -215,16 +219,34 @@ export default function SkillMap({ paused, select }) {
       aria-labelledby="map-heading"
       data-paused={paused}
     >
-      <Eyebrow number="03">Skill map</Eyebrow>
+      <Eyebrow number="07">Interactive explorer</Eyebrow>
       <div className="map-heading">
-        <h2 id="map-heading">How skills connect</h2>
-        <p>Choose a domain, then a skill to explore its guides.</p>
+        <h2 id="map-heading">Skill Galaxy</h2>
+        <div ref={tabMotion} className="ck-tabs">
+          {["3D Galaxy", "Map", "Skill DNA"].map((name) => (
+            <button
+              key={name}
+              aria-pressed={view === name}
+              onClick={() => changeView(name)}
+            >
+              {name}
+            </button>
+          ))}
+        </div>
       </div>
-      <div className="map-shell" ref={board}>
+      {view === "Skill DNA" && (
+        <Inventory
+          paused={paused}
+          load={load}
+          id={skill.slug}
+          set={(id) => choose(skills.find((item) => item.slug === id))}
+        />
+      )}
+      <div className="map-shell" ref={board} hidden={view === "Skill DNA"}>
         <div className="map-bar">
           <span>
             <Network size={17} />
-            Agent Skills Topology
+            CoreKit Topology
           </span>
           <span>
             {domains.length} domains <b>·</b> {skills.length} skills <b>·</b>{" "}
@@ -232,62 +254,73 @@ export default function SkillMap({ paused, select }) {
           </span>
         </div>
         <div className="map-workspace">
-          <div className="map-graph">
-            <Connections selected={skill} />
-            <div className="map-core">
-              <div className="map-orb">
-                <strong>{skills.length}</strong>
-                <span>Skills</span>
+          {view === "3D Galaxy" ? (
+            <Galaxy
+              groups={groups}
+              group={group}
+              selectDomain={selectDomain}
+              skill={skill}
+              choose={choose}
+              paused={paused}
+            />
+          ) : (
+            <div className="map-graph">
+              <Connections selected={skill} />
+              <div className="map-core">
+                <div className="map-orb">
+                  <strong>{skills.length}</strong>
+                  <span>Skills</span>
+                </div>
+                <span>CoreKit</span>
               </div>
-              <span>Agent Skills</span>
-            </div>
-            <div className="map-domains" role="group" aria-label="Domains">
-              {groups.map((item) => {
-                const Icon = icons[item.id];
-                return (
+              <div className="map-domains" role="group" aria-label="Domains">
+                {groups.map((item) => {
+                  const Icon = icons[item.id];
+                  return (
+                    <button
+                      type="button"
+                      className="map-domain"
+                      key={item.id}
+                      aria-pressed={item === group}
+                      onClick={() => selectDomain(item.id)}
+                    >
+                      <Icon size={18} />
+                      <span>{item.short}</span>
+                      <b>{item.members.length}</b>
+                    </button>
+                  );
+                })}
+              </div>
+              <div className="map-mobile">
+                <Picker
+                  label="Skill domain"
+                  options={domainOptions}
+                  value={group.id}
+                  change={selectDomain}
+                  paused={paused}
+                />
+              </div>
+              <div
+                className="map-leaves"
+                role="group"
+                aria-label={group.short + " skills"}
+              >
+                {group.members.map((item, i) => (
                   <button
                     type="button"
-                    className="map-domain"
-                    key={item.id}
-                    aria-pressed={item === group}
-                    onClick={() => selectDomain(item.id)}
+                    key={item.slug}
+                    className="map-leaf"
+                    style={{ "--order": i }}
+                    aria-pressed={item === skill}
+                    onClick={(event) => inspect(item, event)}
                   >
-                    <Icon size={18} />
-                    <span>{item.short}</span>
-                    <b>{item.members.length}</b>
+                    <span>{item.title}</span>
+                    <b>{guides[item.slug].length} refs</b>
                   </button>
-                );
-              })}
+                ))}
+              </div>
             </div>
-            <div className="map-mobile">
-              <Picker
-                label="Skill domain"
-                options={domainOptions}
-                value={group.id}
-                change={selectDomain}
-                paused={paused}
-              />
-            </div>
-            <div
-              className="map-leaves"
-              role="group"
-              aria-label={group.short + " skills"}
-            >
-              {group.members.map((item, i) => (
-                <button
-                  type="button"
-                  key={item.slug}
-                  className="map-leaf"
-                  style={{ "--order": i }}
-                  aria-pressed={item === skill}
-                  onClick={(event) => inspect(item, event)}
-                >
-                  <span>{item.title}</span>
-                  <b>{guides[item.slug].length} refs</b>
-                </button>
-              ))}
-            </div>
-          </div>
+          )}
           <Inspector
             skill={skill}
             select={select}

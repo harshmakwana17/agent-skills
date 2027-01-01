@@ -37,6 +37,7 @@ export function reveals() {
       });
     });
     context.add("reveal", (el) => {
+      el.classList.add("entered");
       const marker = el.querySelector(".eyebrow");
       if (marker)
         gsap.fromTo(
@@ -65,18 +66,19 @@ export function reveals() {
         );
       if (el.classList.contains("scene-body")) {
         const panel = el.querySelector(".simulator, .workspace");
-        gsap.from(panel, {
-          transformPerspective: 1100,
-          rotateX: 5,
-          y: 28,
-          opacity: 0,
-          duration: 0.8,
-          ease: "power3.out",
-          clearProps: "transform,opacity",
-        });
+        if (panel)
+          gsap.from(panel, {
+            transformPerspective: 1100,
+            rotateX: 5,
+            y: 28,
+            opacity: 0,
+            duration: 0.8,
+            ease: "power3.out",
+            clearProps: "transform,opacity",
+          });
       }
       const items = el.querySelectorAll(
-        ".tile,article,.question,.files,.command,.kit-list button,.guide-list a,.step-buttons button,.phases button",
+        ".tile,article,.question,.files,.command,.kit-list button,.step-buttons button,.phases button",
       );
       if (items.length)
         gsap.from(Array.from(items).slice(0, 6), {

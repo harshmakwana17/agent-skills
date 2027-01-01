@@ -31,7 +31,7 @@
   flex-wrap: wrap;
 }
 .kit-picker {
-  margin: 30px 0 25px;
+  margin: 8px 0 18px;
 }
 .kit-picker button,
 .topics button,
@@ -170,13 +170,11 @@
   .inventory {
     grid-template-columns: repeat(2, 1fr);
   }
-  .kit-list button,
   .guide-list a {
     grid-template-columns: 24px 1fr 36px;
     gap: 8px 12px;
     padding-inline: 0;
   }
-  .kit-list button span:nth-child(3),
   .guide-list a > span {
     grid-area: 2/2;
   }

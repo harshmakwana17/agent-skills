@@ -1,4 +1,4 @@
-# Contributing
+# Contributing to CoreKit
 
 This library is maintained by Harsh Makwana. Contributions require maintainer review.
 

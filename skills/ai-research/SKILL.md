@@ -6,6 +6,7 @@ description: Plan, conduct, verify, compare and synthesize evidence using author
   Not for ordinary code implementation or unsupported live monitoring.
 metadata:
   author: Harsh Makwana
+  library: CoreKit
   version: 1.0.0
 ---
 

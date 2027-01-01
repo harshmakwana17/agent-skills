@@ -11,7 +11,7 @@ Use primary documentation and the exact installed version. Sources are external 
 
 ## Additional official lookup pointers
 - [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/) and [API Security](https://owasp.org/www-project-api-security/) - threat/verification criteria; pin applicable version.
-- [Agent Skills specification](https://agentskills.io/specification) - packaging metadata and references.
+- [SKILL.md specification](https://agentskills.io/specification) - packaging metadata and references.
 - [Finsweet Client-First](https://finsweet.com/client-first) - naming methodology; use only if approved, adapt to framework.
 - [GSAP documentation](https://gsap.com/docs/v3/) - installed plugin lifecycle and supported APIs.
 - [Three.js disposal guide](https://threejs.org/manual/en/how-to-dispose-of-objects.html) - owned resource lifecycle.

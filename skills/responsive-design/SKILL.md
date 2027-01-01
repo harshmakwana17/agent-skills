@@ -3,6 +3,7 @@ name: responsive-design
 description: Plan, specify, audit and implement responsive web layouts across viewport sizes, containers, input modes and browsers. Use for mobile-first or existing desktop-first layouts, fluid typography and spacing, CSS Grid, Flexbox, media and container queries, responsive media, Webflow breakpoints, overflow, touch and device testing. Ask for missing requirements, update canonical project Markdown and respect project-orchestrator approval gates before implementation. Not a substitute for brand, UX, design system or frontend engineering skills.
 metadata:
   author: Harsh Makwana
+  library: CoreKit
   version: '1.0.0'
 ---
 # Responsive Design - Professional Skill

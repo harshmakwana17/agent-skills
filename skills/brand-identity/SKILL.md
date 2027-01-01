@@ -3,6 +3,7 @@ name: brand-identity
 description: Discover, design, audit and govern original brand identities for businesses, products, agencies and digital experiences. Use for positioning, naming, brand personality, logo concepts, palettes, typography, visual language, brand kits, asset specifications, usage guidelines and rebranding. Ask for missing decisions, preserve approved branding and follow Project Orchestrator documentation and approval gates. Not UI screen design, software architecture or component implementation.
 metadata:
   author: Harsh Makwana
+  library: CoreKit
   version: '1.0.0'
 ---
 # Brand Identity - Professional Skill

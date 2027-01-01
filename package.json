@@ -1,12 +1,12 @@
 {
-  "name": "@harshmakwana17/agent-skills",
+  "name": "@harshmakwana17/corekit",
   "version": "1.0.0",
-  "description": "39 reusable AI agent skills, 680 reference guides, and 82 project documentation templates for Google Antigravity, Claude Code, Cursor, and OpenAI Codex.",
+  "description": "CoreKit includes 39 reusable skills for AI coding agents, 680 reference guides, and 82 project documentation templates for Google Antigravity, Claude Code, Cursor, and OpenAI Codex.",
   "license": "MIT",
   "author": "Harsh Makwana <harshmakwana1704@gmail.com> (https://github.com/harshmakwana17)",
   "type": "module",
   "bin": {
-    "agent-skills": "./bin/cli.mjs"
+    "corekit": "./bin/cli.mjs"
   },
   "files": [
     "bin/",
@@ -20,7 +20,7 @@
     "LICENSE"
   ],
   "keywords": [
-    "agent-skills",
+    "corekit",
     "ai-agents",
     "antigravity",
     "claude-code",
@@ -33,13 +33,13 @@
     "prompt-engineering",
     "project-templates"
   ],
-  "homepage": "https://harshmakwana17.github.io/agent-skills/",
+  "homepage": "https://harshmakwana17.github.io/corekit/",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/harshmakwana17/agent-skills.git"
+    "url": "git+https://github.com/harshmakwana17/corekit.git"
   },
   "bugs": {
-    "url": "https://github.com/harshmakwana17/agent-skills/issues"
+    "url": "https://github.com/harshmakwana17/corekit/issues"
   },
   "engines": {
     "node": ">=18.0.0"

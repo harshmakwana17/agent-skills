@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 194" width="430" height="194" role="img" aria-labelledby="t-skill-creator d-skill-creator">
   <title id="t-skill-creator">Skill Creator (v1.0.0)</title>
-  <desc id="d-skill-creator">Create, maintain, package and evaluate reusable agent skills. (6 REFS)</desc>
+  <desc id="d-skill-creator">Create, maintain, package and evaluate reusable skills. (6 REFS)</desc>
   <defs>
     <style>
   .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
@@ -43,7 +43,7 @@
     <text x="20" y="69" class="sans" font-size="24" font-weight="800" fill="#F5F5F5">Skill Creator</text>
     <rect x="20" y="79" width="44" height="2.5" fill="#DC2626" opacity="0.85"/>
     <text x="20" y="104" class="sans" font-size="15.5" font-weight="500" fill="#DEDEE8">Create, maintain, package and evaluate</text>
-    <text x="20" y="126" class="sans" font-size="15.5" font-weight="400" fill="#A6A6B4">reusable agent skills.</text>
+    <text x="20" y="126" class="sans" font-size="15.5" font-weight="400" fill="#A6A6B4">reusable skills.</text>
 
     <rect x="1" y="142" width="428" height="51" fill="#050506"/>
     <line x1="0" y1="142" x2="430" y2="142" stroke="#24242A" stroke-width="1"/>

@@ -1,5 +1,7 @@
 # Project State
 
+<!-- CoreKit Templates -->
+
 > Additional orchestrator record; not one of the original 76 entries. A policy status, not a technical lock or approval proof.
 
 - Project / root: [verified]

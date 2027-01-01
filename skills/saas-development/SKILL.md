@@ -3,6 +3,7 @@ name: saas-development
 description: Plan, architect, implement and verify SaaS applications using documentation-first, scope-controlled workflows. Use for SaaS product discovery, full-stack development, tenant isolation, identity, billing, subscriptions, entitlements, AI features, API integrations, SEO, security, testing, release readiness and maintenance. Preserve existing approved behavior, enforce server-side trust boundaries and obtain explicit authorization for material changes, financial operations, Git and releases.
 metadata:
   author: Harsh Makwana
+  library: CoreKit
   version: "1.0.0"
 ---
 

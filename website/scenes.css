@@ -462,7 +462,7 @@
   isolation: isolate;
   background:
     radial-gradient(ellipse at 55% 48%, #b345194d, transparent 67%),
-    radial-gradient(#ffffff16 1px, transparent 1px) 50% 50% / 18px 18px,
+
     #0b0909;
   border-right: var(--frame);
 }

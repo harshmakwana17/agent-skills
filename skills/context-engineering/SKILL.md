@@ -3,6 +3,7 @@ name: context-engineering
 description: Assemble, select, maintain, retrieve, compress, isolate, and verify context for AI assistants and coding agents. Use for repository onboarding, project memory, long sessions, handoffs, context audits, RAG, tool context, conflicting documentation, or context-window optimization. Preserve approved requirements and access boundaries; never invent memory or authorization.
 metadata:
   author: Harsh Makwana
+  library: CoreKit
   version: "1.0.0"
 ---
 

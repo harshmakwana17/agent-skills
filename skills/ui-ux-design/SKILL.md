@@ -3,6 +3,7 @@ name: ui-ux-design
 description: Design and review user-centered interfaces for websites, Webflow sites, SaaS, dashboards, ecommerce and apps. Use for UX discovery, information architecture, user journeys, wireframes, visual direction, responsive layouts, interaction states, accessible design, usability testing and developer handoff. Follow project-orchestrator documentation and approval gates; do not implement application code in planning or invent brand or user requirements.
 metadata:
   author: Harsh Makwana
+  library: CoreKit
   version: '1.0.0'
 ---
 

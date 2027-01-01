@@ -3,6 +3,7 @@ name: refactoring
 description: Refactor approved software code and architecture without changing observable behavior. Use for clean code, duplicate components, React, Next.js, CSS, Tailwind, Client-First, design tokens, JavaScript, TypeScript, GSAP, Three.js, backend services, APIs, data access, dependencies and module organization. Establish baseline evidence, require scoped approval, preserve UI, motion, security and contracts, apply incremental changes and verify regressions before claiming completion.
 metadata:
   author: Harsh Makwana
+  library: CoreKit
   version: "1.0.0"
 ---
 # Refactoring - Professional Skill

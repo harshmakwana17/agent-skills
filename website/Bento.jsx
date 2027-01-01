@@ -26,9 +26,9 @@ function LibraryTile({ paused }) {
     const ctx = gsap.context(() => {
       const tween = gsap.to(lines, {
         attr: { d: (i) => ribbon(i, true) },
-        stagger: 0.006,
+        stagger: 0.009,
         paused: true,
-        duration: 0.8,
+        duration: 0.92,
         ease: "power3.inOut",
       });
       function enter() {
@@ -58,7 +58,7 @@ function LibraryTile({ paused }) {
         preserveAspectRatio="none"
         aria-hidden="true"
       >
-        {Array.from({ length: 36 }, (_, n) => (
+        {Array.from({ length: 29 }, (_, n) => (
           <path
             className="wave"
             key={n}
@@ -107,11 +107,11 @@ export function Overview({ tool, change, paused }) {
           {`Install for ${agents[tool]}`} <ArrowUpRight size={16} />
         </RollingLink>
       </div>
-      <a className="tile count" href="#guides">
+      <a className="tile count" href={STUDIO + "#all-skills"}>
         <strong>{Object.values(guides).flat().length}</strong>Field guides
         <ArrowUpRight />
       </a>
-      <a className="tile count" href="#templates">
+      <a className="tile count" href="#resources">
         <strong>{templates.length}</strong>Templates
         <ArrowUpRight />
       </a>

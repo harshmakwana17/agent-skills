@@ -1,10 +1,10 @@
-# Agent Skills landing page
+# CoreKit landing page
 
-Copy this directory into a new repository, excluding node_modules and dist. Use Node.js 22 and run `npm ci` followed by `npm run build`. Publish the contents of dist to any static host. For local testing, run `npm run preview` with Python 3 installed.
+When moving the website to its own repository, copy this directory excluding node_modules and dist. Also copy the contents of ../docs/downloads/ into public/downloads/ for ZIP downloads. Use Node.js 22 and run `npm ci` followed by `npm run build`. Publish the contents of dist to any static host. For local testing, run `npm run preview` with Python 3 installed.
 
 The standalone page links to the original hosted Studio. The searchable catalog is a local snapshot of the library's explorer-data.json. Update catalog.json when skills change.
 
-To refresh the original agent-skills repository's docs site, run `node build.mjs ../docs` from website in that repository. This uses local Studio links. The previous homepage remains at docs/landing-backup.html alongside its original CSS and JS.
+To refresh the CoreKit repository's docs site, run `node build.mjs ../docs` from website in that repository. This uses local Studio links. The previous homepage remains at docs/landing-backup.html alongside its original CSS and JS.
 
 The build appends a content version to the JavaScript and CSS URLs. Deploy the generated index.html together with both bundles.
 
@@ -39,3 +39,26 @@ The centered hero uses a GSAP SplitText word mask on entry. Bento.jsx draws the 
 ## Studio first render
 
 The repository's two Studio pages include an Overview preview while the catalog loads. After changing the Studio renderer or catalog, run `python website/prerender-studio.py` from the repository root with Python Playwright and Chromium installed. This refreshes the preview in both HTML files using local assets. The standalone landing page build is independent of this step.
+
+## Blueprint, Studio and downloads
+
+Blueprint uses local matching rules in `planner.js`. Its Studio link carries only validated skill IDs in order and the chosen tool. Share builds a URL fragment with the same selection and tool. The brief is excluded by default. If included, anyone with the link can read it. The simulator displays prompts and review steps locally. The project examples open inside Blueprint. The Studio composer stores named selections, favorites and the last eight opened skills under `corekit.studio.v1` in local storage. Users can clear the history and remove saved items.
+
+Run these commands inside `website/` in the full repository after changing skills or the Studio renderer. The standalone landing build only needs the generated catalog files and Node.js dependencies.
+
+```sh
+python3 package-skills.py
+node build.mjs ../docs
+python3 prerender-studio.py
+python3 check-workshop.py
+```
+
+The first script checks metadata and reference filenames and writes the ZIP archives, raw Markdown data and Skill DNA file measurements. The pack.mjs module imports fflate and fetches requested ZIPs on demand. Review non-Markdown files before including them in distributions. The final two scripts require Python Playwright and Chromium.
+
+GitHub statistics use the permanent repository ID. The counter cache lives in session storage for five minutes and a labeled snapshot is available offline. Installer commands use the GitHub archive by ID until the scoped CoreKit package is published.
+
+## Vercel
+
+Import the repository root with the Other framework preset. The root vercel.json installs the website dependencies and builds dist, including Studio and its downloads. Set SITE_URL in the production environment to the HTTPS origin of the domain assigned to the project. Without it, the build uses Vercel’s production URL. Assign the domain in Vercel and verify DNS before switching canonical URLs. Redeploy after changing the variable.
+
+For a production build test, run `SITE_URL=https://example.org node build.mjs ../dist` from website. Check the canonical URL, sitemap.xml, robots.txt, llms.txt, /studio/ and /skills/debugging/. The deployment includes one page per catalog entry. The landing page and FAQ share data with the static HTML and structured metadata.

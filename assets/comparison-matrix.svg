@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 424" width="1200" height="424" role="img" aria-labelledby="cm-t cm-d">
-  <title id="cm-t">Why Use Agent Skills Instead of Ad-Hoc Prompts</title>
-  <desc id="cm-d">Telemetry comparison matrix across Ad-Hoc Prompts, Single Global Rules File, and Agent Skills Library.</desc>
+  <title id="cm-t">Why Use CoreKit Instead of Ad-Hoc Prompts</title>
+  <desc id="cm-d">Telemetry comparison matrix across Ad-Hoc Prompts, Single Global Rules File, and CoreKit Library.</desc>
   <defs>
     <style>
   .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
@@ -18,7 +18,7 @@
   </defs>
   <rect width="1200" height="424" fill="#050505" stroke="#222222" stroke-width="1.2"/>
   <text x="36" y="38" class="mono" font-size="11" font-weight="700" letter-spacing="1.4" fill="#F05A24">[ COMPARISON MATRIX ]</text>
-  <text x="36" y="66" class="sans" font-size="22" font-weight="700" fill="#F5F5F5">Why use Agent Skills instead of ad-hoc prompts?</text>
+  <text x="36" y="66" class="sans" font-size="22" font-weight="700" fill="#F5F5F5">Why use CoreKit instead of ad-hoc prompts?</text>
 
   <rect x="36" y="92" width="242" height="46" fill="#0F0F0F" stroke="#222222" stroke-width="1"/>
   <text x="54" y="120" class="mono" font-size="11.5" font-weight="700" fill="#858585">CAPABILITY</text>
@@ -37,7 +37,7 @@
       <animate attributeName="x" values="700;1164;700" dur="4.4s" repeatCount="indefinite"/>
     </rect>
   </g>
-  <text x="993" y="114" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#F5F5F5">AGENT SKILLS LIBRARY</text>
+  <text x="993" y="114" text-anchor="middle" class="mono" font-size="13" font-weight="700" fill="#F5F5F5">COREKIT LIBRARY</text>
   <text x="993" y="130" text-anchor="middle" class="mono" font-size="9.5" letter-spacing="1" fill="#FACC15">[ RECOMMENDED ]</text>
 
   

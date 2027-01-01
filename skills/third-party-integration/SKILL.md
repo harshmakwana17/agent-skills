@@ -3,6 +3,7 @@ name: third-party-integration
 description: Design, implement, secure, debug and verify approved external service integrations for websites, SaaS and applications, including payments, AI APIs, email, messaging, storage, analytics, CRM, automation, search, CMS, realtime and webhooks. Use for provider selection, adapter architecture, credential handling, cost controls, reliability, migration and sandbox verification. Requires documentation-first approval, explicit external-action authorization and evidence-backed testing.
 metadata:
   author: Harsh Makwana
+  library: CoreKit
   version: "1.0.0"
 ---
 # Third-Party Integration - Professional Skill

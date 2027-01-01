@@ -1,4 +1,4 @@
-# Usage
+# Using CoreKit
 
 Install a skill using the [installation guide](INSTALLATION.md) before relying on automatic activation. You can also instruct a compatible agent to read a local skill explicitly. Skill instructions do not themselves grant new permissions or override higher-priority rules.
 

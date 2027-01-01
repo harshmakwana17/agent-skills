@@ -28,4 +28,4 @@ Use current official documentation and installed versions when applying this ski
 - [Next.js authentication guide](https://nextjs.org/docs/app/guides/authentication) - framework-specific server/client boundaries.
 
 ## Packaging
-- [Agent Skills specification](https://agentskills.io/specification) - metadata, folder structure and progressive disclosure. Host discovery/activation and behavioral compliance require separate verification.
+- [SKILL.md specification](https://agentskills.io/specification) - metadata, folder structure and progressive disclosure. Host discovery/activation and behavioral compliance require separate verification.

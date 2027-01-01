@@ -3,6 +3,7 @@ name: design-system
 description: Design, audit and evolve reusable UI design systems for websites, Webflow, SaaS and applications. Use for design tokens, color roles, typography, spacing, responsive foundations, component contracts, variants, themes, accessibility, platform mappings and design-to-code consistency. Ask for missing inputs and follow project-orchestrator documentation and approval gates before implementation. Not software system architecture or brand identity creation.
 metadata:
   author: Harsh Makwana
+  library: CoreKit
   version: '1.0.0'
 ---
 # Design System - Professional Skill

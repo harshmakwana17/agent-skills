@@ -14,6 +14,6 @@ Use official documentation matching the installed versions; online docs can desc
 - [GSAP timeline](https://gsap.com/docs/v3/GSAP/Timeline/), [context](https://gsap.com/docs/v3/GSAP/gsap.context%28%29/) and [matchMedia](https://gsap.com/docs/v3/GSAP/gsap.matchMedia%28%29/) - choreography, scoped cleanup, responsive motion.
 - [Webflow custom code embed](https://help.webflow.com/hc/en-us/articles/33961332238611-Custom-code-embed) and [head/body settings](https://help.webflow.com/hc/en-us/articles/33961357265299-Custom-code-in-head-and-body-tags) - integration placement and platform constraints.
 - [WCAG 2.2](https://www.w3.org/TR/WCAG22/) - accessibility target subject to project requirements; assess applicable criteria.
-- [Agent Skills specification](https://agentskills.io/specification) - portable skill structure; tool discovery and permissions differ by host.
+- [SKILL.md specification](https://agentskills.io/specification) - portable skill structure; tool discovery and permissions differ by host.
 
 For Lenis, Motion, Drei, Spline, Draco, Meshopt, WebGPU or glTF extensions, verify the actual installed release and official provider docs as needed. Do not infer access, license, browser support or compatibility from this reference index alone.

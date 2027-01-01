@@ -7,7 +7,7 @@ Use official documentation matching the installed SDK/API version, provider acco
 - [OWASP SSRF prevention](https://cheatsheetseries.owasp.org/cheatsheets/Server_Side_Request_Forgery_Prevention_Cheat_Sheet.html) - outbound request boundaries.
 - [OAuth security BCP, RFC 9700](https://datatracker.ietf.org/doc/rfc9700/) - OAuth security design.
 - [AWS retry guidance](https://docs.aws.amazon.com/wellarchitected/latest/framework/rel05-bp03.html) - bounded retry policy.
-- [Agent Skills specification](https://agentskills.io/specification) - skill structure.
+- [SKILL.md specification](https://agentskills.io/specification) - skill structure.
 
 ## Provider starting points
 - [Stripe webhooks](https://docs.stripe.com/webhooks), [Stripe idempotency](https://docs.stripe.com/api/idempotent_requests), [Razorpay docs](https://razorpay.com/docs/), [PayPal developer docs](https://developer.paypal.com/docs/), [Paddle docs](https://developer.paddle.com/), [Lemon Squeezy docs](https://docs.lemonsqueezy.com/).

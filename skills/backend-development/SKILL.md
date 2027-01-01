@@ -3,6 +3,7 @@ name: backend-development
 description: Design, implement, integrate, secure, debug and verify approved server-side features as a senior backend engineer. Use for backend stack discovery, business logic, modular services, database transactions, APIs, middleware, background jobs, realtime, storage, SaaS billing, reliability and backend testing. Requires documentation-first approval and server-side authorization; never choose an unapproved stack or modify live data without authorization.
 metadata:
   author: Harsh Makwana
+  library: CoreKit
   version: "1.0.0"
 ---
 

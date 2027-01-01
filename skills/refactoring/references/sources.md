@@ -17,7 +17,7 @@ Verified reference pages during authoring (2026-12-14):
 - Playwright, [Tracing](https://playwright.dev/docs/api/class-tracing) - trace capabilities and limitations.
 
 Additional official starting points to verify at implementation time:
-- [Agent Skills specification](https://agentskills.io/specification) - portable skill format.
+- [SKILL.md specification](https://agentskills.io/specification) - portable skill format.
 - [Tailwind CSS documentation](https://tailwindcss.com/docs) - select version-specific configuration and class detection guidance.
 - [Finsweet Client-First](https://finsweet.com/client-first) - applicable only when approved.
 - [TypeScript handbook](https://www.typescriptlang.org/docs/handbook/intro.html) - type system and version-specific compiler features.

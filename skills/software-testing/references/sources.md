@@ -19,6 +19,6 @@ Use installed-version official documentation rather than assuming all features e
 - [Postman documentation](https://learning.postman.com/), [k6 documentation](https://grafana.com/docs/k6/latest/), [axe-core](https://github.com/dequelabs/axe-core), [Lighthouse](https://developer.chrome.com/docs/lighthouse/), [Web Vitals](https://web.dev/articles/vitals).
 - [React documentation](https://react.dev/), [Next.js testing](https://nextjs.org/docs/app/guides/testing), [GSAP documentation](https://gsap.com/docs/v3/), [Lenis](https://github.com/darkroomengineering/lenis), [Three.js](https://threejs.org/docs/).
 - [Stripe testing](https://docs.stripe.com/testing), [Stripe webhooks](https://docs.stripe.com/webhooks), [OWASP Web Security Testing Guide](https://owasp.org/www-project-web-security-testing-guide/).
-- [Stryker mutation testing](https://stryker-mutator.io/), [Agent Skills specification](https://agentskills.io/specification).
+- [Stryker mutation testing](https://stryker-mutator.io/), [SKILL.md specification](https://agentskills.io/specification).
 
 No provider connectivity, test runner execution, tool installation or live environment verification was performed merely by authoring these references. Always record exact tested versions and environment in actual QA work.

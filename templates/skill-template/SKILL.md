@@ -1,8 +1,9 @@
 ---
 name: skill-template
-description: Inactive authoring template for creating a new agent skill. Copy it, replace placeholders, and review before adding it to the active library.
+description: Inactive authoring template for creating a new CoreKit skill. Copy it, replace placeholders, and review before adding it to the active library.
 metadata:
   author: Harsh Makwana
+  library: CoreKit
   version: "0.1.0"
 ---
 

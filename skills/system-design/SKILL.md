@@ -7,6 +7,7 @@ description: Design, compare, review and evolve software architectures for web a
   unapproved infrastructure changes.
 metadata:
   author: Harsh Makwana
+  library: CoreKit
   version: 1.0.0
 ---
 

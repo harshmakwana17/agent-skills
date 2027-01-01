@@ -42,6 +42,6 @@ Use these primary documentation resources to check installed tool versions, supp
 - [Playwright documentation](https://playwright.dev/docs/intro) - browser, trace and regression checks.
 - [Grafana k6 documentation](https://grafana.com/docs/k6/latest/) - authorized controlled load testing only.
 - [WebPageTest documentation](https://docs.webpagetest.org/) - controlled measurement; no private URLs without consent.
-- [Agent Skills specification](https://agentskills.io/specification) - portable skill structure.
+- [SKILL.md specification](https://agentskills.io/specification) - portable skill structure.
 
 Check actual availability and version for Lighthouse, PSI, DevTools, React Profiler, WebPageTest, CrUX, web-vitals, bundle analyzers, Rollup Visualizer, Playwright, k6 and engine-specific query analysis. Use existing tools first. No automatic installations or telemetry activation. Report unverified references and unavailable capabilities honestly.

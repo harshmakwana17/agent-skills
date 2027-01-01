@@ -1,5 +1,7 @@
 # Page specification - [actual page name]
 
+<!-- CoreKit Templates -->
+
 - PAGE-ID: [ID]
 - Route / access: [approved sitemap entry]
 - Revision: [draft]

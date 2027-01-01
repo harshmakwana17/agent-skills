@@ -3,6 +3,7 @@ name: frontend-development
 description: Implement approved original, responsive, accessible web interfaces as a senior frontend engineer. Use for frontend architecture, design-to-code, components, CSS and JavaScript or TypeScript stack discovery, forms, state, routing, API integration, smooth FAQ, navigation and sidebar transitions, debugging, testing and frontend handoff. Requires documentation-first approvals; never select an unapproved stack or create generic AI-looking UI.
 metadata:
   author: Harsh Makwana
+  library: CoreKit
   version: "1.0.0"
 ---
 

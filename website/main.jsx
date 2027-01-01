@@ -1,9 +1,10 @@
+import { tabMotion } from "./tabs";
 import SkillMap from "./SkillMap";
 import Picker from "./Picker";
 import Eyebrow from "./Eyebrow";
-import { Anatomy, Workflow } from "./Scenes";
+import { Anatomy } from "./Scenes";
 import RollingLink from "./RollingLink";
-import { Kit, Guides, SectionMenu } from "./Discover";
+import { Kit, SectionMenu } from "./Discover";
 import Atmosphere from "./Atmosphere";
 import { Templates, End, Finale } from "./sections";
 import { revealTitle, reveals, smoothScroll } from "./motion";
@@ -32,7 +33,17 @@ import "./bento.css";
 import "./interactions.css";
 import { Overview, agents } from "./Bento";
 
-const repo = "https://github.com/harshmakwana17/agent-skills";
+import { Blueprint, PromptLibrary } from "./Workshop";
+import { GitStats, Compatibility } from "./Community";
+import { matches } from "./planner";
+import "./workshop.css";
+
+import { Inside, Production } from "./Stories";
+import { PointerField } from "./Effects";
+import { readPlan } from "./BlueprintTools";
+import "./lab.css";
+import "./polish.css";
+
 const icons = [Orbit, CodeXml, PenTool, ShieldCheck, Layers];
 // Paint the star field once per size. CSS animates its drift and
 // brightness without redrawing thousands of paths on the scroll thread.
@@ -104,7 +115,7 @@ function Brand() {
       >
         <path d="M0 27 13 4h7L7 27zm10 0L22 6l4 7-8 14zm12 0 6-10 6 10z" />
       </svg>
-      Agent Skills
+      CoreKit
     </a>
   );
 }
@@ -126,12 +137,13 @@ function Hero({ paused, pause }) {
       </div>
       <Sky paused={paused} />
       <div className="flare" />
+      <PointerField paused={paused} />
       <div className="hero">
         <small>
           <i />
           Open source skill library
         </small>
-        <h1 ref={title}>Agent Skills</h1>
+        <h1 ref={title}>CoreKit</h1>
         <p>
           39 reusable skills for AI coding agents. From project planning
           <br className="wide" /> to production, across Claude Code, Codex,
@@ -166,17 +178,12 @@ function Catalog({ select }) {
   const [query, search] = useState(""),
     [category, filter] = useState(""),
     [all, expand] = useState(false);
-  const results = skills.filter(
-    (s) =>
-      (!category || category === s.domain) &&
-      [s.title, s.tagline, s.slug]
-        .join(" ")
-        .toLowerCase()
-        .includes(query.trim().toLowerCase()),
+  const results = matches(query).filter(
+    (s) => !category || category === s.domain,
   );
   return (
     <section id="domains" className="panel">
-      <Eyebrow number="02">Library</Eyebrow>
+      <Eyebrow number="05">Library</Eyebrow>
       <div className="row">
         <h2>Explore skills</h2>
         <label>
@@ -216,7 +223,13 @@ function Catalog({ select }) {
                 <h3>{s.title}</h3>
                 <p>{s.tagline}</p>
                 <div className="row">
-                  <RollingLink href={STUDIO + "#skill/" + s.slug}>
+                  <RollingLink
+                    href={
+                      SKILL_PAGES
+                        ? "./skills/" + s.slug + "/"
+                        : STUDIO + "#skill/" + s.slug
+                    }
+                  >
                     View skill <ArrowUpRight size={15} />
                   </RollingLink>
                   <RollingLink
@@ -236,9 +249,16 @@ function Catalog({ select }) {
           No matching skills. Try a different search or category.
         </p>
       )}
-      {!all && !category && !query && (
-        <button className="more" onClick={() => expand(true)}>
-          Show all {skills.length} skills <ArrowDown size={16} />
+      {!category && !query && (
+        <button
+          className="more"
+          onClick={() => {
+            expand(!all);
+            if (all) document.getElementById("domains").scrollIntoView();
+          }}
+        >
+          {all ? "Show fewer skills" : "Show all " + skills.length + " skills"}{" "}
+          <ArrowDown size={16} />
         </button>
       )}
     </section>
@@ -254,7 +274,10 @@ function Install({ skill, select, tool, change, paused }) {
   }
   const [status, set] = useState("");
   const command =
-    "npx @harshmakwana17/agent-skills add " + skill + " --tool " + tool;
+    "npx https://api.github.com/repositories/1486967048/tarball/main add " +
+    skill +
+    " --tool " +
+    tool;
   useEffect(() => {
     set("");
   }, [command]);
@@ -274,16 +297,19 @@ function Install({ skill, select, tool, change, paused }) {
   }
   return (
     <section className="panel" id="quick-start">
-      <Eyebrow number="06">Installation</Eyebrow>
-      <h2>Quick install</h2>
+      <Eyebrow number="09">Installation</Eyebrow>
+      <h2>Starter kits & installation</h2>
       <p>
-        Choose a skill or use your toolkit, then select a coding agent. Run the
-        command in your project folder with Node.js 18 or later.
+        Choose a kit or a single skill. Run the generated command in your
+        project with Node.js 18+. The installer reads the latest GitHub archive.
       </p>
-      <div className="shell">
+      <div className="kit-panel">
+        <Kit select={select} tool={tool} />
+      </div>
+      <div className="shell" id="terminal">
         <div className="shell-head">
           <span />
-          Terminal <span>Node.js 18+</span>
+          CoreKit CLI <span>Node.js 18+</span>
         </div>
         <div className="choices">
           <Picker
@@ -310,35 +336,99 @@ function Install({ skill, select, tool, change, paused }) {
         </div>
         <div role="status">{status}</div>
       </div>
+      <Compatibility
+        tool={tool}
+        change={change}
+        skill={skill}
+        paused={paused}
+      />
+    </section>
+  );
+}
+function Resources({ paused, select, repo }) {
+  const [tab, show] = useState(0);
+  return (
+    <section id="resources" className="panel">
+      <Eyebrow number="10">Resources</Eyebrow>
+      <div className="merged-title">
+        <h2>Prompts & templates</h2>
+        <div ref={tabMotion} className="ck-tabs">
+          {["Templates", "Prompts"].map((title, i) => (
+            <button
+              key={title}
+              aria-pressed={tab === i}
+              onClick={() => show(i)}
+            >
+              {title}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div hidden={tab !== 0}>
+        <Templates repo={repo} />
+      </div>
+      <div hidden={tab !== 1}>
+        <PromptLibrary paused={paused} select={select} />
+      </div>
     </section>
   );
 }
 function App() {
-  const [tool, change] = useState("codex");
+  const [repo, setRepo] = useState("https://github.com/harshmakwana17/corekit");
+  const [preset, presetTo] = useState(readPlan);
+  const [tool, change] = useState(preset?.tool || "codex");
+  function load(kit) {
+    presetTo(kit);
+    if (kit.tool) change(kit.tool);
+    history.replaceState(null, "", "#blueprint");
+    document.getElementById("blueprint").scrollIntoView();
+  }
   const [skill, select] = useState(skills[0].slug);
   const [paused, pause] = useState(
     matchMedia("(prefers-reduced-motion: reduce)").matches,
   );
   useEffect(() => {
-    document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    function sync(event) {
+      const incoming = readPlan();
+      if (event && !incoming) return;
+      if (event && incoming) {
+        presetTo(incoming);
+        change(incoming.tool);
+      }
+      document
+        .getElementById(location.hash.slice(1).split("?")[0])
+        ?.scrollIntoView({ behavior: "instant" });
+    }
+    sync();
+    window.addEventListener("hashchange", sync);
+    return () => window.removeEventListener("hashchange", sync);
   }, []);
   // The animation button only controls visual effects. Lenis honors
   // the system's reduced-motion preference independently.
+
   useEffect(smoothScroll, []);
   useEffect(() => {
     if (!paused) return reveals();
   }, [paused]);
   return (
     <>
-      <Header Brand={Brand} repo={repo} paused={paused} />
+      <Header select={select} Brand={Brand} repo={repo} paused={paused} />
       <Hero paused={paused} pause={pause} />
       <main id="overview">
+        <GitStats onRepo={setRepo} repo={repo} paused={paused} />
         <Overview paused={paused} tool={tool} change={change} />
         <Anatomy select={select} paused={paused} />
+        <Inside paused={paused} />
         <Catalog select={select} />
-        <SkillMap paused={paused} select={select} />
-        <Workflow paused={paused} />
-        <Kit select={select} />
+        <Blueprint
+          select={select}
+          tool={tool}
+          paused={paused}
+          preset={preset}
+          load={load}
+        />
+        <SkillMap paused={paused} select={select} load={load} />
+        <Production paused={paused} load={load} />
         <Install
           paused={paused}
           skill={skill}
@@ -346,9 +436,8 @@ function App() {
           tool={tool}
           change={change}
         />
-        <Guides />
-        <Templates repo={repo} />
-        <End />
+        <Resources repo={repo} select={select} paused={paused} />
+        <End repo={repo} />
       </main>
       <Finale paused={paused}>
         <Sky paused={paused} />

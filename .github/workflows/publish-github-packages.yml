@@ -23,7 +23,7 @@ jobs:
           registry-url: "https://npm.pkg.github.com"
           scope: "@harshmakwana17"
 
-      - name: Publish @harshmakwana17/agent-skills to GitHub Packages
+      - name: Publish @harshmakwana17/corekit to GitHub Packages
         run: npm publish
         env:
           NODE_AUTH_TOKEN: ${{ secrets.GITHUB_TOKEN }}

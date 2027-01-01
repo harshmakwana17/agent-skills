@@ -9,7 +9,7 @@ Reference materials inform original instructions, not mandatory integrations. Ch
 | [NIST AI Risk Management Framework](https://www.nist.gov/itl/ai-risk-management-framework) | AI risk governance and lifecycle, voluntary guidance; verify revision |
 | [Microsoft Research: sample ratio mismatch](https://www.microsoft.com/en-us/research/publication/diagnosing-sample-ratio-mismatch-in-online-controlled-experiments-a-taxonomy-and-rules-of-thumb-for-practitioners/) | Experiment validity and assignment imbalance |
 | [W3C WCAG 2.2](https://www.w3.org/TR/WCAG22/) | Applicable accessibility target; verify scope with Accessibility Audit |
-| [Agent Skills specification](https://agentskills.io/specification) | Portable skill format; no tool-specific runtime requirement |
+| [SKILL.md specification](https://agentskills.io/specification) | Portable skill format; no tool-specific runtime requirement |
 
 Authoring reference checks on 2026-12-15: Intercom, Scrum Guide, NIST and Microsoft Research source discovery confirmed. Other links are established reference pointers, not a full external-link audit. The product workflow, templates, formulas and illustrative examples are authored independently. RICE attribution belongs to Intercom; framework names remain credited to their respective origins. No claimed endorsement, external certification, guaranteed revenue, market size or growth uplift.
 

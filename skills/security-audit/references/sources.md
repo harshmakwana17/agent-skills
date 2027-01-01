@@ -22,7 +22,7 @@ Reference baseline reviewed 2026-12-14. These links are pointers for project-spe
 - [PostgreSQL row security](https://www.postgresql.org/docs/current/ddl-rowsecurity.html) - select docs matching installed major version; owner and privileged-role exceptions matter.
 - [GitHub secret scanning alerts](https://docs.github.com/en/code-security/concepts/secret-security/about-alerts) and [GitHub security features](https://docs.github.com/en/code-security/getting-started/github-security-features) - check actual plan, permissions and configuration.
 - [Stripe webhook documentation](https://docs.stripe.com/webhooks) - illustrative provider-specific reference; verify actual selected provider's signature and event semantics.
-- [Agent Skills specification](https://agentskills.io/specification) - portable skill structure.
+- [SKILL.md specification](https://agentskills.io/specification) - portable skill structure.
 
 ## Tool documentation starting points
 Use official docs for Semgrep, CodeQL, Gitleaks, Trivy, OSV-Scanner, npm audit, pip-audit, Dependency-Check, ZAP and Dependabot as selected. Tool support and output vary; no installation, scanning, account activation or automatic gates are included in this skill. Read tool behavior and data-transfer policy before execution. The structural validator does not evaluate the security of a target application or agent compliance.

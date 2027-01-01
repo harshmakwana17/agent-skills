@@ -1,6 +1,6 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 584" width="1200" height="584" role="img" aria-labelledby="hero-t hero-d">
-  <title id="hero-t">Agent Skills - Reusable AI Agent Skills Library</title>
-  <desc id="hero-d">Industrial telemetry dashboard header for Agent Skills showing 39 skills, 680 reference guides, 82 project templates, and 4+ AI tools across a thermal stacked activity breakdown.</desc>
+  <title id="hero-t">CoreKit - Skills for AI coding agents</title>
+  <desc id="hero-d">Industrial telemetry dashboard header for CoreKit showing 39 skills, 680 reference guides, 82 project templates, and 4+ AI tools across a thermal stacked activity breakdown.</desc>
   <defs>
     <style>
   .sans { font-family: ui-sans-serif, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif; }
@@ -35,64 +35,19 @@
   <rect x="1096" y="25" width="10" height="10" fill="#2A2A2A"><animate attributeName="opacity" values="0.35;1;0.35" dur="3.1s" begin="0.8s" repeatCount="indefinite"/></rect>
   <rect x="1124" y="25" width="10" height="10" fill="#FACC15"><animate attributeName="opacity" values="0.35;1;0.35" dur="3.8s" begin="1.2s" repeatCount="indefinite"/></rect>
 
-  <!-- Left 14-segment display title: AGENT / SKILLS -->
-  <g fill="#F5F5F5">
-    <rect x="40.2" y="72.0" width="29.6" height="5.0" rx="0.8"/>
-    <rect x="38.0" y="74.2" width="5.0" height="21.8" rx="0.8"/>
-    <rect x="38.0" y="98.0" width="5.0" height="21.8" rx="0.8"/>
-    <rect x="67.0" y="74.2" width="5.0" height="21.8" rx="0.8"/>
-    <rect x="67.0" y="98.0" width="5.0" height="21.8" rx="0.8"/>
-    <rect x="40.2" y="94.5" width="13.9" height="5.0" rx="0.8"/>
-    <rect x="55.9" y="94.5" width="13.9" height="5.0" rx="0.8"/>
-    <rect x="84.2" y="72.0" width="29.6" height="5.0" rx="0.8"/>
-    <rect x="82.0" y="74.2" width="5.0" height="21.8" rx="0.8"/>
-    <rect x="82.0" y="98.0" width="5.0" height="21.8" rx="0.8"/>
-    <rect x="84.2" y="117.0" width="29.6" height="5.0" rx="0.8"/>
-    <rect x="111.0" y="98.0" width="5.0" height="21.8" rx="0.8"/>
-    <rect x="99.9" y="94.5" width="13.9" height="5.0" rx="0.8"/>
-    <rect x="128.2" y="72.0" width="29.6" height="5.0" rx="0.8"/>
-    <rect x="126.0" y="74.2" width="5.0" height="21.8" rx="0.8"/>
-    <rect x="126.0" y="98.0" width="5.0" height="21.8" rx="0.8"/>
-    <rect x="128.2" y="117.0" width="29.6" height="5.0" rx="0.8"/>
-    <rect x="128.2" y="94.5" width="13.9" height="5.0" rx="0.8"/>
-    <rect x="143.9" y="94.5" width="13.9" height="5.0" rx="0.8"/>
-    <rect x="170.0" y="74.2" width="5.0" height="21.8" rx="0.8"/>
-    <rect x="170.0" y="98.0" width="5.0" height="21.8" rx="0.8"/>
-    <polygon points="176.0,78.0 181.0,78.0 189.5,96.0 184.5,96.0"/>
-    <polygon points="184.5,98.0 189.5,98.0 198.0,116.0 193.0,116.0"/>
-    <rect x="199.0" y="74.2" width="5.0" height="21.8" rx="0.8"/>
-    <rect x="199.0" y="98.0" width="5.0" height="21.8" rx="0.8"/>
-    <rect x="216.2" y="72.0" width="29.6" height="5.0" rx="0.8"/>
-    <rect x="228.5" y="78.3" width="5.0" height="17.6" rx="0.8"/>
-    <rect x="228.5" y="98.1" width="5.0" height="17.6" rx="0.8"/>
-    <rect x="40.2" y="136.0" width="29.6" height="5.0" rx="0.8"/>
-    <rect x="38.0" y="138.2" width="5.0" height="21.8" rx="0.8"/>
-    <rect x="40.2" y="158.5" width="13.9" height="5.0" rx="0.8"/>
-    <rect x="55.9" y="158.5" width="13.9" height="5.0" rx="0.8"/>
-    <rect x="67.0" y="162.0" width="5.0" height="21.8" rx="0.8"/>
-    <rect x="40.2" y="181.0" width="29.6" height="5.0" rx="0.8"/>
-    <rect x="82.0" y="138.2" width="5.0" height="21.8" rx="0.8"/>
-    <rect x="82.0" y="162.0" width="5.0" height="21.8" rx="0.8"/>
-    <polygon points="109.8,138.2 114.8,138.2 90.2,159.8 88.0,159.8"/>
-    <polygon points="88.0,162.2 90.8,162.2 114.8,183.8 109.8,183.8"/>
-    <rect x="128.2" y="136.0" width="29.6" height="5.0" rx="0.8"/>
-    <rect x="140.5" y="142.3" width="5.0" height="17.6" rx="0.8"/>
-    <rect x="140.5" y="162.1" width="5.0" height="17.6" rx="0.8"/>
-    <rect x="128.2" y="181.0" width="29.6" height="5.0" rx="0.8"/>
-    <rect x="170.0" y="138.2" width="5.0" height="21.8" rx="0.8"/>
-    <rect x="170.0" y="162.0" width="5.0" height="21.8" rx="0.8"/>
-    <rect x="172.2" y="181.0" width="29.6" height="5.0" rx="0.8"/>
-    <rect x="214.0" y="138.2" width="5.0" height="21.8" rx="0.8"/>
-    <rect x="214.0" y="162.0" width="5.0" height="21.8" rx="0.8"/>
-    <rect x="216.2" y="181.0" width="29.6" height="5.0" rx="0.8"/>
-    <rect x="260.2" y="136.0" width="29.6" height="5.0" rx="0.8"/>
-    <rect x="258.0" y="138.2" width="5.0" height="21.8" rx="0.8"/>
-    <rect x="260.2" y="158.5" width="13.9" height="5.0" rx="0.8"/>
-    <rect x="275.9" y="158.5" width="13.9" height="5.0" rx="0.8"/>
-    <rect x="287.0" y="162.0" width="5.0" height="21.8" rx="0.8"/>
-    <rect x="260.2" y="181.0" width="29.6" height="5.0" rx="0.8"/>
+  <!-- CoreKit wordmark in the dashboard's segmented type. -->
+  <g transform="translate(44 79) scale(1.95)" fill="none" stroke-width="5" stroke="#F5F5F5" stroke-linecap="square">
+    <path d="M4 0H28 M0 4V21 M0 29V46 M4 50H28"/>
+    <path transform="translate(45)" d="M4 0H28 M0 4V21 M0 29V46 M4 50H28 M32 4V21 M32 29V46"/>
+    <path transform="translate(90)" d="M4 0H28 M0 4V21 M0 29V48 M32 4V21 M4 25H28 M16 30L31 49"/>
+    <path transform="translate(135)" d="M4 0H28 M0 4V21 M0 29V46 M4 25H24 M4 50H28"/>
+    <g stroke="#F05A24" transform="translate(180)">
+      <path d="M0 2V21 M0 29V48 M5 24L29 1 M8 28L30 49"/>
+      <path transform="translate(43)" d="M0 0H28 M14 6V21 M14 29V44 M0 50H28"/>
+      <path transform="translate(84)" d="M0 0H32 M16 6V21 M16 29V48"/>
+    </g>
   </g>
-  <text x="40" y="212" class="mono" font-size="12" letter-spacing="1.2" fill="#858585">REUSABLE AI AGENT SKILLS LIBRARY  ·  HARSH MAKWANA</text>
+  <text x="40" y="212" class="mono" font-size="12" letter-spacing="1.2" fill="#858585">SKILLS FOR AI CODING AGENTS  ·  HARSH MAKWANA</text>
 
   <!-- Right stacked bracket telemetry readouts -->
   <path d="M 852 72 H 847 V 96 H 852" fill="none" stroke="#F5F5F5" stroke-width="1.6"/>

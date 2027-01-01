@@ -3,6 +3,7 @@ name: technical-documentation
 description: Audit, plan, author, review and synchronize accurate technical documentation for software, websites, SaaS, APIs, databases, design systems and AI agents. Use for Markdown docs, README, ADRs, diagrams, API contracts, developer setup, tutorials, runbooks, release notes, documentation readiness and handover. Preserve approved requirements and the existing documentation baseline. Do not use a documentation task to authorize application implementation, publishing or external changes.
 metadata:
   author: Harsh Makwana
+  library: CoreKit
   version: '1.0.0'
 ---
 

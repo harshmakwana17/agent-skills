@@ -1,5 +1,7 @@
 # Change request - CR-[n]
 
+<!-- CoreKit Templates -->
+
 - Status: DRAFT
 - Current approved baseline / plan: [revision and evidence]
 - Requested outcome / owner feedback: [actual request]

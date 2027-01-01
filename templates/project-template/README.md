@@ -1,4 +1,4 @@
-# Individual Project Documentation Templates
+# CoreKit Templates
 
 **Author:** Harsh Makwana  
 **Version:** 1.1.0  
@@ -7,7 +7,7 @@
 This library covers the original 76 logical baseline entries in their original order. It is not an application scaffold, active agent configuration, project approval or an executable initializer. Every worksheet is intentionally unfilled. No project-specific facts, test results, credentials or approvals are assumed.
 
 ## Installation in the skills library
-Place the complete `project-template/` folder at `agent-skills/templates/project-template/`. Keep all other skills and repository files unchanged. If using Antigravity, ensure the agent can actually access this library (for example, a local checkout at a known path); GitHub upload by itself does not install or expose the files. Do not copy the template library into a native skills discovery directory.
+Place the complete `project-template/` folder at `corekit/templates/project-template/`. Keep all other skills and repository files unchanged. If using Antigravity, ensure the agent can actually access this library (for example, a local checkout at a known path); GitHub upload by itself does not install or expose the files. Do not copy the template library into a native skills discovery directory.
 
 ## How to instantiate for a new project
 1. Use Project Orchestrator in DISCOVERY; identify the target project root and obtain permission for documentation writes. Read the installed approved Vibe Coding baseline first. Compare its version/requirements with the pinned baseline represented by `manifest.json`. If different, resolve with the owner before implementation.

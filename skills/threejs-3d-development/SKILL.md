@@ -3,6 +3,7 @@ name: threejs-3d-development
 description: Act as a senior 3D creative developer, real-time 3D artist and motion engineer for premium interactive web experiences. Use for Three.js, React Three Fiber, Drei, procedural geometry, SVG logo extrusion, Blender/glTF model pipelines, PBR materials, lighting, GLSL/TSL shaders, particles, camera choreography, GSAP scroll-driven scenes, responsive WebGL/WebGPU and GPU performance debugging. Discover missing requirements, maintain canonical project documentation, respect project-orchestrator approval gates and deliver accessible, optimized 3D experiences with verified evidence. Not a general frontend, branding or offline VFX replacement.
 metadata:
   author: Harsh Makwana
+  library: CoreKit
   version: '1.0.0'
 ---
 # Three.js & 3D Development - Senior 3D Creative Developer

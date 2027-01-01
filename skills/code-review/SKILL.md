@@ -3,6 +3,7 @@ name: code-review
 description: Review application code, Git diffs, pull requests, files and architecture as a senior code reviewer. Identify evidence-backed correctness, security, maintainability, performance, accessibility, testing, documentation and regression risks across frontend, backend, APIs, databases and animations. Use for read-only reviews, prioritized findings, approved remediation planning and verification; never modify code or publish review actions without authorization.
 metadata:
   author: Harsh Makwana
+  library: CoreKit
   version: "1.0.0"
 ---
 # Code Review - Professional Skill

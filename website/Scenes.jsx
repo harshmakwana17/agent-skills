@@ -1,3 +1,5 @@
+import { tabMotion } from "./tabs";
+import { Playground } from "./Workshop";
 import Eyebrow from "./Eyebrow";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
@@ -22,7 +24,7 @@ import "./scenes.css";
 
 // Pin only while the entire scene fits below the header. Native scrolling
 // remains in control, and clicks and scrolling use the same step boundaries.
-function useSteps(count, paused) {
+export function useSteps(count, paused) {
   const track = useRef(null),
     story = useRef(null);
   const [active, set] = useState(0);
@@ -207,7 +209,12 @@ function Simulator({ active, paused }) {
           </span>
           <span className="caret" />
         </div>
-        <div className="case-tabs" role="group" aria-label="Response order">
+        <div
+          ref={tabMotion}
+          className="case-tabs"
+          role="group"
+          aria-label="Response order"
+        >
           {["Out of order", "In order"].map((label, i) => (
             <button
               aria-pressed={mode === i}
@@ -277,64 +284,86 @@ function Simulator({ active, paused }) {
 }
 
 export function Anatomy({ select, paused }) {
-  const { track, story, active, choose } = useSteps(steps.length, paused);
+  const [code, displayCode] = React.useState(false);
+  const { track, story, active, choose } = useSteps(
+    steps.length,
+    paused || code,
+  );
   const step = steps[active];
   return (
     <section className="scene" id="inside" ref={track}>
       <div className="scene-body" ref={story}>
         <div className="scene-mark">
-          <Eyebrow number="01">Skill in action</Eyebrow>
-        </div>
-        <div className="action-layout">
-          <div className="action-story">
-            <h2>
-              Debug with AI<span>.</span>
-            </h2>
-            <div
-              className="step-buttons"
-              style={{ "--fill": (active + 1) / steps.length }}
-              role="group"
-              aria-label="Debugging steps"
+          <Eyebrow number="03">Skill in action</Eyebrow>
+          <div ref={tabMotion} className="ck-tabs">
+            <button aria-pressed={!code} onClick={() => displayCode(false)}>
+              Live demo
+            </button>
+            <button
+              aria-pressed={code}
+              onClick={() => {
+                displayCode(true);
+                track.current.scrollIntoView({ behavior: "instant" });
+              }}
             >
-              {steps.map(({ title }, i) => (
-                <button
-                  key={title}
-                  aria-pressed={i === active}
-                  onClick={() => choose(i)}
-                >
-                  <span aria-hidden="true">0{i + 1}</span>
-                  {title}
-                </button>
-              ))}
-            </div>
-            <div className="step-copy" key={active}>
-              <h3>{step.headline}</h3>
-              <p>{step.body}</p>
-            </div>
-            <div className="scene-links">
-              <RollingLink
-                href="#quick-start"
-                onClick={() => select("debugging")}
-              >
-                Install Debugging
-                <ArrowRight size={15} />
-              </RollingLink>
-              <RollingLink
-                href={STUDIO + "#ref/debugging/" + step.guide + ".md"}
-              >
-                Read the guide
-                <ArrowUpRight size={15} />
-              </RollingLink>
-            </div>
+              Code changes
+            </button>
           </div>
-          <Simulator active={active} paused={paused} />
         </div>
+        {code ? (
+          <Playground select={select} />
+        ) : (
+          <div className="action-layout">
+            <div className="action-story">
+              <h2>
+                Debug with AI<span>.</span>
+              </h2>
+              <div
+                className="step-buttons"
+                style={{ "--fill": (active + 1) / steps.length }}
+                role="group"
+                aria-label="Debugging steps"
+              >
+                {steps.map(({ title }, i) => (
+                  <button
+                    key={title}
+                    aria-pressed={i === active}
+                    onClick={() => choose(i)}
+                  >
+                    <span aria-hidden="true">0{i + 1}</span>
+                    {title}
+                  </button>
+                ))}
+              </div>
+              <div className="step-copy" key={active}>
+                <h3>{step.headline}</h3>
+                <p>{step.body}</p>
+              </div>
+              <div className="scene-links">
+                <RollingLink
+                  href="#quick-start"
+                  onClick={() => select("debugging")}
+                >
+                  Install Debugging
+                  <ArrowRight size={15} />
+                </RollingLink>
+                <RollingLink
+                  href={STUDIO + "#ref/debugging/" + step.guide + ".md"}
+                >
+                  Read the guide
+                  <ArrowUpRight size={15} />
+                </RollingLink>
+              </div>
+            </div>
+            <Simulator active={active} paused={paused} />
+          </div>
+        )}
       </div>
     </section>
   );
 }
 
-const phases = [
+export const phases = [
   {
     name: "Plan",
     icon: Compass,
@@ -392,49 +421,41 @@ function CopyPrompt({ prompt }) {
     </button>
   );
 }
-export function Workflow({ paused }) {
-  const { track, story, active, choose } = useSteps(phases.length, paused);
+export function Checkout({ active, choose, paused }) {
   const phase = phases[active];
   return (
-    <section className="scene" id="workflow" ref={track}>
-      <div className="scene-body" ref={story}>
-        <div className="scene-mark">
-          <Eyebrow number="04">Workflow</Eyebrow>
-        </div>
-        <h2>
-          One feature. Four skills<span>.</span>
-        </h2>
-        <div
-          className="phases"
-          style={{ "--fill": (active + 1) / phases.length }}
-          role="group"
-          aria-label="Workflow steps"
-        >
-          {phases.map(({ name, icon: Icon }, i) => (
-            <button
-              key={name}
-              aria-pressed={i === active}
-              onClick={() => choose(i)}
-            >
-              <Icon size={17} />
-              {name}
-              <span aria-hidden="true">0{i + 1}</span>
-            </button>
-          ))}
-        </div>
-        <div className="workspace">
-          <WorkflowArt active={active} paused={paused} />
-          <div className="brief" key={phase.slug}>
-            <RollingLink href={STUDIO + "#skill/" + phase.slug}>
-              {phase.slug}
-              <ArrowUpRight size={16} />
-            </RollingLink>
-            <h3>{phase.title}</h3>
-            <p>{phase.prompt}</p>
-            <CopyPrompt prompt={phase.prompt} />
-          </div>
+    <>
+      {" "}
+      <div
+        className="phases"
+        style={{ "--fill": (active + 1) / phases.length }}
+        role="group"
+        aria-label="Workflow steps"
+      >
+        {phases.map(({ name, icon: Icon }, i) => (
+          <button
+            key={name}
+            aria-pressed={i === active}
+            onClick={() => choose(i)}
+          >
+            <Icon size={17} />
+            {name}
+            <span aria-hidden="true">0{i + 1}</span>
+          </button>
+        ))}
+      </div>
+      <div className="workspace">
+        <WorkflowArt active={active} paused={paused} />
+        <div className="brief" key={phase.slug}>
+          <RollingLink href={STUDIO + "#skill/" + phase.slug}>
+            {phase.slug}
+            <ArrowUpRight size={16} />
+          </RollingLink>
+          <h3>{phase.title}</h3>
+          <p>{phase.prompt}</p>
+          <CopyPrompt prompt={phase.prompt} />
         </div>
       </div>
-    </section>
+    </>
   );
 }

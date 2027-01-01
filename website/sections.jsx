@@ -1,3 +1,4 @@
+import {questions} from "./questions.mjs";
 import Eyebrow from "./Eyebrow";
 import RollingLink, { RollLine } from "./RollingLink";
 import { FileStack } from "./Bento";
@@ -12,10 +13,9 @@ export function Templates({ repo }) {
     t.name.toLowerCase().includes(query.trim().toLowerCase()),
   );
   return (
-    <section id="templates" className="panel split">
+    <div id="templates" className="split">
       <div>
-        <Eyebrow number="08">Templates</Eyebrow>
-        <h2>82 project templates</h2>
+        <h3>82 project templates</h3>
         <p>
           Give your agent a place to record decisions, requirements and test
           plans. Start with a single Markdown file or browse the full
@@ -54,35 +54,9 @@ export function Templates({ repo }) {
           {!files.length && <p role="status">No matching templates.</p>}
         </div>
       </div>
-    </section>
+    </div>
   );
 }
-const questions = [
-  [
-    "Which skill should I install first?",
-    "Pick one task you can check. If a search result keeps reverting, start with Debugging. Ask the agent to reproduce it and explain the cause before it edits anything.",
-  ],
-  [
-    "Where does the installer put the files?",
-    "By default it copies the selected folders into your project. Codex and Antigravity use .agents/skills, Claude Code uses .claude/skills and Cursor uses .cursor/skills. Add --dry-run to preview the paths first.",
-  ],
-  [
-    "Will an update overwrite my changes?",
-    "The installer skips existing skill folders by default. Review your local changes before using --force, which can overwrite files.",
-  ],
-  [
-    "Can I use more than one skill on a task?",
-    "Yes. For a checkout redesign, use UI/UX Design to sketch the states, then Software Testing to check what happens after a declined payment. Select both under Build your toolkit to get a single install command.",
-  ],
-  [
-    "Does installing a skill give the agent access to my project?",
-    "The installer copies files. The agent still uses the permissions configured in your coding tool. Read the skill in Studio before running the command.",
-  ],
-  [
-    "Can I adapt the skills for client work?",
-    "Yes. The library uses the MIT license. Keep the copyright and license notice with copies or substantial portions of the library.",
-  ],
-];
 function Question({ question, answer }) {
   const [open, setOpen] = useState(false);
   const id = React.useId();
@@ -104,16 +78,27 @@ function Question({ question, answer }) {
     </div>
   );
 }
-export function End() {
+export function End({ repo }) {
   return (
     <>
       <section className="panel split" id="faq">
         <div>
-          <Eyebrow number="09">FAQ</Eyebrow>
-          <h2>Common questions</h2>
-          <RollingLink className="deep" href={STUDIO + "#doc/usage"}>
-            See the usage guide <ArrowUpRight size={16} />
-          </RollingLink>
+          <Eyebrow number="11">Security & FAQ</Eyebrow>
+          <h2>Security & FAQ</h2>
+          <p>
+            Review what gets installed and how your project data is handled.
+          </p>
+          <div className="trust-links">
+            <RollingLink
+              className="deep"
+              href={repo + "/blob/main/SECURITY.md"}
+            >
+              Security policy <ArrowUpRight size={16} />
+            </RollingLink>
+            <RollingLink className="deep" href={STUDIO + "#doc/usage"}>
+              See the usage guide <ArrowUpRight size={16} />
+            </RollingLink>
+          </div>
         </div>
         <div>
           {questions.map(([q, a]) => (

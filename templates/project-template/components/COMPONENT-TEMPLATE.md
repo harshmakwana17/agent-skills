@@ -1,5 +1,7 @@
 # Component specification - [actual component name]
 
+<!-- CoreKit Templates -->
+
 - CMP-ID: [ID]
 - Revision: [draft]
 - Status: TBD / DRAFT

@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://harshmakwana17.github.io/agent-skills/sitemap.xml
+Sitemap: https://harshmakwana17.github.io/corekit/sitemap.xml

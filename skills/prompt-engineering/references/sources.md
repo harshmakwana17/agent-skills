@@ -26,7 +26,7 @@ Roadmap website: https://roadmap.sh/prompt-engineering
 
 Consult these for current capabilities when needed; the skill is not a substitute for model- or provider-specific documentation. Verified for authoring on 2026-12-08.
 
-- Agent Skills specification: https://agentskills.io/specification - portable skill layout and metadata; use task-specific references.
+- SKILL.md specification: https://agentskills.io/specification - portable skill layout and metadata; use task-specific references.
 - Google Antigravity skills: https://antigravity.google/docs/skills/ - supported installation and loading behavior; keep main skill body below the documented 24,000-byte preloaded limit.
 - OpenAI prompt engineering: https://developers.openai.com/api/docs/guides/prompt-engineering - model-dependent prompting and evaluation.
 - OpenAI reasoning best practices: https://developers.openai.com/api/docs/guides/reasoning-best-practices - prefer direct instructions and do not force reasoning transcripts.

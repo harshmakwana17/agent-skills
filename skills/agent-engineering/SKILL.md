@@ -3,6 +3,7 @@ name: agent-engineering
 description: Design, orchestrate, audit, debug, and evaluate AI agents, tool calling, MCP integrations, subagents, multi-agent workflows, and bounded automation. Use for agent architecture, execution controls, handoffs, permissions, or reliability. Do not use for ordinary prompt drafting, context-only tasks, or routine coding without agent orchestration.
 metadata:
   author: Harsh Makwana
+  library: CoreKit
   version: "1.0.0"
 ---
 

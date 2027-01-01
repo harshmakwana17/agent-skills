@@ -4,7 +4,7 @@ Consult actual installed versions and approved project scope before applying exa
 
 | Topic | Official reference | Application |
 | --- | --- | --- |
-| Agent Skills format | [Agent Skills specification](https://agentskills.io/specification) | Frontmatter, folder and reference conventions |
+| SKILL.md format | [SKILL.md specification](https://agentskills.io/specification) | Frontmatter, folder and reference conventions |
 | Browser debugging | [Chrome DevTools](https://developer.chrome.com/docs/devtools/) | Console, network, sources and performance inspection |
 | React effects | [React useEffect](https://react.dev/reference/react/useEffect) | Setup/cleanup and development Strict Mode behavior |
 | Hydration | [Next.js hydration errors](https://nextjs.org/docs/messages/react-hydration-error) | Compare initial server and client output |

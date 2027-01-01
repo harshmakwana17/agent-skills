@@ -3,6 +3,7 @@ name: git-github
 description: Manage Git and GitHub safely for documentation-driven software projects. Use for repository discovery, branches and worktrees, commit review, pull requests, merge conflicts, recovery, repository security, hooks, CI/CD planning, versioning and releases. Preserve existing work, inspect actual destination refs and require separate explicit authorization for commit, push, merge, settings changes, destructive operations and deployment. No GitHub MCP required; use available authorized local Git, CLI or connector tools. Do not install automation automatically.
 metadata:
   author: Harsh Makwana
+  library: CoreKit
   version: "1.0.0"
 ---
 # Git & GitHub - Professional Version Control Skill

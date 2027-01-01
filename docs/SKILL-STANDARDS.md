@@ -1,6 +1,6 @@
-# Skill Standards
+# CoreKit skill standards
 
-Follow the [Agent Skills specification](https://agentskills.io/specification). These library rules add authoring and review conventions.
+Follow the [SKILL.md specification](https://agentskills.io/specification). These library rules add authoring and review conventions.
 
 ## Structure
 
@@ -20,6 +20,7 @@ name: example-skill
 description: Perform a specific task with defined safeguards. Use when the user requests that task.
 metadata:
   author: Harsh Makwana
+  library: CoreKit
   version: "1.0.0"
 ---
 ```

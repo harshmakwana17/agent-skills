@@ -157,11 +157,11 @@
   });
 
   const CLI_COMMANDS = {
-    all: "npx @harshmakwana17/agent-skills",
-    antigravity: "npx @harshmakwana17/agent-skills --ai antigravity",
-    claude: "npx @harshmakwana17/agent-skills --ai claude",
-    cursor: "npx @harshmakwana17/agent-skills --ai cursor",
-    codex: "npx @harshmakwana17/agent-skills --ai codex"
+    all: "npx https://api.github.com/repositories/1486967048/tarball/main list",
+    antigravity: "npx https://api.github.com/repositories/1486967048/tarball/main add project-orchestrator --tool antigravity",
+    claude: "npx https://api.github.com/repositories/1486967048/tarball/main add project-orchestrator --tool claude",
+    cursor: "npx https://api.github.com/repositories/1486967048/tarball/main add project-orchestrator --tool cursor",
+    codex: "npx https://api.github.com/repositories/1486967048/tarball/main add project-orchestrator --tool codex"
   };
 
   const ECOSYSTEM_TOOLS = {
@@ -169,35 +169,35 @@
       title: "Google Antigravity",
       badge: "AUTO-DISCOVERED · WORKSPACE & GLOBAL",
       desc: "Antigravity reads SKILL.md frontmatter and triggers automatically from .agents/skills/ or global ~/.agents/skills/.",
-      cmd: "npx @harshmakwana17/agent-skills --ai antigravity",
+      cmd: "npx https://api.github.com/repositories/1486967048/tarball/main add project-orchestrator --tool antigravity",
       tree: `.agents/skills/\n├── project-orchestrator/\n│   ├── SKILL.md          # Triggers & 8-point gates\n│   ├── evaluation.md     # Quality rubric\n│   └── references/       # Loaded on demand\n├── ui-ux-design/\n└── system-design/`
     },
     claude: {
       title: "Claude Code",
       badge: "NATIVE SKILL PACKAGES · .claude/skills/",
       desc: "Claude Code discovers modular skills directly inside .claude/skills/ with zero runtime wrappers or custom plugins.",
-      cmd: "npx @harshmakwana17/agent-skills --ai claude",
+      cmd: "npx https://api.github.com/repositories/1486967048/tarball/main add project-orchestrator --tool claude",
       tree: `.claude/skills/\n├── project-orchestrator/\n│   ├── SKILL.md          # Portable instructions\n│   ├── templates.md      # 82-template hooks\n│   └── references/       # Domain guides\n├── backend-development/\n└── security-engineering/`
     },
     cursor: {
       title: "Cursor",
       badge: "PROJECT RULES & SKILLS · .cursor/skills/",
       desc: "Drop skills into .cursor/skills/ so Composer and Agent modes follow deterministic architecture and UI checklists.",
-      cmd: "npx @harshmakwana17/agent-skills --ai cursor",
+      cmd: "npx https://api.github.com/repositories/1486967048/tarball/main add project-orchestrator --tool cursor",
       tree: `.cursor/skills/\n├── frontend-development/\n│   ├── SKILL.md\n│   └── references/\n├── design-system/\n└── testing-qa/`
     },
     codex: {
       title: "OpenAI Codex",
-      badge: "PORTABLE MARKDOWN · .codex/skills/",
-      desc: "Codex CLI and cloud tasks read structured SKILL.md files and reference docs cleanly from .codex/skills/.",
-      cmd: "npx @harshmakwana17/agent-skills --ai codex",
-      tree: `.codex/skills/\n├── api-development/\n│   ├── SKILL.md\n│   └── references/\n├── database-engineering/\n└── devops-cicd/`
+      badge: "PORTABLE MARKDOWN · .agents/skills/",
+      desc: "Codex CLI and cloud tasks read structured SKILL.md files and reference docs cleanly from .agents/skills/.",
+      cmd: "npx https://api.github.com/repositories/1486967048/tarball/main add project-orchestrator --tool codex",
+      tree: `.agents/skills/\n├── api-development/\n│   ├── SKILL.md\n│   └── references/\n├── database-engineering/\n└── devops-cicd/`
     },
     vscode: {
       title: "VS Code & Copilot",
       badge: "WORKSPACE CONTEXT · .github/skills/",
       desc: "Share versioned engineering skills across your entire repository under .github/skills/ for consistent team reviews.",
-      cmd: "npx @harshmakwana17/agent-skills --ai all",
+      cmd: "cp -r corekit/skills/code-review .github/skills/",
       tree: `.github/skills/\n├── code-review/\n│   ├── SKILL.md\n│   └── evaluation.md\n├── technical-seo/\n└── release-management/`
     }
   };

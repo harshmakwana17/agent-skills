@@ -211,27 +211,60 @@ header .brand {
     grid-column: span 3;
   }
 }
+/* Size the selection rows to the drawer, independent of viewport width. */
+.kit-panel {
+  container-type: inline-size;
+  width: 100%;
+  min-width: 0;
+}
 .kit-list {
   display: grid;
-  grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: var(--gap);
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 315px), 1fr));
+  gap: 10px;
   border: 0;
 }
 .kit-list button {
-  display: flex;
-  position: relative;
-  flex-direction: column;
-  align-items: start;
-  padding: var(--pad);
-  gap: 16px;
-}
-.kit-list button svg {
-  position: absolute;
-  right: 22px;
-  top: 22px;
+  display: grid;
+  grid-template-columns: 22px minmax(0, 1fr) 28px;
+  align-items: center;
+  gap: 4px 10px;
+  padding: 14px 16px;
+  border-radius: 14px;
 }
 .kit-list button strong {
-  margin-top: 20px;
+  margin: 0;
+  font-size: 16px;
+  line-height: 1.35;
+  letter-spacing: -.025em;
+  overflow-wrap: normal;
+}
+.kit-list button span:nth-child(3) {
+  grid-area: 2 / 2 / 3 / -1;
+  font-size: 13px;
+  line-height: 1.45;
+}
+.kit-list button svg {
+  grid-area: 1 / 3;
+  width: 28px;
+  height: 28px;
+  padding: 5px;
+}
+@container (max-width: 310px) {
+  .kit-list button {
+    padding: 12px;
+    gap: 6px;
+    grid-template-columns: 18px minmax(0, 1fr) 28px;
+  }
+  .kit-list button strong { font-size: 15px; }
+  .kit-list button span:nth-child(3) { grid-column: 1 / -1; }
+  .kit-bottom > * { width: 100%; justify-content: center; }
+}
+@media (min-width: 801px) {
+  #quick-start .shell {
+    align-self: start;
+    position: sticky;
+    top: 90px;
+  }
 }
 .kit-list button[aria-pressed="true"] {
   border-color: #ff864555;
@@ -457,15 +490,6 @@ footer {
   .tile.count {
     padding: 22px 30px;
   }
-  .kit-list button {
-    padding: 20px;
-  }
-  .kit-list button strong {
-    font-size: 19px;
-  }
-  .kit-list button span:nth-child(3) {
-    font-size: 13px;
-  }
   .foot-top {
     grid-template-columns: 1.4fr 1fr 1fr;
   }
@@ -496,25 +520,6 @@ footer {
   #guides > *,
   #faq > div {
     width: 100%;
-  }
-  .kit-list {
-    grid-template-columns: 100%;
-  }
-  .kit-list button {
-    display: grid;
-    grid-template-columns: 28px 1fr 32px;
-    gap: 7px;
-    align-items: center;
-  }
-  .kit-list button strong {
-    margin: 0;
-  }
-  .kit-list button svg {
-    position: static;
-    grid-area: 1/3;
-  }
-  .kit-list button span:nth-child(3) {
-    grid-area: 2/2/3/4;
   }
   .foot-top {
     grid-template-columns: 1fr 1fr;

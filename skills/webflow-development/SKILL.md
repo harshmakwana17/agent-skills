@@ -3,6 +3,7 @@ name: webflow-development
 description: Build, convert, audit or repair editable Webflow Designer sites using Finsweet Client-First. Use for pixel-matched HTML/CSS/JS to Webflow migration, native elements, mandatory Style Guide setup, heading and button classes, responsive rem and clamp(), Webflow components, props, hierarchical slots, CMS, native Sliders, Swiper and Splide carousels on native Div Blocks and Interactions with GSAP. Includes Hinglish requests such as “Webflow me same banao” and “hierarchical component se banao”. For standalone React or CSS naming without Webflow use the relevant frontend skill.
 metadata:
   author: Harsh Makwana
+  library: CoreKit
   version: "1.2.0"
 ---
 

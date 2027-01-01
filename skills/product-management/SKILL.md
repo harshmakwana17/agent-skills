@@ -3,6 +3,7 @@ name: product-management
 description: Discover and validate product ideas, define strategy, PRDs, MVP scope, requirements, prioritization, roadmaps, pricing, SaaS and AI product rules, analytics, experiments, feedback and launch readiness. Use for product planning and evidence-based decisions; default to read-only research and drafting, protect existing features, and require explicit scope and implementation approval before changes.
 metadata:
   author: Harsh Makwana
+  library: CoreKit
   version: "1.0.0"
 ---
 # Product Management

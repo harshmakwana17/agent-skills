@@ -3,6 +3,7 @@ name: accessibility-audit
 description: Audit and improve accessibility of websites, SaaS applications and interactive experiences using WCAG 2.2, semantic HTML, keyboard and screen reader testing, contrast, focus, forms, responsive reflow, ARIA, GSAP, Lenis and Three.js accessibility. Produce evidence-based findings, obtain approval for design-compatible remediation and verify accessibility and functionality without claiming untested conformance.
 metadata:
   author: Harsh Makwana
+  library: CoreKit
   version: "1.0.0"
 ---
 # Accessibility Audit - Professional Skill

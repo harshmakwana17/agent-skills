@@ -1,5 +1,5 @@
 /* ==========================================================================
-   Agent Skills — Swiss Architectural Studio Runtime
+   CoreKit — Swiss Architectural Studio Runtime
    Lenis Smooth Scroll + GSAP 3.13 SplitText + Lottie Control-Plane Vector
    Zero Hover Scale/Lift · Zero Gradients · WCAG Reduced-Motion Safe
    ========================================================================== */
@@ -258,7 +258,7 @@
     $("#dialog-skill-title").textContent = `${skill.title} (v${skill.version})`;
     $("#dialog-skill-meta").textContent = `${skill.tag} · ${skill.refCount} references · ${skill.path}`;
 
-    const installCmd = `npx @harshmakwana17/agent-skills install ${skill.slug}`;
+    const installCmd = `npx https://api.github.com/repositories/1486967048/tarball/main add ${skill.slug}`;
     const copyBtn = $("#dialog-copy-cmd");
     copyBtn.textContent = "Copy npx install";
     copyBtn.onclick = () => copyText(installCmd, copyBtn, "Copy npx install");
@@ -300,7 +300,7 @@
           const refObj = refs.find((r) => r.file === btn.dataset.doc);
           const refContent = refObj && refObj.markdown
             ? refObj.markdown
-            : `# ${refObj ? refObj.title : btn.dataset.doc}\n\nPath: \`${refObj ? refObj.path : ""}\`\n\nView full reference file on GitHub: [Open ${btn.dataset.doc}](https://github.com/harshmakwana17/agent-skills/blob/main/${refObj ? refObj.path : ""})`;
+            : `# ${refObj ? refObj.title : btn.dataset.doc}\n\nPath: \`${refObj ? refObj.path : ""}\`\n\nView full reference file on GitHub: [Open ${btn.dataset.doc}](https://github.com/harshmakwana17/corekit/blob/main/${refObj ? refObj.path : ""})`;
           showDoc(btn.dataset.doc, refContent);
         }
       });
@@ -333,10 +333,10 @@
     });
 
     const selected = Array.from(state.composerSkills);
-    const targetFlag = state.composerAgent === "antigravity" ? "" : ` --target ${state.composerAgent}`;
+    const targetFlag = state.composerAgent === "antigravity" ? "" : ` --tool ${state.composerAgent}`;
     outEl.textContent = selected.length
-      ? `npx @harshmakwana17/agent-skills install ${selected.join(" ")}${targetFlag}`
-      : `npx @harshmakwana17/agent-skills install-all${targetFlag}`;
+      ? `npx https://api.github.com/repositories/1486967048/tarball/main add ${selected.join(" ")}${targetFlag}`
+      : `npx https://api.github.com/repositories/1486967048/tarball/main list`;
   }
 
   function initComposerControls() {
@@ -964,21 +964,21 @@
     const heroCopy = $("#hero-copy-npx");
     if (heroCopy) {
       heroCopy.addEventListener("click", () => {
-        copyText("npx @harshmakwana17/agent-skills", heroCopy, "$ npx @harshmakwana17/agent-skills");
+        copyText("npx https://api.github.com/repositories/1486967048/tarball/main", heroCopy, "$ npx https://api.github.com/repositories/1486967048/tarball/main");
       });
     }
 
     const bpCopy = $("#bp-copy-init");
     if (bpCopy) {
       bpCopy.addEventListener("click", () => {
-        copyText("npx @harshmakwana17/agent-skills init", bpCopy, "Copy init CLI");
+        copyText("npx https://api.github.com/repositories/1486967048/tarball/main templates", bpCopy, "Copy templates CLI");
       });
     }
 
     const footerCopy = $("#footer-copy-cli");
     if (footerCopy) {
       footerCopy.addEventListener("click", () => {
-        copyText("npx @harshmakwana17/agent-skills install-all", footerCopy, "COPY");
+        copyText("npx https://api.github.com/repositories/1486967048/tarball/main list", footerCopy, "COPY");
       });
     }
 
@@ -1000,7 +1000,7 @@
     } catch {
       const grid = $("#skills-grid");
       if (grid) {
-        grid.innerHTML = `<div class="tpl-card" style="grid-column:1/-1;"><h3>Catalog offline fallback</h3><p style="font-size:0.9rem;color:var(--ink-muted);">Run <code>npx @harshmakwana17/agent-skills list</code> in your terminal or browse <code>skills/</code> on GitHub.</p></div>`;
+        grid.innerHTML = `<div class="tpl-card" style="grid-column:1/-1;"><h3>Catalog offline fallback</h3><p style="font-size:0.9rem;color:var(--ink-muted);">Run <code>npx https://api.github.com/repositories/1486967048/tarball/main list</code> in your terminal or browse <code>skills/</code> on GitHub.</p></div>`;
       }
     }
 

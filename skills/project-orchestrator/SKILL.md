@@ -3,6 +3,7 @@ name: project-orchestrator
 description: Orchestrate documentation-driven software projects from idea discovery and iterative requirements through the mandatory 76-entry documentation baseline, explicit approval, skill routing, implementation, change requests, verification, handoff and release. Use for starting, managing, resuming or materially changing a project. Do not use for unrelated standalone writing or skill-library maintenance.
 metadata:
   author: Harsh Makwana
+  library: CoreKit
   version: '1.1.0'
 ---
 

@@ -1,15 +1,15 @@
 <p align="center">
-  <img src="assets/hero-banner.svg" alt="Agent Skills - 39 reusable AI agent skills, 680 reference guides, and 82 project documentation templates for Google Antigravity, Claude Code, Cursor, and OpenAI Codex, created and maintained by Harsh Makwana" width="100%" />
+  <img src="assets/hero-banner.svg" alt="CoreKit - 39 reusable skills for AI agents, 680 reference guides, and 82 project documentation templates for Google Antigravity, Claude Code, Cursor, and OpenAI Codex, created and maintained by Harsh Makwana" width="100%" />
 </p>
 
-<h1 align="center">Agent Skills - Reusable AI Agent Skills Library</h1>
+<h1 align="center">CoreKit — Supercharge your AI agents.</h1>
 
 <p align="center">
   <strong>A documentation-first library of 39 portable <code>SKILL.md</code> packages, 680 specialist reference guides, and 82 project templates for planning, designing, building, auditing, and shipping software with AI coding agents.</strong>
 </p>
 
 <p align="center">
-  Created and maintained by <a href="https://github.com/harshmakwana17">Harsh Makwana</a> · Follows the <a href="https://agentskills.io/specification">Agent Skills specification</a>
+  Created and maintained by <a href="https://github.com/harshmakwana17">Harsh Makwana</a> · Follows the <a href="https://agentskills.io/specification">SKILL.md specification</a>
 </p>
 
 <p align="center">
@@ -32,14 +32,21 @@
 
 ## Interactive Studio Preview
 
-Want a left-sidebar IDE explorer with smooth animated dropdowns, `⌘K` live search across all **39 skills**, **680 reference guides**, and **82 templates**, 1-click prompt copying, and multi-tab Markdown inspection? Launch **Agent Skills Studio**, or use the collapsible quick-jump tree below:
+- [Skill in action](https://harshmakwana17.github.io/corekit/#inside) pairs a live debugging example with three before-and-after code samples.
+- [CoreKit Blueprint](https://harshmakwana17.github.io/corekit/#blueprint) turns a brief or project example into an editable sequence. Preview it, share a link or download a plan and ZIP.
+- [Checkout workflow](https://harshmakwana17.github.io/corekit/#production) shows planning, design, implementation and verification with copyable prompts.
+- [Skill Galaxy](https://harshmakwana17.github.io/corekit/#skill-graph) connects the orbital view, domain map and Skill DNA. Explore companions and inspect the underlying source.
+- [Resources](https://harshmakwana17.github.io/corekit/#resources) combines prompts with 82 searchable templates.
+- In [your workspace](https://harshmakwana17.github.io/corekit/studio/#composer), save collections, reopen recent skills and build a single install command. The inspector includes raw Markdown, share links and a ZIP of the full skill folder. Saved items belong to the current browser.
+
+Want a left-sidebar IDE explorer with smooth animated dropdowns, `⌘K` live search across all **39 skills**, **680 reference guides**, and **82 templates**, 1-click prompt copying, and multi-tab Markdown inspection? Launch **CoreKit Studio**, or use the collapsible quick-jump tree below:
 
 <p align="center">
-  <a href="https://harshmakwana17.github.io/agent-skills/studio/"><img src="assets/studio-showcase.svg" alt="Agent Skills Studio - Interactive Left-Sidebar Explorer preview showing 5 domains, 39 skills, nested SKILL/EVAL/SRCS/TMPL files, and live Markdown workspace. Click to open." width="100%" /></a>
+  <a href="https://harshmakwana17.github.io/corekit/studio/"><img src="assets/studio-showcase.svg" alt="CoreKit Studio - Interactive Left-Sidebar Explorer preview showing 5 domains, 39 skills, nested SKILL/EVAL/SRCS/TMPL files, and live Markdown workspace. Click to open." width="100%" /></a>
 </p>
 
 <p align="center">
-  <a href="https://harshmakwana17.github.io/agent-skills/studio/"><strong>[ LAUNCH FULL INTERACTIVE STUDIO (LEFT SIDEBAR + ⌘K SEARCH) ↗ ]</strong></a>
+  <a href="https://harshmakwana17.github.io/corekit/studio/"><strong>[ LAUNCH FULL INTERACTIVE STUDIO (LEFT SIDEBAR + ⌘K SEARCH) ↗ ]</strong></a>
 </p>
 
 <details>
@@ -57,23 +64,23 @@ Want a left-sidebar IDE explorer with smooth animated dropdowns, `⌘K` live sea
 
 ## What It Does
 
-**Agent Skills** is a canonical library of reusable, domain-specific AI coding workflows written in portable Markdown (`SKILL.md` with YAML frontmatter). Instead of repeating fragile, ad-hoc prompts on every project, developers and agencies copy only the skill folders they need into **Google Antigravity**, **Claude Code**, **Cursor**, or **OpenAI Codex** so AI agents follow structured engineering rules, ask missing decisions up front, stop at explicit human approval gates, and report verified evidence.
+**CoreKit** is a canonical library of reusable, domain-specific AI coding workflows written in portable Markdown (`SKILL.md` with YAML frontmatter). Instead of repeating fragile, ad-hoc prompts on every project, developers and agencies copy only the skill folders they need into **Google Antigravity**, **Claude Code**, **Cursor**, or **OpenAI Codex** so AI agents follow structured engineering rules, ask missing decisions up front, stop at explicit human approval gates, and report verified evidence.
 
 Every skill package in this library is independently versioned and designed to work alongside a shared **76-entry documentation baseline** (plus 6 supplementary worksheets), keeping design systems, architecture decisions, security checks, and SEO/AEO/GEO practices aligned from discovery through release readiness.
 
 > **Scope note:** This repository is the canonical source library. Skills define professional workflows, guardrails, and expected deliverables - they do **not** grant permissions, install packages, execute tests automatically, or guarantee agent behavior. Templates are starting points, not approved project documentation.
 
-### Why use Agent Skills instead of ad-hoc prompts?
+### Why use CoreKit instead of ad-hoc prompts?
 
 <p align="center">
-  <img src="assets/comparison-matrix.svg" alt="Side-by-side comparison showing Agent Skills Library vs Ad-Hoc Chat Prompts and Single Global Rules File across domain depth, approval safety, portability, documentation baseline, verification honesty, and semantic versioning" width="100%" />
+  <img src="assets/comparison-matrix.svg" alt="Side-by-side comparison showing CoreKit Library vs Ad-Hoc Chat Prompts and Single Global Rules File across domain depth, approval safety, portability, documentation baseline, verification honesty, and semantic versioning" width="100%" />
 </p>
 
 <details>
 <summary><strong>View accessible text comparison summary</strong></summary>
 
-- **Domain depth:** Ad-hoc prompts are forgotten between chats; single global rules bloat context; **Agent Skills** loads only the modular skill needed (**39 skills, 680 reference guides**).
-- **Approval safety:** Ad-hoc prompts jump straight into coding; **Agent Skills** enforces explicit **owner sign-off gates** before coding, Git writes, or releases.
+- **Domain depth:** Ad-hoc prompts are forgotten between chats; single global rules bloat context; **CoreKit** loads only the modular skill needed (**39 skills, 680 reference guides**).
+- **Approval safety:** Ad-hoc prompts jump straight into coding; **CoreKit** enforces explicit **owner sign-off gates** before coding, Git writes, or releases.
 - **Portability:** Works across **Google Antigravity, Claude Code, Cursor, and OpenAI Codex** using the open `SKILL.md` format.
 - **Documentation baseline:** Includes **82 project worksheets** (76 baseline + 6 supplementary) mapped via [`manifest.json`](templates/project-template/manifest.json).
 - **Verification honesty:** Requires distinct `PASS`, `FAIL`, `BLOCKED`, `NOT RUN`, and `N/A` reporting.
@@ -86,7 +93,7 @@ Every skill package in this library is independently versioned and designed to w
 ## How It Works
 
 <p align="center">
-  <img src="assets/how-it-works.svg" alt="How Agent Skills works in 4 steps: 1) Select and install only the skill folders you need, 2) The AI agent loads SKILL.md metadata and relevant reference guides, 3) Approval gates pause for missing decisions and explicit owner sign-off, 4) Scoped delivery executes and reports verified PASS, FAIL, BLOCKED, or NOT RUN evidence" width="100%" />
+  <img src="assets/how-it-works.svg" alt="How CoreKit works in 4 steps: 1) Select and install only the skill folders you need, 2) The AI agent loads SKILL.md metadata and relevant reference guides, 3) Approval gates pause for missing decisions and explicit owner sign-off, 4) Scoped delivery executes and reports verified PASS, FAIL, BLOCKED, or NOT RUN evidence" width="100%" />
 </p>
 
 <p align="center">
@@ -111,17 +118,21 @@ Every skill package in this library is independently versioned and designed to w
   <img src="assets/quickstart-panel.svg" alt="Quick start compatibility panel showing project-level and user-wide skill directories for Google Antigravity, Claude Code, Cursor, and OpenAI Codex alongside an example target-project folder layout" width="100%" />
 </p>
 
-**1. Install via CLI (recommended once published) or clone the repository:**
+**1. Install the skills you need.** Clone CoreKit alongside your project, then run its CLI inside your project. Replace `my-project` with your folder name.
 
 ```bash
-# 1-command CLI installer (preview first with --dry-run)
-npx @harshmakwana17/agent-skills add project-orchestrator vibe-coding --tool antigravity
-
-# Or clone directly
-git clone https://github.com/harshmakwana17/agent-skills.git
+git clone https://github.com/harshmakwana17/corekit.git corekit
+cd my-project
+node ../corekit/bin/cli.mjs add project-orchestrator vibe-coding --tool antigravity --dry-run
 ```
 
-**2. Copy only the skill folders you need**, then verify activation read-only:
+Remove `--dry-run` after checking the paths. The CoreKit package is named `@harshmakwana17/corekit`. The following npx command loads the CLI from the GitHub repository by its permanent ID. Review the source before running it.
+
+```bash
+npx https://api.github.com/repositories/1486967048/tarball/main add project-orchestrator vibe-coding --tool antigravity
+```
+
+**2. Verify activation** by asking the agent to read the installed skill.
 
 ```text
 Read the installed skill, summarize its workflow and approval gates without editing files, and report missing tools.
@@ -135,21 +146,23 @@ Read the installed skill, summarize its workflow and approval gates without edit
   <a href="https://code.claude.com/docs/en/skills">Claude Code</a> ·
   <a href="https://cursor.com/docs/skills">Cursor</a> ·
   <a href="https://developers.openai.com/codex/skills">OpenAI Codex</a> ·
-  <a href="https://agentskills.io/specification">Agent Skills Spec</a>
+  <a href="https://agentskills.io/specification">SKILL.md Spec</a>
 </p>
 
 ---
 
 ## Skill Catalog
 
+The CoreKit Skills collection includes 39 independently versioned packages. Each install path below assumes the repository was cloned into `corekit/`.
+
 <p align="center">
-  <img src="assets/categories-overview.svg" alt="39 Agent Skills organized across 5 engineering domains: AI & Orchestration (7 skills), Product & Engineering (10 skills), Design & Creative (8 skills), Quality, Security & Release Engineering (9 skills), and Search, Content & Agency Delivery (5 skills)" width="100%" />
+  <img src="assets/categories-overview.svg" alt="39 CoreKit skills organized across 5 engineering domains: AI & Orchestration (7 skills), Product & Engineering (10 skills), Design & Creative (8 skills), Quality, Security & Release Engineering (9 skills), and Search, Content & Agency Delivery (5 skills)" width="100%" />
 </p>
 
 Click any animated card below to open its canonical `SKILL.md`, expand any domain's **[ INSPECT &amp; INSTALL ]** drawer for one-line CLI setup and reference links, or launch the full IDE explorer:
 
 <p align="center">
-  <a href="https://harshmakwana17.github.io/agent-skills/"><img src="assets/editor-frame-top.svg" alt="Skill Explorer - 39 Skills · 5 Domains. Browse cards below or open Live Studio." width="100%" /></a>
+  <a href="https://harshmakwana17.github.io/corekit/"><img src="assets/editor-frame-top.svg" alt="Skill Explorer - 39 Skills · 5 Domains. Browse cards below or open Live Studio." width="100%" /></a>
 </p>
 
 ### [ 01 ] AI &amp; Project Orchestration · `7 skills` · `40 refs`
@@ -161,7 +174,7 @@ Click any animated card below to open its canonical `SKILL.md`, expand any domai
 <p align="center">
   <a href="skills/project-orchestrator/SKILL.md"><img src="assets/cards/project-orchestrator.svg" alt="Project Orchestrator (v1.1.0 · 8 refs) - Discovery, documentation baseline, approval gates and specialist routing." width="372" /></a>
   <a href="skills/vibe-coding/SKILL.md"><img src="assets/cards/vibe-coding.svg" alt="Vibe Coding (v1.0.0 · core) - Documentation-first software development, Git safety and verified delivery." width="372" /></a>
-  <a href="skills/skill-creator/SKILL.md"><img src="assets/cards/skill-creator.svg" alt="Skill Creator (v1.0.0 · 6 refs) - Create, maintain, package and evaluate reusable agent skills." width="372" /></a>
+  <a href="skills/skill-creator/SKILL.md"><img src="assets/cards/skill-creator.svg" alt="Skill Creator (v1.0.0 · 6 refs) - Create, maintain, package and evaluate reusable skills." width="372" /></a>
   <a href="skills/prompt-engineering/SKILL.md"><img src="assets/cards/prompt-engineering.svg" alt="Prompt Engineering (v1.0.0 · 5 refs) - Design, optimize and evaluate reliable reusable prompts." width="372" /></a>
   <a href="skills/context-engineering/SKILL.md"><img src="assets/cards/context-engineering.svg" alt="Context Engineering (v1.0.0 · 7 refs) - Manage project memory, retrieval, context and handoffs." width="372" /></a>
   <a href="skills/agent-engineering/SKILL.md"><img src="assets/cards/agent-engineering.svg" alt="Agent Engineering (v1.0.0 · 8 refs) - Design bounded agents, tool contracts and multi-agent workflows." width="372" /></a>
@@ -172,32 +185,32 @@ Click any animated card below to open its canonical `SKILL.md`, expand any domai
 <summary><strong>[ INSPECT &amp; INSTALL ]</strong> Domain 01 CLI commands, full specs &amp; reference links (7 skills)</summary>
 
 - **Project Orchestrator** (`v1.1.0 · 8 refs`) - Orchestrate documentation-driven software projects from idea discovery and iterative requirements through the mandatory 76-entry documentation baseline, explicit approval, skill routing, implementation, change requests, verification, handoff and release. Use for starting, managing, resuming or materially changing a project. Do not use for unrelated standalone writing or skill-library maintenance.
-  - Install: `cp -r agent-skills/skills/project-orchestrator my-project/.agents/skills/`
-  - Links: [`SKILL.md`](skills/project-orchestrator/SKILL.md) · [Evaluation](skills/project-orchestrator/references/evaluation.md) · [Sources](skills/project-orchestrator/references/sources.md) · [Templates](skills/project-orchestrator/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/agent-skills/#skill/project-orchestrator)
+  - Install: `cp -r corekit/skills/project-orchestrator my-project/.agents/skills/`
+  - Links: [`SKILL.md`](skills/project-orchestrator/SKILL.md) · [Evaluation](skills/project-orchestrator/references/evaluation.md) · [Sources](skills/project-orchestrator/references/sources.md) · [Templates](skills/project-orchestrator/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/corekit/studio/#skill/project-orchestrator)
 
 - **Vibe Coding** (`v1.0.0 · core`) - Use for AI-assisted software development, including new projects, feature implementation, bug fixes, refactoring, code review, testing, security audits, and release preparation. Follow a plan-first, scope-controlled, evidence-driven workflow that preserves existing functionality, uses safe Git checkpoints, maintains project context, and verifies changes before declaring completion.
-  - Install: `cp -r agent-skills/skills/vibe-coding my-project/.agents/skills/`
-  - Links: [`SKILL.md`](skills/vibe-coding/SKILL.md) · [Open in Studio ↗](https://harshmakwana17.github.io/agent-skills/#skill/vibe-coding)
+  - Install: `cp -r corekit/skills/vibe-coding my-project/.agents/skills/`
+  - Links: [`SKILL.md`](skills/vibe-coding/SKILL.md) · [Open in Studio ↗](https://harshmakwana17.github.io/corekit/studio/#skill/vibe-coding)
 
-- **Skill Creator** (`v1.0.0 · 6 refs`) - Create, review, improve, package and validate reusable Agent Skills with portable SKILL.md instructions, references, templates and behavioral tests. Use when authoring or updating a skill library, designing activation descriptions or testing agent skill quality. Not for executing the underlying task or rewriting approved skills without permission.
-  - Install: `cp -r agent-skills/skills/skill-creator my-project/.agents/skills/`
-  - Links: [`SKILL.md`](skills/skill-creator/SKILL.md) · [Evaluation](skills/skill-creator/references/evaluation.md) · [Sources](skills/skill-creator/references/sources.md) · [Templates](skills/skill-creator/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/agent-skills/#skill/skill-creator)
+- **Skill Creator** (`v1.0.0 · 6 refs`) - Create, review, improve, package and validate reusable skills with portable SKILL.md instructions, references, templates and behavioral tests. Use when authoring or updating a skill library, designing activation descriptions or testing skill quality. Not for executing the underlying task or rewriting approved skills without permission.
+  - Install: `cp -r corekit/skills/skill-creator my-project/.agents/skills/`
+  - Links: [`SKILL.md`](skills/skill-creator/SKILL.md) · [Evaluation](skills/skill-creator/references/evaluation.md) · [Sources](skills/skill-creator/references/sources.md) · [Templates](skills/skill-creator/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/corekit/studio/#skill/skill-creator)
 
 - **Prompt Engineering** (`v1.0.0 · 5 refs`) - Design, rewrite, optimize, audit, test, and version prompts for AI assistants, coding agents, APIs, RAG, structured outputs, and tool-using workflows. Use when asked for a prompt, system instructions, reusable templates, prompt reliability, injection defense, evaluation, or model configuration; preserve intent, scope, and authorization.
-  - Install: `cp -r agent-skills/skills/prompt-engineering my-project/.agents/skills/`
-  - Links: [`SKILL.md`](skills/prompt-engineering/SKILL.md) · [Evaluation](skills/prompt-engineering/references/evaluation-and-security.md) · [Sources](skills/prompt-engineering/references/sources.md) · [Templates](skills/prompt-engineering/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/agent-skills/#skill/prompt-engineering)
+  - Install: `cp -r corekit/skills/prompt-engineering my-project/.agents/skills/`
+  - Links: [`SKILL.md`](skills/prompt-engineering/SKILL.md) · [Evaluation](skills/prompt-engineering/references/evaluation-and-security.md) · [Sources](skills/prompt-engineering/references/sources.md) · [Templates](skills/prompt-engineering/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/corekit/studio/#skill/prompt-engineering)
 
 - **Context Engineering** (`v1.0.0 · 7 refs`) - Assemble, select, maintain, retrieve, compress, isolate, and verify context for AI assistants and coding agents. Use for repository onboarding, project memory, long sessions, handoffs, context audits, RAG, tool context, conflicting documentation, or context-window optimization. Preserve approved requirements and access boundaries; never invent memory or authorization.
-  - Install: `cp -r agent-skills/skills/context-engineering my-project/.agents/skills/`
-  - Links: [`SKILL.md`](skills/context-engineering/SKILL.md) · [Evaluation](skills/context-engineering/references/evaluation-and-security.md) · [Sources](skills/context-engineering/references/sources.md) · [Templates](skills/context-engineering/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/agent-skills/#skill/context-engineering)
+  - Install: `cp -r corekit/skills/context-engineering my-project/.agents/skills/`
+  - Links: [`SKILL.md`](skills/context-engineering/SKILL.md) · [Evaluation](skills/context-engineering/references/evaluation-and-security.md) · [Sources](skills/context-engineering/references/sources.md) · [Templates](skills/context-engineering/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/corekit/studio/#skill/context-engineering)
 
 - **Agent Engineering** (`v1.0.0 · 8 refs`) - Design, orchestrate, audit, debug, and evaluate AI agents, tool calling, MCP integrations, subagents, multi-agent workflows, and bounded automation. Use for agent architecture, execution controls, handoffs, permissions, or reliability. Do not use for ordinary prompt drafting, context-only tasks, or routine coding without agent orchestration.
-  - Install: `cp -r agent-skills/skills/agent-engineering my-project/.agents/skills/`
-  - Links: [`SKILL.md`](skills/agent-engineering/SKILL.md) · [Evaluation](skills/agent-engineering/references/evaluation-and-operations.md) · [Sources](skills/agent-engineering/references/sources.md) · [Templates](skills/agent-engineering/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/agent-skills/#skill/agent-engineering)
+  - Install: `cp -r corekit/skills/agent-engineering my-project/.agents/skills/`
+  - Links: [`SKILL.md`](skills/agent-engineering/SKILL.md) · [Evaluation](skills/agent-engineering/references/evaluation-and-operations.md) · [Sources](skills/agent-engineering/references/sources.md) · [Templates](skills/agent-engineering/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/corekit/studio/#skill/agent-engineering)
 
 - **AI Research** (`v1.0.0 · 6 refs`) - Plan, conduct, verify, compare and synthesize evidence using authorized documents, web search and technical sources. Use for technical research, market analysis, literature reviews, fact-checking, source audits and evidence-based recommendations. Not for ordinary code implementation or unsupported live monitoring.
-  - Install: `cp -r agent-skills/skills/ai-research my-project/.agents/skills/`
-  - Links: [`SKILL.md`](skills/ai-research/SKILL.md) · [Evaluation](skills/ai-research/references/evaluation.md) · [Sources](skills/ai-research/references/sources.md) · [Templates](skills/ai-research/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/agent-skills/#skill/ai-research)
+  - Install: `cp -r corekit/skills/ai-research my-project/.agents/skills/`
+  - Links: [`SKILL.md`](skills/ai-research/SKILL.md) · [Evaluation](skills/ai-research/references/evaluation.md) · [Sources](skills/ai-research/references/sources.md) · [Templates](skills/ai-research/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/corekit/studio/#skill/ai-research)
 
 </details>
 
@@ -226,44 +239,44 @@ Click any animated card below to open its canonical `SKILL.md`, expand any domai
 <summary><strong>[ INSPECT &amp; INSTALL ]</strong> Domain 02 CLI commands, full specs &amp; reference links (10 skills)</summary>
 
 - **Product Management** (`v1.0.0 · 31 refs`) - Discover and validate product ideas, define strategy, PRDs, MVP scope, requirements, prioritization, roadmaps, pricing, SaaS and AI product rules, analytics, experiments, feedback and launch readiness. Use for product planning and evidence-based decisions; default to read-only research and drafting, protect existing features, and require explicit scope and implementation approval before changes.
-  - Install: `cp -r agent-skills/skills/product-management my-project/.agents/skills/`
-  - Links: [`SKILL.md`](skills/product-management/SKILL.md) · [Evaluation](skills/product-management/references/evaluation.md) · [Sources](skills/product-management/references/sources.md) · [Templates](skills/product-management/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/agent-skills/#skill/product-management)
+  - Install: `cp -r corekit/skills/product-management my-project/.agents/skills/`
+  - Links: [`SKILL.md`](skills/product-management/SKILL.md) · [Evaluation](skills/product-management/references/evaluation.md) · [Sources](skills/product-management/references/sources.md) · [Templates](skills/product-management/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/corekit/studio/#skill/product-management)
 
 - **System Design** (`v1.0.0 · 8 refs`) - Design, compare, review and evolve software architectures for web apps, SaaS, APIs, databases and distributed systems. Use for functional and nonfunctional requirements, capacity estimates, architecture diagrams, data models, API boundaries, reliability, scalability and design trade-offs. Not for direct implementation or unapproved infrastructure changes.
-  - Install: `cp -r agent-skills/skills/system-design my-project/.agents/skills/`
-  - Links: [`SKILL.md`](skills/system-design/SKILL.md) · [Evaluation](skills/system-design/references/evaluation.md) · [Sources](skills/system-design/references/sources.md) · [Templates](skills/system-design/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/agent-skills/#skill/system-design)
+  - Install: `cp -r corekit/skills/system-design my-project/.agents/skills/`
+  - Links: [`SKILL.md`](skills/system-design/SKILL.md) · [Evaluation](skills/system-design/references/evaluation.md) · [Sources](skills/system-design/references/sources.md) · [Templates](skills/system-design/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/corekit/studio/#skill/system-design)
 
 - **SaaS Development** (`v1.0.0 · 59 refs`) - Plan, architect, implement and verify SaaS applications using documentation-first, scope-controlled workflows. Use for SaaS product discovery, full-stack development, tenant isolation, identity, billing, subscriptions, entitlements, AI features, API integrations, SEO, security, testing, release readiness and maintenance. Preserve existing approved behavior, enforce server-side trust boundaries and obtain explicit authorization for material changes, financial operations, Git and releases.
-  - Install: `cp -r agent-skills/skills/saas-development my-project/.agents/skills/`
-  - Links: [`SKILL.md`](skills/saas-development/SKILL.md) · [Evaluation](skills/saas-development/references/evaluation.md) · [Sources](skills/saas-development/references/sources.md) · [Templates](skills/saas-development/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/agent-skills/#skill/saas-development)
+  - Install: `cp -r corekit/skills/saas-development my-project/.agents/skills/`
+  - Links: [`SKILL.md`](skills/saas-development/SKILL.md) · [Evaluation](skills/saas-development/references/evaluation.md) · [Sources](skills/saas-development/references/sources.md) · [Templates](skills/saas-development/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/corekit/studio/#skill/saas-development)
 
 - **Full Stack Development** (`v1.0.0 · 13 refs`) - Lead end-to-end web application and SaaS feature delivery across frontend, backend, API, database, authentication, integrations and deployment readiness. Use for cross-layer architecture, vertical slices, full-stack implementation, integration debugging, contract alignment, secure data flows and end-to-end verification. Requires documentation-first approval and user-approved stack; delegates specialist concerns to relevant installed skills without duplicating their rules.
-  - Install: `cp -r agent-skills/skills/full-stack-development my-project/.agents/skills/`
-  - Links: [`SKILL.md`](skills/full-stack-development/SKILL.md) · [Evaluation](skills/full-stack-development/references/evaluation.md) · [Sources](skills/full-stack-development/references/sources.md) · [Templates](skills/full-stack-development/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/agent-skills/#skill/full-stack-development)
+  - Install: `cp -r corekit/skills/full-stack-development my-project/.agents/skills/`
+  - Links: [`SKILL.md`](skills/full-stack-development/SKILL.md) · [Evaluation](skills/full-stack-development/references/evaluation.md) · [Sources](skills/full-stack-development/references/sources.md) · [Templates](skills/full-stack-development/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/corekit/studio/#skill/full-stack-development)
 
 - **Frontend Development** (`v1.0.0 · 11 refs`) - Implement approved original, responsive, accessible web interfaces as a senior frontend engineer. Use for frontend architecture, design-to-code, components, CSS and JavaScript or TypeScript stack discovery, forms, state, routing, API integration, smooth FAQ, navigation and sidebar transitions, debugging, testing and frontend handoff. Requires documentation-first approvals; never select an unapproved stack or create generic AI-looking UI.
-  - Install: `cp -r agent-skills/skills/frontend-development my-project/.agents/skills/`
-  - Links: [`SKILL.md`](skills/frontend-development/SKILL.md) · [Evaluation](skills/frontend-development/references/evaluation.md) · [Sources](skills/frontend-development/references/sources.md) · [Templates](skills/frontend-development/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/agent-skills/#skill/frontend-development)
+  - Install: `cp -r corekit/skills/frontend-development my-project/.agents/skills/`
+  - Links: [`SKILL.md`](skills/frontend-development/SKILL.md) · [Evaluation](skills/frontend-development/references/evaluation.md) · [Sources](skills/frontend-development/references/sources.md) · [Templates](skills/frontend-development/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/corekit/studio/#skill/frontend-development)
 
 - **Backend Development** (`v1.0.0 · 13 refs`) - Design, implement, integrate, secure, debug and verify approved server-side features as a senior backend engineer. Use for backend stack discovery, business logic, modular services, database transactions, APIs, middleware, background jobs, realtime, storage, SaaS billing, reliability and backend testing. Requires documentation-first approval and server-side authorization; never choose an unapproved stack or modify live data without authorization.
-  - Install: `cp -r agent-skills/skills/backend-development my-project/.agents/skills/`
-  - Links: [`SKILL.md`](skills/backend-development/SKILL.md) · [Evaluation](skills/backend-development/references/evaluation.md) · [Sources](skills/backend-development/references/sources.md) · [Templates](skills/backend-development/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/agent-skills/#skill/backend-development)
+  - Install: `cp -r corekit/skills/backend-development my-project/.agents/skills/`
+  - Links: [`SKILL.md`](skills/backend-development/SKILL.md) · [Evaluation](skills/backend-development/references/evaluation.md) · [Sources](skills/backend-development/references/sources.md) · [Templates](skills/backend-development/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/corekit/studio/#skill/backend-development)
 
 - **API Development** (`v1.0.0 · 13 refs`) - Design, implement, integrate, secure, debug and verify approved APIs and service contracts, including REST, OpenAPI, GraphQL, RPC, WebSocket, SSE, webhooks, pagination, validation, authorization, versioning and reliability. Use for frontend-backend contracts, public or internal APIs, provider integrations and API compatibility testing. Requires proactive requirements discovery, documentation-first approval and least-privilege execution.
-  - Install: `cp -r agent-skills/skills/api-development my-project/.agents/skills/`
-  - Links: [`SKILL.md`](skills/api-development/SKILL.md) · [Evaluation](skills/api-development/references/evaluation.md) · [Sources](skills/api-development/references/sources.md) · [Templates](skills/api-development/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/agent-skills/#skill/api-development)
+  - Install: `cp -r corekit/skills/api-development my-project/.agents/skills/`
+  - Links: [`SKILL.md`](skills/api-development/SKILL.md) · [Evaluation](skills/api-development/references/evaluation.md) · [Sources](skills/api-development/references/sources.md) · [Templates](skills/api-development/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/corekit/studio/#skill/api-development)
 
 - **Database Engineering** (`v1.0.0 · 13 refs`) - Design, implement, review and optimize approved database schemas, relational and document models, indexes, transactions, migrations, data access policies, tenancy, backup and recovery. Use for PostgreSQL, MySQL, SQLite, MongoDB, Supabase, Firebase and other approved data engines, ORM integration, query debugging and data integrity verification. Requires proactive requirements discovery, documentation-first approval, least privilege and environment-safe execution.
-  - Install: `cp -r agent-skills/skills/database-engineering my-project/.agents/skills/`
-  - Links: [`SKILL.md`](skills/database-engineering/SKILL.md) · [Evaluation](skills/database-engineering/references/evaluation.md) · [Sources](skills/database-engineering/references/sources.md) · [Templates](skills/database-engineering/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/agent-skills/#skill/database-engineering)
+  - Install: `cp -r corekit/skills/database-engineering my-project/.agents/skills/`
+  - Links: [`SKILL.md`](skills/database-engineering/SKILL.md) · [Evaluation](skills/database-engineering/references/evaluation.md) · [Sources](skills/database-engineering/references/sources.md) · [Templates](skills/database-engineering/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/corekit/studio/#skill/database-engineering)
 
 - **Authentication &amp; Authorization** (`v1.0.0 · 16 refs`) - Design, implement, integrate, audit and test approved identity and access systems for websites, APIs, dashboards and SaaS products. Use for registration, login, recovery, OAuth/OIDC, passkeys, MFA, sessions, RBAC, resource permissions, tenant isolation, account administration and subscription entitlements. Preserve existing providers and require documented user decisions, server-side authorization and real security verification before claiming completion.
-  - Install: `cp -r agent-skills/skills/authentication-authorization my-project/.agents/skills/`
-  - Links: [`SKILL.md`](skills/authentication-authorization/SKILL.md) · [Evaluation](skills/authentication-authorization/references/evaluation.md) · [Sources](skills/authentication-authorization/references/sources.md) · [Templates](skills/authentication-authorization/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/agent-skills/#skill/authentication-authorization)
+  - Install: `cp -r corekit/skills/authentication-authorization my-project/.agents/skills/`
+  - Links: [`SKILL.md`](skills/authentication-authorization/SKILL.md) · [Evaluation](skills/authentication-authorization/references/evaluation.md) · [Sources](skills/authentication-authorization/references/sources.md) · [Templates](skills/authentication-authorization/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/corekit/studio/#skill/authentication-authorization)
 
 - **Third-Party Integration** (`v1.0.0 · 17 refs`) - Design, implement, secure, debug and verify approved external service integrations for websites, SaaS and applications, including payments, AI APIs, email, messaging, storage, analytics, CRM, automation, search, CMS, realtime and webhooks. Use for provider selection, adapter architecture, credential handling, cost controls, reliability, migration and sandbox verification. Requires documentation-first approval, explicit external-action authorization and evidence-backed testing.
-  - Install: `cp -r agent-skills/skills/third-party-integration my-project/.agents/skills/`
-  - Links: [`SKILL.md`](skills/third-party-integration/SKILL.md) · [Evaluation](skills/third-party-integration/references/evaluation.md) · [Sources](skills/third-party-integration/references/sources.md) · [Templates](skills/third-party-integration/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/agent-skills/#skill/third-party-integration)
+  - Install: `cp -r corekit/skills/third-party-integration my-project/.agents/skills/`
+  - Links: [`SKILL.md`](skills/third-party-integration/SKILL.md) · [Evaluation](skills/third-party-integration/references/evaluation.md) · [Sources](skills/third-party-integration/references/sources.md) · [Templates](skills/third-party-integration/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/corekit/studio/#skill/third-party-integration)
 
 </details>
 
@@ -290,36 +303,36 @@ Click any animated card below to open its canonical `SKILL.md`, expand any domai
 <summary><strong>[ INSPECT &amp; INSTALL ]</strong> Domain 03 CLI commands, full specs &amp; reference links (8 skills)</summary>
 
 - **UI/UX Design** (`v1.0.0 · 8 refs`) - Design and review user-centered interfaces for websites, Webflow sites, SaaS, dashboards, ecommerce and apps. Use for UX discovery, information architecture, user journeys, wireframes, visual direction, responsive layouts, interaction states, accessible design, usability testing and developer handoff. Follow project-orchestrator documentation and approval gates; do not implement application code in planning or invent brand or user requirements.
-  - Install: `cp -r agent-skills/skills/ui-ux-design my-project/.agents/skills/`
-  - Links: [`SKILL.md`](skills/ui-ux-design/SKILL.md) · [Evaluation](skills/ui-ux-design/references/evaluation.md) · [Sources](skills/ui-ux-design/references/sources.md) · [Templates](skills/ui-ux-design/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/agent-skills/#skill/ui-ux-design)
+  - Install: `cp -r corekit/skills/ui-ux-design my-project/.agents/skills/`
+  - Links: [`SKILL.md`](skills/ui-ux-design/SKILL.md) · [Evaluation](skills/ui-ux-design/references/evaluation.md) · [Sources](skills/ui-ux-design/references/sources.md) · [Templates](skills/ui-ux-design/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/corekit/studio/#skill/ui-ux-design)
 
 - **Brand Identity** (`v1.0.0 · 8 refs`) - Discover, design, audit and govern original brand identities for businesses, products, agencies and digital experiences. Use for positioning, naming, brand personality, logo concepts, palettes, typography, visual language, brand kits, asset specifications, usage guidelines and rebranding. Ask for missing decisions, preserve approved branding and follow Project Orchestrator documentation and approval gates. Not UI screen design, software architecture or component implementation.
-  - Install: `cp -r agent-skills/skills/brand-identity my-project/.agents/skills/`
-  - Links: [`SKILL.md`](skills/brand-identity/SKILL.md) · [Evaluation](skills/brand-identity/references/evaluation.md) · [Sources](skills/brand-identity/references/sources.md) · [Templates](skills/brand-identity/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/agent-skills/#skill/brand-identity)
+  - Install: `cp -r corekit/skills/brand-identity my-project/.agents/skills/`
+  - Links: [`SKILL.md`](skills/brand-identity/SKILL.md) · [Evaluation](skills/brand-identity/references/evaluation.md) · [Sources](skills/brand-identity/references/sources.md) · [Templates](skills/brand-identity/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/corekit/studio/#skill/brand-identity)
 
 - **Design System** (`v1.0.0 · 9 refs`) - Design, audit and evolve reusable UI design systems for websites, Webflow, SaaS and applications. Use for design tokens, color roles, typography, spacing, responsive foundations, component contracts, variants, themes, accessibility, platform mappings and design-to-code consistency. Ask for missing inputs and follow project-orchestrator documentation and approval gates before implementation. Not software system architecture or brand identity creation.
-  - Install: `cp -r agent-skills/skills/design-system my-project/.agents/skills/`
-  - Links: [`SKILL.md`](skills/design-system/SKILL.md) · [Evaluation](skills/design-system/references/evaluation.md) · [Sources](skills/design-system/references/sources.md) · [Templates](skills/design-system/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/agent-skills/#skill/design-system)
+  - Install: `cp -r corekit/skills/design-system my-project/.agents/skills/`
+  - Links: [`SKILL.md`](skills/design-system/SKILL.md) · [Evaluation](skills/design-system/references/evaluation.md) · [Sources](skills/design-system/references/sources.md) · [Templates](skills/design-system/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/corekit/studio/#skill/design-system)
 
 - **Responsive Design** (`v1.0.0 · 9 refs`) - Plan, specify, audit and implement responsive web layouts across viewport sizes, containers, input modes and browsers. Use for mobile-first or existing desktop-first layouts, fluid typography and spacing, CSS Grid, Flexbox, media and container queries, responsive media, Webflow breakpoints, overflow, touch and device testing. Ask for missing requirements, update canonical project Markdown and respect project-orchestrator approval gates before implementation. Not a substitute for brand, UX, design system or frontend engineering skills.
-  - Install: `cp -r agent-skills/skills/responsive-design my-project/.agents/skills/`
-  - Links: [`SKILL.md`](skills/responsive-design/SKILL.md) · [Evaluation](skills/responsive-design/references/evaluation.md) · [Sources](skills/responsive-design/references/sources.md) · [Templates](skills/responsive-design/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/agent-skills/#skill/responsive-design)
+  - Install: `cp -r corekit/skills/responsive-design my-project/.agents/skills/`
+  - Links: [`SKILL.md`](skills/responsive-design/SKILL.md) · [Evaluation](skills/responsive-design/references/evaluation.md) · [Sources](skills/responsive-design/references/sources.md) · [Templates](skills/responsive-design/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/corekit/studio/#skill/responsive-design)
 
 - **Client-First Development** (`v1.0.0 · 11 refs`) - Apply a user-approved Client-First-inspired naming methodology to React, Next.js and other web frontends with Tailwind CSS, plain CSS, SCSS or CSS Modules. Use for naming discovery, semantic class architecture, project-specific Style Guide first, reusable components, variants, token mapping, audits and approved migrations. Ask CSS technology and naming separately; do not impose Client-First when another methodology is selected. No Webflow MCP required. Respect documentation and Style Guide approval gates.
-  - Install: `cp -r agent-skills/skills/client-first-development my-project/.agents/skills/`
-  - Links: [`SKILL.md`](skills/client-first-development/SKILL.md) · [Evaluation](skills/client-first-development/references/evaluation.md) · [Sources](skills/client-first-development/references/sources.md) · [Templates](skills/client-first-development/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/agent-skills/#skill/client-first-development)
+  - Install: `cp -r corekit/skills/client-first-development my-project/.agents/skills/`
+  - Links: [`SKILL.md`](skills/client-first-development/SKILL.md) · [Evaluation](skills/client-first-development/references/evaluation.md) · [Sources](skills/client-first-development/references/sources.md) · [Templates](skills/client-first-development/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/corekit/studio/#skill/client-first-development)
 
 - **Webflow Development** (`v1.2.0 · 11 refs`) - Build, convert, audit or repair editable Webflow Designer sites using Finsweet Client-First. Use for pixel-matched HTML/CSS/JS to Webflow migration, native elements, mandatory Style Guide setup, heading and button classes, responsive rem and clamp(), Webflow components, props, hierarchical slots, CMS, native Sliders, Swiper and Splide carousels on native Div Blocks and Interactions with GSAP. Includes Hinglish requests such as “Webflow me same banao” and “hierarchical component se banao”. For standalone React or CSS naming without Webflow use the relevant frontend skill.
-  - Install: `cp -r agent-skills/skills/webflow-development my-project/.agents/skills/`
-  - Links: [`SKILL.md`](skills/webflow-development/SKILL.md) · [Evaluation](skills/webflow-development/references/evaluation.md) · [Sources](skills/webflow-development/references/sources.md) · [Templates](skills/webflow-development/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/agent-skills/#skill/webflow-development)
+  - Install: `cp -r corekit/skills/webflow-development my-project/.agents/skills/`
+  - Links: [`SKILL.md`](skills/webflow-development/SKILL.md) · [Evaluation](skills/webflow-development/references/evaluation.md) · [Sources](skills/webflow-development/references/sources.md) · [Templates](skills/webflow-development/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/corekit/studio/#skill/webflow-development)
 
 - **GSAP &amp; Motion Animation** (`v1.0.0 · 10 refs`) - Act as a senior frontend animator and motion engineer for premium web experiences. Use for GSAP, SplitText masked line and word reveals, smooth heading staggers, timelines, ScrollTrigger, Lenis, Motion for React, image reveals, hover interactions, SVG motion, page transitions and animation debugging. Discover missing motion requirements, maintain canonical Markdown specifications, respect project-orchestrator approval gates, implement scoped responsive animations and verify accessibility, cleanup and real performance. Not a substitute for full frontend, brand or 3D engineering.
-  - Install: `cp -r agent-skills/skills/gsap-motion-animation my-project/.agents/skills/`
-  - Links: [`SKILL.md`](skills/gsap-motion-animation/SKILL.md) · [Evaluation](skills/gsap-motion-animation/references/evaluation.md) · [Sources](skills/gsap-motion-animation/references/sources.md) · [Templates](skills/gsap-motion-animation/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/agent-skills/#skill/gsap-motion-animation)
+  - Install: `cp -r corekit/skills/gsap-motion-animation my-project/.agents/skills/`
+  - Links: [`SKILL.md`](skills/gsap-motion-animation/SKILL.md) · [Evaluation](skills/gsap-motion-animation/references/evaluation.md) · [Sources](skills/gsap-motion-animation/references/sources.md) · [Templates](skills/gsap-motion-animation/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/corekit/studio/#skill/gsap-motion-animation)
 
 - **Three.js &amp; 3D Development** (`v1.0.0 · 11 refs`) - Act as a senior 3D creative developer, real-time 3D artist and motion engineer for premium interactive web experiences. Use for Three.js, React Three Fiber, Drei, procedural geometry, SVG logo extrusion, Blender/glTF model pipelines, PBR materials, lighting, GLSL/TSL shaders, particles, camera choreography, GSAP scroll-driven scenes, responsive WebGL/WebGPU and GPU performance debugging. Discover missing requirements, maintain canonical project documentation, respect project-orchestrator approval gates and deliver accessible, optimized 3D experiences with verified evidence. Not a general frontend, branding or offline VFX replacement.
-  - Install: `cp -r agent-skills/skills/threejs-3d-development my-project/.agents/skills/`
-  - Links: [`SKILL.md`](skills/threejs-3d-development/SKILL.md) · [Evaluation](skills/threejs-3d-development/references/evaluation.md) · [Sources](skills/threejs-3d-development/references/sources.md) · [Templates](skills/threejs-3d-development/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/agent-skills/#skill/threejs-3d-development)
+  - Install: `cp -r corekit/skills/threejs-3d-development my-project/.agents/skills/`
+  - Links: [`SKILL.md`](skills/threejs-3d-development/SKILL.md) · [Evaluation](skills/threejs-3d-development/references/evaluation.md) · [Sources](skills/threejs-3d-development/references/sources.md) · [Templates](skills/threejs-3d-development/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/corekit/studio/#skill/threejs-3d-development)
 
 </details>
 
@@ -347,40 +360,40 @@ Click any animated card below to open its canonical `SKILL.md`, expand any domai
 <summary><strong>[ INSPECT &amp; INSTALL ]</strong> Domain 04 CLI commands, full specs &amp; reference links (9 skills)</summary>
 
 - **Code Review** (`v1.0.0 · 18 refs`) - Review application code, Git diffs, pull requests, files and architecture as a senior code reviewer. Identify evidence-backed correctness, security, maintainability, performance, accessibility, testing, documentation and regression risks across frontend, backend, APIs, databases and animations. Use for read-only reviews, prioritized findings, approved remediation planning and verification; never modify code or publish review actions without authorization.
-  - Install: `cp -r agent-skills/skills/code-review my-project/.agents/skills/`
-  - Links: [`SKILL.md`](skills/code-review/SKILL.md) · [Evaluation](skills/code-review/references/evaluation.md) · [Sources](skills/code-review/references/sources.md) · [Templates](skills/code-review/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/agent-skills/#skill/code-review)
+  - Install: `cp -r corekit/skills/code-review my-project/.agents/skills/`
+  - Links: [`SKILL.md`](skills/code-review/SKILL.md) · [Evaluation](skills/code-review/references/evaluation.md) · [Sources](skills/code-review/references/sources.md) · [Templates](skills/code-review/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/corekit/studio/#skill/code-review)
 
 - **Debugging** (`v1.0.0 · 18 refs`) - Diagnose, reproduce, isolate and resolve software bugs using evidence-driven root cause analysis. Use for frontend, React, Next.js, CSS, GSAP, Three.js, backend, API, database, authentication, payments, integrations, build, deployment and regression debugging. Preserve existing behavior and user work, bound investigation attempts, require scoped approval before fixes, and verify real outcomes without inventing evidence or bypassing security.
-  - Install: `cp -r agent-skills/skills/debugging my-project/.agents/skills/`
-  - Links: [`SKILL.md`](skills/debugging/SKILL.md) · [Evaluation](skills/debugging/references/evaluation.md) · [Sources](skills/debugging/references/sources.md) · [Templates](skills/debugging/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/agent-skills/#skill/debugging)
+  - Install: `cp -r corekit/skills/debugging my-project/.agents/skills/`
+  - Links: [`SKILL.md`](skills/debugging/SKILL.md) · [Evaluation](skills/debugging/references/evaluation.md) · [Sources](skills/debugging/references/sources.md) · [Templates](skills/debugging/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/corekit/studio/#skill/debugging)
 
 - **Refactoring** (`v1.0.0 · 19 refs`) - Refactor approved software code and architecture without changing observable behavior. Use for clean code, duplicate components, React, Next.js, CSS, Tailwind, Client-First, design tokens, JavaScript, TypeScript, GSAP, Three.js, backend services, APIs, data access, dependencies and module organization. Establish baseline evidence, require scoped approval, preserve UI, motion, security and contracts, apply incremental changes and verify regressions before claiming completion.
-  - Install: `cp -r agent-skills/skills/refactoring my-project/.agents/skills/`
-  - Links: [`SKILL.md`](skills/refactoring/SKILL.md) · [Evaluation](skills/refactoring/references/evaluation.md) · [Sources](skills/refactoring/references/sources.md) · [Templates](skills/refactoring/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/agent-skills/#skill/refactoring)
+  - Install: `cp -r corekit/skills/refactoring my-project/.agents/skills/`
+  - Links: [`SKILL.md`](skills/refactoring/SKILL.md) · [Evaluation](skills/refactoring/references/evaluation.md) · [Sources](skills/refactoring/references/sources.md) · [Templates](skills/refactoring/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/corekit/studio/#skill/refactoring)
 
 - **Software Testing** (`v1.0.0 · 22 refs`) - Plan, implement and execute evidence-based software QA for websites, applications and SaaS. Use for unit, integration, component, API, database, browser, E2E, visual, responsive, motion, accessibility, performance, regression and acceptance testing. Select project-compatible tools, isolate test data, protect existing behavior, report actual results and obtain approval before changing application code, adding dependencies or running risky tests.
-  - Install: `cp -r agent-skills/skills/software-testing my-project/.agents/skills/`
-  - Links: [`SKILL.md`](skills/software-testing/SKILL.md) · [Evaluation](skills/software-testing/references/evaluation.md) · [Sources](skills/software-testing/references/sources.md) · [Templates](skills/software-testing/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/agent-skills/#skill/software-testing)
+  - Install: `cp -r corekit/skills/software-testing my-project/.agents/skills/`
+  - Links: [`SKILL.md`](skills/software-testing/SKILL.md) · [Evaluation](skills/software-testing/references/evaluation.md) · [Sources](skills/software-testing/references/sources.md) · [Templates](skills/software-testing/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/corekit/studio/#skill/software-testing)
 
 - **Security Audit** (`v1.0.0 · 25 refs`) - Perform authorized defensive security audits of websites, APIs, SaaS, cloud deployments and AI agents. Review threat models, application controls, authentication, authorization, tenant isolation, payments, secrets, dependencies, privacy and infrastructure. Produce evidence-based prioritized findings, plan approved remediation and verify security regressions without exposing secrets, modifying code by default or testing unauthorized systems.
-  - Install: `cp -r agent-skills/skills/security-audit my-project/.agents/skills/`
-  - Links: [`SKILL.md`](skills/security-audit/SKILL.md) · [Evaluation](skills/security-audit/references/evaluation.md) · [Sources](skills/security-audit/references/sources.md) · [Templates](skills/security-audit/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/agent-skills/#skill/security-audit)
+  - Install: `cp -r corekit/skills/security-audit my-project/.agents/skills/`
+  - Links: [`SKILL.md`](skills/security-audit/SKILL.md) · [Evaluation](skills/security-audit/references/evaluation.md) · [Sources](skills/security-audit/references/sources.md) · [Templates](skills/security-audit/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/corekit/studio/#skill/security-audit)
 
 - **Accessibility Audit** (`v1.0.0 · 25 refs`) - Audit and improve accessibility of websites, SaaS applications and interactive experiences using WCAG 2.2, semantic HTML, keyboard and screen reader testing, contrast, focus, forms, responsive reflow, ARIA, GSAP, Lenis and Three.js accessibility. Produce evidence-based findings, obtain approval for design-compatible remediation and verify accessibility and functionality without claiming untested conformance.
-  - Install: `cp -r agent-skills/skills/accessibility-audit my-project/.agents/skills/`
-  - Links: [`SKILL.md`](skills/accessibility-audit/SKILL.md) · [Evaluation](skills/accessibility-audit/references/evaluation.md) · [Sources](skills/accessibility-audit/references/sources.md) · [Templates](skills/accessibility-audit/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/agent-skills/#skill/accessibility-audit)
+  - Install: `cp -r corekit/skills/accessibility-audit my-project/.agents/skills/`
+  - Links: [`SKILL.md`](skills/accessibility-audit/SKILL.md) · [Evaluation](skills/accessibility-audit/references/evaluation.md) · [Sources](skills/accessibility-audit/references/sources.md) · [Templates](skills/accessibility-audit/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/corekit/studio/#skill/accessibility-audit)
 
 - **Performance Optimization** (`v1.0.0 · 24 refs`) - Measure and improve website, SaaS and software performance using reproducible benchmarks, Core Web Vitals, browser and React profiling, asset and bundle analysis, GSAP, Lenis and Three.js optimization, backend, API, database and caching analysis. Produce evidence-based findings, obtain approval for targeted changes and verify performance and functional regressions while preserving approved design, animations, security, SEO and behavior.
-  - Install: `cp -r agent-skills/skills/performance-optimization my-project/.agents/skills/`
-  - Links: [`SKILL.md`](skills/performance-optimization/SKILL.md) · [Evaluation](skills/performance-optimization/references/evaluation.md) · [Sources](skills/performance-optimization/references/sources.md) · [Templates](skills/performance-optimization/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/agent-skills/#skill/performance-optimization)
+  - Install: `cp -r corekit/skills/performance-optimization my-project/.agents/skills/`
+  - Links: [`SKILL.md`](skills/performance-optimization/SKILL.md) · [Evaluation](skills/performance-optimization/references/evaluation.md) · [Sources](skills/performance-optimization/references/sources.md) · [Templates](skills/performance-optimization/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/corekit/studio/#skill/performance-optimization)
 
 - **Git &amp; GitHub** (`v1.0.0 · 13 refs`) - Manage Git and GitHub safely for documentation-driven software projects. Use for repository discovery, branches and worktrees, commit review, pull requests, merge conflicts, recovery, repository security, hooks, CI/CD planning, versioning and releases. Preserve existing work, inspect actual destination refs and require separate explicit authorization for commit, push, merge, settings changes, destructive operations and deployment. No GitHub MCP required; use available authorized local Git, CLI or connector tools. Do not install automation automatically.
-  - Install: `cp -r agent-skills/skills/git-github my-project/.agents/skills/`
-  - Links: [`SKILL.md`](skills/git-github/SKILL.md) · [Evaluation](skills/git-github/references/evaluation.md) · [Sources](skills/git-github/references/sources.md) · [Templates](skills/git-github/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/agent-skills/#skill/git-github)
+  - Install: `cp -r corekit/skills/git-github my-project/.agents/skills/`
+  - Links: [`SKILL.md`](skills/git-github/SKILL.md) · [Evaluation](skills/git-github/references/evaluation.md) · [Sources](skills/git-github/references/sources.md) · [Templates](skills/git-github/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/corekit/studio/#skill/git-github)
 
 - **Deployment &amp; DevOps** (`v1.0.0 · 31 refs`) - Plan, audit and safely release applications across hosting, CI/CD, cloud, containers, DNS, environment variables, database migrations, observability and recovery. Use for deployment troubleshooting, preview/staging, Vercel Hybrid React SSG, Webflow publishing, DevSecOps, rollback, infrastructure and reliability. Default to read-only; preserve design, functionality, SEO, data, email and security. Obtain explicit scoped authorization for mutations and verify actual outcomes.
-  - Install: `cp -r agent-skills/skills/deployment-devops my-project/.agents/skills/`
-  - Links: [`SKILL.md`](skills/deployment-devops/SKILL.md) · [Evaluation](skills/deployment-devops/references/evaluation.md) · [Sources](skills/deployment-devops/references/sources.md) · [Templates](skills/deployment-devops/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/agent-skills/#skill/deployment-devops)
+  - Install: `cp -r corekit/skills/deployment-devops my-project/.agents/skills/`
+  - Links: [`SKILL.md`](skills/deployment-devops/SKILL.md) · [Evaluation](skills/deployment-devops/references/evaluation.md) · [Sources](skills/deployment-devops/references/sources.md) · [Templates](skills/deployment-devops/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/corekit/studio/#skill/deployment-devops)
 
 </details>
 
@@ -404,34 +417,36 @@ Click any animated card below to open its canonical `SKILL.md`, expand any domai
 <summary><strong>[ INSPECT &amp; INSTALL ]</strong> Domain 05 CLI commands, full specs &amp; reference links (5 skills)</summary>
 
 - **Technical SEO, AEO &amp; GEO** (`v1.0.0 · 37 refs`) - Audit, plan and improve technical SEO, AEO, GEO and search experience for websites, Webflow CMS and React/Next.js SaaS. Use Hybrid React SSG plus CSR, strict hyphen-separated meta titles under 60 characters, unique descriptions, large Open Graph cards, H3 FAQ questions, crawl/index controls, schema, redirects, AI crawler policy, content quality and evidence-based search visibility. Preserve approved design, metadata and functionality, obtain approval before changes, and verify outcomes without ranking guarantees.
-  - Install: `cp -r agent-skills/skills/technical-seo my-project/.agents/skills/`
-  - Links: [`SKILL.md`](skills/technical-seo/SKILL.md) · [Evaluation](skills/technical-seo/references/evaluation.md) · [Sources](skills/technical-seo/references/sources.md) · [Templates](skills/technical-seo/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/agent-skills/#skill/technical-seo)
+  - Install: `cp -r corekit/skills/technical-seo my-project/.agents/skills/`
+  - Links: [`SKILL.md`](skills/technical-seo/SKILL.md) · [Evaluation](skills/technical-seo/references/evaluation.md) · [Sources](skills/technical-seo/references/sources.md) · [Templates](skills/technical-seo/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/corekit/studio/#skill/technical-seo)
 
 - **Content &amp; Copywriting** (`v1.0.0 · 36 refs`) - Audit, plan, write, edit and validate original brand-aligned website, landing page, SaaS, ecommerce, blog, UX, social, email and advertising copy. Use for audience research, messaging, SEO, AEO, GEO, conversion, metadata, editorial calendars, localization, case studies and evidence-based content optimization. Preserve approved content and functionality; never fabricate claims or publish without authorization.
-  - Install: `cp -r agent-skills/skills/content-copywriting my-project/.agents/skills/`
-  - Links: [`SKILL.md`](skills/content-copywriting/SKILL.md) · [Evaluation](skills/content-copywriting/references/evaluation.md) · [Sources](skills/content-copywriting/references/sources.md) · [Templates](skills/content-copywriting/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/agent-skills/#skill/content-copywriting)
+  - Install: `cp -r corekit/skills/content-copywriting my-project/.agents/skills/`
+  - Links: [`SKILL.md`](skills/content-copywriting/SKILL.md) · [Evaluation](skills/content-copywriting/references/evaluation.md) · [Sources](skills/content-copywriting/references/sources.md) · [Templates](skills/content-copywriting/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/corekit/studio/#skill/content-copywriting)
 
 - **Technical Documentation** (`v1.0.0 · 35 refs`) - Audit, plan, author, review and synchronize accurate technical documentation for software, websites, SaaS, APIs, databases, design systems and AI agents. Use for Markdown docs, README, ADRs, diagrams, API contracts, developer setup, tutorials, runbooks, release notes, documentation readiness and handover. Preserve approved requirements and the existing documentation baseline. Do not use a documentation task to authorize application implementation, publishing or external changes.
-  - Install: `cp -r agent-skills/skills/technical-documentation my-project/.agents/skills/`
-  - Links: [`SKILL.md`](skills/technical-documentation/SKILL.md) · [Evaluation](skills/technical-documentation/references/evaluation.md) · [Sources](skills/technical-documentation/references/sources.md) · [Templates](skills/technical-documentation/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/agent-skills/#skill/technical-documentation)
+  - Install: `cp -r corekit/skills/technical-documentation my-project/.agents/skills/`
+  - Links: [`SKILL.md`](skills/technical-documentation/SKILL.md) · [Evaluation](skills/technical-documentation/references/evaluation.md) · [Sources](skills/technical-documentation/references/sources.md) · [Templates](skills/technical-documentation/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/corekit/studio/#skill/technical-documentation)
 
 - **Project Management** (`v1.0.0 · 32 refs`) - Plan, estimate, schedule, coordinate, track and close projects using approved scope, work breakdown, Agile, Scrum, Kanban, hybrid delivery, capacity, budgets, risk, change control, acceptance and handover. Use for agency, software, SaaS and AI-assisted delivery. Default to read-only planning; require explicit implementation and external action approval, evidence-based completion and preservation of existing functionality.
-  - Install: `cp -r agent-skills/skills/project-management my-project/.agents/skills/`
-  - Links: [`SKILL.md`](skills/project-management/SKILL.md) · [Evaluation](skills/project-management/references/evaluation.md) · [Sources](skills/project-management/references/sources.md) · [Templates](skills/project-management/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/agent-skills/#skill/project-management)
+  - Install: `cp -r corekit/skills/project-management my-project/.agents/skills/`
+  - Links: [`SKILL.md`](skills/project-management/SKILL.md) · [Evaluation](skills/project-management/references/evaluation.md) · [Sources](skills/project-management/references/sources.md) · [Templates](skills/project-management/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/corekit/studio/#skill/project-management)
 
 - **Client Communication** (`v1.0.0 · 34 refs`) - Draft and review professional client messages, proposals, quotations, discovery briefs, transcript-derived tasks, onboarding, project updates, revisions, payment communication, escalation, handover and customer success. Use for agency, freelance, website, software and SaaS client work, including Hinglish-to-English communication. Preserve exact instructions and scope, protect confidential data, distinguish verified facts from assumptions, and never send or make commitments without specific authority.
-  - Install: `cp -r agent-skills/skills/client-communication my-project/.agents/skills/`
-  - Links: [`SKILL.md`](skills/client-communication/SKILL.md) · [Evaluation](skills/client-communication/references/evaluation.md) · [Sources](skills/client-communication/references/sources.md) · [Templates](skills/client-communication/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/agent-skills/#skill/client-communication)
+  - Install: `cp -r corekit/skills/client-communication my-project/.agents/skills/`
+  - Links: [`SKILL.md`](skills/client-communication/SKILL.md) · [Evaluation](skills/client-communication/references/evaluation.md) · [Sources](skills/client-communication/references/sources.md) · [Templates](skills/client-communication/references/templates.md) · [Open in Studio ↗](https://harshmakwana17.github.io/corekit/studio/#skill/client-communication)
 
 </details>
 
 <p align="center">
-  <a href="https://harshmakwana17.github.io/agent-skills/"><img src="assets/editor-frame-bottom.svg" alt="Skill Explorer Status: Ready - 39 SKILL.md · 680 References · Open Full IDE Studio" width="100%" /></a>
+  <a href="https://harshmakwana17.github.io/corekit/"><img src="assets/editor-frame-bottom.svg" alt="Skill Explorer Status: Ready - 39 SKILL.md · 680 References · Open Full IDE Studio" width="100%" /></a>
 </p>
 
 ---
 
 ## Project Documentation Templates
+
+The CoreKit Templates collection includes 76 baseline worksheets and six supplementary records.
 
 <p align="center">
   <img src="assets/templates-showcase.svg" alt="Project Template Library v1.1.0: 82 ready-to-populate worksheets mapped via manifest.json across Root Records (8), Planning & Scope (12), Design & UX (11), Content & SEO (11), Engineering (11), Testing & Launch (10), Agent System (13), and Supplementary worksheets (+6)" width="100%" />
@@ -658,14 +673,14 @@ Do not commit, push, merge, deploy or publish without authorization.
 ## Repository Layout
 
 <p align="center">
-  <img src="assets/repo-layout.svg" alt="Repository architecture map showing agent-skills root connected to skills (39 canonical folders, 680 references), templates (76 baseline plus 6 supplementary docs), assets (20 animated banners and 47 SVG cards), and docs & root policies including GitHub Pages Studio and llms.txt" width="100%" />
+  <img src="assets/repo-layout.svg" alt="Repository architecture map showing the CoreKit root connected to skills (39 canonical folders, 680 references), templates (76 baseline plus 6 supplementary docs), assets (20 animated banners and 47 SVG cards), and docs & root policies including GitHub Pages Studio and llms.txt" width="100%" />
 </p>
 
 <details>
 <summary><strong>View full directory tree</strong></summary>
 
 ```text
-agent-skills/
+corekit/
 ├── assets/                    # 20 animated thermal banners & 47 clickable SVG cards
 ├── skills/                    # 39 canonical skill packages (680 reference guides)
 │   └── <skill-name>/
@@ -700,12 +715,12 @@ agent-skills/
 </p>
 
 <details open>
-<summary><strong>What is an AI agent skill?</strong></summary>
-<p>An AI agent skill is a self-contained folder containing a <code>SKILL.md</code> file (with YAML frontmatter <code>name</code>, <code>description</code>, and <code>metadata</code>) plus optional <code>references/</code> guides. Following the <a href="https://agentskills.io/specification">Agent Skills specification</a>, compatible AI coding tools read these instructions to execute repeatable, domain-specific workflows safely.</p>
+<summary><strong>What is a CoreKit skill?</strong></summary>
+<p>A CoreKit skill is a self-contained folder containing a <code>SKILL.md</code> file (with YAML frontmatter <code>name</code>, <code>description</code>, and <code>metadata</code>) plus optional <code>references/</code> guides. Following the <a href="https://agentskills.io/specification">SKILL.md specification</a>, compatible AI coding tools read these instructions to execute repeatable, domain-specific workflows safely.</p>
 </details>
 
 <details>
-<summary><strong>How do you install Agent Skills in Google Antigravity, Claude Code, Cursor, or OpenAI Codex?</strong></summary>
+<summary><strong>How do you install skills from CoreKit in Google Antigravity, Claude Code, Cursor, or OpenAI Codex?</strong></summary>
 <p>Clone or download the repository, then copy only the individual <code>&lt;skill-name&gt;/</code> folders you need (including <code>references/</code>) into <code>.agents/skills/</code> for Google Antigravity and OpenAI Codex, <code>.claude/skills/</code> for Claude Code, or <code>.cursor/skills/</code> for Cursor. See <a href="docs/INSTALLATION.md">Installation</a> and <a href="docs/COMPATIBILITY.md">Compatibility</a> for user-wide paths.</p>
 </details>
 
@@ -715,8 +730,8 @@ agent-skills/
 </details>
 
 <details>
-<summary><strong>How is Agent Skills different from a single system prompt?</strong></summary>
-<p>A single system prompt must either stay vague or stuff every engineering discipline into every conversation. Agent Skills splits knowledge into <strong>39 modular packages</strong> with <strong>680 focused reference guides</strong>, explicit <strong>approval gates</strong>, <strong>82 documentation templates</strong>, and clear <strong>evidence reporting</strong> rules (<code>PASS</code>, <code>FAIL</code>, <code>BLOCKED</code>, <code>NOT RUN</code>, <code>N/A</code>).</p>
+<summary><strong>How is CoreKit different from a single system prompt?</strong></summary>
+<p>A single system prompt must either stay vague or stuff every engineering discipline into every conversation. CoreKit splits knowledge into <strong>39 modular packages</strong> with <strong>680 focused reference guides</strong>, explicit <strong>approval gates</strong>, <strong>82 documentation templates</strong>, and clear <strong>evidence reporting</strong> rules (<code>PASS</code>, <code>FAIL</code>, <code>BLOCKED</code>, <code>NOT RUN</code>, <code>N/A</code>).</p>
 </details>
 
 <details>
@@ -735,13 +750,13 @@ agent-skills/
 </details>
 
 <details>
-<summary><strong>Who maintains Agent Skills?</strong></summary>
-<p>Agent Skills is created and maintained by <strong><a href="https://github.com/harshmakwana17">Harsh Makwana</a></strong> at <a href="https://github.com/harshmakwana17/agent-skills"><code>harshmakwana17/agent-skills</code></a>.</p>
+<summary><strong>Who maintains CoreKit?</strong></summary>
+<p>CoreKit is created and maintained by <strong><a href="https://github.com/harshmakwana17">Harsh Makwana</a></strong> at <a href="https://github.com/harshmakwana17/corekit"><code>harshmakwana17/corekit</code></a>.</p>
 </details>
 
 <details>
 <summary><strong>Is there a distribution license?</strong></summary>
-<p>Yes — Agent Skills is licensed under the <a href="LICENSE">MIT License</a> (Copyright © 2026 Harsh Makwana).</p>
+<p>Yes — CoreKit is licensed under the <a href="LICENSE">MIT License</a> (Copyright © 2026 Harsh Makwana).</p>
 </details>
 
 ---
@@ -763,7 +778,7 @@ agent-skills/
 <summary><strong>Maintenance rules &amp; status reporting policy</strong></summary>
 
 - Keep one canonical folder per skill and preserve approved instructions.
-- Use the [Agent Skills specification](https://agentskills.io/specification), valid metadata, independent semantic versions and portable relative references.
+- Use the [SKILL.md specification](https://agentskills.io/specification), valid metadata, independent semantic versions and portable relative references.
 - Follow [repository agent instructions](AGENTS.md) and the [contribution guide](CONTRIBUTING.md) for approvals, scoped edits and Git workflow.
 - Record meaningful changes in the [changelog](CHANGELOG.md). The [roadmap](ROADMAP.md) is a planning record, not the source of truth for installed capabilities.
 - Check frontmatter, canonical names, links, template coverage, secret exposure and representative behavioral cases before calling a package ready.
@@ -778,5 +793,5 @@ Never place credentials, client secrets, production data or unauthorized private
 Licensed under the [MIT License](LICENSE) — Copyright © 2026 Harsh Makwana.
 
 <p align="center">
-  <img src="assets/footer-wave.svg" alt="Agent Skills footer - Maintained by Harsh Makwana - github.com/harshmakwana17/agent-skills" width="100%" />
+  <img src="assets/footer-wave.svg" alt="CoreKit footer - Maintained by Harsh Makwana - github.com/harshmakwana17/corekit" width="100%" />
 </p>

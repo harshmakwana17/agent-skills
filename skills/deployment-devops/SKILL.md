@@ -3,6 +3,7 @@ name: deployment-devops
 description: Plan, audit and safely release applications across hosting, CI/CD, cloud, containers, DNS, environment variables, database migrations, observability and recovery. Use for deployment troubleshooting, preview/staging, Vercel Hybrid React SSG, Webflow publishing, DevSecOps, rollback, infrastructure and reliability. Default to read-only; preserve design, functionality, SEO, data, email and security. Obtain explicit scoped authorization for mutations and verify actual outcomes.
 metadata:
   author: Harsh Makwana
+  library: CoreKit
   version: "1.0.0"
 ---
 # Deployment & DevOps

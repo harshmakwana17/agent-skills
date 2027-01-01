@@ -1,6 +1,6 @@
 # Project-Specific Skill Template (Inactive)
 
-> Reusable worksheet - not an approved project document. Instantiate at the mapped project path, replace prompts with evidence-based content, and retain only relevant guidance. Inactive agent configuration: do not copy into a live discovery path until host support, scope and activation are verified and authorized.
+> CoreKit Templates · Reusable worksheet - not an approved project document. Instantiate at the mapped project path, replace prompts with evidence-based content, and retain only relevant guidance. Inactive agent configuration: do not copy into a live discovery path until host support, scope and activation are verified and authorized.
 
 ## Document control
 - Baseline entry: 73

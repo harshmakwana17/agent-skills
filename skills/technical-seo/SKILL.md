@@ -3,6 +3,7 @@ name: technical-seo
 description: Audit, plan and improve technical SEO, AEO, GEO and search experience for websites, Webflow CMS and React/Next.js SaaS. Use Hybrid React SSG plus CSR, strict hyphen-separated meta titles under 60 characters, unique descriptions, large Open Graph cards, H3 FAQ questions, crawl/index controls, schema, redirects, AI crawler policy, content quality and evidence-based search visibility. Preserve approved design, metadata and functionality, obtain approval before changes, and verify outcomes without ranking guarantees.
 metadata:
   author: Harsh Makwana
+  library: CoreKit
   version: "1.0.0"
 ---
 # Technical SEO, AEO & GEO - Professional Skill

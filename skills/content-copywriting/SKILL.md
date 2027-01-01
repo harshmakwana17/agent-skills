@@ -3,6 +3,7 @@ name: content-copywriting
 description: Audit, plan, write, edit and validate original brand-aligned website, landing page, SaaS, ecommerce, blog, UX, social, email and advertising copy. Use for audience research, messaging, SEO, AEO, GEO, conversion, metadata, editorial calendars, localization, case studies and evidence-based content optimization. Preserve approved content and functionality; never fabricate claims or publish without authorization.
 metadata:
   author: Harsh Makwana
+  library: CoreKit
   version: "1.0.0"
 ---
 

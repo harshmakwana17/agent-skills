@@ -3,6 +3,7 @@ name: client-communication
 description: Draft and review professional client messages, proposals, quotations, discovery briefs, transcript-derived tasks, onboarding, project updates, revisions, payment communication, escalation, handover and customer success. Use for agency, freelance, website, software and SaaS client work, including Hinglish-to-English communication. Preserve exact instructions and scope, protect confidential data, distinguish verified facts from assumptions, and never send or make commitments without specific authority.
 metadata:
   author: Harsh Makwana
+  library: CoreKit
   version: "1.0.0"
 ---
 

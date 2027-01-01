@@ -1,6 +1,6 @@
 import React, { useLayoutEffect, useRef } from "react";
 import { gsap } from "gsap";
-import lottie from "lottie-web/build/player/lottie_light";
+import { usePlayer } from "./player";
 
 // Original vector scenes in a shared 500 x 320 Lottie coordinate space.
 // The first and last keys coincide so a scene can idle between scroll steps.
@@ -404,8 +404,10 @@ function composition(index) {
 
 export default function WorkflowArt({ active, paused }) {
   const target = useRef(null);
+  const lottie = usePlayer(target);
   useLayoutEffect(() => {
     const el = target.current;
+    if (!lottie) return;
     const player = lottie.loadAnimation({
       container: el,
       renderer: "svg",
@@ -438,7 +440,7 @@ export default function WorkflowArt({ active, paused }) {
       tween?.revert();
       player.destroy();
     };
-  }, [active, paused]);
+  }, [active, paused, lottie]);
   return (
     <div className="workflow-art" aria-hidden="true">
       <div className="orbit-rings" />

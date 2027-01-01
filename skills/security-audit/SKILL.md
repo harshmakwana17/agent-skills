@@ -3,6 +3,7 @@ name: security-audit
 description: Perform authorized defensive security audits of websites, APIs, SaaS, cloud deployments and AI agents. Review threat models, application controls, authentication, authorization, tenant isolation, payments, secrets, dependencies, privacy and infrastructure. Produce evidence-based prioritized findings, plan approved remediation and verify security regressions without exposing secrets, modifying code by default or testing unauthorized systems.
 metadata:
   author: Harsh Makwana
+  library: CoreKit
   version: "1.0.0"
 ---
 # Security Audit - Professional Skill

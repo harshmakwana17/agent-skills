@@ -3,6 +3,7 @@ name: prompt-engineering
 description: Design, rewrite, optimize, audit, test, and version prompts for AI assistants, coding agents, APIs, RAG, structured outputs, and tool-using workflows. Use when asked for a prompt, system instructions, reusable templates, prompt reliability, injection defense, evaluation, or model configuration; preserve intent, scope, and authorization.
 metadata:
   author: Harsh Makwana
+  library: CoreKit
   version: "1.0.0"
 ---
 

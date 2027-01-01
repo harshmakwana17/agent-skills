@@ -1,22 +1,46 @@
+import { landing } from "./search.mjs";
 import { build } from "esbuild";
-import { cpSync, readFileSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, readFileSync, writeFileSync } from "node:fs";
 
 const out = process.argv[2] || "dist";
+if (out === "../dist")
+  cpSync("../docs", out, {
+    recursive: true,
+    filter: (path) => !path.endsWith("landing-backup.html"),
+  });
 cpSync("public", out, { recursive: true });
+if (out !== "../docs" && existsSync("../docs/downloads")) {
+  cpSync("../docs/downloads", out + "/downloads", { recursive: true });
+}
+await build({
+  entryPoints: ["pack.js"],
+  bundle: true,
+  minify: true,
+  format: "esm",
+  outfile: out + "/pack.mjs",
+});
+await build({
+  entryPoints: ["lottie-web/build/player/lottie_light"],
+  bundle: true,
+  minify: true,
+  format: "esm",
+  outfile: out + "/motion-player.mjs",
+});
 const { outputFiles } = await build({
   write: false,
   entryPoints: ["main.jsx"],
-  external: ["*.webp", "*.woff2"],
+  external: ["./motion-player.mjs", "./pack.mjs", "*.webp", "*.woff2"],
   bundle: true,
   minify: true,
   // Escape embedded multiline vendor styles in the checked-in bundle.
   supported: { "template-literal": false },
   outfile: out + "/cinema.js",
   define: {
+    SKILL_PAGES: JSON.stringify(out === "../dist"),
     STUDIO: JSON.stringify(
-      out === "../docs"
+      out !== "dist"
         ? "./studio/"
-        : "https://harshmakwana17.github.io/agent-skills/studio/",
+        : "https://harshmakwana17.github.io/corekit/studio/",
     ),
   },
 });
@@ -31,4 +55,4 @@ for (const file of outputFiles) {
     `./${name}?v=${encodeURIComponent(file.hash)}"`,
   );
 }
-writeFileSync(out + "/index.html", html);
+writeFileSync(out + "/index.html", landing(html, out));

@@ -3,6 +3,7 @@ name: performance-optimization
 description: Measure and improve website, SaaS and software performance using reproducible benchmarks, Core Web Vitals, browser and React profiling, asset and bundle analysis, GSAP, Lenis and Three.js optimization, backend, API, database and caching analysis. Produce evidence-based findings, obtain approval for targeted changes and verify performance and functional regressions while preserving approved design, animations, security, SEO and behavior.
 metadata:
   author: Harsh Makwana
+  library: CoreKit
   version: "1.0.0"
 ---
 # Performance Optimization - Professional Skill

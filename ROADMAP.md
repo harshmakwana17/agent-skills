@@ -1,6 +1,15 @@
-# Roadmap
+# CoreKit roadmap
 
 Maintainer: Harsh Makwana
+
+## Website and Studio
+
+- Keep the thirteen landing areas focused on discovering, trying and installing skills.
+- Review the project examples, suggested pairings and archive contents when the catalog changes.
+
+## Distribution
+
+- Verify the production domain, DNS and sitemap on Vercel. Verify the scoped package on npm before switching the repository-based installer.
 
 ## Phase 1 - Repository foundation
 

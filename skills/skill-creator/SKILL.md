@@ -1,12 +1,13 @@
 ---
 name: skill-creator
-description: Create, review, improve, package and validate reusable Agent Skills with
+description: Create, review, improve, package and validate reusable skills with
   portable SKILL.md instructions, references, templates and behavioral tests. Use
   when authoring or updating a skill library, designing activation descriptions or
-  testing agent skill quality. Not for executing the underlying task or rewriting
+  testing skill quality. Not for executing the underlying task or rewriting
   approved skills without permission.
 metadata:
   author: Harsh Makwana
+  library: CoreKit
   version: 1.0.0
 ---
 

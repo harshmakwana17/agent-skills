@@ -1,6 +1,10 @@
 ---
 name: vibe-coding
 description: Use for AI-assisted software development, including new projects, feature implementation, bug fixes, refactoring, code review, testing, security audits, and release preparation. Follow a plan-first, scope-controlled, evidence-driven workflow that preserves existing functionality, uses safe Git checkpoints, maintains project context, and verifies changes before declaring completion.
+metadata:
+  author: Harsh Makwana
+  library: CoreKit
+  version: "1.0.0"
 ---
 
 # Vibe Coding - Professional Development Skill

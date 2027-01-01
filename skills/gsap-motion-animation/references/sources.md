@@ -16,7 +16,7 @@ Official references consulted for the design of this skill. Verify the actual in
 - Motion accessibility: https://motion.dev/docs/react-accessibility - reduced-motion configuration and custom handling.
 - Performance: https://web.dev/articles/animations-guide - rendering cost, transform/opacity and profiling.
 - WCAG 2.2: https://www.w3.org/TR/WCAG22/ - accessibility target and applicable criteria.
-- Agent Skills format: https://agentskills.io/specification - portable frontmatter and progressive references.
+- SKILL.md format: https://agentskills.io/specification - portable frontmatter and progressive references.
 
 ## Compatibility policy
 Core GSAP/plugin versions must be compatible; confirm actual runtime APIs instead of assuming latest. Verify Webflow native integrations and script placement against active project and current docs. For legacy splitters, preserve approved existing architecture and adapt deliberately. React/Motion/Lenis examples require approved installed packages. Do not automatically migrate libraries. No actual runtime verification is implied by this reference list.

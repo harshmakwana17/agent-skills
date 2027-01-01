@@ -3,6 +3,7 @@ name: debugging
 description: Diagnose, reproduce, isolate and resolve software bugs using evidence-driven root cause analysis. Use for frontend, React, Next.js, CSS, GSAP, Three.js, backend, API, database, authentication, payments, integrations, build, deployment and regression debugging. Preserve existing behavior and user work, bound investigation attempts, require scoped approval before fixes, and verify real outcomes without inventing evidence or bypassing security.
 metadata:
   author: Harsh Makwana
+  library: CoreKit
   version: "1.0.0"
 ---
 # Debugging - Professional Skill

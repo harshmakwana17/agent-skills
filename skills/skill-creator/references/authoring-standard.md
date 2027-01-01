@@ -1,6 +1,6 @@
-# Agent Skill authoring standard
+# CoreKit skill authoring standard
 ## Format
-Use the Agent Skills specification: a named directory with SKILL.md, YAML frontmatter then Markdown instructions. `name` and `description` are required. Optional `metadata` maps strings to strings. Check current spec before adding optional fields; allowed-tools is experimental and cannot substitute for host authorization. License only when approved. Use canonical folder names, UTF-8, readable Markdown, portable relative paths.
+Use the SKILL.md specification: a named directory with SKILL.md, YAML frontmatter then Markdown instructions. `name` and `description` are required. Optional `metadata` maps strings to strings. Check current spec before adding optional fields; allowed-tools is experimental and cannot substitute for host authorization. License only when approved. Use canonical folder names, UTF-8, readable Markdown, portable relative paths.
 ## Activation design
 Description should name action, object and triggers (e.g. audit accessibility of web UI) and include exclusions when ambiguous. Avoid generic “helps with projects” and overly broad triggers. Test explicit requests, implicit paraphrases, near-neighbor tasks and negative examples. Do not require ritual activation for ordinary tasks if native discovery supports intent.
 ## Progressive disclosure

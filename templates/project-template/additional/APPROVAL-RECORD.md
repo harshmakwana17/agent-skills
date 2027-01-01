@@ -1,5 +1,7 @@
 # Documentation and implementation plan approval
 
+<!-- CoreKit Templates -->
+
 - Baseline revision: [exact revision]
 - Implementation plan revision: [exact revision]
 - Entries accounted for: [actual count]/76

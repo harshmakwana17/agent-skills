@@ -3,6 +3,7 @@ name: project-management
 description: Plan, estimate, schedule, coordinate, track and close projects using approved scope, work breakdown, Agile, Scrum, Kanban, hybrid delivery, capacity, budgets, risk, change control, acceptance and handover. Use for agency, software, SaaS and AI-assisted delivery. Default to read-only planning; require explicit implementation and external action approval, evidence-based completion and preservation of existing functionality.
 metadata:
   author: Harsh Makwana
+  library: CoreKit
   version: "1.0.0"
 ---
 # Project Management

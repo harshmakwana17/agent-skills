@@ -1,0 +1,271 @@
+/* Labels share the body typeface while commands retain monospace. */
+body
+  :is(
+    .map-bar,
+    .map-meta,
+    .map-legend,
+    .map-chart > div:first-child,
+    .eyebrow,
+    .eyebrow span,
+    .ck-kicker,
+    .ck-code,
+    .flow-num,
+    .step-buttons button span,
+    .phases button span,
+    .galaxy small,
+    .profile-row b,
+    .map-domain b,
+    .map-leaf b,
+    .kit-list button > span,
+    .git-stats span,
+    .directory small,
+    .feature small,
+    .hero small
+  ) {
+  font-family: Inter, sans-serif;
+  font-weight: 550;
+  letter-spacing: 0.025em;
+}
+#skill-graph .map-bar {
+  font:
+    550 13px/1.5 Inter,
+    sans-serif;
+  letter-spacing: 0.01em;
+  text-transform: none;
+  color: #d0cdd1;
+}
+#skill-graph .map-bar b {
+  color: #fa8751;
+}
+#skill-graph .map-bar span {
+  gap: 10px;
+}
+body :is(.ck-tabs, .case-tabs, .layer-tabs) {
+  position: relative;
+  isolation: isolate;
+}
+body :is(.ck-tabs, .case-tabs, .layer-tabs)[data-x] button {
+  z-index: 1;
+  background: transparent;
+  border-color: transparent;
+  transition: color 0.22s;
+}
+body
+  :is(.ck-tabs, .case-tabs, .layer-tabs)[data-x]
+  button:is(:hover, [aria-pressed="true"]) {
+  color: #ffcfb1;
+}
+body :is(.ck-tabs, .case-tabs, .layer-tabs)[data-x]::before {
+  content: "";
+  position: absolute;
+  pointer-events: none;
+  left: 0;
+  top: 0;
+  transform: translate(var(--tab-x), var(--tab-y));
+  width: var(--tab-w);
+  height: var(--tab-h);
+  border-radius: 9px;
+  background: linear-gradient(165deg, #593321, #301e16 80%);
+  box-shadow:
+    inset 0 0 0 1px #fd89445e,
+    inset 0 1px #ffb28870,
+    0 2px 10px #0004;
+}
+body .layer-tabs[data-x]::before {
+  border-radius: 30px;
+}
+body .layer-tabs[data-x] button {
+  border-color: #ffffff1a;
+}
+:is(.step-buttons, .phases)::before,
+:is(.step-buttons, .phases)::after,
+main .lab-progress {
+  height: 3px;
+  border-radius: 0;
+}
+:is(.step-buttons, .phases)::after,
+main .lab-progress > div {
+  background: linear-gradient(90deg, #c45623, #ff874b);
+  box-shadow: none;
+}
+.anatomy-progress {
+  margin: 0 0 25px;
+}
+#anatomy .layer-info {
+  border: 0;
+  padding: 0;
+  min-height: 210px;
+}
+#anatomy .stack-art {
+  background: radial-gradient(ellipse closest-side, #361b1144, transparent);
+}
+.stack-stage button {
+  backface-visibility: hidden;
+}
+.stack-stage button::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border-radius: inherit;
+  background:
+    linear-gradient(#ffc58c47 1px, transparent 1px) center/8% 8%,
+    linear-gradient(90deg, #ffc58c47 1px, transparent 1px) center/8% 8%,
+    linear-gradient(210deg, #ffb255, #cc430e 56%, #7e250b);
+  opacity: 0;
+  z-index: -1;
+}
+.stack-stage button[aria-pressed="true"] {
+  background-color: #291811;
+  background-image: none;
+}
+.stack-stage button[aria-pressed="true"]::before {
+  opacity: 1;
+}
+#production .workflow-use {
+  margin-top: 16px;
+}
+#production .workspace {
+  background-color: #101013;
+}
+#home ~ main .signal-tile {
+  color: #fff3ea;
+  background: #27140f;
+  border: 1px solid #f5966136;
+  transition:
+    background-color 0.6s,
+    border-color 0.5s;
+}
+.signal-tile .signal {
+  color: #fa773b;
+}
+.signal-tile small {
+  color: #ffad81;
+}
+.signal-tile .browse {
+  border-color: #ff955957;
+  color: #ffab7e;
+}
+#home ~ main .signal-tile:is(:hover, :focus-visible) {
+  background: #120f12;
+  border-color: #f38854a3;
+}
+.signal-tile:is(:hover, :focus-visible) .browse {
+  color: #21110a;
+  background: #ff915a;
+}
+.signal-tile:hover .signal {
+  color: #ff995e;
+}
+body
+  :is(
+    header a.studio,
+    .finale a.studio,
+    .actions a.primary,
+    .scene-links a:first-child,
+    .prompt-copy,
+    .kit-bottom a.studio,
+    .mobile-bottom .launch,
+    .more,
+    .feature button,
+    .ck-btn.ck-orange,
+    .map-actions a:first-child
+  ):is(:hover, :focus-visible) {
+  background: #342019;
+  color: #ffd2b8;
+  box-shadow: inset 0 0 0 1px #ff935da6;
+}
+body :is(.picker, .ck-btn:not(.ck-orange), .galaxy button.ck-btn):hover {
+  color: #ffc29d;
+  background: #221914;
+  border-color: #a95832;
+}
+#footer {
+  max-width: none;
+  overflow: clip;
+  padding-inline: 5%;
+  background: radial-gradient(ellipse at 50% 110%, #381c1255, transparent 64%);
+}
+#footer .signature {
+  font-size: 29vw;
+  line-height: 1.08;
+  width: 100vw;
+  margin: 4vw -5vw 3vw;
+  letter-spacing: -0.078em;
+}
+#footer :is(.foot-top, .foot-base) {
+  width: 100%;
+  max-width: 1520px;
+  margin-inline: auto;
+}
+#footer .foot-base {
+  border-color: #ffb18338;
+}
+@media (prefers-reduced-motion: no-preference) {
+  #home:not(.paused)
+    ~ main
+    :is(.ck-tabs, .case-tabs, .layer-tabs)[data-x]::before {
+    transition:
+      transform 0.51s cubic-bezier(0.2, 0.85, 0.21, 1.15),
+      width 0.47s cubic-bezier(0.3, 1.5, 0.4, 1),
+      height 0.38s;
+  }
+  #home:not(.paused) ~ main .anatomy-progress > div {
+    transition: transform 0.62s cubic-bezier(0.2, 0.8, 0.2, 1);
+  }
+  #home:not(.paused) ~ main .stack-stage button:before {
+    transition: opacity 0.52s;
+  }
+  #home:not(.paused) ~ main .stack-stage button {
+    transition:
+      transform 0.8s cubic-bezier(0.18, 0.85, 0.24, 1),
+      color 0.45s,
+      box-shadow 0.55s,
+      border-color 0.46s;
+  }
+  #home:not(.paused) ~ main .stack-art code {
+    animation: lab-in 0.52s ease-out;
+  }
+}
+@media (max-width: 650px) {
+  #skill-graph .map-bar {
+    font-size: 12px;
+  }
+  #anatomy .layer-info {
+    min-height: 160px;
+  }
+  #footer .signature {
+    margin-block: 44px 30px;
+  }
+}
+.directory-page {
+  max-width: 980px;
+  padding-block: 64px;
+}
+.directory-page small {
+  display: block;
+  margin-top: 64px;
+}
+.directory-page h1 {
+  font-size: clamp(42px, 7vw, 88px);
+  letter-spacing: -0.06em;
+}
+.directory-page h2 {
+  font-size: 34px;
+  margin: 60px 0 15px;
+}
+.directory-page .actions {
+  justify-content: flex-start;
+  flex-wrap: wrap;
+}
+.directory-page ul {
+  list-style: none;
+  padding: 0;
+}
+.directory-page li a {
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+  display: block;
+}
+.directory-page a:hover {
+  color: #ff9b60;
+}

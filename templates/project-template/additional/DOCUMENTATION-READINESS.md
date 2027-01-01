@@ -1,5 +1,7 @@
 # Documentation readiness report
 
+<!-- CoreKit Templates -->
+
 - Project / root: [verified]
 - Baseline version / source: [installed Vibe Coding or pinned fallback]
 - Baseline / plan revisions: [draft]

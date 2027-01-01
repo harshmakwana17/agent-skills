@@ -1,6 +1,18 @@
-# Installation
+# Installing CoreKit
 
 The `skills/` directory in this repository is a source library, not necessarily a directory automatically discovered by an AI tool. Install only the complete skill folders you need.
+
+## CoreKit CLI
+
+Use Node.js 18 or later. From a CoreKit checkout, run `npm link` to expose the `corekit` command on your PATH. Alternatively, run the script directly using its path. Run installation commands from your target project.
+
+```sh
+corekit list
+corekit add debugging --tool codex --dry-run
+corekit templates --out project-docs --dry-run
+```
+
+Remove `--dry-run` to write the selected files. The package name is `@harshmakwana17/corekit`. To load the latest CLI directly from the GitHub repository, run `npx https://api.github.com/repositories/1486967048/tarball/main add debugging --tool codex`.
 
 ## Download from GitHub (no terminal required)
 
@@ -36,4 +48,4 @@ Ask the agent to read the installed skill and summarize its workflow and approva
 
 When updating, compare the installed version to the canonical repository copy. Back up local customizations and replace only after reviewing changes. Never place access tokens in download URLs or skill files.
 
-See [usage examples](USAGE.md). Automated installers are planned, not included yet.
+See [usage examples](USAGE.md).

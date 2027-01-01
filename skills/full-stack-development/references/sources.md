@@ -1,7 +1,7 @@
 # Technical sources and compatibility
 
 Official sources checked 2026-12-14 for the skill's structure and cross-layer guidance:
-- [Agent Skills specification](https://agentskills.io/specification) - portable directory, metadata and progressive disclosure. The library's 24,000-byte body threshold is a local compatibility budget, not a universal requirement.
+- [SKILL.md specification](https://agentskills.io/specification) - portable directory, metadata and progressive disclosure. The library's 24,000-byte body threshold is a local compatibility budget, not a universal requirement.
 - [OWASP ASVS](https://owasp.org/www-project-application-security-verification-standard/) - security design and verification requirements. Select applicable version and level for the project; no automatic compliance claim.
 - [OWASP ASVS authorization requirements](https://github.com/OWASP/ASVS/blob/master/5.0/en/0x17-V8-Authorization.md) - resource, function and field access checks.
 - [OpenAPI specification](https://spec.openapis.org/oas/latest.html) - language-independent HTTP API contracts. Choose the version supported by actual validators and generators.

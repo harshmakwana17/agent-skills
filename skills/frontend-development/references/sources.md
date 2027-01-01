@@ -1,9 +1,9 @@
 # Technical sources and portability
 
-Owner-specific UI and discovery rules come from Harsh Makwana's instructions; they are project/skill policy, not claims that external standards mandate Work Sans or prohibit scale. The sources below support technical patterns. Re-check official version-specific docs when implementing; no library or platform is assumed installed. The skill uses the portable Agent Skills Markdown format, not a promise of identical activation across all hosts.
+Owner-specific UI and discovery rules come from Harsh Makwana's instructions; they are project/skill policy, not claims that external standards mandate Work Sans or prohibit scale. The sources below support technical patterns. Re-check official version-specific docs when implementing; no library or platform is assumed installed. The skill uses the portable SKILL.md format, not a promise of identical activation across all hosts.
 
 Sources consulted during authoring:
-- Agent Skills specification: https://agentskills.io/specification - metadata and progressive disclosure.
+- SKILL.md specification: https://agentskills.io/specification - metadata and progressive disclosure.
 - Google Fonts Work Sans specimen: https://fonts.google.com/specimen/Work+Sans - preferred font candidate; verify asset license/coverage before shipping.
 - WAI APG Accordion: https://www.w3.org/WAI/ARIA/apg/patterns/accordion/ - disclosure semantics and keyboard interaction.
 - WAI APG Disclosure: https://www.w3.org/WAI/ARIA/apg/patterns/disclosure/ - show/hide controls.

@@ -2190,6 +2190,17 @@ details.smooth-acc:not([open])::details-content {
   }
 }
 
+/* Leave room for the CoreKit wordmark beside the mobile actions. */
+@media (max-width: 460px) {
+  .topbar { padding: 0 6px; }
+  .topbar-left, .topbar-actions { gap: 4px; }
+  .topbar-actions .overview-label, .brand-mark-btn .pulse-sq { display: none; }
+  .topbar-actions .top-btn { min-width: 36px; padding: 0 6px; }
+  .topbar-actions a:first-of-type { font-size: 17px; }
+  .topbar .mobile-menu-btn, .topbar .mobile-search-btn { width: 36px; }
+  .brand-mark-btn { padding-inline: 0; letter-spacing: .04em; }
+}
+
 @media (prefers-reduced-motion: reduce) {
   *, *::before, *::after {
     animation-duration: 0.01ms !important;
@@ -2205,4 +2216,28 @@ details.smooth-acc:not([open])::details-content {
 .view-stage.initial-overview,
 :is(.overview-preview, .initial-overview) :is(.tbar, .dcard, .scard) {
   animation: none;
+}
+
+.personal-library {
+  margin: 18px 0;
+  padding: 18px;
+  border: 1px solid var(--border-strong);
+  background: var(--bg-elevated);
+}
+.personal-library p, .saved-set span {
+  font-size: 13px;
+  color: var(--text-secondary);
+  margin: 6px 0;
+}
+.saved-set, .save-stack { display:flex; flex-wrap:wrap; gap:8px; margin:14px 0; align-items:center }
+.saved-set strong { min-width:120px; font-size:13px }
+.saved-set button { white-space:normal; overflow-wrap:anywhere; text-align:left; padding-block:6px }
+.saved-set .top-btn[aria-pressed=true] { color:var(--text-yellow); border-color:currentColor }
+.save-stack input { flex:1 1 180px; min-width:0; background:var(--bg-sidebar); border:1px solid var(--border-strong); padding:9px 12px; color:var(--text-primary); font:inherit }
+@media (max-width:640px) { .save-stack input { font-size:16px } }
+
+@view-transition { navigation:auto }
+@media (prefers-reduced-motion:no-preference) {
+  ::view-transition-new(root) { animation:studioEnter .55s cubic-bezier(.25,.8,.25,1) }
+  @keyframes studioEnter { from { clip-path:inset(0 0 100%);filter:brightness(1.5) } to { clip-path:inset(0) } }
 }

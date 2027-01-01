@@ -1,4 +1,4 @@
-name: Validate Agent Skills Library
+name: Validate CoreKit
 
 on:
   push:
@@ -32,6 +32,10 @@ jobs:
           import json, os, pathlib, re
           import xml.etree.ElementTree as ET
 
+          package = json.loads(pathlib.Path("package.json").read_text())
+          assert package["name"] == "@harshmakwana17/corekit"
+          assert package["bin"] == {"corekit": "./bin/cli.mjs"}
+
           # 1. Validate canonical skill directories & SKILL.md frontmatter
           skills_dir = pathlib.Path("skills")
           skills = sorted(d for d in skills_dir.iterdir() if d.is_dir())
@@ -43,6 +47,7 @@ jobs:
               m = re.match(r"^---\n(.*?)\n---", txt, re.S)
               assert m, f"Missing YAML frontmatter in {sm}"
               fm = m.group(1)
+              assert "  library: CoreKit" in fm.splitlines(), f"Missing library metadata in {sm}"
               nm = re.search(r"^name:\s*(.+)$", fm, re.M)
               dm = re.search(r"^description:\s*(.+)$", fm, re.M)
               assert nm and nm.group(1).strip() == sd.name, f"Folder/name mismatch in {sm}"
@@ -68,6 +73,7 @@ jobs:
 
           # 4. Validate templates manifest
           manifest = json.loads(pathlib.Path("templates/project-template/manifest.json").read_text(encoding="utf-8"))
+          assert manifest["library"] == "CoreKit"
           assert len(manifest["entries"]) == manifest["baseline_count"]
           for entry in manifest["entries"] + manifest["additional_templates"]:
               tp = pathlib.Path("templates/project-template") / entry["template"]
