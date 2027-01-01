@@ -449,9 +449,7 @@ header.compact {
 .kit-bottom {
   flex-wrap: wrap;
 }
-.kit-list button[aria-pressed="true"] {
-  box-shadow: inset 3px 0 #ff783a;
-}
+
 .orbit-field button i {
   position: relative;
 }
@@ -838,13 +836,6 @@ header.compact {
 #terminal {
   scroll-margin-top: 105px;
 }
-.kit-panel {
-  border: var(--frame);
-  background: #101013;
-  border-radius: 18px;
-  margin-top: 22px;
-  padding: 12px 22px 18px;
-}
 #inside .ck-tabs button,
 #production .ck-tabs button,
 #resources .ck-tabs button {
@@ -877,9 +868,7 @@ header.compact {
   margin-bottom: 14px;
 }
 @media (max-width: 650px) {
-  .kit-panel {
-    padding-inline: 12px;
-  }
+
   #inside .ck-tabs button,
   #production .ck-tabs button,
   #resources .ck-tabs button {

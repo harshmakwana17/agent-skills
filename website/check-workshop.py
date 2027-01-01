@@ -138,7 +138,11 @@ with sync_playwright() as pw:
             page.click(".kit-bottom .ck-btn")
         with ZipFile(pending.value.path()) as archive:
             assert len([p for p in archive.namelist() if p.endswith("/SKILL.md")]) == page.locator('.kit-list [aria-pressed=true]').count()
-        page.click(".kit-bottom a.studio")
+        page.click(".kit-picker button:first-child")
+        page.click(".kit-list button:nth-child(2)")
+        assert "authentication-authorization" not in page.inner_text(".command code")
+        page.click(".kit-list button:nth-child(2)")
+        assert "authentication-authorization" in page.inner_text(".command code")
         assert "saas-development" in page.inner_text(".command code")
         page.fill("#blueprint textarea", "Build a SaaS app with payments and login")
         page.click("#blueprint button[type=submit]")

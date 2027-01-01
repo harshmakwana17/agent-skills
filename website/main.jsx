@@ -4,7 +4,7 @@ import Picker from "./Picker";
 import Eyebrow from "./Eyebrow";
 import { Anatomy } from "./Scenes";
 import RollingLink from "./RollingLink";
-import { Kit, SectionMenu } from "./Discover";
+import { Kit, defaultKit, SectionMenu } from "./Discover";
 import Atmosphere from "./Atmosphere";
 import { Templates, End, Finale } from "./sections";
 import { revealTitle, reveals, smoothScroll } from "./motion";
@@ -298,44 +298,40 @@ function Install({ skill, select, tool, change, paused }) {
   return (
     <section className="panel" id="quick-start">
       <Eyebrow number="09">Installation</Eyebrow>
-      <h2>Starter kits & installation</h2>
-      <p>
-        Choose a kit or a single skill. Run the generated command in your
-        project with Node.js 18+. The installer reads the latest GitHub archive.
-      </p>
-      <div className="kit-panel">
-        <Kit select={select} tool={tool} />
-      </div>
-      <div className="shell" id="terminal">
-        <div className="shell-head">
-          <span />
-          CoreKit CLI <span>Node.js 18+</span>
+      <h2>Install CoreKit</h2>
+      <p>Customize a starter kit or pick a single skill in the terminal. Your command updates as you choose.</p>
+      <Kit skill={skill} select={select} tool={tool}>
+        <div className="shell" id="terminal">
+          <div className="shell-head">
+            <span />
+            CoreKit CLI <span>Node.js 18+</span>
+          </div>
+          <div className="choices">
+            <Picker
+              label="Skill"
+              value={skill}
+              change={select}
+              paused={paused}
+              options={skillOptions}
+            />
+            <Picker
+              label="Coding agent"
+              value={tool}
+              change={change}
+              paused={paused}
+              options={Object.entries(agents)}
+            />
+          </div>
+          <div className="command">
+            <Terminal />
+            <code>{command}</code>
+            <button onClick={copy} aria-label="Copy command">
+              {status === "Copied" ? <Check /> : <Copy />}
+            </button>
+          </div>
+          <div role="status">{status || "Run this command in your project folder."}</div>
         </div>
-        <div className="choices">
-          <Picker
-            label="Skill"
-            value={skill}
-            change={select}
-            paused={paused}
-            options={skillOptions}
-          />
-          <Picker
-            label="Coding agent"
-            value={tool}
-            change={change}
-            paused={paused}
-            options={Object.entries(agents)}
-          />
-        </div>
-        <div className="command">
-          <Terminal />
-          <code>{command}</code>
-          <button onClick={copy} aria-label="Copy command">
-            {status === "Copied" ? <Check /> : <Copy />}
-          </button>
-        </div>
-        <div role="status">{status}</div>
-      </div>
+      </Kit>
       <Compatibility
         tool={tool}
         change={change}
@@ -383,7 +379,7 @@ function App() {
     history.replaceState(null, "", "#blueprint");
     document.getElementById("blueprint").scrollIntoView();
   }
-  const [skill, select] = useState(skills[0].slug);
+  const [skill, select] = useState(defaultKit);
   const [paused, pause] = useState(
     matchMedia("(prefers-reduced-motion: reduce)").matches,
   );

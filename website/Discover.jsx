@@ -3,7 +3,7 @@ import { PackButton } from "./BlueprintTools";
 import RollingLink from "./RollingLink";
 import React, { useState } from "react";
 import {
-  ArrowRight,
+  Boxes, ShoppingBag, PanelsTopLeft, Briefcase, Rocket, Wand2, Braces, Bug,
   ArrowUpRight,
   Plus,
   Check,
@@ -65,67 +65,61 @@ const kits = [
   ["Ship an API", ["api-development", "security-audit", "software-testing"]],
   ["Fix a bug", ["debugging", "software-testing", "code-review"]],
 ];
-export function Kit({ select, tool }) {
+const kitIcons = [Boxes, ShoppingBag, PanelsTopLeft, Briefcase, Rocket, Wand2, Braces, Bug];
+export const defaultKit = kits[0][1].join(" ");
+
+export function Kit({ skill, select, tool, children }) {
   const [index, set] = useState(0);
-  const [chosen, pick] = useState(kits[0][1]);
+  const chosen = skill.split(" ");
+  const [name, items] = kits[index];
+  const active = chosen.every(slug => items.includes(slug));
   return (
     <div id="kits">
-      <div className="kit-picker">
-        {kits.map(([name, items], i) => (
-          <button
-            key={name}
-            aria-pressed={index === i}
-            onClick={() => {
-              set(i);
-              pick(items);
-            }}
-          >
-            {name}
-          </button>
-        ))}
-      </div>
-      <div className="kit-list" key={index}>
-        {kits[index][1].map((slug, i) => {
-          const item = skills.find((s) => s.slug === slug);
-          const on = chosen.includes(slug);
+      <div className="kit-picker" role="group" aria-label="Starter kits">
+        {kits.map(([label, ids], i) => {
+          const Icon = kitIcons[i];
           return (
-            <button
-              key={slug}
-              aria-pressed={on}
-              onClick={() =>
-                pick(on ? chosen.filter((s) => s !== slug) : [...chosen, slug])
-              }
-            >
-              <span>{String(i + 1).padStart(2, "0")}</span>
-              <strong>{item.title}</strong>
-              <span>{item.tagline}</span>
-              {on ? <Check /> : <Plus />}
+            <button key={label} aria-pressed={active && index === i}
+              onClick={() => {
+                set(i);
+                select(ids.join(" "));
+              }}>
+              <Icon size={20} aria-hidden="true" />
+              {label}
             </button>
           );
         })}
       </div>
-      <div className="kit-bottom">
-        {chosen.length > 0 && <PackButton ids={chosen} />}
-        <span aria-live="polite">
-          <Layers size={18} />
-          {chosen.length} of {kits[index][1].length} selected
-        </span>
-        {chosen.length > 0 && (
-          <RollingLink className="ck-link" href={composerURL(chosen, tool)}>
-            Save in Studio <ArrowUpRight size={16} />
-          </RollingLink>
-        )}
-        {chosen.length ? (
-          <RollingLink
-            className="studio"
-            href="#terminal"
-            onClick={() => select(chosen.join(" "))}
-          >
-            Use this kit <ArrowRight size={18} />
-          </RollingLink>
-        ) : (
-          <span>Select a skill to continue</span>
-        )}
+      <div className="kit-workspace">
+        <div className="kit-panel">
+          <div className="kit-heading">
+            <Layers size={17} />
+            {active ? name + " kit" : "Custom selection"}
+            <span aria-live="polite">{chosen.length} selected</span>
+          </div>
+          <div className="kit-list" key={index}>
+            {(active ? items : chosen).map(slug => {
+              const item = skills.find(s => s.slug === slug);
+              const on = chosen.includes(slug);
+              return (
+                <button key={slug} aria-pressed={on} title={item.tagline}
+                  disabled={on && chosen.length === 1}
+                  onClick={() => select((on ? chosen.filter(s => s !== slug) :
+                    items.filter(s => chosen.includes(s) || s === slug)).join(" "))}>
+                  {on ? <Check /> : <Plus />}
+                  <strong>{item.title}</strong>
+                </button>
+              );
+            })}
+          </div>
+          <div className="kit-bottom">
+            <PackButton ids={chosen} />
+            <RollingLink className="ck-link" href={composerURL(chosen, tool)}>
+              Save in Studio <ArrowUpRight size={16} />
+            </RollingLink>
+          </div>
+        </div>
+        {children}
       </div>
     </div>
   );
