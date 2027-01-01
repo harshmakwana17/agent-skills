@@ -45,17 +45,6 @@ header .brand {
   letter-spacing: 0.12em;
   font-weight: 600;
 }
-.panel > small::before,
-.panel.split > div:first-child > small::before {
-  content: "";
-  width: 14px;
-  height: 10px;
-  background: repeating-linear-gradient(
-    115deg,
-    var(--orange) 0 2px,
-    transparent 2px 5px
-  );
-}
 .overview {
   display: grid;
   grid-template-columns: 1.25fr 1fr 0.59fr;
@@ -301,7 +290,6 @@ header .brand {
   grid-template-columns: 1.3fr 1fr;
   gap: 10px;
 }
-.choices select,
 .command {
   font-size: 14px;
   background: #09090c;

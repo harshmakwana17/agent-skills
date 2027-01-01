@@ -1,3 +1,4 @@
+import Eyebrow from "./Eyebrow";
 import React, { useEffect, useLayoutEffect, useRef, useState } from "react";
 import { gsap } from "gsap";
 import {
@@ -38,7 +39,6 @@ function useSteps(count, paused) {
         0,
         Math.min(1, (start - el.getBoundingClientRect().top) / distance),
       );
-      scene.style.setProperty("--progress", progress);
       const next = Math.min(count - 1, Math.floor(progress * count));
       if (next !== last) {
         last = next;
@@ -283,9 +283,7 @@ export function Anatomy({ select, paused }) {
     <section className="scene" id="inside" ref={track}>
       <div className="scene-body" ref={story}>
         <div className="scene-mark">
-          <small>01 / Skill in action</small>
-          <span />
-          <small>Debugging</small>
+          <Eyebrow number="01">Skill in action</Eyebrow>
         </div>
         <div className="action-layout">
           <div className="action-story">
@@ -294,6 +292,7 @@ export function Anatomy({ select, paused }) {
             </h2>
             <div
               className="step-buttons"
+              style={{ "--fill": (active + 1) / steps.length }}
               role="group"
               aria-label="Debugging steps"
             >
@@ -400,14 +399,17 @@ export function Workflow({ paused }) {
     <section className="scene" id="workflow" ref={track}>
       <div className="scene-body" ref={story}>
         <div className="scene-mark">
-          <small>03 / Workflow</small>
-          <span />
-          <small>Checkout redesign</small>
+          <Eyebrow number="03">Workflow</Eyebrow>
         </div>
         <h2>
           One feature. Four skills<span>.</span>
         </h2>
-        <div className="phases" role="group" aria-label="Workflow steps">
+        <div
+          className="phases"
+          style={{ "--fill": (active + 1) / phases.length }}
+          role="group"
+          aria-label="Workflow steps"
+        >
           {phases.map(({ name, icon: Icon }, i) => (
             <button
               key={name}

@@ -41,24 +41,6 @@
   font-weight: 560;
   letter-spacing: 0.12em;
 }
-.scene-mark small:last-child {
-  color: #aaa7ac;
-}
-.scene-mark > span {
-  height: 1px;
-  flex: 1;
-  background: #ffffff22;
-  position: relative;
-}
-.scene-mark > span::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  background: var(--hue);
-  transform-origin: left;
-  transform: scaleX(var(--progress, 0));
-  box-shadow: 0 0 9px #ff723aaa;
-}
 .scene h2 {
   font-size: clamp(44px, 5vw, 78px);
   font-weight: 580;
@@ -85,7 +67,7 @@
   gap: 7px;
   padding: 11px 0;
   color: #aaa8ad;
-  border-bottom: 1px solid #fff2;
+
   flex: 1;
   position: relative;
 }
@@ -94,16 +76,23 @@
   font: 11px monospace;
   letter-spacing: 0.04em;
 }
-.step-buttons button:after,
-.phases button:after {
+/* One rail per walkthrough, with a single advancing edge. */
+:is(.step-buttons, .phases)::before,
+:is(.step-buttons, .phases)::after {
   content: "";
   position: absolute;
-  inset: auto 0 -1px;
+  inset: auto 0 0;
   height: 2px;
-  background: var(--hue);
+  border-radius: 2px;
+  background: #ffffff1c;
+  pointer-events: none;
+}
+:is(.step-buttons, .phases)::after {
+  background: linear-gradient(90deg, #e85823 0%, #ff864b 93%, #ffdbc3);
+  transform: scaleX(var(--fill));
   transform-origin: left;
-  transform: scaleX(0);
-  transition: transform 0.5s;
+  box-shadow: 0 2px 10px #ff651a40;
+  transition: transform 0.58s cubic-bezier(0.22, 0.78, 0.2, 1);
 }
 .step-buttons button:is([aria-pressed="true"], :hover),
 .phases button:is([aria-pressed="true"], :hover) {
@@ -113,10 +102,6 @@
 .step-buttons button[aria-pressed="true"] span,
 .phases button[aria-pressed="true"] svg {
   color: var(--hue);
-}
-.step-buttons button[aria-pressed="true"]:after,
-.phases button[aria-pressed="true"]:after {
-  transform: scaleX(1);
 }
 .step-copy {
   min-height: 205px;
@@ -457,7 +442,6 @@
   color: #a19fa7;
   font-weight: 540;
   font-size: 16px;
-  border-bottom: var(--frame);
   padding: 12px 4px 17px;
 }
 .phases button span {

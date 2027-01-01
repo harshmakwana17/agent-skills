@@ -8,6 +8,8 @@ To refresh the original agent-skills repository's docs site, run `node build.mjs
 
 ## Motion and content
 
+Lenis smooths wheel scrolling using the GSAP ticker. Touch and keyboard scrolling stay native. Pausing motion turns Lenis off. Each walkthrough has one progress line tied to the selected step. Both install menus use Radix Select and share the styling in interactions.css.
+
 GSAP animates section headings, the library wave, mobile navigation and rolling link text. RollingLink.jsx keeps the full accessible name on the link. Search fields show focus on the outer label. The hero pause control also disables GSAP entrances. Reduced motion skips automatic animation.
 
 The template search uses templates.json, a snapshot of the entries and additional files from the library's explorer-data.json. Keep the paths relative to templates/project-template when refreshing it.

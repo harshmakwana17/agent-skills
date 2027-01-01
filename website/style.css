@@ -293,7 +293,6 @@ h2 {
   margin: 16px 0 24px;
 }
 label,
-select,
 .command,
 article {
   border: 1px solid var(--line);
@@ -301,8 +300,7 @@ article {
   background: #101012;
   padding: 16px;
 }
-input,
-select {
+input {
   color: inherit;
   font: inherit;
   min-width: 0;
@@ -461,9 +459,7 @@ footer {
   .panel > .row {
     display: block;
   }
-  select {
-    width: 100%;
-  }
+
   footer {
     font-size: 12px;
   }
@@ -483,22 +479,6 @@ footer {
 }
 article a {
   position: relative;
-}
-article a:after {
-  content: "";
-  position: absolute;
-  left: 0;
-  right: 0;
-  bottom: -5px;
-  height: 1px;
-  background: var(--orange);
-  transform-origin: right;
-  transform: scaleX(0);
-  transition: transform 0.35s;
-}
-article a:is(:hover, :focus-visible):after {
-  transform: scaleX(1);
-  transform-origin: left;
 }
 :is(.actions a, .studio, .more, .feature button) {
   transition:
@@ -700,30 +680,6 @@ header nav a {
 }
 header nav a:is(:hover, :focus-visible, [aria-current]) {
   color: #fff;
-}
-header nav a::after {
-  content: "";
-  position: absolute;
-  inset: auto 0 -3px;
-  height: 2px;
-  opacity: 0;
-  background: linear-gradient(
-    90deg,
-    transparent,
-    #ff703b,
-    #ffcd94,
-    #ff703b,
-    transparent
-  );
-  transform: scaleX(0.12);
-  transition:
-    opacity 0.2s,
-    transform 0.35s;
-}
-header nav a:is(:hover, :focus-visible, [aria-current])::after {
-  opacity: 1;
-  transform: scaleX(1);
-  box-shadow: 0 -5px 14px #ff703b50;
 }
 :where(main, footer) :focus-visible {
   scroll-margin-top: 90px;
@@ -1005,19 +961,7 @@ label svg {
   border-radius: 36px;
 }
 :is(.directory a, .foot-base a:not(.brand), .deep, .feature a) {
-  background: linear-gradient(90deg, #ff692e, #ffc099) no-repeat left bottom/0
-    1px;
-  transition:
-    background-size 0.32s,
-    color 0.22s;
   padding-block: 3px;
-}
-:is(.directory a, .foot-base a:not(.brand), .deep, .feature a):is(
-  :hover,
-  :focus-visible
-) {
-  background-size: 100% 1px;
-  color: #ffb389;
 }
 .directory a {
   margin: 10px 0;

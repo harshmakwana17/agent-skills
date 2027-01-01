@@ -1,3 +1,5 @@
+import Lenis from "lenis";
+import "lenis/dist/lenis.css";
 import { gsap } from "gsap";
 
 import { SplitText } from "gsap/SplitText";
@@ -35,6 +37,19 @@ export function reveals() {
       });
     });
     context.add("reveal", (el) => {
+      const marker = el.querySelector(".eyebrow");
+      if (marker)
+        gsap.fromTo(
+          marker,
+          { clipPath: "inset(-6px 100% -6px -6px)", x: -6 },
+          {
+            clipPath: "inset(-6px)",
+            x: 0,
+            ease: "power3.out",
+            duration: 0.68,
+            clearProps: "clipPath,transform",
+          },
+        );
       const heading = el.querySelector("h2");
       if (heading)
         gsap.fromTo(
@@ -79,4 +94,28 @@ export function reveals() {
     return () => observer.disconnect();
   });
   return () => media.revert();
+}
+
+// Drive smooth wheel scrolling from the existing animation clock. Touch,
+// hash navigation and keyboard scrolling retain native browser behavior.
+export function smoothScroll() {
+  const lenis = new Lenis({
+    lerp: 0.115,
+    prevent: (node) => node.matches?.("dialog, .files > div, #chapters"),
+  });
+  const frame = (seconds) => lenis.raf(seconds * 1000);
+  function interrupt() {
+    if (lenis.isScrolling === "smooth") {
+      lenis.scrollTo(window.scrollY, { immediate: true });
+    }
+  }
+  gsap.ticker.add(frame);
+  window.addEventListener("pointerdown", interrupt, true);
+  window.addEventListener("keydown", interrupt, true);
+  return () => {
+    window.removeEventListener("pointerdown", interrupt, true);
+    window.removeEventListener("keydown", interrupt, true);
+    gsap.ticker.remove(frame);
+    lenis.destroy();
+  };
 }

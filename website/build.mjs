@@ -9,6 +9,8 @@ await build({
   external: ["*.webp", "*.woff2"],
   bundle: true,
   minify: true,
+  // Escape embedded multiline vendor styles in the checked-in bundle.
+  supported: { "template-literal": false },
   outfile: out + "/cinema.js",
   define: {
     STUDIO: JSON.stringify(

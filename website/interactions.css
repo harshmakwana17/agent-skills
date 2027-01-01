@@ -203,3 +203,226 @@
 .roll-window .roll-letter::after {
   width: 100%;
 }
+
+/* Section markers */
+small.eyebrow {
+  display: flex;
+  width: fit-content;
+  align-items: center;
+  gap: 12px;
+  color: #ff9b69;
+  line-height: 1;
+}
+.eyebrow span {
+  position: relative;
+  display: grid;
+  place-items: center;
+  width: 36px;
+  height: 22px;
+  font: 600 11px monospace;
+  letter-spacing: 0.04em;
+  color: #ffad7f;
+  background: #fa733516;
+  border: 1px solid #ff834540;
+  border-radius: 6px;
+}
+.eyebrow span::after {
+  content: "";
+  width: 3px;
+  height: 10px;
+  position: absolute;
+  left: -2px;
+  border-radius: 2px;
+  background: #ff773c;
+  box-shadow: 0 0 9px #ff712c80;
+}
+.eyebrow::after {
+  content: "";
+  width: 23px;
+  height: 8px;
+  background: repeating-linear-gradient(
+    115deg,
+    #fa8848a6 0 1.5px,
+    transparent 1.5px 5px
+  );
+  mask-image: linear-gradient(90deg, black, transparent);
+}
+
+/* Installation pickers */
+.picker {
+  background: #09090c;
+  min-width: 0;
+  min-height: 52px;
+  border-radius: 12px;
+  border: 1px solid #ffffff29;
+  padding: 12px 15px;
+  justify-content: space-between;
+  text-align: left;
+  font-size: 14px;
+}
+.picker > span {
+  text-overflow: ellipsis;
+  overflow: hidden;
+  white-space: nowrap;
+}
+.picker svg {
+  flex: none;
+  color: #f69968;
+}
+.picker[data-state="open"] svg {
+  transform: rotate(180deg);
+}
+.picker:is(:hover, [data-state="open"], :focus-visible) {
+  outline: none;
+  background: #171211;
+  border-color: #f48654a6;
+  box-shadow: 0 0 0 3px #ff792115;
+}
+.picker-menu {
+  z-index: 50;
+  background: linear-gradient(145deg, #1c1919, #101013 44%);
+  border: 1px solid #644538;
+  border-radius: 15px;
+  box-shadow: 0 18px 48px #000b;
+  width: var(--radix-select-trigger-width);
+  max-height: min(340px, var(--radix-select-content-available-height));
+  overflow: hidden;
+  transform-origin: var(--radix-select-content-transform-origin);
+}
+.picker-menu[data-paused="false"] {
+  animation: pick-open 0.24s cubic-bezier(0.2, 0.75, 0.2, 1);
+}
+@keyframes pick-open {
+  from {
+    transform: scale(0.975);
+    clip-path: inset(0 0 12% round 15px);
+  }
+  to {
+    transform: none;
+    clip-path: inset(0 round 15px);
+  }
+}
+.picker-list {
+  padding: 6px;
+  overscroll-behavior: contain;
+}
+.picker-item {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 10px 11px;
+  min-height: 40px;
+  gap: 8px;
+  border-radius: 9px;
+  font-size: 14px;
+  color: #d5d3d3;
+  cursor: pointer;
+  outline: none;
+  user-select: none;
+}
+.picker-item[data-state="checked"] {
+  color: #ffab80;
+  background: #ff702120;
+}
+.picker-item[data-highlighted] {
+  color: white;
+  background: #302522;
+  box-shadow: inset 0 0 0 1px #ff874840;
+}
+.picker-item svg {
+  color: #ff9058;
+  display: block;
+}
+
+/* A warm line with a bright tip travels beneath rolling text. */
+:is(
+    #primary,
+    .directory,
+    .feature,
+    .foot-base,
+    .targets,
+    .brief,
+    .controls,
+    article
+  )
+  a:has(.rolling),
+a.deep,
+.scene-links a:last-child {
+  position: relative;
+}
+:is(
+    #primary,
+    .directory,
+    .feature,
+    .foot-base,
+    .targets,
+    .brief,
+    .controls,
+    article
+  )
+  a:has(.rolling)::after,
+a.deep::after,
+.scene-links a:last-child::after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -2px;
+  pointer-events: none;
+  height: 2px;
+  border-radius: 2px;
+  background: linear-gradient(
+    90deg,
+    #f0713500,
+    #ff7637 45%,
+    #ff9c57 calc(100% - 6px),
+    transparent calc(100% - 6px) calc(100% - 4px),
+    #ffdfb9 calc(100% - 4px)
+  );
+  transform: scaleX(0);
+  transform-origin: right;
+  transition: transform 0.36s cubic-bezier(0.4, 0, 0.25, 1);
+}
+:is(
+    #primary,
+    .directory,
+    .feature,
+    .foot-base,
+    .targets,
+    .brief,
+    .controls,
+    article
+  )
+  a:has(.rolling):is(:hover, :focus-visible, [aria-current])::after,
+a.deep:is(:hover, :focus-visible)::after,
+.scene-links a:last-child:is(:hover, :focus-visible)::after {
+  transform: scaleX(1);
+  transform-origin: left;
+  transition-duration: 0.55s;
+}
+:is(.foot-base, .directory, .feature) a:has(.rolling):hover {
+  color: #ffb389;
+}
+:is(
+  header .studio,
+  .finale a.studio,
+  .actions a.primary,
+  .scene-links a:first-child,
+  .prompt-copy,
+  .kit-bottom a.studio,
+  .mobile-bottom .launch,
+  .more,
+  .feature button
+):is(:hover, :focus-visible) {
+  background: #52260f;
+  box-shadow: inset 0 0 0 1px #ed783f96;
+  color: #ffdfcd;
+}
+#home.paused ~ main :is(.step-buttons, .phases)::after,
+body:has(#home.paused) a::after {
+  transition: none;
+}
+
+/* Offset section links by the part of the fixed header above the padding. */
+.panel,
+#overview {
+  scroll-margin-top: 40px;
+}

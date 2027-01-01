@@ -1,3 +1,4 @@
+import Eyebrow from "./Eyebrow";
 import RollingLink, { RollLine } from "./RollingLink";
 import React, { useState } from "react";
 import {
@@ -33,7 +34,7 @@ export function Kit({ select }) {
   const [chosen, pick] = useState(kits[0][1]);
   return (
     <section className="panel" id="kits">
-      <small>04 / Skill kits</small>
+      <Eyebrow number="04">Skill kits</Eyebrow>
       <h2>Build your toolkit</h2>
       <p>
         Pick a task and keep the skills you need. Install them together with one
@@ -114,7 +115,7 @@ export function Guides() {
   );
   return (
     <section id="guides" className="panel">
-      <small>06 / Reference index</small>
+      <Eyebrow number="06">Reference index</Eyebrow>
       <div className="row">
         <h2>Field guides</h2>
         <label>

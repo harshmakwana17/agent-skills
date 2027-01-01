@@ -1,9 +1,11 @@
+import Picker from "./Picker";
+import Eyebrow from "./Eyebrow";
 import { Anatomy, Workflow } from "./Scenes";
 import RollingLink from "./RollingLink";
 import { Kit, Guides, SectionMenu } from "./Discover";
 import Atmosphere from "./Atmosphere";
 import { Templates, End, Finale } from "./sections";
-import { revealTitle, reveals } from "./motion";
+import { revealTitle, reveals, smoothScroll } from "./motion";
 import React, { useEffect, useState, useRef } from "react";
 import { createRoot } from "react-dom/client";
 import {
@@ -174,7 +176,7 @@ function Catalog({ select }) {
   );
   return (
     <section id="domains" className="panel">
-      <small>02 / Library</small>
+      <Eyebrow number="02">Library</Eyebrow>
       <div className="row">
         <h2>Explore skills</h2>
         <label>
@@ -242,7 +244,14 @@ function Catalog({ select }) {
     </section>
   );
 }
-function Install({ skill, select, tool, change }) {
+function Install({ skill, select, tool, change, paused }) {
+  const skillOptions = skills.map(({ slug, title }) => [slug, title]);
+  if (skill.includes(" ")) {
+    skillOptions.unshift([
+      skill,
+      `Custom kit (${skill.split(" ").length} skills)`,
+    ]);
+  }
   const [status, set] = useState("");
   const command =
     "npx @harshmakwana17/agent-skills add " + skill + " --tool " + tool;
@@ -265,7 +274,7 @@ function Install({ skill, select, tool, change }) {
   }
   return (
     <section className="panel" id="quick-start">
-      <small>05 / Installation</small>
+      <Eyebrow number="05">Installation</Eyebrow>
       <h2>Quick install</h2>
       <p>
         Choose a skill or use your toolkit, then select a coding agent. Run the
@@ -277,33 +286,20 @@ function Install({ skill, select, tool, change }) {
           Terminal <span>Node.js 18+</span>
         </div>
         <div className="choices">
-          <select
-            aria-label="Skill"
+          <Picker
+            label="Skill"
             value={skill}
-            onChange={(e) => select(e.target.value)}
-          >
-            {skill.includes(" ") && (
-              <option value={skill}>
-                Custom kit ({skill.split(" ").length} skills)
-              </option>
-            )}
-            {skills.map((s) => (
-              <option key={s.slug} value={s.slug}>
-                {s.title}
-              </option>
-            ))}
-          </select>
-          <select
-            aria-label="Coding agent"
+            change={select}
+            paused={paused}
+            options={skillOptions}
+          />
+          <Picker
+            label="Coding agent"
             value={tool}
-            onChange={(e) => change(e.target.value)}
-          >
-            {Object.entries(agents).map(([id, name]) => (
-              <option key={id} value={id}>
-                {name}
-              </option>
-            ))}
-          </select>
+            change={change}
+            paused={paused}
+            options={Object.entries(agents)}
+          />
         </div>
         <div className="command">
           <Terminal />
@@ -327,7 +323,13 @@ function App() {
     document.getElementById(location.hash.slice(1))?.scrollIntoView();
   }, []);
   useEffect(() => {
-    if (!paused) return reveals();
+    if (paused) return;
+    const stopScrolling = smoothScroll();
+    const stopReveals = reveals();
+    return () => {
+      stopScrolling();
+      stopReveals();
+    };
   }, [paused]);
   return (
     <>
@@ -339,7 +341,13 @@ function App() {
         <Catalog select={select} />
         <Workflow paused={paused} />
         <Kit select={select} />
-        <Install skill={skill} select={select} tool={tool} change={change} />
+        <Install
+          paused={paused}
+          skill={skill}
+          select={select}
+          tool={tool}
+          change={change}
+        />
         <Guides />
         <Templates repo={repo} />
         <End />
