@@ -10,6 +10,22 @@ import Spark from "./Spark";
 
 import { PointerField } from "./Effects";
 import { sections } from "./Discover";
+function Brand() {
+  return (
+    <a className="brand" href="#home">
+      <svg
+        width="34"
+        height="32"
+        viewBox="0 0 34 32"
+        fill="#ff652b"
+        aria-hidden="true"
+      >
+        <path d="M0 27 13 4h7L7 27zm10 0L22 6l4 7-8 14zm12 0 6-10 6 10z" />
+      </svg>
+      CoreKit
+    </a>
+  );
+}
 const items = [
   ["Library", "#domains"],
   ["Blueprint", "#blueprint"],
@@ -154,7 +170,7 @@ function Finder({ select }) {
 }
 
 const mobileItems = sections.slice(1, -1).map(([id, name]) => [name, "#" + id]);
-function MobileMenu({ Brand, repo, paused }) {
+function MobileMenu({ repo, paused }) {
   const dialog = useRef(null);
   const slide = useRef(null);
   const destination = useRef(null);
@@ -170,8 +186,8 @@ function MobileMenu({ Brand, repo, paused }) {
       { yPercent: -100 },
       {
         yPercent: 0,
-        duration: 0.64,
-        ease: "power2.inOut",
+        duration: 0.44,
+        ease: "power1.inOut",
         onReverseComplete: () => el.close(),
       },
     );
@@ -270,7 +286,7 @@ function MobileMenu({ Brand, repo, paused }) {
   );
 }
 
-export function Header({ Brand, repo, paused, select }) {
+export function Header({ repo, paused, select }) {
   const header = useRef(null),
     nav = useRef(null);
   useEffect(() => {
@@ -301,7 +317,7 @@ export function Header({ Brand, repo, paused, select }) {
         const { top, bottom } = section.getBoundingClientRect();
         return top <= marker && bottom > marker;
       });
-      root.classList.toggle("compact", scrollY > 55);
+      root.classList.toggle("compact", scrollY > 12);
       highlight(
         nav.current.querySelector("a:hover, a:focus-visible") ||
           links[selected],
@@ -348,12 +364,12 @@ export function Header({ Brand, repo, paused, select }) {
           Open Studio
           <ArrowUpRight size={16} />
         </RollingLink>
-        <MobileMenu Brand={Brand} repo={repo} paused={paused} />
+        <MobileMenu repo={repo} paused={paused} />
       </div>
     </header>
   );
 }
-export function Footer({ Brand, repo, paused }) {
+export function Footer({ repo, paused }) {
   const [index, pick] = useState(
     skills.findIndex((s) => s.slug === "gsap-motion-animation"),
   );

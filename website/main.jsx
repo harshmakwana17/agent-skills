@@ -103,22 +103,6 @@ function Sky({ paused }) {
     </div>
   );
 }
-function Brand() {
-  return (
-    <a className="brand" href="#home">
-      <svg
-        width="34"
-        height="32"
-        viewBox="0 0 34 32"
-        fill="#ff652b"
-        aria-hidden="true"
-      >
-        <path d="M0 27 13 4h7L7 27zm10 0L22 6l4 7-8 14zm12 0 6-10 6 10z" />
-      </svg>
-      CoreKit
-    </a>
-  );
-}
 function Hero({ paused, pause }) {
   const title = useRef(null);
   const played = useRef(false);
@@ -408,7 +392,7 @@ function App() {
   }, [paused]);
   return (
     <>
-      <Header select={select} Brand={Brand} repo={repo} paused={paused} />
+      <Header select={select} repo={repo} paused={paused} />
       <Hero paused={paused} pause={pause} />
       <main id="overview">
         <GitStats onRepo={setRepo} repo={repo} paused={paused} />
@@ -438,7 +422,7 @@ function App() {
       <Finale paused={paused}>
         <Sky paused={paused} />
       </Finale>
-      <Footer Brand={Brand} repo={repo} paused={paused} />
+      <Footer repo={repo} paused={paused} />
       <SectionMenu />
     </>
   );

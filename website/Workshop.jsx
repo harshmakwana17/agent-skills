@@ -214,17 +214,19 @@ export function Blueprint({ select, tool, paused, preset, load }) {
           </div>
           <p className="ck-note">{brief}</p>
           <div className="phase-strip" aria-label="Jump to phase">
-            {stages.map(([stage]) => {
+            {stages.map(([stage], index) => {
               const count = ids.filter((id) => phase(id) === stage).length;
               return (
                 <button
                   key={stage}
                   disabled={!count}
+                  title={`${count} ${count === 1 ? "skill" : "skills"}`}
+                  aria-label={`Phase ${index + 1}: ${stage}, ${count} ${count === 1 ? "skill" : "skills"}`}
                   onClick={() =>
                     reveal(ids.findIndex((id) => phase(id) === stage))
                   }
                 >
-                  <span>{count}</span>
+                  <span>{index + 1}</span>
                   {stage}
                 </button>
               );

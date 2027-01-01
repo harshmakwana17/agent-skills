@@ -134,6 +134,7 @@ with sync_playwright() as pw:
         verify_pack('button:text("Download skill pack")')
         other.close()
         assert page.locator(".kit-picker button").first.is_visible()
+        assert page.locator(".phase-strip button span").all_text_contents() == list("12345")
         with page.expect_download() as pending:
             page.click(".kit-bottom .ck-btn")
         with ZipFile(pending.value.path()) as archive:
