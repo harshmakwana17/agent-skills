@@ -1,0 +1,406 @@
+[
+  {
+    "name": "CLAUDE.md",
+    "path": "root/CLAUDE.md",
+    "summary": "Claude-specific entry point, project instructions and links to canonical rules."
+  },
+  {
+    "name": "AGENTS.md",
+    "path": "root/AGENTS.md",
+    "summary": "Shared agent instructions, permissions, scope, workflow and verification gates."
+  },
+  {
+    "name": "README.md",
+    "path": "root/README.md",
+    "summary": "Overview, setup, run/test commands when known, documentation index."
+  },
+  {
+    "name": "TASKS.md",
+    "path": "root/TASKS.md",
+    "summary": "Task backlog, priority, dependencies, acceptance criteria and status."
+  },
+  {
+    "name": "PROGRESS.md",
+    "path": "root/PROGRESS.md",
+    "summary": "Actual progress, current phase, completed work, blockers and next step."
+  },
+  {
+    "name": "CHANGELOG.md",
+    "path": "root/CHANGELOG.md",
+    "summary": "Actual changes, release history and unreleased entries."
+  },
+  {
+    "name": "TODO.md",
+    "path": "root/TODO.md",
+    "summary": "Outstanding actionable work; link to task IDs instead of conflicting copies."
+  },
+  {
+    "name": "CONTRIBUTING.md",
+    "path": "root/CONTRIBUTING.md",
+    "summary": "Contribution, review, testing and Git standards."
+  },
+  {
+    "name": "PRD.md",
+    "path": "planning/PRD.md",
+    "summary": "Product goals, MVP, features, non-goals and success criteria."
+  },
+  {
+    "name": "ARCHITECTURE.md",
+    "path": "planning/ARCHITECTURE.md",
+    "summary": "System boundaries, stack, modules, data flow and trade-offs."
+  },
+  {
+    "name": "SITEMAP.md",
+    "path": "planning/SITEMAP.md",
+    "summary": "Pages, routes, hierarchy and navigation."
+  },
+  {
+    "name": "USER-FLOW.md",
+    "path": "planning/USER-FLOW.md",
+    "summary": "User journeys, entry points, states and outcomes."
+  },
+  {
+    "name": "USER-PERSONAS.md",
+    "path": "planning/USER-PERSONAS.md",
+    "summary": "Evidence-based target audiences, needs and pain points."
+  },
+  {
+    "name": "SCOPE.md",
+    "path": "planning/SCOPE.md",
+    "summary": "In-scope and out-of-scope work, deliverables and approval boundaries."
+  },
+  {
+    "name": "ROADMAP.md",
+    "path": "planning/ROADMAP.md",
+    "summary": "MVP and later phases, dependencies and milestones."
+  },
+  {
+    "name": "DECISIONS.md",
+    "path": "planning/DECISIONS.md",
+    "summary": "Architecture and product decision log, rationale and approval status."
+  },
+  {
+    "name": "REQUIREMENTS.md",
+    "path": "planning/REQUIREMENTS.md",
+    "summary": "Functional and non-functional requirements and acceptance criteria."
+  },
+  {
+    "name": "GLOSSARY.md",
+    "path": "planning/GLOSSARY.md",
+    "summary": "Project terminology and domain definitions."
+  },
+  {
+    "name": "COMPETITORS.md",
+    "path": "planning/COMPETITORS.md",
+    "summary": "Verified competitor research and relevant comparisons, when applicable."
+  },
+  {
+    "name": "CLIENT-BRIEF.md",
+    "path": "planning/CLIENT-BRIEF.md",
+    "summary": "Client-provided objectives, constraints, deliverables and approvals."
+  },
+  {
+    "name": "DESIGN.md",
+    "path": "design/DESIGN.md",
+    "summary": "Design direction, layout, references and approved decisions."
+  },
+  {
+    "name": "STYLE-GUIDE.md",
+    "path": "design/STYLE-GUIDE.md",
+    "summary": "Visual system, tokens, states and usage conventions."
+  },
+  {
+    "name": "BRAND-KIT.md",
+    "path": "design/BRAND-KIT.md",
+    "summary": "Brand identity, logo assets and brand usage rules."
+  },
+  {
+    "name": "COLORS.md",
+    "path": "design/COLORS.md",
+    "summary": "Color tokens, roles, contrast and usage."
+  },
+  {
+    "name": "TYPOGRAPHY.md",
+    "path": "design/TYPOGRAPHY.md",
+    "summary": "Font families, scales, weights and line heights."
+  },
+  {
+    "name": "SPACING.md",
+    "path": "design/SPACING.md",
+    "summary": "Spacing scale, grid, containers and layout rules."
+  },
+  {
+    "name": "COMPONENTS.md",
+    "path": "design/COMPONENTS.md",
+    "summary": "Component inventory, variants, states and reuse rules."
+  },
+  {
+    "name": "ANIMATIONS.md",
+    "path": "design/ANIMATIONS.md",
+    "summary": "Motion specifications, triggers, performance and reduced-motion behavior."
+  },
+  {
+    "name": "RESPONSIVE.md",
+    "path": "design/RESPONSIVE.md",
+    "summary": "Breakpoints and layout behavior across devices."
+  },
+  {
+    "name": "ICONS.md",
+    "path": "design/ICONS.md",
+    "summary": "Icon sources, sizes, naming, accessibility and usage."
+  },
+  {
+    "name": "ACCESSIBILITY.md",
+    "path": "design/ACCESSIBILITY.md",
+    "summary": "Accessibility requirements and verification procedures."
+  },
+  {
+    "name": "CONTENT.md",
+    "path": "content-and-seo/CONTENT.md",
+    "summary": "Content inventory, ownership, page mapping and approval status."
+  },
+  {
+    "name": "COPY-GUIDELINES.md",
+    "path": "content-and-seo/COPY-GUIDELINES.md",
+    "summary": "Copy structure, terminology, editorial standards and CTA rules."
+  },
+  {
+    "name": "TONE-OF-VOICE.md",
+    "path": "content-and-seo/TONE-OF-VOICE.md",
+    "summary": "Brand voice, audience, writing style and examples."
+  },
+  {
+    "name": "SEO.md",
+    "path": "content-and-seo/SEO.md",
+    "summary": "SEO strategy, indexing, canonicals, crawlability and verification."
+  },
+  {
+    "name": "KEYWORDS.md",
+    "path": "content-and-seo/KEYWORDS.md",
+    "summary": "Validated keyword targets and page mapping; distinguish research from assumptions."
+  },
+  {
+    "name": "SCHEMA.md",
+    "path": "content-and-seo/SCHEMA.md",
+    "summary": "Applicable structured data types, fields and validation plan."
+  },
+  {
+    "name": "META-TAGS.md",
+    "path": "content-and-seo/META-TAGS.md",
+    "summary": "Page-level titles, descriptions, social metadata and robots directives."
+  },
+  {
+    "name": "REDIRECTS.md",
+    "path": "content-and-seo/REDIRECTS.md",
+    "summary": "Old-to-new URL mapping, redirect types and validation."
+  },
+  {
+    "name": "INTERNAL-LINKING.md",
+    "path": "content-and-seo/INTERNAL-LINKING.md",
+    "summary": "Internal link strategy, anchors and destination mapping."
+  },
+  {
+    "name": "ASSETS.md",
+    "path": "content-and-seo/ASSETS.md",
+    "summary": "Asset inventory, locations, ownership and licensing."
+  },
+  {
+    "name": "IMAGE-GUIDELINES.md",
+    "path": "content-and-seo/IMAGE-GUIDELINES.md",
+    "summary": "Formats, sizing, compression, responsive images and alt text."
+  },
+  {
+    "name": "CONVENTIONS.md",
+    "path": "coding/CONVENTIONS.md",
+    "summary": "Code organization, formatting, linting and engineering conventions."
+  },
+  {
+    "name": "NAMING.md",
+    "path": "coding/NAMING.md",
+    "summary": "Naming conventions, including Client-First for applicable Webflow projects."
+  },
+  {
+    "name": "CSS-RULES.md",
+    "path": "coding/CSS-RULES.md",
+    "summary": "CSS architecture, tokens, specificity, responsive and reuse rules."
+  },
+  {
+    "name": "JS-RULES.md",
+    "path": "coding/JS-RULES.md",
+    "summary": "JavaScript/TypeScript patterns, lifecycle, errors and cleanup."
+  },
+  {
+    "name": "GIT-WORKFLOW.md",
+    "path": "coding/GIT-WORKFLOW.md",
+    "summary": "Branches, commits, reviews, authorization and rollback policies."
+  },
+  {
+    "name": "INTEGRATIONS.md",
+    "path": "coding/INTEGRATIONS.md",
+    "summary": "External systems, purposes, permissions and failure handling."
+  },
+  {
+    "name": "API.md",
+    "path": "coding/API.md",
+    "summary": "API contracts, authentication, validation, errors and versioning."
+  },
+  {
+    "name": "CMS-STRUCTURE.md",
+    "path": "coding/CMS-STRUCTURE.md",
+    "summary": "CMS collections, fields, relationships and publishing rules."
+  },
+  {
+    "name": "DATABASE.md",
+    "path": "coding/DATABASE.md",
+    "summary": "Schema, relationships, access policies, migrations and backups."
+  },
+  {
+    "name": "ENV.md",
+    "path": "coding/ENV.md",
+    "summary": "Environment variable names, purpose, required environments and safe placeholder examples only; never real secret values."
+  },
+  {
+    "name": "DEPENDENCIES.md",
+    "path": "coding/DEPENDENCIES.md",
+    "summary": "Planned/installed packages, versions when verified, purpose, licensing and rationale."
+  },
+  {
+    "name": "TESTING.md",
+    "path": "testing-and-launch/TESTING.md",
+    "summary": "Test strategy, tools, scenarios, commands and quality gates."
+  },
+  {
+    "name": "QA-CHECKLIST.md",
+    "path": "testing-and-launch/QA-CHECKLIST.md",
+    "summary": "Functional, responsive, accessibility, browser and regression checks."
+  },
+  {
+    "name": "PERFORMANCE.md",
+    "path": "testing-and-launch/PERFORMANCE.md",
+    "summary": "Performance targets, budgets and measurement procedure."
+  },
+  {
+    "name": "LAUNCH-CHECKLIST.md",
+    "path": "testing-and-launch/LAUNCH-CHECKLIST.md",
+    "summary": "Pre-launch, launch and post-launch checks and approvals."
+  },
+  {
+    "name": "DEPLOY.md",
+    "path": "testing-and-launch/DEPLOY.md",
+    "summary": "Environments, deployment, verification, rollback and authorization."
+  },
+  {
+    "name": "KNOWN-ISSUES.md",
+    "path": "testing-and-launch/KNOWN-ISSUES.md",
+    "summary": "Confirmed limitations, impact and workarounds."
+  },
+  {
+    "name": "BUGS.md",
+    "path": "testing-and-launch/BUGS.md",
+    "summary": "Reproduction, severity, evidence, status and regression tests."
+  },
+  {
+    "name": "SECURITY.md",
+    "path": "testing-and-launch/SECURITY.md",
+    "summary": "Security requirements, threat boundaries, secrets and audit procedures."
+  },
+  {
+    "name": "MAINTENANCE.md",
+    "path": "testing-and-launch/MAINTENANCE.md",
+    "summary": "Updates, monitoring, backups and ongoing maintenance plan."
+  },
+  {
+    "name": "HANDOVER.md",
+    "path": "testing-and-launch/HANDOVER.md",
+    "summary": "Client handover plan, documentation, training and ownership transfer; no credentials."
+  },
+  {
+    "name": "seo-check.md",
+    "path": "agent-system/commands/seo-check.md",
+    "summary": "Scoped SEO inspection and reporting workflow."
+  },
+  {
+    "name": "review.md",
+    "path": "agent-system/commands/review.md",
+    "summary": "Code review, diff inspection and evidence-based findings."
+  },
+  {
+    "name": "client-first-audit.md",
+    "path": "agent-system/commands/client-first-audit.md",
+    "summary": "Client-First naming and structure audit, when applicable."
+  },
+  {
+    "name": "deploy.md",
+    "path": "agent-system/commands/deploy.md",
+    "summary": "Release readiness and explicit deployment approval gates."
+  },
+  {
+    "name": "new-page.md",
+    "path": "agent-system/commands/new-page.md",
+    "summary": "Approved new-page workflow, design, content, SEO and QA."
+  },
+  {
+    "name": "designer.md",
+    "path": "agent-system/agents/designer.md",
+    "summary": "Design review and design-system responsibilities."
+  },
+  {
+    "name": "seo-specialist.md",
+    "path": "agent-system/agents/seo-specialist.md",
+    "summary": "SEO audit and verification responsibilities."
+  },
+  {
+    "name": "qa-tester.md",
+    "path": "agent-system/agents/qa-tester.md",
+    "summary": "Test execution, regression and evidence reporting responsibilities."
+  },
+  {
+    "name": "copywriter.md",
+    "path": "agent-system/agents/copywriter.md",
+    "summary": "Content and brand voice responsibilities."
+  },
+  {
+    "name": "SKILL.md",
+    "path": "agent-system/skills/project-workflow/SKILL.md",
+    "summary": "Concrete project-specific reusable skill, with supported metadata and scope; e.g. `project-workflow/SKILL.md`."
+  },
+  {
+    "name": "project-workflow.md",
+    "path": "agent-system/rules/project-workflow.md",
+    "summary": "Concrete project rules referencing canonical instructions; use the tool's supported extension when required."
+  },
+  {
+    "name": "PROMPTS.md",
+    "path": "agent-system/PROMPTS.md",
+    "summary": "Approved reusable project task instructions and workflow invocation examples."
+  },
+  {
+    "name": "MEMORY.md",
+    "path": "agent-system/MEMORY.md",
+    "summary": "Durable project decisions, corrections and lessons; no secrets, private data or transient chat."
+  },
+  {
+    "name": "PROJECT-STATE.md",
+    "path": "additional/PROJECT-STATE.md"
+  },
+  {
+    "name": "CHANGE-REQUEST.md",
+    "path": "additional/CHANGE-REQUEST.md"
+  },
+  {
+    "name": "APPROVAL-RECORD.md",
+    "path": "additional/APPROVAL-RECORD.md"
+  },
+  {
+    "name": "DOCUMENTATION-READINESS.md",
+    "path": "additional/DOCUMENTATION-READINESS.md"
+  },
+  {
+    "name": "PAGE-TEMPLATE.md",
+    "path": "pages/PAGE-TEMPLATE.md"
+  },
+  {
+    "name": "COMPONENT-TEMPLATE.md",
+    "path": "components/COMPONENT-TEMPLATE.md"
+  }
+]

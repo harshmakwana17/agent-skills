@@ -1,0 +1,2799 @@
+{
+  "project-orchestrator": [
+    [
+      "baseline-snapshot.md",
+      "Pinned documentation baseline snapshot"
+    ],
+    [
+      "documentation-gate.md",
+      "Documentation baseline and approval gate"
+    ],
+    [
+      "evaluation.md",
+      "Behavioral acceptance cases"
+    ],
+    [
+      "lifecycle-and-changes.md",
+      "Lifecycle, traceability and change management"
+    ],
+    [
+      "requirements-discovery.md",
+      "Proactive requirements discovery - mandatory interview protocol"
+    ],
+    [
+      "skill-routing.md",
+      "Skill routing and responsibilities"
+    ],
+    [
+      "sources.md",
+      "Sources and compatibility"
+    ],
+    [
+      "templates.md",
+      "Reusable orchestration records"
+    ]
+  ],
+  "vibe-coding": [],
+  "skill-creator": [
+    [
+      "authoring-standard.md",
+      "Agent Skill authoring standard"
+    ],
+    [
+      "evaluation.md",
+      "Acceptance cases"
+    ],
+    [
+      "sources.md",
+      "Sources"
+    ],
+    [
+      "templates.md",
+      "Templates"
+    ],
+    [
+      "testing-and-release.md",
+      "Testing and release"
+    ],
+    [
+      "workflow-and-integration.md",
+      "Workflow, ownership and integration"
+    ]
+  ],
+  "prompt-engineering": [
+    [
+      "evaluation-and-security.md",
+      "Prompt evaluation, reliability and security"
+    ],
+    [
+      "model-configuration.md",
+      "LLM fundamentals and model configuration"
+    ],
+    [
+      "sources.md",
+      "Sources and roadmap coverage"
+    ],
+    [
+      "techniques.md",
+      "Prompting techniques - selection and examples"
+    ],
+    [
+      "templates.md",
+      "Reusable prompt templates"
+    ]
+  ],
+  "context-engineering": [
+    [
+      "context-strategies.md",
+      "Context strategies and budgeting"
+    ],
+    [
+      "evaluation-and-security.md",
+      "Context evaluation and security"
+    ],
+    [
+      "memory-and-handoff.md",
+      "Memory, state and handoffs"
+    ],
+    [
+      "project-context.md",
+      "Project context and documentation integration"
+    ],
+    [
+      "retrieval-and-rag.md",
+      "Retrieval and RAG"
+    ],
+    [
+      "sources.md",
+      "Sources and scope"
+    ],
+    [
+      "templates.md",
+      "Reusable templates"
+    ]
+  ],
+  "agent-engineering": [
+    [
+      "architecture-and-patterns.md",
+      "Agent architecture and patterns"
+    ],
+    [
+      "evaluation-and-operations.md",
+      "Evaluation, observability and production operations"
+    ],
+    [
+      "orchestration-and-subagents.md",
+      "Orchestration, subagents and multi-agent coordination"
+    ],
+    [
+      "security-and-approvals.md",
+      "Security, permissions and human approval"
+    ],
+    [
+      "sources.md",
+      "Sources and design provenance"
+    ],
+    [
+      "state-and-recovery.md",
+      "Run state, budgets and recovery"
+    ],
+    [
+      "templates.md",
+      "Reusable Agent Engineering templates"
+    ],
+    [
+      "tools-and-mcp.md",
+      "Tool calling, MCP and integrations"
+    ]
+  ],
+  "ai-research": [
+    [
+      "evaluation.md",
+      "Evaluation and acceptance cases"
+    ],
+    [
+      "evidence-and-verification.md",
+      "Evidence and verification"
+    ],
+    [
+      "research-methods.md",
+      "Research methods"
+    ],
+    [
+      "sources.md",
+      "Sources and scope"
+    ],
+    [
+      "technical-and-market-research.md",
+      "Applied research"
+    ],
+    [
+      "templates.md",
+      "Reusable templates"
+    ]
+  ],
+  "product-management": [
+    [
+      "activation-retention-and-growth.md",
+      "Activation, retention and growth"
+    ],
+    [
+      "ai-and-digital-product-management.md",
+      "AI and digital product management"
+    ],
+    [
+      "business-model-and-monetization.md",
+      "Business model and monetization"
+    ],
+    [
+      "competitor-analysis.md",
+      "Competitor analysis"
+    ],
+    [
+      "customer-and-user-research.md",
+      "Customer and user research"
+    ],
+    [
+      "customer-feedback-management.md",
+      "Customer feedback management"
+    ],
+    [
+      "discovery-and-product-scope.md",
+      "Discovery and product scope"
+    ],
+    [
+      "documentation-and-engineering-handoff.md",
+      "Documentation and engineering handoff"
+    ],
+    [
+      "evaluation.md",
+      "Planned behavioral acceptance cases"
+    ],
+    [
+      "feature-prioritization.md",
+      "Feature prioritization"
+    ],
+    [
+      "feature-specifications.md",
+      "Feature specifications"
+    ],
+    [
+      "functional-and-nonfunctional-requirements.md",
+      "Functional and nonfunctional requirements"
+    ],
+    [
+      "idea-and-problem-validation.md",
+      "Idea and problem validation"
+    ],
+    [
+      "market-research-and-sizing.md",
+      "Market research and sizing"
+    ],
+    [
+      "mvp-and-product-validation.md",
+      "MVP and product validation"
+    ],
+    [
+      "pricing-and-subscription-strategy.md",
+      "Pricing and subscription strategy"
+    ],
+    [
+      "product-analytics-and-metrics.md",
+      "Product analytics and metrics"
+    ],
+    [
+      "product-experimentation.md",
+      "Product experimentation"
+    ],
+    [
+      "product-launch-and-lifecycle.md",
+      "Product launch and lifecycle"
+    ],
+    [
+      "product-management-methodology.md",
+      "Product management methodology"
+    ],
+    [
+      "product-positioning.md",
+      "Product positioning"
+    ],
+    [
+      "product-requirements-document.md",
+      "Product requirements document (PRD)"
+    ],
+    [
+      "product-risk-and-dependencies.md",
+      "Product risk and dependencies"
+    ],
+    [
+      "product-roadmap-and-backlog.md",
+      "Product roadmap and backlog"
+    ],
+    [
+      "product-vision-and-strategy.md",
+      "Product vision and strategy"
+    ],
+    [
+      "saas-product-management.md",
+      "SaaS product management"
+    ],
+    [
+      "sources.md",
+      "Sources and verification"
+    ],
+    [
+      "stakeholder-management.md",
+      "Stakeholder management"
+    ],
+    [
+      "templates.md",
+      "Reusable product management templates"
+    ],
+    [
+      "user-personas-and-jobs-to-be-done.md",
+      "Personas and jobs to be done"
+    ],
+    [
+      "user-stories-and-acceptance-criteria.md",
+      "User stories and acceptance criteria"
+    ]
+  ],
+  "system-design": [
+    [
+      "architecture-patterns.md",
+      "Architecture and design patterns"
+    ],
+    [
+      "data-and-api-design.md",
+      "Data and API design"
+    ],
+    [
+      "evaluation.md",
+      "Acceptance cases"
+    ],
+    [
+      "migration-and-decisions.md",
+      "Architecture evolution and decision records"
+    ],
+    [
+      "reliability-security-and-operations.md",
+      "Reliability, security and operations"
+    ],
+    [
+      "requirements-and-capacity.md",
+      "Requirements and capacity estimation"
+    ],
+    [
+      "sources.md",
+      "Sources and scope"
+    ],
+    [
+      "templates.md",
+      "System design templates"
+    ]
+  ],
+  "saas-development": [
+    [
+      "accessibility-and-localization.md",
+      "Accessibility And Localization"
+    ],
+    [
+      "admin-dashboard.md",
+      "Admin Dashboard"
+    ],
+    [
+      "aeo-and-geo.md",
+      "Aeo And Geo"
+    ],
+    [
+      "ai-powered-saas.md",
+      "Ai Powered Saas"
+    ],
+    [
+      "api-design.md",
+      "Api Design"
+    ],
+    [
+      "api-versioning.md",
+      "Api Versioning"
+    ],
+    [
+      "authentication.md",
+      "Authentication"
+    ],
+    [
+      "authorization-and-rbac.md",
+      "Authorization And Rbac"
+    ],
+    [
+      "backend-architecture.md",
+      "Backend Architecture"
+    ],
+    [
+      "background-jobs-and-queues.md",
+      "Background Jobs And Queues"
+    ],
+    [
+      "backup-and-disaster-recovery.md",
+      "Backup And Disaster Recovery"
+    ],
+    [
+      "billing-and-invoicing.md",
+      "Billing And Invoicing"
+    ],
+    [
+      "caching-strategies.md",
+      "Caching Strategies"
+    ],
+    [
+      "change-management-and-approvals.md",
+      "Change Management And Approvals"
+    ],
+    [
+      "cost-optimization.md",
+      "Cost Optimization"
+    ],
+    [
+      "crawler-and-indexing-policy.md",
+      "Crawler And Indexing Policy"
+    ],
+    [
+      "database-design.md",
+      "Database Design"
+    ],
+    [
+      "database-migrations.md",
+      "Database Migrations"
+    ],
+    [
+      "deployment-and-cicd.md",
+      "Deployment And Cicd"
+    ],
+    [
+      "documentation-and-skill-integration.md",
+      "Documentation And Skill Integration"
+    ],
+    [
+      "email-and-notifications.md",
+      "Email And Notifications"
+    ],
+    [
+      "error-handling-and-reliability.md",
+      "Error Handling And Reliability"
+    ],
+    [
+      "evaluation.md",
+      "Planned behavioral acceptance evaluation"
+    ],
+    [
+      "feature-flags.md",
+      "Feature Flags"
+    ],
+    [
+      "file-storage-and-uploads.md",
+      "File Storage And Uploads"
+    ],
+    [
+      "frontend-architecture.md",
+      "Frontend Architecture"
+    ],
+    [
+      "growth-and-retention.md",
+      "Growth And Retention"
+    ],
+    [
+      "hybrid-rendering-architecture.md",
+      "Hybrid Rendering Architecture"
+    ],
+    [
+      "incident-response.md",
+      "Incident Response"
+    ],
+    [
+      "logging-and-observability.md",
+      "Logging And Observability"
+    ],
+    [
+      "maintenance-and-versioning.md",
+      "Maintenance And Versioning"
+    ],
+    [
+      "metadata-and-structured-data.md",
+      "Metadata And Structured Data"
+    ],
+    [
+      "multi-tenant-architecture.md",
+      "Multi Tenant Architecture"
+    ],
+    [
+      "organizations-and-workspaces.md",
+      "Organizations And Workspaces"
+    ],
+    [
+      "payment-gateway-integration.md",
+      "Payment Gateway Integration"
+    ],
+    [
+      "performance-and-scalability.md",
+      "Performance And Scalability"
+    ],
+    [
+      "pricing-and-entitlements.md",
+      "Pricing And Entitlements"
+    ],
+    [
+      "privacy-and-compliance.md",
+      "Privacy And Compliance"
+    ],
+    [
+      "product-analytics.md",
+      "Product Analytics"
+    ],
+    [
+      "production-readiness.md",
+      "Production Readiness"
+    ],
+    [
+      "project-discovery-and-audit.md",
+      "Project Discovery And Audit"
+    ],
+    [
+      "real-time-features.md",
+      "Real Time Features"
+    ],
+    [
+      "requirements-and-mvp.md",
+      "Requirements And Mvp"
+    ],
+    [
+      "saas-development-methodology.md",
+      "Saas Development Methodology"
+    ],
+    [
+      "saas-product-planning.md",
+      "Saas Product Planning"
+    ],
+    [
+      "saas-security.md",
+      "Saas Security"
+    ],
+    [
+      "saas-seo.md",
+      "Saas Seo"
+    ],
+    [
+      "saas-testing.md",
+      "Saas Testing"
+    ],
+    [
+      "search-and-filtering.md",
+      "Search And Filtering"
+    ],
+    [
+      "sources.md",
+      "Official sources and provenance"
+    ],
+    [
+      "subscription-management.md",
+      "Subscription Management"
+    ],
+    [
+      "system-architecture.md",
+      "System Architecture"
+    ],
+    [
+      "technology-stack-selection.md",
+      "Technology Stack Selection"
+    ],
+    [
+      "templates.md",
+      "Reusable SaaS templates"
+    ],
+    [
+      "third-party-integrations.md",
+      "Third Party Integrations"
+    ],
+    [
+      "usage-metering-and-quotas.md",
+      "Usage Metering And Quotas"
+    ],
+    [
+      "user-account-management.md",
+      "User Account Management"
+    ],
+    [
+      "user-onboarding.md",
+      "User Onboarding"
+    ],
+    [
+      "webhook-management.md",
+      "Webhook Management"
+    ]
+  ],
+  "full-stack-development": [
+    [
+      "architecture-and-skill-routing.md",
+      "Architecture and specialist ownership"
+    ],
+    [
+      "contracts-and-data-flow.md",
+      "Contracts and data flow"
+    ],
+    [
+      "discovery-and-stack.md",
+      "Cross-layer discovery and stack decisions"
+    ],
+    [
+      "environments-and-release-readiness.md",
+      "Environments, migrations and release readiness"
+    ],
+    [
+      "evaluation.md",
+      "Full Stack Development - behavioral evaluation"
+    ],
+    [
+      "identity-security-and-tenancy.md",
+      "Identity, security and tenant isolation"
+    ],
+    [
+      "performance-and-observability.md",
+      "End-to-end performance and observability"
+    ],
+    [
+      "saas-and-external-integrations.md",
+      "SaaS and external integration lifecycle"
+    ],
+    [
+      "sources.md",
+      "Technical sources and compatibility"
+    ],
+    [
+      "templates.md",
+      "Reusable full-stack templates"
+    ],
+    [
+      "testing-debugging-and-handoff.md",
+      "Cross-layer testing, debugging and handoff"
+    ],
+    [
+      "ui-and-motion-integration.md",
+      "UI and motion integration"
+    ],
+    [
+      "vertical-slice-delivery.md",
+      "Vertical slice delivery"
+    ]
+  ],
+  "frontend-development": [
+    [
+      "architecture-and-components.md",
+      "Frontend architecture and component engineering"
+    ],
+    [
+      "data-forms-and-security.md",
+      "Data, forms and frontend security"
+    ],
+    [
+      "discovery-and-stack.md",
+      "Discovery, stack decisions and project questions"
+    ],
+    [
+      "evaluation.md",
+      "Behavioral acceptance scenarios"
+    ],
+    [
+      "interaction-patterns.md",
+      "Smooth and accessible UI interactions"
+    ],
+    [
+      "motion-and-platform-integration.md",
+      "Motion and platform integration"
+    ],
+    [
+      "original-ui-and-design-tokens.md",
+      "Original UI, typography and design-to-code"
+    ],
+    [
+      "responsive-accessibility-and-performance.md",
+      "Responsive, accessibility and performance"
+    ],
+    [
+      "sources.md",
+      "Technical sources and portability"
+    ],
+    [
+      "templates.md",
+      "Reusable frontend templates"
+    ],
+    [
+      "testing-debugging-and-handoff.md",
+      "Testing, debugging and handoff"
+    ]
+  ],
+  "backend-development": [
+    [
+      "api-and-middleware.md",
+      "API and middleware contracts"
+    ],
+    [
+      "architecture-and-patterns.md",
+      "Architecture and patterns"
+    ],
+    [
+      "authentication-and-security.md",
+      "Authentication and server-side security"
+    ],
+    [
+      "business-logic-and-services.md",
+      "Business logic and services"
+    ],
+    [
+      "caching-jobs-and-realtime.md",
+      "Caching, jobs and realtime"
+    ],
+    [
+      "database-integration.md",
+      "Database integration and safe changes"
+    ],
+    [
+      "discovery-and-stack.md",
+      "Discovery and stack selection"
+    ],
+    [
+      "evaluation.md",
+      "Behavioral acceptance suite"
+    ],
+    [
+      "performance-and-reliability.md",
+      "Performance and reliability"
+    ],
+    [
+      "sources.md",
+      "Technical sources and compatibility"
+    ],
+    [
+      "storage-and-integrations.md",
+      "File storage, provider integration and external side effects"
+    ],
+    [
+      "templates.md",
+      "Reusable backend templates"
+    ],
+    [
+      "testing-and-debugging.md",
+      "Testing, debugging and handoff"
+    ]
+  ],
+  "api-development": [
+    [
+      "authentication-and-api-security.md",
+      "API authentication and security"
+    ],
+    [
+      "discovery-and-protocol-selection.md",
+      "Discovery and protocol selection"
+    ],
+    [
+      "evaluation.md",
+      "Behavioral acceptance evaluation - planned, not executed"
+    ],
+    [
+      "graphql-rpc-and-realtime.md",
+      "GraphQL, RPC and realtime APIs"
+    ],
+    [
+      "openapi-and-contracts.md",
+      "OpenAPI and contract engineering"
+    ],
+    [
+      "performance-and-reliability.md",
+      "API performance and reliability"
+    ],
+    [
+      "rest-and-http-semantics.md",
+      "REST and HTTP semantics"
+    ],
+    [
+      "sources.md",
+      "Official reference index"
+    ],
+    [
+      "templates.md",
+      "Reusable API engineering templates"
+    ],
+    [
+      "testing-debugging-and-handoff.md",
+      "Testing, debugging and handoff"
+    ],
+    [
+      "validation-pagination-and-errors.md",
+      "Runtime validation, pagination and errors"
+    ],
+    [
+      "versioning-and-client-integration.md",
+      "Versioning and client integration"
+    ],
+    [
+      "webhooks-and-provider-integration.md",
+      "Webhooks and provider integration"
+    ]
+  ],
+  "database-engineering": [
+    [
+      "backup-recovery-and-operations.md",
+      "Backup, restore and database operations"
+    ],
+    [
+      "discovery-and-engine-selection.md",
+      "Discovery, access patterns and database selection"
+    ],
+    [
+      "document-and-managed-databases.md",
+      "Document and managed databases"
+    ],
+    [
+      "evaluation.md",
+      "Behavioral acceptance evaluation - planned, not executed"
+    ],
+    [
+      "migrations-and-data-lifecycle.md",
+      "Safe migrations, backfills, imports and deletion"
+    ],
+    [
+      "orm-and-data-access.md",
+      "ORM, drivers and data access ownership"
+    ],
+    [
+      "query-performance-and-indexing.md",
+      "Query performance, indexes and capacity"
+    ],
+    [
+      "relational-schema-and-erd.md",
+      "Relational schema and ERD"
+    ],
+    [
+      "security-rls-and-tenancy.md",
+      "Data security, RLS and multi-tenant isolation"
+    ],
+    [
+      "sources.md",
+      "Official references and version policy"
+    ],
+    [
+      "templates.md",
+      "Reusable database engineering templates"
+    ],
+    [
+      "testing-debugging-and-handoff.md",
+      "Testing, debugging and handoff"
+    ],
+    [
+      "transactions-and-data-integrity.md",
+      "Transactions, invariants and concurrent writes"
+    ]
+  ],
+  "authentication-authorization": [
+    [
+      "admin-and-account-management.md",
+      "Administration, account lifecycle and migration"
+    ],
+    [
+      "authentication-architecture.md",
+      "Authentication architecture and trust boundaries"
+    ],
+    [
+      "discovery-and-provider-selection.md",
+      "Discovery and provider selection"
+    ],
+    [
+      "evaluation.md",
+      "Behavioral acceptance scenarios"
+    ],
+    [
+      "frontend-auth-integration.md",
+      "Frontend authentication integration"
+    ],
+    [
+      "mfa-and-passwordless.md",
+      "MFA, passkeys and passwordless authentication"
+    ],
+    [
+      "multi-tenant-security.md",
+      "Multi-tenant security"
+    ],
+    [
+      "oauth-and-social-login.md",
+      "OAuth, OpenID Connect and social login"
+    ],
+    [
+      "password-and-account-recovery.md",
+      "Passwords and account recovery"
+    ],
+    [
+      "registration-and-verification.md",
+      "Registration, login and verification"
+    ],
+    [
+      "roles-and-permissions.md",
+      "Roles, permissions and policy enforcement"
+    ],
+    [
+      "security-testing-and-debugging.md",
+      "Security testing, debugging and handoff"
+    ],
+    [
+      "sessions-and-token-management.md",
+      "Sessions and token management"
+    ],
+    [
+      "sources.md",
+      "Authoritative references"
+    ],
+    [
+      "subscription-and-entitlements.md",
+      "Subscription access, quotas and entitlements"
+    ],
+    [
+      "templates.md",
+      "Reusable authentication engineering templates"
+    ]
+  ],
+  "third-party-integration": [
+    [
+      "ai-api-integration.md",
+      "AI API integration"
+    ],
+    [
+      "analytics-and-tracking.md",
+      "Analytics and tracking"
+    ],
+    [
+      "cloud-storage-and-media.md",
+      "Cloud storage and media"
+    ],
+    [
+      "cms-search-and-external-services.md",
+      "CMS, search and additional external services"
+    ],
+    [
+      "cost-and-usage-management.md",
+      "Cost and usage management"
+    ],
+    [
+      "credentials-and-security.md",
+      "Credentials and security"
+    ],
+    [
+      "crm-and-automation.md",
+      "CRM and automation"
+    ],
+    [
+      "discovery-and-provider-selection.md",
+      "Discovery and provider selection"
+    ],
+    [
+      "email-and-communication.md",
+      "Email and communication"
+    ],
+    [
+      "evaluation.md",
+      "Behavioral acceptance scenarios"
+    ],
+    [
+      "integration-architecture.md",
+      "Integration architecture"
+    ],
+    [
+      "payment-and-subscriptions.md",
+      "Payment and subscriptions"
+    ],
+    [
+      "reliability-and-error-handling.md",
+      "Reliability and error handling"
+    ],
+    [
+      "sources.md",
+      "Technical sources and verification policy"
+    ],
+    [
+      "templates.md",
+      "Reusable integration templates"
+    ],
+    [
+      "testing-and-provider-migration.md",
+      "Testing, migration and handoff"
+    ],
+    [
+      "webhooks-and-event-processing.md",
+      "Webhooks and event processing"
+    ]
+  ],
+  "ui-ux-design": [
+    [
+      "accessibility-and-usability.md",
+      "Accessibility, usability and ethical design"
+    ],
+    [
+      "discovery-and-research.md",
+      "Discovery and user research"
+    ],
+    [
+      "evaluation.md",
+      "Behavioral acceptance scenarios"
+    ],
+    [
+      "flows-and-wireframes.md",
+      "Information architecture, flows and wireframes"
+    ],
+    [
+      "handoff-and-change-control.md",
+      "Documentation, approval and specialist handoff"
+    ],
+    [
+      "sources.md",
+      "Sources and compatibility"
+    ],
+    [
+      "templates.md",
+      "Reusable design templates"
+    ],
+    [
+      "visual-and-responsive.md",
+      "Visual design and responsive behavior"
+    ]
+  ],
+  "brand-identity": [
+    [
+      "assets-and-brand-kit.md",
+      "Brand kit and asset delivery"
+    ],
+    [
+      "discovery-and-strategy.md",
+      "Discovery and brand strategy"
+    ],
+    [
+      "evaluation.md",
+      "Behavioral acceptance cases"
+    ],
+    [
+      "governance-and-rebrand.md",
+      "Governance, staged approval and rebranding"
+    ],
+    [
+      "naming-and-logo.md",
+      "Naming and original logo development"
+    ],
+    [
+      "sources.md",
+      "Sources and verification notes"
+    ],
+    [
+      "templates.md",
+      "Reusable brand worksheets"
+    ],
+    [
+      "visual-identity.md",
+      "Visual identity foundations"
+    ]
+  ],
+  "design-system": [
+    [
+      "accessibility-and-quality.md",
+      "Accessibility and quality"
+    ],
+    [
+      "components-and-patterns.md",
+      "Component architecture and patterns"
+    ],
+    [
+      "discovery-and-foundations.md",
+      "Discovery and visual foundations"
+    ],
+    [
+      "evaluation.md",
+      "Behavioral acceptance tests"
+    ],
+    [
+      "governance-and-handoff.md",
+      "Governance, documentation and handoff"
+    ],
+    [
+      "platform-mapping.md",
+      "Platform mapping and design-to-code consistency"
+    ],
+    [
+      "sources.md",
+      "Sources and compatibility"
+    ],
+    [
+      "templates.md",
+      "Reusable design-system worksheets"
+    ],
+    [
+      "tokens-and-themes.md",
+      "Tokens, aliases and themes"
+    ]
+  ],
+  "responsive-design": [
+    [
+      "accessibility-and-testing.md",
+      "Accessibility and cross-device verification"
+    ],
+    [
+      "components-and-responsive-media.md",
+      "Component contracts and responsive media"
+    ],
+    [
+      "debugging-and-handoff.md",
+      "Responsive debugging, change control and handoff"
+    ],
+    [
+      "discovery-and-breakpoints.md",
+      "Discovery and breakpoint policy"
+    ],
+    [
+      "evaluation.md",
+      "Behavioral acceptance tests"
+    ],
+    [
+      "fluid-layout-and-css.md",
+      "Fluid layout and CSS patterns"
+    ],
+    [
+      "platforms-and-motion.md",
+      "Platform-specific implementation and adaptive motion"
+    ],
+    [
+      "sources.md",
+      "References and compatibility"
+    ],
+    [
+      "templates.md",
+      "Reusable responsive worksheets"
+    ]
+  ],
+  "client-first-development": [
+    [
+      "components-and-variants.md",
+      "Reusable component architecture"
+    ],
+    [
+      "discovery-and-activation.md",
+      "Discovery and conditional activation"
+    ],
+    [
+      "evaluation.md",
+      "Behavioral acceptance suite"
+    ],
+    [
+      "framework-architecture.md",
+      "Framework architecture and portability"
+    ],
+    [
+      "naming-and-layout.md",
+      "Naming, layout and class ownership"
+    ],
+    [
+      "sources.md",
+      "Sources and compatibility"
+    ],
+    [
+      "style-guide-first.md",
+      "Project-specific Style Guide first"
+    ],
+    [
+      "tailwind-and-css-integration.md",
+      "Tailwind and CSS integration"
+    ],
+    [
+      "templates.md",
+      "Reusable worksheets"
+    ],
+    [
+      "ui-motion-and-accessibility.md",
+      "Owner UI and motion rules"
+    ],
+    [
+      "verification-and-change-control.md",
+      "Verification, drift and change control"
+    ]
+  ],
+  "webflow-development": [
+    [
+      "components.md",
+      "Native components and hierarchical composition"
+    ],
+    [
+      "conversion.md",
+      "HTML, CSS and JavaScript to Webflow"
+    ],
+    [
+      "discovery.md",
+      "Discovery and asset handoff"
+    ],
+    [
+      "evaluation.md",
+      "Behavioral acceptance cases"
+    ],
+    [
+      "motion.md",
+      "Native styles, motion and narrow exceptions"
+    ],
+    [
+      "sliders.md",
+      "Slider decision and implementation"
+    ],
+    [
+      "sources.md",
+      "Official references"
+    ],
+    [
+      "structure.md",
+      "Native Webflow and Client-First"
+    ],
+    [
+      "style-guide.md",
+      "Style Guide first"
+    ],
+    [
+      "templates.md",
+      "Short working templates"
+    ],
+    [
+      "verification.md",
+      "Acceptance and release evidence"
+    ]
+  ],
+  "gsap-motion-animation": [
+    [
+      "engine-and-platform-integration.md",
+      "Reusable animation architecture and platform integration"
+    ],
+    [
+      "evaluation.md",
+      "Behavioral acceptance scenarios"
+    ],
+    [
+      "interaction-and-reveal-recipes.md",
+      "Supporting premium motion recipes"
+    ],
+    [
+      "motion-direction-and-discovery.md",
+      "Motion direction and discovery"
+    ],
+    [
+      "performance-accessibility-and-debugging.md",
+      "Performance, accessibility, debugging and verification"
+    ],
+    [
+      "scrolltrigger-and-lenis.md",
+      "ScrollTrigger and Lenis"
+    ],
+    [
+      "sources.md",
+      "Sources and compatibility"
+    ],
+    [
+      "splittext-and-mask-reveals.md",
+      "Signature SplitText masked heading reveals"
+    ],
+    [
+      "templates.md",
+      "Reusable animation specification templates"
+    ],
+    [
+      "timelines-and-choreography.md",
+      "Timelines and choreography"
+    ]
+  ],
+  "threejs-3d-development": [
+    [
+      "accessibility-lifecycle-and-debugging.md",
+      "Accessibility, lifecycle and debugging"
+    ],
+    [
+      "art-direction-and-discovery.md",
+      "Art direction and discovery"
+    ],
+    [
+      "camera-motion-and-interaction.md",
+      "Camera choreography and real-time interaction"
+    ],
+    [
+      "creative-recipes.md",
+      "Premium creative recipes"
+    ],
+    [
+      "evaluation.md",
+      "Behavioral acceptance scenarios"
+    ],
+    [
+      "materials-lighting-and-shaders.md",
+      "Look development: materials, lighting and shaders"
+    ],
+    [
+      "modeling-and-asset-pipeline.md",
+      "Real-time model and asset pipeline"
+    ],
+    [
+      "performance-and-asset-budgets.md",
+      "Performance and asset budgets"
+    ],
+    [
+      "scene-architecture-and-platforms.md",
+      "Scene architecture and platform integration"
+    ],
+    [
+      "sources.md",
+      "Official references and compatibility"
+    ],
+    [
+      "templates.md",
+      "Reusable 3D planning and handoff templates"
+    ]
+  ],
+  "code-review": [
+    [
+      "animation-and-3d-review.md",
+      "Animation and 3D review"
+    ],
+    [
+      "approved-fixes-and-verification.md",
+      "Approved fixes and verification"
+    ],
+    [
+      "backend-and-api-review.md",
+      "Backend and API review"
+    ],
+    [
+      "code-quality-and-architecture.md",
+      "Code quality and architecture"
+    ],
+    [
+      "css-and-client-first-review.md",
+      "CSS and Client-First review"
+    ],
+    [
+      "database-and-data-integrity.md",
+      "Database and data integrity review"
+    ],
+    [
+      "discovery-and-review-scope.md",
+      "Discovery and review scope"
+    ],
+    [
+      "evaluation.md",
+      "Behavioral evaluation - planned scenarios"
+    ],
+    [
+      "findings-and-severity-system.md",
+      "Findings and severity system"
+    ],
+    [
+      "frontend-and-react-review.md",
+      "Frontend and React review"
+    ],
+    [
+      "git-and-pull-request-review.md",
+      "Git and pull request review"
+    ],
+    [
+      "nextjs-and-rendering-review.md",
+      "Next.js and rendering review"
+    ],
+    [
+      "performance-and-accessibility.md",
+      "Performance and accessibility"
+    ],
+    [
+      "review-methodology.md",
+      "Review methodology"
+    ],
+    [
+      "security-and-dependency-review.md",
+      "Security and dependency review"
+    ],
+    [
+      "sources.md",
+      "Source map and version verification"
+    ],
+    [
+      "templates.md",
+      "Reusable review templates"
+    ],
+    [
+      "testing-and-regression-review.md",
+      "Testing and regression review"
+    ]
+  ],
+  "debugging": [
+    [
+      "authentication-and-integration-debugging.md",
+      "Authentication and integration debugging"
+    ],
+    [
+      "backend-and-api-debugging.md",
+      "Backend and API debugging"
+    ],
+    [
+      "browser-and-devtools.md",
+      "Browser and DevTools debugging"
+    ],
+    [
+      "build-and-environment-debugging.md",
+      "Build and environment debugging"
+    ],
+    [
+      "css-and-responsive-debugging.md",
+      "CSS and responsive debugging"
+    ],
+    [
+      "database-and-concurrency-debugging.md",
+      "Database and concurrency debugging"
+    ],
+    [
+      "discovery-and-bug-triage.md",
+      "Discovery and bug triage"
+    ],
+    [
+      "evaluation.md",
+      "Planned behavioral acceptance tests"
+    ],
+    [
+      "git-and-regression-analysis.md",
+      "Git and regression analysis"
+    ],
+    [
+      "gsap-and-animation-debugging.md",
+      "GSAP and animation debugging"
+    ],
+    [
+      "production-and-incident-debugging.md",
+      "Production and incident debugging"
+    ],
+    [
+      "react-and-nextjs-debugging.md",
+      "React and Next.js debugging"
+    ],
+    [
+      "reproduction-and-evidence.md",
+      "Reproduction and evidence"
+    ],
+    [
+      "root-cause-analysis.md",
+      "Root cause analysis and bounded experiments"
+    ],
+    [
+      "safe-fixes-and-verification.md",
+      "Safe fixes and verification"
+    ],
+    [
+      "sources.md",
+      "Authoritative references and version notes"
+    ],
+    [
+      "templates.md",
+      "Reusable debugging templates"
+    ],
+    [
+      "threejs-and-webgl-debugging.md",
+      "Three.js and WebGL debugging"
+    ]
+  ],
+  "refactoring": [
+    [
+      "backend-and-api-refactoring.md",
+      "Backend and API refactoring"
+    ],
+    [
+      "behavior-preservation-and-testing.md",
+      "Behavior preservation and testing"
+    ],
+    [
+      "clean-code-and-design-patterns.md",
+      "Clean code and design patterns"
+    ],
+    [
+      "component-architecture.md",
+      "Component architecture and reusable UI"
+    ],
+    [
+      "css-tailwind-and-client-first.md",
+      "CSS, Tailwind and Client-First"
+    ],
+    [
+      "database-and-data-access.md",
+      "Database and data access"
+    ],
+    [
+      "dependencies-and-dead-code.md",
+      "Dependencies and dead code"
+    ],
+    [
+      "discovery-and-refactoring-scope.md",
+      "Discovery and refactoring scope"
+    ],
+    [
+      "evaluation.md",
+      "Behavioral acceptance evaluation"
+    ],
+    [
+      "folder-structure-and-module-migration.md",
+      "Folder structure and module migration"
+    ],
+    [
+      "gsap-and-animation-refactoring.md",
+      "GSAP and animation refactoring"
+    ],
+    [
+      "javascript-and-typescript.md",
+      "JavaScript and TypeScript"
+    ],
+    [
+      "react-and-nextjs-refactoring.md",
+      "React and Next.js refactoring"
+    ],
+    [
+      "refactoring-methodology.md",
+      "Refactoring methodology"
+    ],
+    [
+      "safe-refactoring-and-rollback.md",
+      "Safe refactoring and rollback"
+    ],
+    [
+      "sources.md",
+      "Technical references"
+    ],
+    [
+      "style-guide-and-design-tokens.md",
+      "Style guide and design tokens"
+    ],
+    [
+      "templates.md",
+      "Reusable refactoring templates"
+    ],
+    [
+      "threejs-and-resource-management.md",
+      "Three.js and resource management"
+    ]
+  ],
+  "software-testing": [
+    [
+      "accessibility-and-performance-testing.md",
+      "Accessibility and performance testing"
+    ],
+    [
+      "api-and-backend-testing.md",
+      "API and backend testing"
+    ],
+    [
+      "authentication-and-payment-testing.md",
+      "Authentication, authorization and payment testing"
+    ],
+    [
+      "browser-and-responsive-testing.md",
+      "Browser and responsive testing"
+    ],
+    [
+      "bug-reporting-and-test-evidence.md",
+      "Bug reporting and test evidence"
+    ],
+    [
+      "component-testing.md",
+      "Component testing"
+    ],
+    [
+      "coverage-and-test-quality.md",
+      "Coverage and test quality"
+    ],
+    [
+      "database-testing.md",
+      "Database testing"
+    ],
+    [
+      "discovery-and-test-strategy.md",
+      "Discovery and test strategy"
+    ],
+    [
+      "evaluation.md",
+      "Planned behavioral acceptance tests"
+    ],
+    [
+      "gsap-and-animation-testing.md",
+      "GSAP, SplitText and animation testing"
+    ],
+    [
+      "integration-testing.md",
+      "Integration testing"
+    ],
+    [
+      "playwright-and-e2e-testing.md",
+      "Playwright and E2E testing"
+    ],
+    [
+      "regression-and-flaky-tests.md",
+      "Regression and flaky tests"
+    ],
+    [
+      "sources.md",
+      "Authoritative technical references"
+    ],
+    [
+      "templates.md",
+      "Reusable QA templates"
+    ],
+    [
+      "test-data-mocking-and-isolation.md",
+      "Test data, mocking and isolation"
+    ],
+    [
+      "testing-framework-selection.md",
+      "Testing framework selection"
+    ],
+    [
+      "threejs-and-webgl-testing.md",
+      "Three.js and WebGL testing"
+    ],
+    [
+      "unit-testing.md",
+      "Unit testing"
+    ],
+    [
+      "user-acceptance-and-release-readiness.md",
+      "User acceptance and release readiness"
+    ],
+    [
+      "visual-regression-testing.md",
+      "Visual regression testing"
+    ]
+  ],
+  "security-audit": [
+    [
+      "ai-and-agent-security.md",
+      "LLM, RAG, agent and tool security"
+    ],
+    [
+      "api-security.md",
+      "API contracts and resource boundaries"
+    ],
+    [
+      "authentication-security.md",
+      "Identity, recovery and federation review"
+    ],
+    [
+      "authorization-and-access-control.md",
+      "Roles, ownership and entitlement enforcement"
+    ],
+    [
+      "backend-and-injection-security.md",
+      "Server-side input, business rules and injection prevention"
+    ],
+    [
+      "cloud-and-deployment-security.md",
+      "Cloud IAM, deployment and infrastructure controls"
+    ],
+    [
+      "database-and-rls-security.md",
+      "Database grants, policies and isolation"
+    ],
+    [
+      "dependency-and-supply-chain-security.md",
+      "Dependencies, SBOM and provenance"
+    ],
+    [
+      "discovery-and-audit-scope.md",
+      "Scope, authorization and intake"
+    ],
+    [
+      "evaluation.md",
+      "Planned Security Audit Skill acceptance scenarios"
+    ],
+    [
+      "file-upload-and-storage-security.md",
+      "Files, media and storage access"
+    ],
+    [
+      "frontend-and-browser-security.md",
+      "Browser, rendering and frontend boundaries"
+    ],
+    [
+      "github-and-repository-security.md",
+      "Repository and CI trust boundaries"
+    ],
+    [
+      "incident-response-and-recovery.md",
+      "Defensive incident triage and recovery"
+    ],
+    [
+      "owasp-and-security-standards.md",
+      "Standards mapping without compliance overclaims"
+    ],
+    [
+      "payment-and-webhook-security.md",
+      "Payment integrity and subscription security"
+    ],
+    [
+      "privacy-and-data-protection.md",
+      "Data minimization and privacy review"
+    ],
+    [
+      "remediation-and-regression-testing.md",
+      "Scoped fixes and safe verification"
+    ],
+    [
+      "secrets-and-environment-security.md",
+      "Credential inventory and exposure response"
+    ],
+    [
+      "security-audit-methodology.md",
+      "Evidence-led methodology and tool selection"
+    ],
+    [
+      "session-and-token-security.md",
+      "Session lifecycle and token handling"
+    ],
+    [
+      "sources.md",
+      "Official references and version caveats"
+    ],
+    [
+      "templates.md",
+      "Reusable security audit templates"
+    ],
+    [
+      "threat-modeling.md",
+      "Threat modeling and trust boundaries"
+    ],
+    [
+      "vulnerability-reporting-and-severity.md",
+      "Finding evidence, severity and release recommendations"
+    ]
+  ],
+  "accessibility-audit": [
+    [
+      "accessibility-audit-methodology.md",
+      "Accessibility audit methodology"
+    ],
+    [
+      "accessible-authentication-and-saas.md",
+      "Accessible authentication and SaaS journeys"
+    ],
+    [
+      "accessible-interactive-components.md",
+      "Accessible interactive components"
+    ],
+    [
+      "aria-and-accessible-names.md",
+      "ARIA and accessible names"
+    ],
+    [
+      "automated-and-manual-testing.md",
+      "Automated and manual accessibility testing"
+    ],
+    [
+      "cms-and-content-accessibility.md",
+      "CMS and content accessibility"
+    ],
+    [
+      "color-contrast-and-design-tokens.md",
+      "Color contrast and design tokens"
+    ],
+    [
+      "css-tailwind-and-client-first.md",
+      "CSS, Tailwind and Client-First accessibility"
+    ],
+    [
+      "discovery-and-audit-scope.md",
+      "Discovery and audit scope"
+    ],
+    [
+      "evaluation.md",
+      "Planned behavioral acceptance scenarios"
+    ],
+    [
+      "findings-and-remediation.md",
+      "Findings and remediation"
+    ],
+    [
+      "focus-management.md",
+      "Focus management"
+    ],
+    [
+      "forms-and-validation.md",
+      "Forms and validation"
+    ],
+    [
+      "gsap-and-lenis-accessibility.md",
+      "GSAP and Lenis accessibility"
+    ],
+    [
+      "images-video-and-media.md",
+      "Images, video and media"
+    ],
+    [
+      "keyboard-navigation.md",
+      "Keyboard navigation"
+    ],
+    [
+      "react-and-nextjs-accessibility.md",
+      "React and Next.js accessibility"
+    ],
+    [
+      "regression-and-conformance-reporting.md",
+      "Regression and conformance reporting"
+    ],
+    [
+      "screen-reader-testing.md",
+      "Screen reader and assistive technology testing"
+    ],
+    [
+      "semantic-html-and-landmarks.md",
+      "Semantic HTML and landmarks"
+    ],
+    [
+      "sources.md",
+      "Standards and official technical sources"
+    ],
+    [
+      "templates.md",
+      "Reusable accessibility audit templates"
+    ],
+    [
+      "threejs-and-webgl-accessibility.md",
+      "Three.js and WebGL accessibility"
+    ],
+    [
+      "typography-zoom-and-reflow.md",
+      "Typography, zoom and reflow"
+    ],
+    [
+      "wcag-and-accessibility-standards.md",
+      "WCAG and accessibility standards"
+    ]
+  ],
+  "performance-optimization": [
+    [
+      "backend-and-api-performance.md",
+      "Backend and API Performance"
+    ],
+    [
+      "browser-and-rendering-performance.md",
+      "Browser and Rendering Performance"
+    ],
+    [
+      "caching-and-cdn.md",
+      "Caching and CDN"
+    ],
+    [
+      "core-web-vitals.md",
+      "Core Web Vitals"
+    ],
+    [
+      "css-and-layout-performance.md",
+      "CSS and Layout Performance"
+    ],
+    [
+      "database-performance.md",
+      "Database Performance"
+    ],
+    [
+      "discovery-and-performance-scope.md",
+      "Discovery and Performance Scope"
+    ],
+    [
+      "evaluation.md",
+      "Planned Behavioral Acceptance Cases"
+    ],
+    [
+      "font-optimization.md",
+      "Font Optimization"
+    ],
+    [
+      "gsap-and-lenis-performance.md",
+      "GSAP and Lenis Performance"
+    ],
+    [
+      "image-and-video-optimization.md",
+      "Image and Video Optimization"
+    ],
+    [
+      "javascript-and-bundle-optimization.md",
+      "JavaScript and Bundle Optimization"
+    ],
+    [
+      "lighthouse-and-pagespeed.md",
+      "Lighthouse and PageSpeed Insights"
+    ],
+    [
+      "memory-and-resource-management.md",
+      "Memory and Resource Management"
+    ],
+    [
+      "mobile-and-adaptive-performance.md",
+      "Mobile and Adaptive Performance"
+    ],
+    [
+      "nextjs-and-rendering-optimization.md",
+      "Next.js and Rendering Optimization"
+    ],
+    [
+      "performance-audit-methodology.md",
+      "Performance Audit Methodology"
+    ],
+    [
+      "performance-budgets-and-monitoring.md",
+      "Performance Budgets and Monitoring"
+    ],
+    [
+      "react-performance.md",
+      "React Performance"
+    ],
+    [
+      "regression-testing-and-verification.md",
+      "Regression Testing and Verification"
+    ],
+    [
+      "sources.md",
+      "Official References and Version Notes"
+    ],
+    [
+      "templates.md",
+      "Reusable Performance Engineering Templates"
+    ],
+    [
+      "third-party-script-optimization.md",
+      "Third-Party Script Optimization"
+    ],
+    [
+      "threejs-and-webgl-performance.md",
+      "Three.js and WebGL Performance"
+    ]
+  ],
+  "git-github": [
+    [
+      "branching-and-worktrees.md",
+      "Branches, worktrees and ref safety"
+    ],
+    [
+      "commits-and-code-review.md",
+      "Scoped commits and code review"
+    ],
+    [
+      "deployment-and-rollback.md",
+      "Deployment authorization and rollback"
+    ],
+    [
+      "discovery-and-repository-setup.md",
+      "Discovery and repository setup"
+    ],
+    [
+      "evaluation.md",
+      "Behavioral acceptance scenarios"
+    ],
+    [
+      "git-safety-and-recovery.md",
+      "Safe Git recovery"
+    ],
+    [
+      "github-actions-and-ci.md",
+      "Optional GitHub Actions and CI"
+    ],
+    [
+      "hooks-and-branch-protection.md",
+      "Optional hooks and protected branches"
+    ],
+    [
+      "pull-requests-and-merging.md",
+      "Pull requests, code review and merges"
+    ],
+    [
+      "repository-security.md",
+      "Repository security and secrets"
+    ],
+    [
+      "sources.md",
+      "Authoritative references"
+    ],
+    [
+      "templates.md",
+      "Reusable Git and GitHub templates"
+    ],
+    [
+      "versioning-and-releases.md",
+      "Versioning and release engineering"
+    ]
+  ],
+  "deployment-devops": [
+    [
+      "aws-azure-and-google-cloud.md",
+      "AWS, Azure and Google Cloud"
+    ],
+    [
+      "build-and-artifact-management.md",
+      "Build and artifact management"
+    ],
+    [
+      "ci-cd-pipelines.md",
+      "CI/CD pipelines"
+    ],
+    [
+      "cloud-cost-optimization.md",
+      "Cloud cost optimization"
+    ],
+    [
+      "cloudflare-deployment.md",
+      "Cloudflare deployment"
+    ],
+    [
+      "database-and-migration-safety.md",
+      "Database and migration safety"
+    ],
+    [
+      "deployment-security-and-devsecops.md",
+      "Deployment security and DevSecOps"
+    ],
+    [
+      "deployment-strategies.md",
+      "Deployment strategies"
+    ],
+    [
+      "devops-and-release-methodology.md",
+      "DevOps and release methodology"
+    ],
+    [
+      "discovery-and-deployment-scope.md",
+      "Discovery and deployment scope"
+    ],
+    [
+      "docker-and-containerization.md",
+      "Docker and containerization"
+    ],
+    [
+      "domain-dns-and-ssl.md",
+      "Domain, DNS and SSL/TLS"
+    ],
+    [
+      "email-and-dns-protection.md",
+      "Email and DNS protection"
+    ],
+    [
+      "environment-and-secret-management.md",
+      "Environment and secret management"
+    ],
+    [
+      "evaluation.md",
+      "Behavioral acceptance scenarios"
+    ],
+    [
+      "git-and-github-release-workflow.md",
+      "Git and GitHub release workflow"
+    ],
+    [
+      "hybrid-react-ssg-deployment.md",
+      "Hybrid React SSG deployment"
+    ],
+    [
+      "incident-response.md",
+      "Incident response"
+    ],
+    [
+      "infrastructure-as-code.md",
+      "Infrastructure as Code"
+    ],
+    [
+      "kubernetes-and-orchestration.md",
+      "Kubernetes and orchestration"
+    ],
+    [
+      "monitoring-and-observability.md",
+      "Monitoring and observability"
+    ],
+    [
+      "netlify-deployment.md",
+      "Netlify deployment"
+    ],
+    [
+      "networking-cdn-and-caching.md",
+      "Networking, CDN and caching"
+    ],
+    [
+      "rollback-and-disaster-recovery.md",
+      "Rollback and disaster recovery"
+    ],
+    [
+      "smoke-testing-and-release-verification.md",
+      "Smoke testing and release verification"
+    ],
+    [
+      "sources.md",
+      "Official references and maintenance"
+    ],
+    [
+      "sre-and-reliability.md",
+      "SRE and reliability"
+    ],
+    [
+      "templates.md",
+      "Reusable DevOps templates"
+    ],
+    [
+      "vercel-deployment.md",
+      "Vercel deployment"
+    ],
+    [
+      "vps-and-managed-hosting.md",
+      "VPS and managed hosting"
+    ],
+    [
+      "webflow-deployment.md",
+      "Webflow deployment"
+    ]
+  ],
+  "technical-seo": [
+    [
+      "ai-crawler-and-agent-readiness.md",
+      "AI crawler and agent readiness"
+    ],
+    [
+      "ai-search-aeo-and-geo.md",
+      "AI search, AEO and GEO"
+    ],
+    [
+      "canonical-and-duplicate-content.md",
+      "Canonical and duplicate content"
+    ],
+    [
+      "competitor-and-backlink-analysis.md",
+      "Competitor, backlink and brand mention analysis"
+    ],
+    [
+      "content-quality-and-eeat.md",
+      "Content quality and E-E-A-T"
+    ],
+    [
+      "core-web-vitals-and-mobile-seo.md",
+      "Core Web Vitals and mobile SEO"
+    ],
+    [
+      "crawlability-and-indexability.md",
+      "Crawlability and indexability"
+    ],
+    [
+      "discovery-and-seo-scope.md",
+      "Discovery and SEO scope"
+    ],
+    [
+      "ecommerce-and-faceted-navigation.md",
+      "Ecommerce and faceted navigation"
+    ],
+    [
+      "evaluation.md",
+      "Planned behavioral acceptance scenarios"
+    ],
+    [
+      "faq-and-answer-optimization.md",
+      "FAQ and answer optimization"
+    ],
+    [
+      "hybrid-react-ssg-architecture.md",
+      "Mandatory Hybrid React SSG + CSR architecture"
+    ],
+    [
+      "image-and-video-seo.md",
+      "Image and video SEO"
+    ],
+    [
+      "indexnow-and-indexing-management.md",
+      "IndexNow and indexing management"
+    ],
+    [
+      "internal-linking.md",
+      "Internal linking"
+    ],
+    [
+      "javascript-and-react-seo.md",
+      "JavaScript and React SEO"
+    ],
+    [
+      "keyword-and-search-intent.md",
+      "Keyword and search intent"
+    ],
+    [
+      "local-and-international-seo.md",
+      "Local and international SEO"
+    ],
+    [
+      "monitoring-and-search-console.md",
+      "Monitoring, Search Console and SEO drift"
+    ],
+    [
+      "nextjs-seo-and-rendering.md",
+      "Next.js SEO and rendering"
+    ],
+    [
+      "on-page-seo-and-metadata.md",
+      "On-page SEO and metadata"
+    ],
+    [
+      "open-graph-and-social-metadata.md",
+      "Open Graph and large social previews"
+    ],
+    [
+      "programmatic-seo.md",
+      "Programmatic SEO"
+    ],
+    [
+      "redirects-and-http-status.md",
+      "Redirects and HTTP status"
+    ],
+    [
+      "robots-and-crawler-policies.md",
+      "Robots and crawler policies"
+    ],
+    [
+      "saas-and-protected-route-seo.md",
+      "SaaS and protected route SEO"
+    ],
+    [
+      "search-experience-optimization.md",
+      "Search Experience Optimization (SXO)"
+    ],
+    [
+      "semantic-and-entity-seo.md",
+      "Semantic and entity SEO"
+    ],
+    [
+      "seo-migration-and-launch.md",
+      "SEO migration and launch"
+    ],
+    [
+      "seo-regression-and-verification.md",
+      "SEO regression and verification"
+    ],
+    [
+      "sitemap-and-url-architecture.md",
+      "Sitemap and URL architecture"
+    ],
+    [
+      "sources.md",
+      "Sources and attribution"
+    ],
+    [
+      "structured-data-and-json-ld.md",
+      "Structured data and JSON-LD"
+    ],
+    [
+      "technical-seo-audit-methodology.md",
+      "Technical SEO audit methodology"
+    ],
+    [
+      "templates.md",
+      "Reusable SEO engineering templates"
+    ],
+    [
+      "topical-authority-and-clusters.md",
+      "Topical authority and clusters"
+    ],
+    [
+      "webflow-and-cms-seo.md",
+      "Webflow and CMS SEO"
+    ]
+  ],
+  "content-copywriting": [
+    [
+      "advertising-copywriting.md",
+      "Advertising copywriting"
+    ],
+    [
+      "aeo-and-geo-content.md",
+      "AEO and GEO content"
+    ],
+    [
+      "audience-and-customer-research.md",
+      "Audience and customer research"
+    ],
+    [
+      "blog-and-long-form-content.md",
+      "Blog and long-form content"
+    ],
+    [
+      "brand-storytelling.md",
+      "Brand storytelling"
+    ],
+    [
+      "brand-voice-and-tone.md",
+      "Brand voice and tone"
+    ],
+    [
+      "case-studies-and-social-proof.md",
+      "Case studies and social proof"
+    ],
+    [
+      "competitor-and-content-research.md",
+      "Competitor and content research"
+    ],
+    [
+      "content-and-copywriting-methodology.md",
+      "Content and copywriting methodology"
+    ],
+    [
+      "content-performance-and-optimization.md",
+      "Content performance and optimization"
+    ],
+    [
+      "content-quality-and-ethical-standards.md",
+      "Content quality and ethical standards"
+    ],
+    [
+      "content-strategy-and-editorial-calendar.md",
+      "Content strategy and editorial calendar"
+    ],
+    [
+      "conversion-and-cta-copywriting.md",
+      "Conversion and CTA copywriting"
+    ],
+    [
+      "copywriting-frameworks.md",
+      "Copywriting frameworks"
+    ],
+    [
+      "discovery-and-content-scope.md",
+      "Discovery and content scope"
+    ],
+    [
+      "documentation-and-skill-integration.md",
+      "Documentation and skill integration"
+    ],
+    [
+      "ecommerce-copywriting.md",
+      "Ecommerce copywriting"
+    ],
+    [
+      "email-marketing-and-outreach.md",
+      "Email marketing and outreach"
+    ],
+    [
+      "evaluation.md",
+      "Behavioral acceptance evaluation"
+    ],
+    [
+      "headlines-and-hooks.md",
+      "Headlines and hooks"
+    ],
+    [
+      "landing-page-copywriting.md",
+      "Landing page copywriting"
+    ],
+    [
+      "linkedin-and-carousel-copywriting.md",
+      "LinkedIn and carousel copywriting"
+    ],
+    [
+      "localization-and-multilingual-content.md",
+      "Localization and multilingual content"
+    ],
+    [
+      "messaging-and-positioning.md",
+      "Messaging and positioning"
+    ],
+    [
+      "metadata-and-social-sharing-copy.md",
+      "Metadata and social sharing copy"
+    ],
+    [
+      "natural-writing-and-editorial-style.md",
+      "Natural writing and editorial style"
+    ],
+    [
+      "research-fact-checking-and-citations.md",
+      "Research, fact-checking and citations"
+    ],
+    [
+      "saas-and-product-copywriting.md",
+      "SaaS and product copywriting"
+    ],
+    [
+      "semantic-content-and-topical-authority.md",
+      "Semantic content and topical authority"
+    ],
+    [
+      "seo-content-writing.md",
+      "SEO content writing"
+    ],
+    [
+      "service-and-location-page-content.md",
+      "Service and location page content"
+    ],
+    [
+      "social-media-content.md",
+      "Social media content"
+    ],
+    [
+      "sources.md",
+      "Sources and reference policy"
+    ],
+    [
+      "templates.md",
+      "Reusable content and copywriting templates"
+    ],
+    [
+      "ux-writing-and-microcopy.md",
+      "UX writing and microcopy"
+    ],
+    [
+      "website-copywriting.md",
+      "Website copywriting"
+    ]
+  ],
+  "technical-documentation": [
+    [
+      "ai-agent-and-skill-documentation.md",
+      "AI agent and skill documentation"
+    ],
+    [
+      "api-documentation.md",
+      "API documentation"
+    ],
+    [
+      "architecture-decision-records.md",
+      "Architecture decision records"
+    ],
+    [
+      "architecture-documentation.md",
+      "Architecture documentation"
+    ],
+    [
+      "authentication-and-security-documentation.md",
+      "Authentication and security documentation"
+    ],
+    [
+      "backend-and-service-documentation.md",
+      "Backend and service documentation"
+    ],
+    [
+      "changelog-and-release-notes.md",
+      "Changelog and release notes"
+    ],
+    [
+      "client-handover-and-maintenance.md",
+      "Client handover and maintenance"
+    ],
+    [
+      "code-documentation.md",
+      "Code documentation"
+    ],
+    [
+      "database-documentation.md",
+      "Database documentation"
+    ],
+    [
+      "deployment-and-infrastructure-documentation.md",
+      "Deployment and infrastructure documentation"
+    ],
+    [
+      "design-system-and-webflow-documentation.md",
+      "Design system and Webflow documentation"
+    ],
+    [
+      "developer-setup-and-configuration.md",
+      "Developer setup and configuration"
+    ],
+    [
+      "discovery-and-documentation-scope.md",
+      "Discovery and documentation scope"
+    ],
+    [
+      "documentation-and-skill-integration.md",
+      "Documentation and skill integration"
+    ],
+    [
+      "documentation-architecture.md",
+      "Documentation architecture"
+    ],
+    [
+      "documentation-quality-and-validation.md",
+      "Documentation quality and validation"
+    ],
+    [
+      "documentation-style-guide.md",
+      "Documentation style guide"
+    ],
+    [
+      "documentation-sync-and-traceability.md",
+      "Documentation sync and traceability"
+    ],
+    [
+      "documentation-versioning-and-lifecycle.md",
+      "Documentation versioning and lifecycle"
+    ],
+    [
+      "documentation-websites-and-platforms.md",
+      "Documentation websites and platforms"
+    ],
+    [
+      "evaluation.md",
+      "Behavioral acceptance scenarios"
+    ],
+    [
+      "frontend-and-component-documentation.md",
+      "Frontend and component documentation"
+    ],
+    [
+      "markdown-and-formatting-standards.md",
+      "Markdown and formatting standards"
+    ],
+    [
+      "openapi-and-api-contracts.md",
+      "OpenAPI and API contracts"
+    ],
+    [
+      "project-and-requirements-documentation.md",
+      "Project and requirements documentation"
+    ],
+    [
+      "readme-documentation.md",
+      "README documentation"
+    ],
+    [
+      "sources.md",
+      "Sources and compatibility"
+    ],
+    [
+      "technical-diagrams-and-mermaid.md",
+      "Technical diagrams and Mermaid"
+    ],
+    [
+      "technical-writing-methodology.md",
+      "Technical writing methodology"
+    ],
+    [
+      "templates.md",
+      "Reusable documentation templates"
+    ],
+    [
+      "testing-and-quality-documentation.md",
+      "Testing and quality documentation"
+    ],
+    [
+      "troubleshooting-and-runbooks.md",
+      "Troubleshooting and runbooks"
+    ],
+    [
+      "tutorials-and-how-to-guides.md",
+      "Tutorials and how-to guides"
+    ],
+    [
+      "user-and-reference-documentation.md",
+      "User and reference documentation"
+    ]
+  ],
+  "project-management": [
+    [
+      "agency-and-client-projects.md",
+      "Agency And Client Projects"
+    ],
+    [
+      "agile-and-scrum.md",
+      "Agile And Scrum"
+    ],
+    [
+      "ai-agent-project-management.md",
+      "Ai Agent Project Management"
+    ],
+    [
+      "budget-and-cost-management.md",
+      "Budget And Cost Management"
+    ],
+    [
+      "change-control-and-scope-creep.md",
+      "Change Control And Scope Creep"
+    ],
+    [
+      "dependencies-and-blockers.md",
+      "Dependencies And Blockers"
+    ],
+    [
+      "discovery-and-project-scope.md",
+      "Discovery And Project Scope"
+    ],
+    [
+      "documentation-and-skill-integration.md",
+      "Documentation And Skill Integration"
+    ],
+    [
+      "estimation-and-forecasting.md",
+      "Estimation And Forecasting"
+    ],
+    [
+      "evaluation.md",
+      "Planned behavioral acceptance cases"
+    ],
+    [
+      "kanban-and-flow-management.md",
+      "Kanban And Flow Management"
+    ],
+    [
+      "milestones-and-approval-gates.md",
+      "Milestones And Approval Gates"
+    ],
+    [
+      "project-charter-and-objectives.md",
+      "Project Charter And Objectives"
+    ],
+    [
+      "project-communication-and-reporting.md",
+      "Project Communication And Reporting"
+    ],
+    [
+      "project-handover-and-closure.md",
+      "Project Handover And Closure"
+    ],
+    [
+      "project-management-methodology.md",
+      "Project Management Methodology"
+    ],
+    [
+      "project-management-tools.md",
+      "Project Management Tools"
+    ],
+    [
+      "project-metrics-and-health.md",
+      "Project Metrics And Health"
+    ],
+    [
+      "quality-and-acceptance-management.md",
+      "Quality And Acceptance Management"
+    ],
+    [
+      "resource-and-capacity-planning.md",
+      "Resource And Capacity Planning"
+    ],
+    [
+      "responsibility-and-raci-matrix.md",
+      "Responsibility And Raci Matrix"
+    ],
+    [
+      "risk-and-issue-management.md",
+      "Risk And Issue Management"
+    ],
+    [
+      "scheduling-and-critical-path.md",
+      "Scheduling And Critical Path"
+    ],
+    [
+      "scope-and-deliverables.md",
+      "Scope And Deliverables"
+    ],
+    [
+      "software-and-saas-projects.md",
+      "Software And Saas Projects"
+    ],
+    [
+      "sources.md",
+      "Sources and verification policy"
+    ],
+    [
+      "sprint-planning-and-retrospectives.md",
+      "Sprint Planning And Retrospectives"
+    ],
+    [
+      "stakeholder-management.md",
+      "Stakeholder Management"
+    ],
+    [
+      "task-and-backlog-management.md",
+      "Task And Backlog Management"
+    ],
+    [
+      "templates.md",
+      "Reusable project management templates"
+    ],
+    [
+      "waterfall-and-hybrid-management.md",
+      "Waterfall And Hybrid Management"
+    ],
+    [
+      "work-breakdown-structure.md",
+      "Work Breakdown Structure"
+    ]
+  ],
+  "client-communication": [
+    [
+      "agency-and-webflow-client-work.md",
+      "Agency and Webflow client work"
+    ],
+    [
+      "client-communication-methodology.md",
+      "Client communication methodology"
+    ],
+    [
+      "client-email-and-messaging.md",
+      "Client email and messaging"
+    ],
+    [
+      "client-handover-and-training.md",
+      "Client handover and training"
+    ],
+    [
+      "client-onboarding.md",
+      "Client onboarding"
+    ],
+    [
+      "client-retention-and-relationships.md",
+      "Client retention and relationships"
+    ],
+    [
+      "communication-quality-and-ethics.md",
+      "Communication quality and ethics"
+    ],
+    [
+      "communication-tone-and-style.md",
+      "Communication tone and style"
+    ],
+    [
+      "complaints-and-conflict-resolution.md",
+      "Complaints and conflict resolution"
+    ],
+    [
+      "contracts-and-approval-boundaries.md",
+      "Contracts and approval boundaries"
+    ],
+    [
+      "delays-and-escalation-management.md",
+      "Delays and escalation management"
+    ],
+    [
+      "discovery-and-client-scope.md",
+      "Client discovery and scope"
+    ],
+    [
+      "discovery-meetings-and-requirements.md",
+      "Discovery meetings and requirements"
+    ],
+    [
+      "documentation-and-skill-integration.md",
+      "Documentation and skill integration"
+    ],
+    [
+      "evaluation.md",
+      "Planned behavioral evaluation"
+    ],
+    [
+      "feedback-and-revision-management.md",
+      "Feedback and revision management"
+    ],
+    [
+      "freelancer-and-platform-communication.md",
+      "Freelancer and platform communication"
+    ],
+    [
+      "international-client-communication.md",
+      "International client communication"
+    ],
+    [
+      "lead-management-and-qualification.md",
+      "Lead management and qualification"
+    ],
+    [
+      "maintenance-and-support-communication.md",
+      "Maintenance and support communication"
+    ],
+    [
+      "meeting-summaries-and-action-items.md",
+      "Meeting summaries and action items"
+    ],
+    [
+      "negotiation-and-expectation-management.md",
+      "Negotiation and expectation management"
+    ],
+    [
+      "payment-and-invoice-communication.md",
+      "Payment and invoice communication"
+    ],
+    [
+      "professional-business-writing.md",
+      "Professional business writing"
+    ],
+    [
+      "project-updates-and-status-reporting.md",
+      "Project updates and status reporting"
+    ],
+    [
+      "proposals-and-scope-of-work.md",
+      "Proposals and scope of work"
+    ],
+    [
+      "quotations-and-pricing.md",
+      "Quotations and pricing"
+    ],
+    [
+      "saas-and-customer-success.md",
+      "SaaS and customer success"
+    ],
+    [
+      "scope-creep-and-change-requests.md",
+      "Scope creep and change requests"
+    ],
+    [
+      "secure-access-and-confidentiality.md",
+      "Secure access and confidentiality"
+    ],
+    [
+      "sources.md",
+      "Sources and verification guidance"
+    ],
+    [
+      "technical-to-client-communication.md",
+      "Technical-to-client communication"
+    ],
+    [
+      "templates.md",
+      "Reusable templates"
+    ],
+    [
+      "transcript-and-feedback-analysis.md",
+      "Transcript and feedback analysis"
+    ]
+  ]
+}

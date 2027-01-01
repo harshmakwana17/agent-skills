@@ -1,0 +1,841 @@
+.scene {
+  --hue: #ff8048;
+  padding-block: 64px;
+  scroll-margin-top: 75px;
+}
+.scene.tracking {
+  padding-block: 0;
+  margin-block: 82px;
+}
+.scene.tracking::after {
+  content: "";
+  display: block;
+  height: 110svh;
+}
+#workflow.tracking::after {
+  height: 145svh;
+}
+.tracking .scene-body {
+  position: sticky;
+  top: var(--pin);
+}
+.scene-mark,
+.sim-toolbar,
+.sim-toolbar span,
+.scene-links,
+.query-line,
+.case-tabs,
+.results > div > span,
+.sim-log,
+.phases,
+.prompt-copy {
+  display: flex;
+  align-items: center;
+}
+.scene-mark {
+  gap: 18px;
+  margin-bottom: 38px;
+}
+.scene-mark small {
+  font-size: 11px;
+  font-weight: 560;
+  letter-spacing: 0.12em;
+}
+.scene-mark small:last-child {
+  color: #aaa7ac;
+}
+.scene-mark > span {
+  height: 1px;
+  flex: 1;
+  background: #ffffff22;
+  position: relative;
+}
+.scene-mark > span::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: var(--hue);
+  transform-origin: left;
+  transform: scaleX(var(--progress, 0));
+  box-shadow: 0 0 9px #ff723aaa;
+}
+.scene h2 {
+  font-size: clamp(44px, 5vw, 78px);
+  font-weight: 580;
+  letter-spacing: -0.074em;
+  margin: 0 0 32px;
+}
+.scene h2 span {
+  color: var(--hue);
+}
+.action-layout {
+  display: grid;
+  grid-template-columns: 0.95fr 1.06fr;
+  gap: clamp(28px, 6vw, 95px);
+  align-items: center;
+}
+.step-buttons {
+  position: relative;
+  display: flex;
+  gap: 12px;
+}
+.step-buttons button {
+  font-size: 14px;
+  font-weight: 550;
+  gap: 7px;
+  padding: 11px 0;
+  color: #aaa8ad;
+  border-bottom: 1px solid #fff2;
+  flex: 1;
+  position: relative;
+}
+.step-buttons button span,
+.phases button span {
+  font: 11px monospace;
+  letter-spacing: 0.04em;
+}
+.step-buttons button:after,
+.phases button:after {
+  content: "";
+  position: absolute;
+  inset: auto 0 -1px;
+  height: 2px;
+  background: var(--hue);
+  transform-origin: left;
+  transform: scaleX(0);
+  transition: transform 0.5s;
+}
+.step-buttons button:is([aria-pressed="true"], :hover),
+.phases button:is([aria-pressed="true"], :hover) {
+  color: white;
+  background: transparent;
+}
+.step-buttons button[aria-pressed="true"] span,
+.phases button[aria-pressed="true"] svg {
+  color: var(--hue);
+}
+.step-buttons button[aria-pressed="true"]:after,
+.phases button[aria-pressed="true"]:after {
+  transform: scaleX(1);
+}
+.step-copy {
+  min-height: 205px;
+  padding-top: 28px;
+}
+.scene h3 {
+  font-weight: 540;
+  letter-spacing: -0.045em;
+  font-size: clamp(24px, 2.2vw, 36px);
+  line-height: 1.15;
+  margin: 0 0 15px;
+  text-wrap: balance;
+}
+.scene p {
+  font-size: clamp(15px, 1.16vw, 18px);
+  line-height: 1.6;
+  color: #bab8bc;
+  letter-spacing: -0.01em;
+}
+.step-copy h3,
+.brief h3 {
+  animation: unmask 0.52s cubic-bezier(0.21, 0.74, 0.21, 1) both;
+}
+@keyframes unmask {
+  from {
+    clip-path: inset(0 0 100%);
+    transform: translateY(12px);
+  }
+  to {
+    clip-path: inset(0);
+    transform: none;
+  }
+}
+.step-copy p,
+.brief p {
+  animation: fade-up 0.52s 0.09s backwards;
+}
+@keyframes fade-up {
+  from {
+    opacity: 0;
+    transform: translateY(10px);
+  }
+}
+.scene-links {
+  gap: 24px;
+  flex-wrap: wrap;
+  margin-top: 22px;
+  font-size: 14px;
+}
+.scene-links a:first-child,
+.prompt-copy {
+  padding: 14px 18px;
+  border-radius: 11px;
+  background: white;
+  color: #09090c;
+  font-weight: 580;
+  gap: 10px;
+}
+.scene-links a:first-child:hover,
+.prompt-copy:hover {
+  background: #ff996a;
+}
+.scene-links a:last-child {
+  color: #d7d5d9;
+}
+.scene-links a:last-child:hover {
+  color: var(--hue);
+}
+
+/* Request timings and the two rendered search states */
+.simulator,
+.workspace {
+  border-radius: 24px;
+  background:
+    linear-gradient(#141417, #0d0d10) padding-box,
+    linear-gradient(130deg, #6c4836, #272729 45%, #444044) border-box;
+  border: 1px solid transparent;
+  box-shadow:
+    0 24px 80px #0005,
+    0 -12px 100px -52px #ff621729;
+  overflow: hidden;
+  min-width: 0;
+}
+.sim-toolbar,
+.sim-log {
+  padding: 17px 6%;
+  background: #ffffff03;
+}
+.sim-toolbar {
+  justify-content: space-between;
+  border-bottom: var(--frame);
+}
+.sim-toolbar span,
+.sim-toolbar button {
+  gap: 9px;
+  font-size: 13px;
+  font-weight: 550;
+}
+.sim-toolbar span svg,
+.sim-log > span,
+.brief a {
+  color: var(--hue);
+}
+.sim-toolbar button {
+  border: 1px solid #ffffff29;
+  border-radius: 9px;
+  background: #ffffff06;
+  padding: 8px 12px;
+}
+.sim-toolbar button:hover {
+  border-color: #fd8c6099;
+}
+.sim-body {
+  padding: 5% 6%;
+  background: radial-gradient(ellipse at top, #84361415, transparent 75%);
+}
+.query-line {
+  gap: 11px;
+  border-radius: 10px;
+  background: #09090c;
+  border: 1px solid #323235;
+  font-size: 15px;
+  letter-spacing: -0.02em;
+  padding: 14px 16px;
+}
+.query-line svg {
+  color: #95949b;
+}
+.typed-query {
+  display: flex;
+}
+.query-update {
+  white-space: pre;
+  overflow: hidden;
+}
+.caret {
+  height: 1.15em;
+  width: 1px;
+  background: var(--hue);
+  margin-left: -10px;
+  animation: pulse 0.9s infinite alternate;
+}
+@keyframes pulse {
+  from {
+    opacity: 0.2;
+  }
+  to {
+    opacity: 1;
+  }
+}
+.case-tabs {
+  padding: 4px;
+  gap: 4px;
+  background: #08080b;
+  border: var(--frame);
+  border-radius: 10px;
+  margin-top: 14px;
+}
+.case-tabs button {
+  flex: 1;
+  justify-content: center;
+  font-size: 13px;
+  color: #a3a2a7;
+  border-radius: 7px;
+  padding: 9px 5px;
+}
+.case-tabs button:hover {
+  color: white;
+}
+.case-tabs button[aria-pressed="true"] {
+  background: #2d2c30;
+  box-shadow:
+    inset 0 1px #ffffff1c,
+    0 1px 5px #0005;
+  color: #fff;
+}
+.trace {
+  --name-width: 88px;
+  --duration-width: 62px;
+  --lane-gap: 12px;
+  display: grid;
+  gap: 22px;
+  margin: 24px 0;
+  position: relative;
+  padding-block: 10px;
+}
+.lane {
+  display: grid;
+  grid-template-columns: var(--name-width) 1fr var(--duration-width);
+  gap: var(--lane-gap);
+  align-items: center;
+  font: 12px monospace;
+  color: #d1cfd4;
+  --ink: var(--orange);
+}
+.lane:last-child {
+  --ink: #93e4bb;
+}
+.lane span:last-child {
+  text-align: right;
+}
+.trace-axis {
+  position: absolute;
+  inset: 0 calc(var(--duration-width) + var(--lane-gap)) 0
+    calc(var(--name-width) + var(--lane-gap));
+  pointer-events: none;
+}
+.trace-head {
+  position: absolute;
+  top: 0;
+  bottom: 0;
+  width: 1px;
+  opacity: 0;
+  background: linear-gradient(transparent, #fff1d9, transparent);
+  box-shadow: 0 0 14px #ff9552;
+}
+.rail {
+  height: 4px;
+  background: #ffffff0a;
+  border-radius: 8px;
+  position: relative;
+}
+.rail:before {
+  content: "";
+  position: absolute;
+  inset: -12px 0;
+  background: repeating-linear-gradient(
+    90deg,
+    #ffffff1a 0 1px,
+    transparent 1px 10%
+  );
+}
+.packet {
+  height: 100%;
+  position: relative;
+  transform-origin: left;
+  border-radius: 6px;
+  background: linear-gradient(90deg, transparent, var(--ink));
+}
+.packet:after {
+  content: "";
+  position: absolute;
+  inset: -2px -3px auto auto;
+  width: 8px;
+  height: 8px;
+  background: var(--ink);
+  box-shadow: 0 0 12px var(--ink);
+  border-radius: 50%;
+}
+.results {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 10px;
+}
+.results > div {
+  padding: 18px;
+  border: var(--frame);
+  border-radius: 14px;
+  background: #ffffff03;
+  transition: background 0.4s;
+}
+.results .pass {
+  background: #7bffc00b;
+  color: #9df1c1;
+  border-color: #89e5b623;
+}
+.results .fail {
+  background: #ff703611;
+  color: #ff986b;
+  border-color: #ff814429;
+}
+.results > div > span {
+  font-size: 12px;
+  justify-content: space-between;
+  margin-bottom: 10px;
+  height: 17px;
+}
+.results strong {
+  display: block;
+  font-weight: 540;
+  font-size: clamp(17px, 1.7vw, 26px);
+  line-height: 1.2;
+  letter-spacing: -0.045em;
+  animation: fade-up 0.38s both;
+}
+.sim-log {
+  border-top: var(--frame);
+  gap: 12px;
+  min-height: 54px;
+  font-size: 13px;
+  color: #c5c3c8;
+}
+.sim-log code {
+  animation: fade-up 0.35s both;
+}
+.simulator[data-stage="1"] .trace:after {
+  content: "";
+  position: absolute;
+  inset: -4px -10px;
+  background: linear-gradient(90deg, transparent, #ff793309);
+  border: 1px solid #ff723b44;
+  border-radius: 10px;
+  animation: fade-up 0.4s both;
+}
+.simulator[data-stage="2"] .pass {
+  box-shadow:
+    0 0 26px #7bffc00d,
+    inset 0 0 0 1px #89e5b652;
+}
+
+.simulator[data-stage="1"] .lane span:last-child {
+  color: var(--ink);
+  animation: fade-up 0.38s both;
+}
+.simulator[data-stage="2"] .pass svg {
+  animation: confirm-result 0.45s cubic-bezier(0.23, 1.5, 0.49, 1) both;
+}
+@keyframes confirm-result {
+  from {
+    transform: scale(0.5) rotate(-35deg);
+    opacity: 0;
+  }
+  to {
+    transform: none;
+    opacity: 1;
+  }
+}
+
+/* Workflow */
+.phases {
+  position: relative;
+  gap: 18px;
+  margin-bottom: 24px;
+}
+.phases button {
+  position: relative;
+  flex: 1;
+  color: #a19fa7;
+  font-weight: 540;
+  font-size: 16px;
+  border-bottom: var(--frame);
+  padding: 12px 4px 17px;
+}
+.phases button span {
+  margin-left: auto;
+  color: #aaa7ac;
+}
+.workspace {
+  display: grid;
+  grid-template-columns: 1.06fr 1fr;
+  align-items: stretch;
+  min-height: 380px;
+}
+.workflow-art {
+  position: relative;
+  overflow: hidden;
+  display: grid;
+  place-items: center;
+  isolation: isolate;
+  background:
+    radial-gradient(ellipse at 55% 48%, #b345194d, transparent 67%),
+    radial-gradient(#ffffff16 1px, transparent 1px) 50% 50% / 18px 18px,
+    #0b0909;
+  border-right: var(--frame);
+}
+.illustration {
+  width: 100%;
+  max-width: 610px;
+  aspect-ratio: 500/320;
+  filter: drop-shadow(0 14px 20px #0005);
+}
+.orbit-rings {
+  position: absolute;
+  width: 65%;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  border: 1px dashed #ff905c44;
+  z-index: -1;
+  animation: turn 56s linear infinite;
+}
+.orbit-rings:before,
+.orbit-rings:after {
+  content: "";
+  position: absolute;
+  border-radius: 100%;
+}
+.orbit-rings:before {
+  inset: 12%;
+  border: 1px solid #ff905c26;
+  box-shadow: 0 0 0 62px #ffffff02;
+}
+.orbit-rings:after {
+  top: 6%;
+  left: 24%;
+  background: var(--orange);
+  height: 6px;
+  width: 6px;
+  box-shadow: 0 0 12px var(--orange);
+}
+@keyframes turn {
+  to {
+    transform: rotate(360deg);
+  }
+}
+.brief {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  min-width: 0;
+  padding: clamp(28px, 3.5vw, 54px);
+}
+.brief a {
+  font: 13px monospace;
+  margin-bottom: 22px;
+  gap: 6px;
+}
+.brief a:hover {
+  color: white;
+}
+.brief p {
+  margin-bottom: 26px;
+}
+.prompt-copy {
+  font-size: 13px;
+}
+#home.paused ~ main .scene * {
+  animation: none;
+  transition: none;
+}
+@media (max-width: 1000px) {
+  .action-layout {
+    gap: 24px;
+  }
+  .scene-links {
+    gap: 12px;
+    font-size: 13px;
+  }
+  .scene-links a:first-child {
+    padding: 12px;
+  }
+  .step-buttons button {
+    font-size: 13px;
+  }
+  .trace {
+    --name-width: 79px;
+    --duration-width: 57px;
+    --lane-gap: 6px;
+  }
+  .lane {
+    font-size: 11px;
+  }
+  .scene-mark {
+    margin-bottom: 24px;
+  }
+  .step-copy {
+    min-height: 221px;
+  }
+  .step-buttons button span {
+    display: none;
+  }
+  .results > div {
+    padding: 14px;
+  }
+}
+@media (max-width: 800px) {
+  .action-layout,
+  .workspace {
+    grid-template-columns: 100%;
+  }
+  .scene-mark {
+    gap: 12px;
+    margin-bottom: 15px;
+  }
+  .scene-mark small {
+    font-size: 9px;
+  }
+  .scene h2 {
+    font-size: clamp(34px, 7.8vw, 48px);
+    margin-bottom: 12px;
+  }
+  .step-copy {
+    min-height: 115px;
+    padding-top: 16px;
+  }
+  .step-copy h3,
+  .brief h3 {
+    font-size: 21px;
+    margin-bottom: 8px;
+    text-wrap: initial;
+  }
+  .step-copy p,
+  .brief p {
+    font-size: 14px;
+    line-height: 1.4;
+  }
+  .step-buttons {
+    gap: 9px;
+  }
+  .step-buttons button {
+    justify-content: center;
+  }
+  .scene-links {
+    margin-top: 13px;
+    gap: 18px;
+  }
+  .scene-links a:first-child {
+    padding: 10px 11px;
+  }
+  .scene-links a {
+    gap: 6px;
+  }
+  .action-layout {
+    gap: 20px;
+  }
+  .sim-body {
+    padding: 13px 16px;
+  }
+  .sim-toolbar,
+  .sim-log {
+    padding: 10px 16px;
+  }
+  .sim-toolbar button {
+    padding: 6px 10px;
+  }
+  .sim-toolbar span,
+  .sim-toolbar button,
+  .case-tabs button,
+  .results > div > span {
+    font-size: 12px;
+  }
+  .query-line {
+    padding: 10px 12px;
+    font-size: 14px;
+  }
+  .case-tabs {
+    margin-top: 10px;
+  }
+  .case-tabs button {
+    padding: 7px 4px;
+  }
+  .trace {
+    margin: 14px 0;
+    gap: 16px;
+    padding-block: 6px;
+  }
+  .results > div {
+    padding: 10px;
+  }
+  .results > div > span {
+    margin-bottom: 5px;
+  }
+  .sim-log {
+    font-size: 11px;
+    min-height: 40px;
+  }
+  .phases {
+    gap: 8px;
+    margin-bottom: 15px;
+  }
+  .phases button {
+    font-size: 13px;
+    gap: 6px;
+    padding: 10px 0;
+    justify-content: center;
+  }
+  .phases button span {
+    display: none;
+  }
+  .workflow-art {
+    border-right: none;
+    border-bottom: var(--frame);
+  }
+  .illustration {
+    width: min(100%, 45svh, 420px);
+  }
+  .brief {
+    padding: 21px;
+  }
+  .brief a {
+    margin-bottom: 14px;
+    font-size: 12px;
+  }
+  .brief p {
+    margin-bottom: 16px;
+  }
+  .prompt-copy {
+    padding: 11px 14px;
+  }
+}
+@media (max-width: 420px) {
+  .scene-links {
+    gap: 12px;
+    font-size: 12px;
+  }
+  .scene-mark small {
+    letter-spacing: 0.08em;
+  }
+  .results > div > span {
+    font-size: 11px;
+  }
+  .results > div {
+    padding: 10px 8px;
+  }
+  .sim-body {
+    padding: 12px;
+  }
+  .step-copy {
+    min-height: 127px;
+  }
+  .step-copy h3 {
+    font-size: 19px;
+  }
+}
+@media (max-width: 360px) {
+  .phases button svg {
+    display: none;
+  }
+  .results > div > span svg {
+    width: 12px;
+  }
+  .scene-mark small {
+    font-size: 8px;
+  }
+  .scene-links {
+    gap: 6px;
+  }
+  .scene-links a:first-child {
+    padding-inline: 8px;
+  }
+  .brief {
+    padding: 16px;
+  }
+}
+
+/* Keep the controls and the complete illustration in view on short laptops. */
+@media (min-width: 801px) and (max-height: 755px) {
+  .scene-mark {
+    margin-bottom: 16px;
+  }
+  .scene h2 {
+    font-size: clamp(42px, 7svh, 56px);
+    margin-bottom: 14px;
+  }
+  .phases {
+    margin-bottom: 17px;
+  }
+  .phases button {
+    padding-block: 10px 13px;
+  }
+  .workspace {
+    min-height: 0;
+  }
+  .illustration {
+    max-width: min(590px, 82svh);
+  }
+  .brief {
+    padding: 24px clamp(20px, 3vw, 40px);
+  }
+  .brief a {
+    margin-bottom: 15px;
+  }
+  .brief p {
+    margin: 0 0 18px;
+  }
+  .brief h3 {
+    font-size: clamp(23px, 2vw, 30px);
+  }
+  .sim-toolbar {
+    padding-block: 12px;
+  }
+  .sim-body {
+    padding-block: 18px;
+  }
+  .trace {
+    margin-block: 18px;
+  }
+  .sim-log {
+    padding-block: 10px;
+    min-height: 44px;
+  }
+  .step-copy {
+    padding-top: 20px;
+    min-height: 185px;
+  }
+  .scene-links {
+    margin-top: 14px;
+  }
+}
+@media (max-width: 800px) and (max-height: 745px) {
+  .illustration {
+    max-width: 37svh;
+  }
+  .brief {
+    padding-block: 16px;
+  }
+  .brief a {
+    margin-bottom: 9px;
+  }
+  .brief p {
+    margin: 0 0 12px;
+  }
+}
+
+@media (max-width: 800px) and (max-height: 780px) {
+  #inside .scene-mark {
+    margin-bottom: 10px;
+  }
+  .action-layout {
+    gap: 14px;
+  }
+  .scene-links {
+    margin-top: 8px;
+  }
+  .step-copy {
+    padding-top: 10px;
+    min-height: 118px;
+  }
+  .sim-body {
+    padding-block: 10px;
+  }
+}

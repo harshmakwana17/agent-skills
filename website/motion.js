@@ -1,0 +1,82 @@
+import { gsap } from "gsap";
+
+import { SplitText } from "gsap/SplitText";
+
+gsap.registerPlugin(SplitText);
+
+export function revealTitle(title) {
+  const split = SplitText.create(title, {
+    type: "words",
+    mask: "words",
+    wordsClass: "hero-word",
+    tag: "span",
+  });
+  const tween = gsap.from(split.words, {
+    yPercent: 108,
+    duration: 1,
+    stagger: 0.14,
+    ease: "power4.out",
+    onComplete: () => split.revert(),
+  });
+  return () => {
+    tween.kill();
+    split.revert();
+  };
+}
+
+export function reveals() {
+  const media = gsap.matchMedia();
+  media.add("(prefers-reduced-motion: no-preference)", (context) => {
+    const observer = new IntersectionObserver((entries) => {
+      entries.forEach(({ target, isIntersecting }) => {
+        if (!isIntersecting) return;
+        observer.unobserve(target);
+        context.reveal(target);
+      });
+    });
+    context.add("reveal", (el) => {
+      const heading = el.querySelector("h2");
+      if (heading)
+        gsap.fromTo(
+          heading,
+          { clipPath: "inset(0 0 100% 0)", y: 18 },
+          {
+            clipPath: "inset(0 0 0% 0)",
+            y: 0,
+            ease: "power3.out",
+            duration: 0.8,
+            clearProps: "clipPath,transform",
+          },
+        );
+      if (el.classList.contains("scene-body")) {
+        const panel = el.querySelector(".simulator, .workspace");
+        gsap.from(panel, {
+          transformPerspective: 1100,
+          rotateX: 5,
+          y: 28,
+          opacity: 0,
+          duration: 0.8,
+          ease: "power3.out",
+          clearProps: "transform,opacity",
+        });
+      }
+      const items = el.querySelectorAll(
+        ".tile,article,.question,.files,.command,.kit-list button,.guide-list a,.step-buttons button,.phases button",
+      );
+      if (items.length)
+        gsap.from(Array.from(items).slice(0, 6), {
+          y: 16,
+          opacity: 0,
+          stagger: 0.055,
+          duration: 0.5,
+          ease: "power2.out",
+          clearProps: "transform,opacity",
+        });
+    });
+    document
+      .querySelectorAll(".overview,.panel,.scene-body,.finale")
+      .forEach((el) => observer.observe(el));
+    return () => observer.disconnect();
+  });
+  return () => media.revert();
+}
