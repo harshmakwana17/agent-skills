@@ -29,3 +29,7 @@ The fixed navigation highlights the linked section crossing the upper third of t
 ## Bento layout
 
 The centered hero uses a GSAP SplitText word mask on entry. Bento.jsx draws the overview tiles and template artwork. The agent picker and installation command share state in App. bento.css loads after the base styles and controls layout and sizing. The skill cards continue to use the hover selectors in style.css. The hero and Studio use the same horizon.webp image.
+
+## Studio first render
+
+The repository's two Studio pages include an Overview preview while the catalog loads. After changing the Studio renderer or catalog, run `python website/prerender-studio.py` from the repository root with Python Playwright and Chromium installed. This refreshes the preview in both HTML files using local assets. The standalone landing page build is independent of this step.

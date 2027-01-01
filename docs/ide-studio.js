@@ -1047,7 +1047,8 @@
   // ---------- Render Main Workspace Views ----------
   function renderMain() {
     const container = document.getElementById("main-scroll");
-    container.scrollTop = 0;
+    const initialOverview = container.querySelector(".overview-preview") && state.activeView.type === "overview";
+    if (!initialOverview) container.scrollTop = 0;
     const stage = el("div", { className: "view-stage" });
 
     const v = state.activeView;
@@ -1061,6 +1062,8 @@
     else if (v.type === "ref") renderRefInspector(stage, v.slug, v.file);
     else if (v.type === "doc") renderDocInspector(stage, v.id);
 
+    // Keep the first frame steady when the interactive controls replace the preview.
+    if (initialOverview) stage.classList.add("initial-overview");
     container.replaceChildren(stage);
   }
 
@@ -1813,8 +1816,18 @@
       DATA = window.__STUDIO_DATA__;
     } else {
       const studioBase = document.documentElement.dataset.studioBase || "./";
-      const res = await fetch(`${studioBase}explorer-data.json`);
-      DATA = await res.json();
+      try {
+        const res = await fetch(`${studioBase}explorer-data.json`);
+        if (!res.ok) throw new Error(`Catalog request failed (${res.status})`);
+        DATA = await res.json();
+      } catch (error) {
+        console.error(error);
+        document.getElementById("main-scroll").prepend(el("div", { role: "alert" }, [
+          "Studio data couldn't load. ",
+          el("button", { type: "button", className: "top-btn", text: "Retry", onClick: () => location.reload() })
+        ]));
+        return;
+      }
     }
     buildSearchIndex();
 

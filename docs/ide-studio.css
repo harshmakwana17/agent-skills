@@ -2197,3 +2197,12 @@ details.smooth-acc:not([open])::details-content {
     transition-duration: 0.01ms !important;
   }
 }
+
+/* The first Overview is already painted before the catalog arrives. */
+.overview-preview { display: contents; }
+.direct-route .overview-preview { display: none; }
+.overview-preview .view-stage,
+.view-stage.initial-overview,
+:is(.overview-preview, .initial-overview) :is(.tbar, .dcard, .scard) {
+  animation: none;
+}
