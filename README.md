@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/hero-banner.svg" alt="CoreKit - 39 reusable skills for AI agents, 680 reference guides, and 82 project documentation templates for Google Antigravity, Claude Code, Cursor, and OpenAI Codex, created and maintained by Harsh Makwana" width="100%" />
+  <img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/hero-banner.svg" alt="CoreKit - 39 reusable skills for AI agents, 680 reference guides, and 82 project documentation templates for Google Antigravity, Claude Code, Cursor, and OpenAI Codex, created and maintained by Harsh Makwana" width="100%" />
 </p>
 
 <h1 align="center">CoreKit - Supercharge your AI agents.</h1>
@@ -25,7 +25,7 @@
 </p>
 
 <p align="center">
-  <img src="assets/stats-bar.svg" alt="Library inventory: 39 independently versioned skill packages, 680 reference guides, 82 project templates (76 baseline plus 6 supplementary), 4+ documented AI coding tools, and 100% portable Markdown with zero runtime dependencies" width="100%" />
+  <img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/stats-bar.svg" alt="Library inventory: 39 independently versioned skill packages, 680 reference guides, 82 project templates (76 baseline plus 6 supplementary), 4+ documented AI coding tools, and 100% portable Markdown with zero runtime dependencies" width="100%" />
 </p>
 
 ---
@@ -42,7 +42,7 @@
 Want a left-sidebar IDE explorer with smooth animated dropdowns, `⌘K` live search across all **39 skills**, **680 reference guides**, and **82 templates**, 1-click prompt copying, and multi-tab Markdown inspection? Launch **CoreKit Studio**, or use the collapsible quick-jump tree below:
 
 <p align="center">
-  <a href="https://harshmakwana17.github.io/corekit/studio/"><img src="assets/studio-showcase.svg" alt="CoreKit Studio - Interactive Left-Sidebar Explorer preview showing 5 domains, 39 skills, nested SKILL/EVAL/SRCS/TMPL files, and live Markdown workspace. Click to open." width="100%" /></a>
+  <a href="https://harshmakwana17.github.io/corekit/studio/"><img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/studio-showcase.svg" alt="CoreKit Studio - Interactive Left-Sidebar Explorer preview showing 5 domains, 39 skills, nested SKILL/EVAL/SRCS/TMPL files, and live Markdown workspace. Click to open." width="100%" /></a>
 </p>
 
 <p align="center">
@@ -73,7 +73,7 @@ Every skill package in this library is independently versioned and designed to w
 ### Why use CoreKit instead of ad-hoc prompts?
 
 <p align="center">
-  <img src="assets/comparison-matrix.svg" alt="Side-by-side comparison showing CoreKit Library vs Ad-Hoc Chat Prompts and Single Global Rules File across domain depth, approval safety, portability, documentation baseline, verification honesty, and semantic versioning" width="100%" />
+  <img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/comparison-matrix.svg" alt="Side-by-side comparison showing CoreKit Library vs Ad-Hoc Chat Prompts and Single Global Rules File across domain depth, approval safety, portability, documentation baseline, verification honesty, and semantic versioning" width="100%" />
 </p>
 
 <details>
@@ -93,11 +93,11 @@ Every skill package in this library is independently versioned and designed to w
 ## How It Works
 
 <p align="center">
-  <img src="assets/how-it-works.svg" alt="How CoreKit works in 4 steps: 1) Select and install only the skill folders you need, 2) The AI agent loads SKILL.md metadata and relevant reference guides, 3) Approval gates pause for missing decisions and explicit owner sign-off, 4) Scoped delivery executes and reports verified PASS, FAIL, BLOCKED, or NOT RUN evidence" width="100%" />
+  <img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/how-it-works.svg" alt="How CoreKit works in 4 steps: 1) Select and install only the skill folders you need, 2) The AI agent loads SKILL.md metadata and relevant reference guides, 3) Approval gates pause for missing decisions and explicit owner sign-off, 4) Scoped delivery executes and reports verified PASS, FAIL, BLOCKED, or NOT RUN evidence" width="100%" />
 </p>
 
 <p align="center">
-  <img src="assets/inventory-grid.svg" alt="Verified repository inventory: 39 active skill packages, 680 reference guides, 76 core baseline project docs, 6 supplementary worksheets, and 1 inactive skill authoring scaffold" width="100%" />
+  <img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/inventory-grid.svg" alt="Verified repository inventory: 39 active skill packages, 680 reference guides, 76 core baseline project docs, 6 supplementary worksheets, and 1 inactive skill authoring scaffold" width="100%" />
 </p>
 
 <details>
@@ -115,7 +115,7 @@ Every skill package in this library is independently versioned and designed to w
 ## Quick Start
 
 <p align="center">
-  <img src="assets/quickstart-panel.svg" alt="Quick start compatibility panel showing project-level and user-wide skill directories for Google Antigravity, Claude Code, Cursor, and OpenAI Codex alongside an example target-project folder layout" width="100%" />
+  <img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/quickstart-panel.svg" alt="Quick start compatibility panel showing project-level and user-wide skill directories for Google Antigravity, Claude Code, Cursor, and OpenAI Codex alongside an example target-project folder layout" width="100%" />
 </p>
 
 **1. Install the skills you need.** Clone CoreKit alongside your project, then run its CLI inside your project. Replace `my-project` with your folder name.
@@ -156,29 +156,29 @@ Read the installed skill, summarize its workflow and approval gates without edit
 The CoreKit Skills collection includes 39 independently versioned packages. Each install path below assumes the repository was cloned into `corekit/`.
 
 <p align="center">
-  <img src="assets/categories-overview.svg" alt="39 CoreKit skills organized across 5 engineering domains: AI & Orchestration (7 skills), Product & Engineering (10 skills), Design & Creative (8 skills), Quality, Security & Release Engineering (9 skills), and Search, Content & Agency Delivery (5 skills)" width="100%" />
+  <img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/categories-overview.svg" alt="39 CoreKit skills organized across 5 engineering domains: AI & Orchestration (7 skills), Product & Engineering (10 skills), Design & Creative (8 skills), Quality, Security & Release Engineering (9 skills), and Search, Content & Agency Delivery (5 skills)" width="100%" />
 </p>
 
 Click any animated card below to open its canonical `SKILL.md`, expand any domain's **[ INSPECT &amp; INSTALL ]** drawer for one-line CLI setup and reference links, or launch the full IDE explorer:
 
 <p align="center">
-  <a href="https://harshmakwana17.github.io/corekit/"><img src="assets/editor-frame-top.svg" alt="Skill Explorer - 39 Skills · 5 Domains. Browse cards below or open Live Studio." width="100%" /></a>
+  <a href="https://harshmakwana17.github.io/corekit/"><img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/editor-frame-top.svg" alt="Skill Explorer - 39 Skills · 5 Domains. Browse cards below or open Live Studio." width="100%" /></a>
 </p>
 
 ### [ 01 ] AI &amp; Project Orchestration · `7 skills` · `40 refs`
 
 <p align="center">
-  <img src="assets/domain-ai.svg" alt="Domain 01: AI &amp; Project Orchestration - 7 skills and 40 reference guides" width="100%" />
+  <img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/domain-ai.svg" alt="Domain 01: AI &amp; Project Orchestration - 7 skills and 40 reference guides" width="100%" />
 </p>
 
 <p align="center">
-  <a href="skills/project-orchestrator/SKILL.md"><img src="assets/cards/project-orchestrator.svg" alt="Project Orchestrator (v1.1.0 · 8 refs) - Discovery, documentation baseline, approval gates and specialist routing." width="372" /></a>
-  <a href="skills/vibe-coding/SKILL.md"><img src="assets/cards/vibe-coding.svg" alt="Vibe Coding (v1.0.0 · core) - Documentation-first software development, Git safety and verified delivery." width="372" /></a>
-  <a href="skills/skill-creator/SKILL.md"><img src="assets/cards/skill-creator.svg" alt="Skill Creator (v1.0.0 · 6 refs) - Create, maintain, package and evaluate reusable skills." width="372" /></a>
-  <a href="skills/prompt-engineering/SKILL.md"><img src="assets/cards/prompt-engineering.svg" alt="Prompt Engineering (v1.0.0 · 5 refs) - Design, optimize and evaluate reliable reusable prompts." width="372" /></a>
-  <a href="skills/context-engineering/SKILL.md"><img src="assets/cards/context-engineering.svg" alt="Context Engineering (v1.0.0 · 7 refs) - Manage project memory, retrieval, context and handoffs." width="372" /></a>
-  <a href="skills/agent-engineering/SKILL.md"><img src="assets/cards/agent-engineering.svg" alt="Agent Engineering (v1.0.0 · 8 refs) - Design bounded agents, tool contracts and multi-agent workflows." width="372" /></a>
-  <a href="skills/ai-research/SKILL.md"><img src="assets/cards/ai-research.svg" alt="AI Research (v1.0.0 · 6 refs) - Evidence-led research, comparisons and source verification." width="372" /></a>
+  <a href="skills/project-orchestrator/SKILL.md"><img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/cards/project-orchestrator.svg" alt="Project Orchestrator (v1.1.0 · 8 refs) - Discovery, documentation baseline, approval gates and specialist routing." width="372" /></a>
+  <a href="skills/vibe-coding/SKILL.md"><img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/cards/vibe-coding.svg" alt="Vibe Coding (v1.0.0 · core) - Documentation-first software development, Git safety and verified delivery." width="372" /></a>
+  <a href="skills/skill-creator/SKILL.md"><img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/cards/skill-creator.svg" alt="Skill Creator (v1.0.0 · 6 refs) - Create, maintain, package and evaluate reusable skills." width="372" /></a>
+  <a href="skills/prompt-engineering/SKILL.md"><img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/cards/prompt-engineering.svg" alt="Prompt Engineering (v1.0.0 · 5 refs) - Design, optimize and evaluate reliable reusable prompts." width="372" /></a>
+  <a href="skills/context-engineering/SKILL.md"><img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/cards/context-engineering.svg" alt="Context Engineering (v1.0.0 · 7 refs) - Manage project memory, retrieval, context and handoffs." width="372" /></a>
+  <a href="skills/agent-engineering/SKILL.md"><img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/cards/agent-engineering.svg" alt="Agent Engineering (v1.0.0 · 8 refs) - Design bounded agents, tool contracts and multi-agent workflows." width="372" /></a>
+  <a href="skills/ai-research/SKILL.md"><img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/cards/ai-research.svg" alt="AI Research (v1.0.0 · 6 refs) - Evidence-led research, comparisons and source verification." width="372" /></a>
 </p>
 
 <details>
@@ -219,20 +219,20 @@ Click any animated card below to open its canonical `SKILL.md`, expand any domai
 ### [ 02 ] Product, Architecture &amp; Engineering · `10 skills` · `194 refs`
 
 <p align="center">
-  <img src="assets/domain-engineering.svg" alt="Domain 02: Product, Architecture &amp; Engineering - 10 skills and 194 reference guides" width="100%" />
+  <img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/domain-engineering.svg" alt="Domain 02: Product, Architecture &amp; Engineering - 10 skills and 194 reference guides" width="100%" />
 </p>
 
 <p align="center">
-  <a href="skills/product-management/SKILL.md"><img src="assets/cards/product-management.svg" alt="Product Management (v1.0.0 · 31 refs) - Product discovery, PRDs, MVPs, roadmaps and success metrics." width="372" /></a>
-  <a href="skills/system-design/SKILL.md"><img src="assets/cards/system-design.svg" alt="System Design (v1.0.0 · 8 refs) - Architecture, capacity, reliability and system trade-offs." width="372" /></a>
-  <a href="skills/saas-development/SKILL.md"><img src="assets/cards/saas-development.svg" alt="SaaS Development (v1.0.0 · 59 refs) - Tenancy, billing, entitlements, AI features and release readiness." width="372" /></a>
-  <a href="skills/full-stack-development/SKILL.md"><img src="assets/cards/full-stack-development.svg" alt="Full Stack Development (v1.0.0 · 13 refs) - End-to-end implementation across frontend, backend, APIs and data." width="372" /></a>
-  <a href="skills/frontend-development/SKILL.md"><img src="assets/cards/frontend-development.svg" alt="Frontend Development (v1.0.0 · 11 refs) - Original responsive interfaces, components, state and API integration." width="372" /></a>
-  <a href="skills/backend-development/SKILL.md"><img src="assets/cards/backend-development.svg" alt="Backend Development (v1.0.0 · 13 refs) - Server-side business logic, services, jobs and persistence." width="372" /></a>
-  <a href="skills/api-development/SKILL.md"><img src="assets/cards/api-development.svg" alt="API Development (v1.0.0 · 13 refs) - API contracts, validation, authorization, webhooks and tests." width="372" /></a>
-  <a href="skills/database-engineering/SKILL.md"><img src="assets/cards/database-engineering.svg" alt="Database Engineering (v1.0.0 · 13 refs) - Schemas, indexes, migrations, data isolation and recovery." width="372" /></a>
-  <a href="skills/authentication-authorization/SKILL.md"><img src="assets/cards/authentication-authorization.svg" alt="Authentication &amp; Authorization (v1.0.0 · 16 refs) - Identity, sessions, permissions, MFA and tenant isolation." width="372" /></a>
-  <a href="skills/third-party-integration/SKILL.md"><img src="assets/cards/third-party-integration.svg" alt="Third-Party Integration (v1.0.0 · 17 refs) - Payment, email, AI, analytics and external provider integrations." width="372" /></a>
+  <a href="skills/product-management/SKILL.md"><img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/cards/product-management.svg" alt="Product Management (v1.0.0 · 31 refs) - Product discovery, PRDs, MVPs, roadmaps and success metrics." width="372" /></a>
+  <a href="skills/system-design/SKILL.md"><img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/cards/system-design.svg" alt="System Design (v1.0.0 · 8 refs) - Architecture, capacity, reliability and system trade-offs." width="372" /></a>
+  <a href="skills/saas-development/SKILL.md"><img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/cards/saas-development.svg" alt="SaaS Development (v1.0.0 · 59 refs) - Tenancy, billing, entitlements, AI features and release readiness." width="372" /></a>
+  <a href="skills/full-stack-development/SKILL.md"><img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/cards/full-stack-development.svg" alt="Full Stack Development (v1.0.0 · 13 refs) - End-to-end implementation across frontend, backend, APIs and data." width="372" /></a>
+  <a href="skills/frontend-development/SKILL.md"><img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/cards/frontend-development.svg" alt="Frontend Development (v1.0.0 · 11 refs) - Original responsive interfaces, components, state and API integration." width="372" /></a>
+  <a href="skills/backend-development/SKILL.md"><img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/cards/backend-development.svg" alt="Backend Development (v1.0.0 · 13 refs) - Server-side business logic, services, jobs and persistence." width="372" /></a>
+  <a href="skills/api-development/SKILL.md"><img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/cards/api-development.svg" alt="API Development (v1.0.0 · 13 refs) - API contracts, validation, authorization, webhooks and tests." width="372" /></a>
+  <a href="skills/database-engineering/SKILL.md"><img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/cards/database-engineering.svg" alt="Database Engineering (v1.0.0 · 13 refs) - Schemas, indexes, migrations, data isolation and recovery." width="372" /></a>
+  <a href="skills/authentication-authorization/SKILL.md"><img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/cards/authentication-authorization.svg" alt="Authentication &amp; Authorization (v1.0.0 · 16 refs) - Identity, sessions, permissions, MFA and tenant isolation." width="372" /></a>
+  <a href="skills/third-party-integration/SKILL.md"><img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/cards/third-party-integration.svg" alt="Third-Party Integration (v1.0.0 · 17 refs) - Payment, email, AI, analytics and external provider integrations." width="372" /></a>
 </p>
 
 <details>
@@ -285,18 +285,18 @@ Click any animated card below to open its canonical `SKILL.md`, expand any domai
 ### [ 03 ] Design, Frontend Systems &amp; Creative Dev · `8 skills` · `77 refs`
 
 <p align="center">
-  <img src="assets/domain-design.svg" alt="Domain 03: Design, Frontend Systems &amp; Creative Dev - 8 skills and 77 reference guides" width="100%" />
+  <img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/domain-design.svg" alt="Domain 03: Design, Frontend Systems &amp; Creative Dev - 8 skills and 77 reference guides" width="100%" />
 </p>
 
 <p align="center">
-  <a href="skills/ui-ux-design/SKILL.md"><img src="assets/cards/ui-ux-design.svg" alt="UI/UX Design (v1.0.0 · 8 refs) - User journeys, wireframes, interface design and usability." width="372" /></a>
-  <a href="skills/brand-identity/SKILL.md"><img src="assets/cards/brand-identity.svg" alt="Brand Identity (v1.0.0 · 8 refs) - Positioning, logos, visual identity and brand guidelines." width="372" /></a>
-  <a href="skills/design-system/SKILL.md"><img src="assets/cards/design-system.svg" alt="Design System (v1.0.0 · 9 refs) - Tokens, themes, reusable components and design-to-code parity." width="372" /></a>
-  <a href="skills/responsive-design/SKILL.md"><img src="assets/cards/responsive-design.svg" alt="Responsive Design (v1.0.0 · 9 refs) - Fluid layouts, adaptive behavior, device and input testing." width="372" /></a>
-  <a href="skills/client-first-development/SKILL.md"><img src="assets/cards/client-first-development.svg" alt="Client-First Development (v1.0.0 · 11 refs) - Approved naming methodology, Style Guide- first and reusable CSS." width="372" /></a>
-  <a href="skills/webflow-development/SKILL.md"><img src="assets/cards/webflow-development.svg" alt="Webflow Development (v1.2.0 · 11 refs) - Style Guide setup, HTML/CSS/JS conversion, slots, Swiper &amp; Splide." width="372" /></a>
-  <a href="skills/gsap-motion-animation/SKILL.md"><img src="assets/cards/gsap-motion-animation.svg" alt="GSAP &amp; Motion Animation (v1.0.0 · 10 refs) - Motion choreography, GSAP, SplitText, ScrollTrigger and a11y." width="372" /></a>
-  <a href="skills/threejs-3d-development/SKILL.md"><img src="assets/cards/threejs-3d-development.svg" alt="Three.js &amp; 3D Development (v1.0.0 · 11 refs) - Interactive 3D scenes, geometry, shaders and optimized rendering." width="372" /></a>
+  <a href="skills/ui-ux-design/SKILL.md"><img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/cards/ui-ux-design.svg" alt="UI/UX Design (v1.0.0 · 8 refs) - User journeys, wireframes, interface design and usability." width="372" /></a>
+  <a href="skills/brand-identity/SKILL.md"><img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/cards/brand-identity.svg" alt="Brand Identity (v1.0.0 · 8 refs) - Positioning, logos, visual identity and brand guidelines." width="372" /></a>
+  <a href="skills/design-system/SKILL.md"><img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/cards/design-system.svg" alt="Design System (v1.0.0 · 9 refs) - Tokens, themes, reusable components and design-to-code parity." width="372" /></a>
+  <a href="skills/responsive-design/SKILL.md"><img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/cards/responsive-design.svg" alt="Responsive Design (v1.0.0 · 9 refs) - Fluid layouts, adaptive behavior, device and input testing." width="372" /></a>
+  <a href="skills/client-first-development/SKILL.md"><img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/cards/client-first-development.svg" alt="Client-First Development (v1.0.0 · 11 refs) - Approved naming methodology, Style Guide- first and reusable CSS." width="372" /></a>
+  <a href="skills/webflow-development/SKILL.md"><img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/cards/webflow-development.svg" alt="Webflow Development (v1.2.0 · 11 refs) - Style Guide setup, HTML/CSS/JS conversion, slots, Swiper &amp; Splide." width="372" /></a>
+  <a href="skills/gsap-motion-animation/SKILL.md"><img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/cards/gsap-motion-animation.svg" alt="GSAP &amp; Motion Animation (v1.0.0 · 10 refs) - Motion choreography, GSAP, SplitText, ScrollTrigger and a11y." width="372" /></a>
+  <a href="skills/threejs-3d-development/SKILL.md"><img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/cards/threejs-3d-development.svg" alt="Three.js &amp; 3D Development (v1.0.0 · 11 refs) - Interactive 3D scenes, geometry, shaders and optimized rendering." width="372" /></a>
 </p>
 
 <details>
@@ -341,19 +341,19 @@ Click any animated card below to open its canonical `SKILL.md`, expand any domai
 ### [ 04 ] Quality, Security &amp; Release Engineering · `9 skills` · `195 refs`
 
 <p align="center">
-  <img src="assets/domain-quality.svg" alt="Domain 04: Quality, Security &amp; Release Engineering - 9 skills and 195 reference guides" width="100%" />
+  <img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/domain-quality.svg" alt="Domain 04: Quality, Security &amp; Release Engineering - 9 skills and 195 reference guides" width="100%" />
 </p>
 
 <p align="center">
-  <a href="skills/code-review/SKILL.md"><img src="assets/cards/code-review.svg" alt="Code Review (v1.0.0 · 18 refs) - Evidence-based review of code, diffs, architecture and risk." width="372" /></a>
-  <a href="skills/debugging/SKILL.md"><img src="assets/cards/debugging.svg" alt="Debugging (v1.0.0 · 18 refs) - Reproduce defects, isolate root causes and verify scoped fixes." width="372" /></a>
-  <a href="skills/refactoring/SKILL.md"><img src="assets/cards/refactoring.svg" alt="Refactoring (v1.0.0 · 19 refs) - Improve code structure while preserving observable behavior." width="372" /></a>
-  <a href="skills/software-testing/SKILL.md"><img src="assets/cards/software-testing.svg" alt="Software Testing (v1.0.0 · 22 refs) - Unit, integration, E2E, regression and acceptance testing." width="372" /></a>
-  <a href="skills/security-audit/SKILL.md"><img src="assets/cards/security-audit.svg" alt="Security Audit (v1.0.0 · 25 refs) - Authorized defensive audits, threat models and verification." width="372" /></a>
-  <a href="skills/accessibility-audit/SKILL.md"><img src="assets/cards/accessibility-audit.svg" alt="Accessibility Audit (v1.0.0 · 25 refs) - WCAG-oriented audits, keyboard, screen readers and inclusive UI." width="372" /></a>
-  <a href="skills/performance-optimization/SKILL.md"><img src="assets/cards/performance-optimization.svg" alt="Performance Optimization (v1.0.0 · 24 refs) - Core Web Vitals, profiling, bundle, API and database speed." width="372" /></a>
-  <a href="skills/git-github/SKILL.md"><img src="assets/cards/git-github.svg" alt="Git &amp; GitHub (v1.0.0 · 13 refs) - Version control, reviews, recovery, branches and safe releases." width="372" /></a>
-  <a href="skills/deployment-devops/SKILL.md"><img src="assets/cards/deployment-devops.svg" alt="Deployment &amp; DevOps (v1.0.0 · 31 refs) - CI/CD, staging, infrastructure, observability and rollbacks." width="372" /></a>
+  <a href="skills/code-review/SKILL.md"><img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/cards/code-review.svg" alt="Code Review (v1.0.0 · 18 refs) - Evidence-based review of code, diffs, architecture and risk." width="372" /></a>
+  <a href="skills/debugging/SKILL.md"><img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/cards/debugging.svg" alt="Debugging (v1.0.0 · 18 refs) - Reproduce defects, isolate root causes and verify scoped fixes." width="372" /></a>
+  <a href="skills/refactoring/SKILL.md"><img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/cards/refactoring.svg" alt="Refactoring (v1.0.0 · 19 refs) - Improve code structure while preserving observable behavior." width="372" /></a>
+  <a href="skills/software-testing/SKILL.md"><img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/cards/software-testing.svg" alt="Software Testing (v1.0.0 · 22 refs) - Unit, integration, E2E, regression and acceptance testing." width="372" /></a>
+  <a href="skills/security-audit/SKILL.md"><img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/cards/security-audit.svg" alt="Security Audit (v1.0.0 · 25 refs) - Authorized defensive audits, threat models and verification." width="372" /></a>
+  <a href="skills/accessibility-audit/SKILL.md"><img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/cards/accessibility-audit.svg" alt="Accessibility Audit (v1.0.0 · 25 refs) - WCAG-oriented audits, keyboard, screen readers and inclusive UI." width="372" /></a>
+  <a href="skills/performance-optimization/SKILL.md"><img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/cards/performance-optimization.svg" alt="Performance Optimization (v1.0.0 · 24 refs) - Core Web Vitals, profiling, bundle, API and database speed." width="372" /></a>
+  <a href="skills/git-github/SKILL.md"><img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/cards/git-github.svg" alt="Git &amp; GitHub (v1.0.0 · 13 refs) - Version control, reviews, recovery, branches and safe releases." width="372" /></a>
+  <a href="skills/deployment-devops/SKILL.md"><img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/cards/deployment-devops.svg" alt="Deployment &amp; DevOps (v1.0.0 · 31 refs) - CI/CD, staging, infrastructure, observability and rollbacks." width="372" /></a>
 </p>
 
 <details>
@@ -402,15 +402,15 @@ Click any animated card below to open its canonical `SKILL.md`, expand any domai
 ### [ 05 ] Search, Content &amp; Agency Delivery · `5 skills` · `174 refs`
 
 <p align="center">
-  <img src="assets/domain-seo.svg" alt="Domain 05: Search, Content &amp; Agency Delivery - 5 skills and 174 reference guides" width="100%" />
+  <img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/domain-seo.svg" alt="Domain 05: Search, Content &amp; Agency Delivery - 5 skills and 174 reference guides" width="100%" />
 </p>
 
 <p align="center">
-  <a href="skills/technical-seo/SKILL.md"><img src="assets/cards/technical-seo.svg" alt="Technical SEO, AEO &amp; GEO (v1.0.0 · 37 refs) - Rendering, crawlability, indexing, structured data and AI visibility." width="372" /></a>
-  <a href="skills/content-copywriting/SKILL.md"><img src="assets/cards/content-copywriting.svg" alt="Content &amp; Copywriting (v1.0.0 · 36 refs) - Brand-aligned content, messaging, editorial strategy and UX copy." width="372" /></a>
-  <a href="skills/technical-documentation/SKILL.md"><img src="assets/cards/technical-documentation.svg" alt="Technical Documentation (v1.0.0 · 35 refs) - Accurate READMEs, ADRs, API documentation, runbooks and handover." width="372" /></a>
-  <a href="skills/project-management/SKILL.md"><img src="assets/cards/project-management.svg" alt="Project Management (v1.0.0 · 32 refs) - Delivery planning, estimates, risks, scope and change control." width="372" /></a>
-  <a href="skills/client-communication/SKILL.md"><img src="assets/cards/client-communication.svg" alt="Client Communication (v1.0.0 · 34 refs) - Proposals, discovery, updates, revisions and professional handoffs." width="372" /></a>
+  <a href="skills/technical-seo/SKILL.md"><img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/cards/technical-seo.svg" alt="Technical SEO, AEO &amp; GEO (v1.0.0 · 37 refs) - Rendering, crawlability, indexing, structured data and AI visibility." width="372" /></a>
+  <a href="skills/content-copywriting/SKILL.md"><img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/cards/content-copywriting.svg" alt="Content &amp; Copywriting (v1.0.0 · 36 refs) - Brand-aligned content, messaging, editorial strategy and UX copy." width="372" /></a>
+  <a href="skills/technical-documentation/SKILL.md"><img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/cards/technical-documentation.svg" alt="Technical Documentation (v1.0.0 · 35 refs) - Accurate READMEs, ADRs, API documentation, runbooks and handover." width="372" /></a>
+  <a href="skills/project-management/SKILL.md"><img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/cards/project-management.svg" alt="Project Management (v1.0.0 · 32 refs) - Delivery planning, estimates, risks, scope and change control." width="372" /></a>
+  <a href="skills/client-communication/SKILL.md"><img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/cards/client-communication.svg" alt="Client Communication (v1.0.0 · 34 refs) - Proposals, discovery, updates, revisions and professional handoffs." width="372" /></a>
 </p>
 
 <details>
@@ -439,7 +439,7 @@ Click any animated card below to open its canonical `SKILL.md`, expand any domai
 </details>
 
 <p align="center">
-  <a href="https://harshmakwana17.github.io/corekit/"><img src="assets/editor-frame-bottom.svg" alt="Skill Explorer Status: Ready - 39 SKILL.md · 680 References · Open Full IDE Studio" width="100%" /></a>
+  <a href="https://harshmakwana17.github.io/corekit/"><img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/editor-frame-bottom.svg" alt="Skill Explorer Status: Ready - 39 SKILL.md · 680 References · Open Full IDE Studio" width="100%" /></a>
 </p>
 
 ---
@@ -449,7 +449,7 @@ Click any animated card below to open its canonical `SKILL.md`, expand any domai
 The CoreKit Templates collection includes 76 baseline worksheets and six supplementary records.
 
 <p align="center">
-  <img src="assets/templates-showcase.svg" alt="Project Template Library v1.1.0: 82 ready-to-populate worksheets mapped via manifest.json across Root Records (8), Planning & Scope (12), Design & UX (11), Content & SEO (11), Engineering (11), Testing & Launch (10), Agent System (13), and Supplementary worksheets (+6)" width="100%" />
+  <img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/templates-showcase.svg" alt="Project Template Library v1.1.0: 82 ready-to-populate worksheets mapped via manifest.json across Root Records (8), Planning & Scope (12), Design & UX (11), Content & SEO (11), Engineering (11), Testing & Launch (10), Agent System (13), and Supplementary worksheets (+6)" width="100%" />
 </p>
 
 Explore the full [project-template library](templates/project-template/README.md) (v1.1.0) and its [manifest](templates/project-template/manifest.json). Expand any group below to browse exact worksheet links:
@@ -547,7 +547,7 @@ Explore the full [project-template library](templates/project-template/README.md
 ## Recommended Project Workflow
 
 <p align="center">
-  <img src="assets/workflow-animated.svg" alt="Recommended approval-gated lifecycle: Discover, Baseline Docs, Gate 1 Owner Sign-Off, Route Skills, Implement, Verify, and Gate 2 Release Authorization with scoped feedback loops" width="100%" />
+  <img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/workflow-animated.svg" alt="Recommended approval-gated lifecycle: Discover, Baseline Docs, Gate 1 Owner Sign-Off, Route Skills, Implement, Verify, and Gate 2 Release Authorization with scoped feedback loops" width="100%" />
 </p>
 
 - **Discovery & planning:** Project Orchestrator leads lifecycle coordination; Vibe Coding supplies standards. Product Management, AI Research & System Design contribute when needed.
@@ -673,7 +673,7 @@ Do not commit, push, merge, deploy or publish without authorization.
 ## Repository Layout
 
 <p align="center">
-  <img src="assets/repo-layout.svg" alt="Repository architecture map showing the CoreKit root connected to skills (39 canonical folders, 680 references), templates (76 baseline plus 6 supplementary docs), assets (20 animated banners and 47 SVG cards), and docs & root policies including GitHub Pages Studio and llms.txt" width="100%" />
+  <img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/repo-layout.svg" alt="Repository architecture map showing the CoreKit root connected to skills (39 canonical folders, 680 references), templates (76 baseline plus 6 supplementary docs), assets (20 animated banners and 47 SVG cards), and docs & root policies including GitHub Pages Studio and llms.txt" width="100%" />
 </p>
 
 <details>
@@ -711,7 +711,7 @@ corekit/
 ## FAQ
 
 <p align="center">
-  <img src="assets/seo-aeo-geo-pillars.svg" alt="Three discoverability pillars: SEO for Google, Bing and GitHub Search, AEO for Featured Snippets and AI Overviews, and GEO for ChatGPT, Perplexity, Gemini and Claude" width="100%" />
+  <img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/seo-aeo-geo-pillars.svg" alt="Three discoverability pillars: SEO for Google, Bing and GitHub Search, AEO for Featured Snippets and AI Overviews, and GEO for ChatGPT, Perplexity, Gemini and Claude" width="100%" />
 </p>
 
 <details open>
@@ -764,14 +764,14 @@ corekit/
 ## Library Maintenance &amp; Docs
 
 <p align="center">
-  <a href="docs/INSTALLATION.md"><img src="assets/cards/doc-installation.svg" alt="Installation Guide - Set up and update complete skill packages across AI tools." width="372" /></a>
-  <a href="docs/COMPATIBILITY.md"><img src="assets/cards/doc-compatibility.svg" alt="Compatibility Guide - Host-specific discovery paths, portability rules and limits." width="372" /></a>
-  <a href="docs/USAGE.md"><img src="assets/cards/doc-usage.svg" alt="Usage Guide - Invocation examples and evidence-based completion reports." width="372" /></a>
-  <a href="docs/SKILL-STANDARDS.md"><img src="assets/cards/doc-standards.svg" alt="Skill Standards - Authoring rules, YAML metadata, SemVer and validation." width="372" /></a>
-  <a href="templates/project-template/README.md"><img src="assets/cards/doc-templates.svg" alt="Project Template Guide - Instantiate the 76-entry baseline plus 6 worksheets." width="372" /></a>
-  <a href="CONTRIBUTING.md"><img src="assets/cards/doc-contributing.svg" alt="Contribution Guidelines - Feature branches, diff review and approval workflow." width="372" /></a>
-  <a href="SECURITY.md"><img src="assets/cards/doc-security.svg" alt="Security Policy - Responsible security practices, secrets and safeguards." width="372" /></a>
-  <a href="llms.txt"><img src="assets/cards/doc-llms.svg" alt="llms.txt Index - Optional experimental machine-readable index of public content." width="372" /></a>
+  <a href="docs/INSTALLATION.md"><img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/cards/doc-installation.svg" alt="Installation Guide - Set up and update complete skill packages across AI tools." width="372" /></a>
+  <a href="docs/COMPATIBILITY.md"><img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/cards/doc-compatibility.svg" alt="Compatibility Guide - Host-specific discovery paths, portability rules and limits." width="372" /></a>
+  <a href="docs/USAGE.md"><img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/cards/doc-usage.svg" alt="Usage Guide - Invocation examples and evidence-based completion reports." width="372" /></a>
+  <a href="docs/SKILL-STANDARDS.md"><img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/cards/doc-standards.svg" alt="Skill Standards - Authoring rules, YAML metadata, SemVer and validation." width="372" /></a>
+  <a href="templates/project-template/README.md"><img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/cards/doc-templates.svg" alt="Project Template Guide - Instantiate the 76-entry baseline plus 6 worksheets." width="372" /></a>
+  <a href="CONTRIBUTING.md"><img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/cards/doc-contributing.svg" alt="Contribution Guidelines - Feature branches, diff review and approval workflow." width="372" /></a>
+  <a href="SECURITY.md"><img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/cards/doc-security.svg" alt="Security Policy - Responsible security practices, secrets and safeguards." width="372" /></a>
+  <a href="llms.txt"><img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/cards/doc-llms.svg" alt="llms.txt Index - Optional experimental machine-readable index of public content." width="372" /></a>
 </p>
 
 <details>
@@ -793,5 +793,5 @@ Never place credentials, client secrets, production data or unauthorized private
 Licensed under the [MIT License](LICENSE) — Copyright © 2026 Harsh Makwana.
 
 <p align="center">
-  <img src="assets/footer-wave.svg" alt="CoreKit footer - Maintained by Harsh Makwana - github.com/harshmakwana17/corekit" width="100%" />
+  <img src="https://raw.githubusercontent.com/harshmakwana17/corekit/main/assets/footer-wave.svg" alt="CoreKit footer - Maintained by Harsh Makwana - github.com/harshmakwana17/corekit" width="100%" />
 </p>

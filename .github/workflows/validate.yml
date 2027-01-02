@@ -65,7 +65,12 @@ jobs:
           for doc_name in ["README.md", "llms.txt"]:
               raw = pathlib.Path(doc_name).read_text(encoding="utf-8")
               targets = re.findall(r'\[[^\]]*\]\(([^)]+)\)', raw) + re.findall(r'<img[^>]+src="([^"]+)"', raw) + re.findall(r'<a[^>]+href="([^"]+)"', raw)
+              # Package pages cannot resolve repository-relative images.
+              prefix = "https://raw.githubusercontent.com/harshmakwana17/corekit/main/"
+              for src in re.findall(r'<img[^>]+src="([^"]+)"', raw):
+                  assert src.startswith("https://"), f"{doc_name} relative image: {src}"
               for t in targets:
+                  t = t.removeprefix(prefix)
                   if t.startswith(("http://", "https://", "mailto:", "#")):
                       continue
                   fp = t.split("#")[0]
