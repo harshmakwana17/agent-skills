@@ -6,6 +6,8 @@ Record meaningful changes to the library and each skill. Skill versions are inde
 
 ### CoreKit
 
+- Set Lucide, Hugeicons Free and Phosphor as the supported default UI icon families across all skills.
+
 - All 39 skills require explicit scope approval, present every supplied option, and define web motion requirements for panels, headings, buttons, and links.
 
 - Refresh labels, hover colors, animated tabs, progress rails and the full-width animated footer. Load the animation player on demand.

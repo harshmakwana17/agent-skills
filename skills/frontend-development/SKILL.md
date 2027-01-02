@@ -4,12 +4,12 @@ description: Implement approved original, responsive, accessible web interfaces 
 metadata:
   author: Harsh Makwana
   library: CoreKit
-  version: "1.0.1"
+  version: "1.0.2"
 ---
 
 # Frontend Development - Senior Frontend Engineer
 
-Version: 1.0.1 | Maintainer: Harsh Makwana
+Version: 1.0.2 | Maintainer: Harsh Makwana
 
 ## Asking the user
 
@@ -21,6 +21,7 @@ Use the host's interactive question tool (in Codex, `request_user_input_async` w
 
 When the approved work includes a web interface, include the following in its acceptance criteria from the first prompt. Write copy that names the actual task, action, and outcome in the audience's language. Remove generic AI-sounding filler.
 
+- Use one approved free icon family for interface icons: Lucide, Hugeicons Free, or Phosphor. Reuse the project's approved family from this list. Otherwise present all three for selection, with Lucide as the default recommendation. Use the library's official assets and satisfy its license. Keep weight and sizing consistent. Emoji, Unicode pictograms, hand-drawn substitutes, paid sets and other libraries require a change to the approved brief before use. Give icon-only controls accessible names and hide decorative glyphs from assistive technology. Treat brand marks and editorial illustrations as separate assets.
 - Animate both opening and closing for menus, FAQ answers, accordions, and other disclosure panels. Keep the panel mounted through exit and reverse smoothly from its current position on rapid toggles.
 - Reveal headings and subheadings with a GSAP split-text mask. Preserve semantic headings, readable wrapping on resize, and a single accessible reading of each heading.
 - Use GSAP rolling text by default for visible button and link labels on hover and keyboard focus. Keep hit targets stable, preserve accessible names, and allow touch activation on the first tap.

@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 194" width="430" height="194" role="img" aria-labelledby="t-ui-ux-design d-ui-ux-design">
-  <title id="t-ui-ux-design">UI/UX Design (v1.0.1)</title>
+  <title id="t-ui-ux-design">UI/UX Design (v1.0.2)</title>
   <desc id="d-ui-ux-design">User journeys, wireframes, interface design and usability. (8 REFS)</desc>
   <defs>
     <style>
@@ -38,7 +38,7 @@
     <rect x="269" y="14" width="141" height="24" fill="#050506" stroke="#24242A" stroke-width="1"/>
     <path d="M 275 17 H 270 V 35 H 275" fill="none" stroke="#F5F5F5" stroke-width="1.3"/>
     <path d="M 404 17 H 409 V 35 H 404" fill="none" stroke="#F5F5F5" stroke-width="1.3"/>
-    <text x="339.5" y="30.5" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#F5F5F5">v1.0.1 · 8 REFS</text>
+    <text x="339.5" y="30.5" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#F5F5F5">v1.0.2 · 8 REFS</text>
 
     <text x="20" y="69" class="sans" font-size="24" font-weight="800" fill="#F5F5F5">UI/UX Design</text>
     <rect x="20" y="79" width="44" height="2.5" fill="#F59E0B" opacity="0.85"/>
