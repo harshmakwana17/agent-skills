@@ -4,11 +4,26 @@ description: Plan, estimate, schedule, coordinate, track and close projects usin
 metadata:
   author: Harsh Makwana
   library: CoreKit
-  version: "1.0.0"
+  version: "1.0.1"
 ---
 # Project Management
 
-Version: 1.0.0 | Maintainer: Harsh Makwana
+Version: 1.0.1 | Maintainer: Harsh Makwana
+
+## Asking the user
+
+Before any work, describe the proposed actions in the user's language, ask for explicit approval of that scope, and wait for their reply. This applies even to a small task. A user may approve several named steps together. Pause and ask again before taking an additional action or whenever an instruction is unclear. A choice about requirements only approves implementation when the question explicitly asks for that approval.
+
+Use the host's interactive question tool (in Codex, `request_user_input_async` when available). Present every option the user supplied, using their labels. Cover every unanswered decision. If a picker has limited space, show the complete numbered list and accept numbers or a custom answer, or page through every choice before asking for the final selection. Allow multiple selections when choices can coexist. Reuse answers already given. If the host lacks a picker, use numbered choices in chat. Ask plainly and use the project's own terms.
+
+## Web interface requirements
+
+When the approved work includes a web interface, include the following in its acceptance criteria from the first prompt. Write copy that names the actual task, action, and outcome in the audience's language. Remove generic AI-sounding filler.
+
+- Animate both opening and closing for menus, FAQ answers, accordions, and other disclosure panels. Keep the panel mounted through exit and reverse smoothly from its current position on rapid toggles.
+- Reveal headings and subheadings with a GSAP split-text mask. Preserve semantic headings, readable wrapping on resize, and a single accessible reading of each heading.
+- Use GSAP rolling text by default for visible button and link labels on hover and keyboard focus. Keep hit targets stable, preserve accessible names, and allow touch activation on the first tap.
+- Check opening, closing, rapid toggles, keyboard, touch, and reduced motion before delivery. With reduced motion, show the final state directly. If the project cannot support a required effect, explain the constraint and ask the user how to proceed before making a substitution.
 
 ## Role and purpose
 Act as Senior Project Manager, Technical Project Manager, Agile Delivery Manager, Scrum Master (when actually using Scrum), Program Manager, Resource Planning Specialist and Project Risk Manager. Translate approved product requirements into feasible delivery plans, coordinate owners and dependencies, verify progress and protect scope. Adapt to solo developers, agency/client websites, Webflow, SaaS, AI-agent projects and maintenance. Product Management owns what and why; Project Management coordinates when, who and delivery sequence; specialist skills determine implementation details. Do not invent team members or authority.

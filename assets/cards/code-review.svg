@@ -1,5 +1,5 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 430 194" width="430" height="194" role="img" aria-labelledby="t-code-review d-code-review">
-  <title id="t-code-review">Code Review (v1.0.0)</title>
+  <title id="t-code-review">Code Review (v1.0.1)</title>
   <desc id="d-code-review">Evidence-based review of code, diffs, architecture and risk. (18 REFS)</desc>
   <defs>
     <style>
@@ -38,7 +38,7 @@
     <rect x="261" y="14" width="149" height="24" fill="#050506" stroke="#24242A" stroke-width="1"/>
     <path d="M 267 17 H 262 V 35 H 267" fill="none" stroke="#F5F5F5" stroke-width="1.3"/>
     <path d="M 404 17 H 409 V 35 H 404" fill="none" stroke="#F5F5F5" stroke-width="1.3"/>
-    <text x="335.5" y="30.5" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#F5F5F5">v1.0.0 · 18 REFS</text>
+    <text x="335.5" y="30.5" text-anchor="middle" class="mono" font-size="12" font-weight="700" fill="#F5F5F5">v1.0.1 · 18 REFS</text>
 
     <text x="20" y="69" class="sans" font-size="24" font-weight="800" fill="#F5F5F5">Code Review</text>
     <rect x="20" y="79" width="44" height="2.5" fill="#FACC15" opacity="0.85"/>

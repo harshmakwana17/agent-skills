@@ -5,273 +5,273 @@
       "title": "Project Orchestrator",
       "domain": "ai",
       "tagline": "Discovery, documentation baseline, approval gates and specialist routing.",
-      "version": "1.1.0"
+      "version": "1.1.1"
     },
     {
       "slug": "vibe-coding",
       "title": "Vibe Coding",
       "domain": "ai",
       "tagline": "Documentation-first software development, Git safety and verified delivery.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "slug": "skill-creator",
       "title": "Skill Creator",
       "domain": "ai",
       "tagline": "Create, maintain, package and evaluate reusable skills.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "slug": "prompt-engineering",
       "title": "Prompt Engineering",
       "domain": "ai",
       "tagline": "Design, optimize and evaluate reliable reusable prompts.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "slug": "context-engineering",
       "title": "Context Engineering",
       "domain": "ai",
       "tagline": "Manage project memory, retrieval, context and handoffs.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "slug": "agent-engineering",
       "title": "Agent Engineering",
       "domain": "ai",
       "tagline": "Design bounded agents, tool contracts and multi-agent workflows.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "slug": "ai-research",
       "title": "AI Research",
       "domain": "ai",
       "tagline": "Evidence-led research, comparisons and source verification.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "slug": "product-management",
       "title": "Product Management",
       "domain": "engineering",
       "tagline": "Product discovery, PRDs, MVPs, roadmaps and success metrics.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "slug": "system-design",
       "title": "System Design",
       "domain": "engineering",
       "tagline": "Architecture, capacity, reliability and system trade-offs.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "slug": "saas-development",
       "title": "SaaS Development",
       "domain": "engineering",
       "tagline": "Tenancy, billing, entitlements, AI features and release readiness.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "slug": "full-stack-development",
       "title": "Full Stack Development",
       "domain": "engineering",
       "tagline": "End-to-end implementation across frontend, backend, APIs and data.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "slug": "frontend-development",
       "title": "Frontend Development",
       "domain": "engineering",
       "tagline": "Original responsive interfaces, components, state and API integration.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "slug": "backend-development",
       "title": "Backend Development",
       "domain": "engineering",
       "tagline": "Server-side business logic, services, jobs and persistence.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "slug": "api-development",
       "title": "API Development",
       "domain": "engineering",
       "tagline": "API contracts, validation, authorization, webhooks and tests.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "slug": "database-engineering",
       "title": "Database Engineering",
       "domain": "engineering",
       "tagline": "Schemas, indexes, migrations, data isolation and recovery.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "slug": "authentication-authorization",
       "title": "Authentication & Authorization",
       "domain": "engineering",
       "tagline": "Identity, sessions, permissions, MFA and tenant isolation.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "slug": "third-party-integration",
       "title": "Third-Party Integration",
       "domain": "engineering",
       "tagline": "Payment, email, AI, analytics and external provider integrations.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "slug": "ui-ux-design",
       "title": "UI/UX Design",
       "domain": "design",
       "tagline": "User journeys, wireframes, interface design and usability.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "slug": "brand-identity",
       "title": "Brand Identity",
       "domain": "design",
       "tagline": "Positioning, logos, visual identity and brand guidelines.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "slug": "design-system",
       "title": "Design System",
       "domain": "design",
       "tagline": "Tokens, themes, reusable components and design-to-code parity.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "slug": "responsive-design",
       "title": "Responsive Design",
       "domain": "design",
       "tagline": "Fluid layouts, adaptive behavior, device and input testing.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "slug": "client-first-development",
       "title": "Client-First Development",
       "domain": "design",
       "tagline": "Approved naming methodology, Style Guide- first and reusable CSS.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "slug": "webflow-development",
       "title": "Webflow Development",
       "domain": "design",
       "tagline": "Style Guide setup, HTML/CSS/JS conversion, slots, Swiper & Splide.",
-      "version": "1.2.0"
+      "version": "1.2.1"
     },
     {
       "slug": "gsap-motion-animation",
       "title": "GSAP & Motion Animation",
       "domain": "design",
       "tagline": "Motion choreography, GSAP, SplitText, ScrollTrigger and a11y.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "slug": "threejs-3d-development",
       "title": "Three.js & 3D Development",
       "domain": "design",
       "tagline": "Interactive 3D scenes, geometry, shaders and optimized rendering.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "slug": "code-review",
       "title": "Code Review",
       "domain": "quality",
       "tagline": "Evidence-based review of code, diffs, architecture and risk.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "slug": "debugging",
       "title": "Debugging",
       "domain": "quality",
       "tagline": "Reproduce defects, isolate root causes and verify scoped fixes.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "slug": "refactoring",
       "title": "Refactoring",
       "domain": "quality",
       "tagline": "Improve code structure while preserving observable behavior.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "slug": "software-testing",
       "title": "Software Testing",
       "domain": "quality",
       "tagline": "Unit, integration, E2E, regression and acceptance testing.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "slug": "security-audit",
       "title": "Security Audit",
       "domain": "quality",
       "tagline": "Authorized defensive audits, threat models and verification.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "slug": "accessibility-audit",
       "title": "Accessibility Audit",
       "domain": "quality",
       "tagline": "WCAG-oriented audits, keyboard, screen readers and inclusive UI.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "slug": "performance-optimization",
       "title": "Performance Optimization",
       "domain": "quality",
       "tagline": "Core Web Vitals, profiling, bundle, API and database speed.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "slug": "git-github",
       "title": "Git & GitHub",
       "domain": "quality",
       "tagline": "Version control, reviews, recovery, branches and safe releases.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "slug": "deployment-devops",
       "title": "Deployment & DevOps",
       "domain": "quality",
       "tagline": "CI/CD, staging, infrastructure, observability and rollbacks.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "slug": "technical-seo",
       "title": "Technical SEO, AEO & GEO",
       "domain": "seo",
       "tagline": "Rendering, crawlability, indexing, structured data and AI visibility.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "slug": "content-copywriting",
       "title": "Content & Copywriting",
       "domain": "seo",
       "tagline": "Brand-aligned content, messaging, editorial strategy and UX copy.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "slug": "technical-documentation",
       "title": "Technical Documentation",
       "domain": "seo",
       "tagline": "Accurate READMEs, ADRs, API documentation, runbooks and handover.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "slug": "project-management",
       "title": "Project Management",
       "domain": "seo",
       "tagline": "Delivery planning, estimates, risks, scope and change control.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     },
     {
       "slug": "client-communication",
       "title": "Client Communication",
       "domain": "seo",
       "tagline": "Proposals, discovery, updates, revisions and professional handoffs.",
-      "version": "1.0.0"
+      "version": "1.0.1"
     }
   ],
   "domains": [

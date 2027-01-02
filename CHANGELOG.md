@@ -6,6 +6,8 @@ Record meaningful changes to the library and each skill. Skill versions are inde
 
 ### CoreKit
 
+- All 39 skills require explicit scope approval, present every supplied option, and define web motion requirements for panels, headings, buttons, and links.
+
 - Refresh labels, hover colors, animated tabs, progress rails and the full-width animated footer. Load the animation player on demand.
 - Add server-readable HTML, structured data, and a Vercel build with 39 skill pages, a sitemap and configurable canonical domain.
 
