@@ -2,7 +2,7 @@
   <img src="assets/hero-banner.svg" alt="CoreKit - 39 reusable skills for AI agents, 680 reference guides, and 82 project documentation templates for Google Antigravity, Claude Code, Cursor, and OpenAI Codex, created and maintained by Harsh Makwana" width="100%" />
 </p>
 
-<h1 align="center">CoreKit — Supercharge your AI agents.</h1>
+<h1 align="center">CoreKit - Supercharge your AI agents.</h1>
 
 <p align="center">
   <strong>A documentation-first library of 39 portable <code>SKILL.md</code> packages, 680 specialist reference guides, and 82 project templates for planning, designing, building, auditing, and shipping software with AI coding agents.</strong>
